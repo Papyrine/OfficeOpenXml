@@ -8,47 +8,36 @@ public class ConditionalFormatStyleTests
     [Arguments("firstRow", "true", 1 << 11)]
     [Arguments("firstRow", "1", 1 << 11)]
     [Arguments("firstRow", "false", 1 << 11)]
-
     [Arguments("lastRow", "true", 1 << 10)]
     [Arguments("lastRow", "1", 1 << 10)]
     [Arguments("lastRow", "false", 1 << 10)]
-
     [Arguments("firstColumn", "true", 1 << 9)]
     [Arguments("firstColumn", "1", 1 << 9)]
     [Arguments("firstColumn", "false", 1 << 9)]
-
     [Arguments("lastColumn", "true", 1 << 8)]
     [Arguments("lastColumn", "1", 1 << 8)]
     [Arguments("lastColumn", "false", 1 << 8)]
-
     [Arguments("oddVBand", "true", 1 << 7)]
     [Arguments("oddVBand", "1", 1 << 7)]
     [Arguments("oddVBand", "false", 1 << 7)]
-
     [Arguments("evenVBand", "true", 1 << 6)]
     [Arguments("evenVBand", "1", 1 << 6)]
     [Arguments("evenVBand", "false", 1 << 6)]
-
     [Arguments("oddHBand", "true", 1 << 5)]
     [Arguments("oddHBand", "1", 1 << 5)]
     [Arguments("oddHBand", "false", 1 << 5)]
-
     [Arguments("evenHBand", "true", 1 << 4)]
     [Arguments("evenHBand", "1", 1 << 4)]
     [Arguments("evenHBand", "false", 1 << 4)]
-
     [Arguments("firstRowLastColumn", "true", 1 << 3)]
     [Arguments("firstRowLastColumn", "1", 1 << 3)]
     [Arguments("firstRowLastColumn", "false", 1 << 3)]
-
     [Arguments("firstRowFirstColumn", "true", 1 << 2)]
     [Arguments("firstRowFirstColumn", "1", 1 << 2)]
     [Arguments("firstRowFirstColumn", "false", 1 << 2)]
-
     [Arguments("lastRowFirstColumn", "true", 1 << 1)]
     [Arguments("lastRowFirstColumn", "1", 1 << 1)]
     [Arguments("lastRowFirstColumn", "false", 1 << 1)]
-
     [Arguments("lastRowLastColumn", "true", 1)]
     [Arguments("lastRowLastColumn", "1", 1)]
     [Arguments("lastRowLastColumn", "false", 1)]
@@ -86,7 +75,7 @@ public class ConditionalFormatStyleTests
 
                 using (var converting = new XmlConvertingReader(reader, new OpenXmlNamespaceResolver(), true))
                 {
-                    element.LoadAttributes(converting);
+                    element.LoadAttributes(converting, context: null);
                 }
             }
 

@@ -132,12 +132,13 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
         MarkChanged();
     }
 
-    private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode)
+    private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode, OpenXmlElementContext? context)
     {
-        LoadAttributes(xmlReader);
+        LoadAttributes(xmlReader, context);
 
         if (!xmlReader.IsEmptyElement)
-        { // only when element is not empty (not  <element />).
+        {
+            // only when element is not empty (not  <element />).
             xmlReader.Read(); // read this element
 
             RawInnerText = string.Empty;
@@ -160,10 +161,10 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
                         break;
                     }
                     else if (string.IsNullOrEmpty(RawInnerText) &&
-                                 (xmlReader.NodeType == XmlNodeType.Text ||
-                                 xmlReader.NodeType == XmlNodeType.CDATA ||
-                                 xmlReader.NodeType == XmlNodeType.SignificantWhitespace ||
-                                 xmlReader.NodeType == XmlNodeType.Whitespace /* O15:#3024890 */))
+                             (xmlReader.NodeType == XmlNodeType.Text ||
+                              xmlReader.NodeType == XmlNodeType.CDATA ||
+                              xmlReader.NodeType == XmlNodeType.SignificantWhitespace ||
+                              xmlReader.NodeType == XmlNodeType.Whitespace /* O15:#3024890 */))
                     {
                         // text or CDATA
                         // scenario: normal text element <Application>Microsoft Office Word</Application>
@@ -183,7 +184,7 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
 
                         // Load unexpected children if there are any.
                         var child = ElementFactory(xmlReader);
-                        child.Load(xmlReader, OpenXmlLoadMode.Full);
+                        child.Load(xmlReader, OpenXmlLoadMode.Full, context);
                         unwanted++;
 
                         ShadowElement ??= new OpenXmlUnknownElement(Prefix, LocalName, NamespaceUri);

@@ -43,11 +43,18 @@ public class OpenXmlElementContext
 
     internal uint ACBlockLevel { get; set; }
 
-    internal OpenXmlElementContext(IOpenXmlNamespaceResolver resolver)
+    internal OpenXmlElementContext(IOpenXmlNamespaceResolver resolver, IElementMetadataFactoryFeature metadataFactory)
     {
         MCContext = new(resolver);
+        MetadataFactory = metadataFactory;
         XmlReaderSettings = CreateDefaultXmlReaderSettings();
     }
+
+    /// <summary>
+    /// Gets what creates the metadata of elements. It is found once for the part that is loaded, so that each element
+    /// doesn't have to walk up to the root for it.
+    /// </summary>
+    internal IElementMetadataFactoryFeature MetadataFactory { get; }
 
     internal static XmlReaderSettings CreateDefaultXmlReaderSettings() => new()
     {

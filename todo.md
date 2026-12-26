@@ -75,7 +75,6 @@ The items:
 
 - [ ] **Measure the streaming benchmarks here.** The numbers in `docs/Streaming.md` were measured in OpenXmlKit on .NET 10, and compare with upstream's package. The code is in `src/OfficeOpenXml.Benchmarks/Streaming`. Ask before starting this run too.
 - [ ] **Port the stacked pull requests, one commit each.** Each of them also contains the commits of the ones before it, so the diffs on GitHub show too much. Use these instead, after `git fetch --no-tags https://github.com/dotnet/Open-XML-SDK pull/2169/head`:
-  3. [#2150], `git diff 40a4c53e f5c01f40`: loading no longer gets slower with depth.
   4. [#2169], `git diff f5c01f40 62058e0e`: `ChildElements[i]` uses a cached array. Claimed: 165 µs to 64 ns with 100,000 children.
 
   These parts of the fork are different and have to keep working:
@@ -137,7 +136,7 @@ The items:
   | Set | 0.5 µs | 700 µs | 55 µs |
 
   - Setting searches the list of allowed children for each existing child. [Issue 2163](https://github.com/dotnet/Open-XML-SDK/issues/2163) has two ideas: a dictionary in `CompiledParticle.Find`, and one pass over the children in `ParticleCollection.Set` where there are now two.
-  - Reading compares each child, and gets its metadata through `Features`, in `Framework/Schema/ParticleExtensions.cs`. Measure again after [#2150], which gives elements their metadata when they are parsed.
+  - Reading compares each child, and gets its metadata through `Features`, in `Framework/Schema/ParticleExtensions.cs`. Measure again, now that elements get their metadata when they are parsed ([#2150]).
 - [ ] **Escaping instead of removing.** Excel can store control characters in text as `_x0002_`. Check whether saving could do that where the schema allows it, so that nothing is lost. Relevant to [#2064].
 - [ ] **Why two uses are slower than upstream.** Validating a Word document and writing a large worksheet with `OpenXmlWriter` both took 8% longer than with upstream's 3.5.1, measured at `7ee4f14f`. The cause isn't known.
   - Measure them again first: `Validate` in `WordScenarios` and `CreateWithWriter` in `SpreadsheetScenarios`. `d9b2f3e2` changed code that both use. Opening and validating the same document now allocates 5% less than with upstream, where it allocated slightly more before.
@@ -201,8 +200,8 @@ Do these in order.
 
 ## Reviewed, nothing to do
 
-- Already here: [#2148], [#2149], [#2164], [#2168], [#2172], [#2176], [#2177], [#2178].
-- [#2094]: looking up child factories without allocating is here. [#2150] replaces the rest of it, and it makes [#1844] unnecessary.
+- Already here: [#2148], [#2149], [#2150], [#2164], [#2168], [#2172], [#2176], [#2177], [#2178].
+- [#2094]: looking up child factories without allocating is here. [#2150] replaced the rest of it, and made [#1844] unnecessary.
 - [#2076] adds cancellation tokens that are only checked once, before opening.
 - [#1959] is a prototype for a single element.
 - [#2151] would run `ObjectSizeTests` on net472 as well. It doesn't compile there (`CS8002`), because the tests are signed and ObjectLayoutInspector 0.2.0 has no strong name.
@@ -427,7 +426,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2064] | `318fadb0` |
 | [#2074] | `84dad9ce` |
 | [#2075] | `7aa9cc01` |
-| [#2150] | `f5c01f40` |
 | [#2151] | `0d74d1bc` |
 | [#2158] | `84974905` |
 | [#2167] | `753379ee` |

@@ -19,9 +19,14 @@ namespace OfficeOpenXml.Benchmarks;
 public class WordScenarios
 {
     byte[] file = null!;
+    byte[] nestedFile = null!;
 
     [GlobalSetup]
-    public void Setup() => file = ScenarioFiles.Read(TestAssets.TestFiles.Complex0docx);
+    public void Setup()
+    {
+        file = ScenarioFiles.Read(TestAssets.TestFiles.Complex0docx);
+        nestedFile = CreateNested();
+    }
 
     /// <summary>
     /// 20 headings, 100 paragraphs and a table of 50 rows.
@@ -118,6 +123,58 @@ public class WordScenarios
         }
 
         return length;
+    }
+
+    /// <summary>
+    /// 5,000 paragraphs inside ten tables, each in a cell of the one before, so every paragraph is 30 elements deeper
+    /// than in a plain document. What is done for each element by walking to the root costs more here.
+    /// </summary>
+    [Benchmark]
+    public int ReadNestedText()
+    {
+        using var stream = new MemoryStream(nestedFile);
+        using var document = WordprocessingDocument.Open(stream, false);
+        var length = 0;
+        foreach (var text in document.MainDocumentPart!.Document!.Body!.Descendants<Text>())
+        {
+            length += text.Text.Length;
+        }
+
+        return length;
+    }
+
+    static byte[] CreateNested()
+    {
+        const int nesting = 10;
+        using var stream = new MemoryStream();
+        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+        {
+            using var writer = OpenXmlWriter.Create(document.AddMainDocumentPart());
+            writer.WriteStartElement(new Document());
+            writer.WriteStartElement(new Body());
+
+            for (var level = 0; level < nesting; level++)
+            {
+                writer.WriteStartElement(new Table());
+                writer.WriteStartElement(new TableRow());
+                writer.WriteStartElement(new TableCell());
+            }
+
+            for (var paragraph = 1; paragraph <= 5_000; paragraph++)
+            {
+                writer.WriteElement(new Paragraph(new Run(new Text($"Paragraph {paragraph}"))));
+            }
+
+            for (var level = 0; level < nesting * 3; level++)
+            {
+                writer.WriteEndElement();
+            }
+
+            writer.WriteEndElement();
+            writer.WriteEndElement();
+        }
+
+        return stream.ToArray();
     }
 
     /// <summary>

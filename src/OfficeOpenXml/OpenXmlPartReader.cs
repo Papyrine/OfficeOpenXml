@@ -255,7 +255,7 @@ public class OpenXmlPartReader : OpenXmlReader
             ThrowIfEof();
 
             Debug.Assert(elementStack.Count > 0);
-            return elementStack.Count - 1;  // depth of root element is 0
+            return elementStack.Count - 1; // depth of root element is 0
         }
     }
 
@@ -587,7 +587,7 @@ public class OpenXmlPartReader : OpenXmlReader
 
             case ElementState.Start:
                 element = elementStack.Peek();
-                element.Load(xmlReader, OpenXmlLoadMode.Full);
+                element.Load(xmlReader, OpenXmlLoadMode.Full, element.OpenXmlElementContext);
 
                 // stop at the end tag.
                 elementState = ElementState.LoadEnd;
@@ -597,7 +597,7 @@ public class OpenXmlPartReader : OpenXmlReader
                 Debug.Assert(ReadMiscNodes);
 
                 element = elementStack.Pop();
-                element.Load(xmlReader, OpenXmlLoadMode.Full);
+                element.Load(xmlReader, OpenXmlLoadMode.Full, element.OpenXmlElementContext);
 
                 // stop at next element.
                 GetElementInformation();
@@ -724,7 +724,7 @@ public class OpenXmlPartReader : OpenXmlReader
         if (xmlReader.IsEmptyElement)
         {
             elementState = ElementState.LeafStart;
-            rootElement.Load(xmlReader, OpenXmlLoadMode.Full);
+            rootElement.Load(xmlReader, OpenXmlLoadMode.Full, rootElement.OpenXmlElementContext);
         }
         else
         {
@@ -797,12 +797,12 @@ public class OpenXmlPartReader : OpenXmlReader
                 if (xmlReader.IsEmptyElement)
                 {
                     elementState = ElementState.LeafStart;
-                    element.Load(xmlReader, OpenXmlLoadMode.Full);
+                    element.Load(xmlReader, OpenXmlLoadMode.Full, element.OpenXmlElementContext);
                 }
                 else if (element is OpenXmlLeafElement or OpenXmlLeafTextElement)
                 {
                     elementState = ElementState.LeafStart;
-                    element.Load(xmlReader, OpenXmlLoadMode.Full);
+                    element.Load(xmlReader, OpenXmlLoadMode.Full, element.OpenXmlElementContext);
                 }
                 else if (element is OpenXmlUnknownElement)
                 {
@@ -820,7 +820,7 @@ public class OpenXmlPartReader : OpenXmlReader
             default:
                 // non element ( PI, Comment, Notation, XmlDeclaration )
                 element = CreateChildElement();
-                ((OpenXmlMiscNode)element).LoadOuterXml(xmlReader);
+                ((OpenXmlMiscNode) element).LoadOuterXml(xmlReader);
                 elementStack.Push(element);
                 elementState = ElementState.MiscNode;
                 break;

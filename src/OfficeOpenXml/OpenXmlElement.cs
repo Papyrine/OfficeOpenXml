@@ -1498,7 +1498,9 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         return false;
     }
 
-    internal virtual void LoadAttributes(XmlReader xmlReader)
+    // The context is found once for everything that is read, and passed on. Each element asking for its own means
+    // walking up to the root, which gets slower the deeper the element is.
+    internal virtual void LoadAttributes(XmlReader xmlReader, OpenXmlElementContext? context)
     {
         Debug.Assert(xmlReader.NodeType == XmlNodeType.Element);
 
@@ -1543,7 +1545,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
                 }
             }
 
-            RemoveAttributesBasedonMC();
+            RemoveAttributesBasedonMC(context);
 
             // Most only have their text now, which counts as loaded. A value that was there before, or that was created
             // for an attribute without text, was changed by setting its text.
@@ -1567,23 +1569,24 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// This xmlReader will keeps on the element start after this method.
     /// </summary>
     /// <param name="xmlReader">This method screen all attribute from xmlReader, and then set the xmlReader back to the element start.</param>
+    /// <param name="context">The context of what is being loaded.</param>
     /// <returns>Returns true if a MCAttributes is pushed.</returns>
-    private protected bool PushMcContext(XmlReader xmlReader)
+    private protected bool PushMcContext(XmlReader xmlReader, OpenXmlElementContext? context)
     {
         Debug.Assert(xmlReader.NodeType == XmlNodeType.Element);
 
-        if (OpenXmlElementContext is not null && OpenXmlElementContext.MCSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess)
+        if (context is not null && context.MCSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess)
         {
-            OpenXmlElementContext.MCContext.LookupNamespaceDelegate = xmlReader.LookupNamespace;
+            context.MCContext.LookupNamespaceDelegate = xmlReader.LookupNamespace;
 
             var mcAttributes = LoadMCAttribute(xmlReader);
 
             if (mcAttributes is not null)
             {
-                OpenXmlElementContext.MCContext.PushMCAttributes(mcAttributes);
-                if (OpenXmlElementContext.ACBlockLevel == 0)
+                context.MCContext.PushMCAttributes(mcAttributes);
+                if (context.ACBlockLevel == 0)
                 {
-                    CheckMustUnderstandAttr(xmlReader, mcAttributes, OpenXmlElementContext.MCSettings);
+                    CheckMustUnderstandAttr(xmlReader, mcAttributes, context.MCSettings);
                 }
 
                 return true;
@@ -1597,11 +1600,11 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         return false;
     }
 
-    private protected void PopMcContext()
+    private protected static void PopMcContext(OpenXmlElementContext? context)
     {
-        if (OpenXmlElementContext is not null && OpenXmlElementContext.MCSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess)
+        if (context is not null && context.MCSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess)
         {
-            OpenXmlElementContext.MCContext.PopMCAttributes();
+            context.MCContext.PopMCAttributes();
         }
         else
         {
@@ -1648,9 +1651,9 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <summary>
     /// If this is a node in ACB, check <c>mustunderstand</c> after load
     /// </summary>
-    internal void CheckMustUnderstandAttr()
+    internal void CheckMustUnderstandAttr(OpenXmlElementContext? context)
     {
-        if (MCAttributes is null || OpenXmlElementContext is null || OpenXmlElementContext.MCSettings.ProcessMode == MarkupCompatibilityProcessMode.NoProcess)
+        if (MCAttributes is null || context is null || context.MCSettings.ProcessMode == MarkupCompatibilityProcessMode.NoProcess)
         {
             return;
         }
@@ -1671,7 +1674,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
                 var ns = new OpenXmlNamespace(uri);
 
-                if (resolver.HasVersion(ns, OpenXmlElementContext.MCSettings.TargetFileFormatVersions))
+                if (resolver.HasVersion(ns, context.MCSettings.TargetFileFormatVersions))
                 {
                     continue;
                 }
@@ -1682,26 +1685,26 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
         foreach (var child in ChildElements)
         {
-            child.CheckMustUnderstandAttr();
+            child.CheckMustUnderstandAttr(context);
         }
     }
 
-    internal void Load(XmlReader xmlReader, OpenXmlLoadMode loadMode)
+    internal void Load(XmlReader xmlReader, OpenXmlLoadMode loadMode, OpenXmlElementContext? context)
     {
         switch (loadMode)
         {
             case OpenXmlLoadMode.Full:
-                Populate(xmlReader, loadMode);
+                Populate(xmlReader, loadMode, context);
                 break;
 
             case OpenXmlLoadMode.Lazy:
-                if (OpenXmlElementContext is not null && xmlReader.Depth < OpenXmlElementContext.LazySteps)
+                if (context is not null && xmlReader.Depth < OpenXmlElementContext.LazySteps)
                 {
-                    Populate(xmlReader, loadMode);
+                    Populate(xmlReader, loadMode, context);
                 }
                 else
                 {
-                    LazyLoad(xmlReader);
+                    LazyLoad(xmlReader, context);
                 }
 
                 break;
@@ -1721,9 +1724,9 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         RawOuterXml = string.Empty;
     }
 
-    private protected virtual void LazyLoad(XmlReader xmlReader) => RawOuterXml = xmlReader.ReadOuterXml();
+    private protected virtual void LazyLoad(XmlReader xmlReader, OpenXmlElementContext? context) => RawOuterXml = xmlReader.ReadOuterXml();
 
-    private protected abstract void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode);
+    private protected abstract void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode, OpenXmlElementContext? context);
 
     void ParseXml()
     {
@@ -1745,7 +1748,9 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
                 xmlReader.Skip();
             }
 
-            Populate(xmlReader, OpenXmlElementContext?.LoadMode ?? OpenXmlLoadMode.Full);
+            var context = OpenXmlElementContext;
+
+            Populate(xmlReader, context?.LoadMode ?? OpenXmlLoadMode.Full, context);
         }
     }
 
@@ -1757,11 +1762,12 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         // and we delegate the responsibility of disposing to XmlConvertingReader.
         // We do not want the using statement here, as we risk this exception being thrown: System.ObjectDisposedException Cannot read from a closed TextReader.
         var stringReader = new StringReader(outerXml);
+        var context = OpenXmlElementContext;
 
-        if (OpenXmlElementContext is not null)
+        if (context is not null)
         {
-            OpenXmlElementContext.XmlReaderSettings.DtdProcessing = DtdProcessing.Prohibit; // set to prohibit explicitly for security fix
-            return XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver, OpenXmlElementContext.XmlReaderSettings);
+            context.XmlReaderSettings.DtdProcessing = DtdProcessing.Prohibit; // set to prohibit explicitly for security fix
+            return XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver, context.XmlReaderSettings);
         }
         else
         {
@@ -1772,17 +1778,29 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     internal OpenXmlElement ElementFactory(XmlReader xmlReader)
         => xmlReader.NodeType switch
         {
-            XmlNodeType.Element => CreateElement(new(xmlReader.NamespaceURI, xmlReader.LocalName), xmlReader.Prefix),
+            XmlNodeType.Element => CreateElement(new(xmlReader.NamespaceURI, xmlReader.LocalName), xmlReader.Prefix, (xmlReader as XmlConvertingReader)?.NamespaceResolver),
             XmlNodeType.Comment or XmlNodeType.ProcessingInstruction or XmlNodeType.XmlDeclaration => new OpenXmlMiscNode(xmlReader.NodeType),
             XmlNodeType.Text or XmlNodeType.CDATA or XmlNodeType.SignificantWhitespace or XmlNodeType.Whitespace => new OpenXmlMiscNode(xmlReader.NodeType),
             _ => throw new InvalidOperationException(),
         };
 
     internal OpenXmlElement CreateElement(in OpenXmlQualifiedName qname, string prefix)
+        => CreateElement(qname, prefix, null);
+
+    /// <summary>
+    /// Sets the metadata of this element, so that it doesn't have to walk up to the root to find it. The element must
+    /// already have its parent, because finding it that way has to give the same metadata.
+    /// </summary>
+    internal void SeedMetadata(IElementMetadataFactoryFeature factory)
+        => metadata ??= factory.GetMetadata(this);
+
+    // Called for every element that is read, which has the resolver of its reader. Without one, the element has to
+    // walk up to the root to find it.
+    OpenXmlElement CreateElement(in OpenXmlQualifiedName qname, string prefix, IOpenXmlNamespaceResolver? resolver)
     {
         var newElement = default(OpenXmlElement);
 
-        if (NamespaceResolver.IsKnown(qname.Namespace))
+        if ((resolver ?? NamespaceResolver).IsKnown(qname.Namespace))
         {
             newElement = ElementFactory(qname);
 
@@ -2384,24 +2402,24 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         return ret;
     }
 
-    internal void RemoveAttributesBasedonMC()
+    void RemoveAttributesBasedonMC(OpenXmlElementContext? context)
     {
-        if (OpenXmlElementContext is null ||
-            OpenXmlElementContext.MCSettings.ProcessMode == MarkupCompatibilityProcessMode.NoProcess)
+        if (context is null ||
+            context.MCSettings.ProcessMode == MarkupCompatibilityProcessMode.NoProcess)
         {
             return;
         }
 
-        if (!OpenXmlElementContext.MCContext.HasIgnorable())
+        if (!context.MCContext.HasIgnorable())
         {
             return;
         }
 
-        foreach (var attribute in RawState.Attributes)
+        foreach (var attribute in StoredAttributes)
         {
             if (attribute.HasValue)
             {
-                var action = OpenXmlElementContext.MCContext.GetAttributeAction(attribute.Property.QName, OpenXmlElementContext.MCSettings.TargetFileFormatVersions);
+                var action = context.MCContext.GetAttributeAction(attribute.Property.QName, context.MCSettings.TargetFileFormatVersions);
 
                 if (action == AttributeAction.Ignore)
                 {
@@ -2416,7 +2434,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
             foreach (var attribute in ExtendedAttributesField)
             {
-                var action = OpenXmlElementContext.MCContext.GetAttributeAction(attribute.QName, OpenXmlElementContext.MCSettings.TargetFileFormatVersions);
+                var action = context.MCContext.GetAttributeAction(attribute.QName, context.MCSettings.TargetFileFormatVersions);
                 if (action == AttributeAction.Ignore)
                 {
                     tobeRemoved.Add(attribute);

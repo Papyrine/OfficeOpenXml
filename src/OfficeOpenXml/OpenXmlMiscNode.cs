@@ -202,7 +202,7 @@ public class OpenXmlMiscNode : OpenXmlElement
     }
 
     /// <inheritdoc/>
-    private protected override void LazyLoad(XmlReader xmlReader) => Populate(xmlReader, OpenXmlLoadMode.Full);
+    private protected override void LazyLoad(XmlReader xmlReader, OpenXmlElementContext? context) => Populate(xmlReader, OpenXmlLoadMode.Full, context);
 
     // The raw XML is all that these nodes have, so there is nothing to parse, and it has to be kept
     internal override void MakeSureParsed()
@@ -282,12 +282,12 @@ public class OpenXmlMiscNode : OpenXmlElement
     }
 
     /// <inheritdoc/>
-    internal override void LoadAttributes(XmlReader xmlReader)
+    internal override void LoadAttributes(XmlReader xmlReader, OpenXmlElementContext? context)
     {
     }
 
     /// <inheritdoc/>
-    private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode)
+    private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode, OpenXmlElementContext? context)
     {
         LoadOuterXml(xmlReader);
         xmlReader.Read();

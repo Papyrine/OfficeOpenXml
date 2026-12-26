@@ -581,8 +581,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             {
                 return true;
             }
-        }
-        while (child != lastChild);
+        } while (child != lastChild);
 
         return false;
     }
@@ -616,9 +615,10 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     /// </summary>
     /// <param name="xmlReader">The XmlReader to read the XML content.</param>
     /// <param name="loadMode">Specifies a load mode that is either lazy or full.</param>
-    private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode)
+    /// <param name="context">The context of what is being loaded.</param>
+    private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode, OpenXmlElementContext? context)
     {
-        LoadAttributes(xmlReader);
+        LoadAttributes(xmlReader, context);
 
         if (!xmlReader.IsEmptyElement)
         {
@@ -644,124 +644,131 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
                 // set parent before Load( ) call. AlternateContentChoice need parent info on loading.
                 element.Parent = this;
 
-                var isACB = element is AlternateContent;
-                if (isACB && element.OpenXmlElementContext is not null)
+                // After it has its parent, because finding the metadata from the element has to give the same
+                if (context is not null)
                 {
-                    element.OpenXmlElementContext.ACBlockLevel++;
+                    element.SeedMetadata(context.MetadataFactory);
+                }
+
+                var isACB = element is AlternateContent;
+                if (isACB && context is not null)
+                {
+                    context.ACBlockLevel++;
                 }
 
                 var mcContextPushed = false;
                 if (!(element is OpenXmlMiscNode))
                 {
                     // push MC context based on the context of the child element to be loaded
-                    mcContextPushed = PushMcContext(xmlReader);
+                    mcContextPushed = PushMcContext(xmlReader, context);
                 }
 
                 // Process the element according to the MC behavior
                 var action = ElementAction.Normal;
-                if (OpenXmlElementContext is not null && OpenXmlElementContext.MCSettings.ProcessMode != Packaging.MarkupCompatibilityProcessMode.NoProcess)
+                if (context is not null && context.MCSettings.ProcessMode != Packaging.MarkupCompatibilityProcessMode.NoProcess)
                 {
-                    action = OpenXmlElementContext.MCContext.GetElementAction(element, OpenXmlElementContext.MCSettings.TargetFileFormatVersions);
+                    action = context.MCContext.GetElementAction(element, context.MCSettings.TargetFileFormatVersions);
                 }
 
-                element.Load(xmlReader, loadMode);
+                element.Load(xmlReader, loadMode, context);
 
                 if (mcContextPushed)
                 {
-                    PopMcContext();
+                    PopMcContext(context);
                 }
 
-                if (isACB && element.OpenXmlElementContext is not null)
+                if (isACB && context is not null)
                 {
-                    element.OpenXmlElementContext.ACBlockLevel--;
+                    context.ACBlockLevel--;
                 }
 
                 switch (action)
                 {
                     case ElementAction.Normal:
-                        {
-                            AddANode(element);
-                            break;
-                        }
+                    {
+                        AddANode(element);
+                        break;
+                    }
 
                     case ElementAction.Ignore:
-                        {
-                            element.Parent = null;
-                            continue;
-                        }
+                    {
+                        element.Parent = null;
+                        continue;
+                    }
 
                     case ElementAction.ProcessContent:
+                    {
+                        element.Parent = null;
+                        while (element.ChildElements.Count > 0)
                         {
-                            element.Parent = null;
-                            while (element.ChildElements.Count > 0)
+                            if (element.FirstChild is not OpenXmlElement node)
                             {
-                                if (element.FirstChild is not OpenXmlElement node)
+                                break;
+                            }
+
+                            node.Remove();
+                            var newnode = default(OpenXmlElement);
+
+                            // If node is an UnknowElement, we should try to see whether the parent element can load the node as strong typed element
+                            if (node is OpenXmlUnknownElement)
+                            {
+                                newnode = CreateElement(new(node.NamespaceUri, node.LocalName), node.Prefix);
+
+                                if (newnode is not OpenXmlUnknownElement)
                                 {
-                                    break;
-                                }
+                                    // The following method will load the element in MCMode.Full
+                                    // since the node is already MC-processed when loading as unknown type, full loading the outerXml is fine
+                                    newnode.OuterXml = node.OuterXml;
 
-                                node.Remove();
-                                var newnode = default(OpenXmlElement);
-
-                                // If node is an UnknowElement, we should try to see whether the parent element can load the node as strong typed element
-                                if (node is OpenXmlUnknownElement)
-                                {
-                                    newnode = CreateElement(new(node.NamespaceUri, node.LocalName), node.Prefix);
-
-                                    if (newnode is not OpenXmlUnknownElement)
-                                    {
-                                        // The following method will load the element in MCMode.Full
-                                        // since the node is already MC-processed when loading as unknown type, full loading the outerXml is fine
-                                        newnode.OuterXml = node.OuterXml;
-
-                                        // unnecessary xmlns attribute will be added, remove it.
-                                        RemoveUnnecessaryExtAttr(node, newnode);
-                                    }
-                                    else
-                                    {
-                                        newnode = null;
-                                    }
-                                }
-
-                                if (newnode is not null)
-                                {
-                                    AddANode(newnode);
+                                    // unnecessary xmlns attribute will be added, remove it.
+                                    RemoveUnnecessaryExtAttr(node, newnode);
                                 }
                                 else
                                 {
-                                    // append the original node
-                                    AddANode(node);
+                                    newnode = null;
                                 }
                             }
 
-                            break;
+                            if (newnode is not null)
+                            {
+                                AddANode(newnode);
+                            }
+                            else
+                            {
+                                // append the original node
+                                AddANode(node);
+                            }
                         }
+
+                        break;
+                    }
 
                     case ElementAction.ACBlock:
+                    {
+                        if (element is not AlternateContent acb)
                         {
-                            if (element is not AlternateContent acb)
-                            {
-                                break;
-                            }
-
-                            var effectiveNode = OpenXmlElementContext?.MCContext.GetContentFromACBlock(acb, OpenXmlElementContext.MCSettings.TargetFileFormatVersions);
-                            if (effectiveNode is null)
-                            {
-                                break;
-                            }
-
-                            element.Parent = null;
-                            effectiveNode.Parent = null;
-                            while (effectiveNode.FirstChild is not null)
-                            {
-                                var node = effectiveNode.FirstChild;
-                                node.Remove();
-                                AddANode(node);
-                                node.CheckMustUnderstandAttr();
-                            }
-
                             break;
                         }
+
+                        // The action can only be this one when there is a context
+                        var effectiveNode = context!.MCContext.GetContentFromACBlock(acb, context.MCSettings.TargetFileFormatVersions);
+                        if (effectiveNode is null)
+                        {
+                            break;
+                        }
+
+                        element.Parent = null;
+                        effectiveNode.Parent = null;
+                        while (effectiveNode.FirstChild is not null)
+                        {
+                            var node = effectiveNode.FirstChild;
+                            node.Remove();
+                            AddANode(node);
+                            node.CheckMustUnderstandAttr(context);
+                        }
+
+                        break;
+                    }
                 }
             }
         }

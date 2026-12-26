@@ -180,7 +180,7 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
     }
 
     /// <inheritdoc/>
-    private protected override void LazyLoad(XmlReader xmlReader)
+    private protected override void LazyLoad(XmlReader xmlReader, OpenXmlElementContext? context)
     {
         tagName = xmlReader.LocalName;
         prefix = xmlReader.Prefix;
@@ -190,7 +190,7 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
     }
 
     /// <inheritdoc/>
-    private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode)
+    private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode, OpenXmlElementContext? context)
     {
         if (string.IsNullOrEmpty(tagName))
         {
@@ -206,7 +206,7 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
         }
 
         // load children elements
-        base.Populate(xmlReader, loadMode);
+        base.Populate(xmlReader, loadMode, context);
 
         if (FirstChild is not null && FirstChild.NextSibling() is null)
         {

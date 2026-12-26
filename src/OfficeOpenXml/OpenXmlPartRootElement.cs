@@ -61,7 +61,7 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     /// <summary>
     /// Gets the OpenXmlElementContext.
     /// </summary>
-    internal override OpenXmlElementContext RootElementContext => field ??= new(Features.GetNamespaceResolver());
+    internal override OpenXmlElementContext RootElementContext => field ??= new(Features.GetNamespaceResolver(), Features.GetRequired<IElementMetadataFactoryFeature>());
 
     /// <summary>
     /// Gets or sets a value indicating whether the elements are still as they were loaded from <see cref="OpenXmlPart"/>.
@@ -164,11 +164,11 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
 
             // remove all children and clear all attributes
             OuterXml = string.Empty;
-            var mcContextPushed = PushMcContext(xmlReader);
-            Load(xmlReader, context.LoadMode);
+            var mcContextPushed = PushMcContext(xmlReader, context);
+            Load(xmlReader, context.LoadMode, context);
             if (mcContextPushed)
             {
-                PopMcContext();
+                PopMcContext(context);
             }
         }
 

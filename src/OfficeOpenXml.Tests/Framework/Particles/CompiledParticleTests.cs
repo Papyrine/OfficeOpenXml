@@ -391,7 +391,10 @@ public class CompiledParticleTests
         await Assert.That(items4[0]).IsSameReferenceAs(t4);
 
         await Assert.That(particle.Set(data, t3)).IsTrue();
-        await Assert.That(data.ToArray()).IsEquivalentTo(new object[] { t3 }, CollectionOrdering.Matching);
+        await Assert.That(data.ToArray()).IsEquivalentTo(new object[]
+        {
+            t3
+        }, CollectionOrdering.Matching);
         var items5 = data.ToList();
         await Assert.That(items5).Count().IsEqualTo(1);
         await Assert.That(items5[0]).IsSameReferenceAs(t3);
@@ -512,7 +515,7 @@ public class CompiledParticleTests
 
         internal override void WriteContentTo(XmlWriter w) => throw new NotImplementedException();
 
-        private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode) => throw new NotImplementedException();
+        private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode, OpenXmlElementContext? context) => throw new NotImplementedException();
 
         internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.SetSchema(type);
     }

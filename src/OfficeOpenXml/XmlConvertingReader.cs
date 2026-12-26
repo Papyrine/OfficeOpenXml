@@ -4,7 +4,8 @@
 /// <summary>
 /// Defines the XmlConvertingReader - This XmlReader tries to replace the Strict namespaces with equivalent Transitional namespaces.
 /// </summary>
-class XmlConvertingReader : XmlReader, IXmlLineInfo
+class XmlConvertingReader : XmlReader,
+    IXmlLineInfo
 {
     /// <summary>
     /// Creates an instance of <see cref="XmlConvertingReader"/>
@@ -17,6 +18,12 @@ class XmlConvertingReader : XmlReader, IXmlLineInfo
     }
 
     readonly IOpenXmlNamespaceResolver resolver;
+
+    /// <summary>
+    /// Gets the namespace resolver that the reader was created with. The elements it reads use it, and don't have to
+    /// walk up to the root to find theirs.
+    /// </summary>
+    public IOpenXmlNamespaceResolver NamespaceResolver => resolver;
 
     /// <summary>
     /// Gets the inner <see cref="XmlReader"/>
