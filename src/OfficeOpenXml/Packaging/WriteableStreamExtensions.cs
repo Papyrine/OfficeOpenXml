@@ -8,11 +8,17 @@ static class WriteableStreamExtensions
     const int defaultBufferSize = 4096;
 
     /// <summary>
-    /// Attempts to replace the underlying stream so that we can modify it even in readonly situations via a copy
+    /// Gets whether the package is on a stream that can't be written to, and that <see cref="UseCopyOfStream"/>
+    /// can replace with a copy that can.
     /// </summary>
-    public static bool EnableWriteableStream(this IFeatureCollection features) =>
+    public static bool CanEnableWriteableStream(this IFeatureCollection features) =>
         features.Get<IPackageStreamFeature>() is {Stream.CanWrite: false} &&
-        features.UseCopyOfStream();
+        features.CanUseCopyOfStream();
+
+    static bool CanUseCopyOfStream(this IFeatureCollection features) =>
+        features.Get<IPackageStreamFeature>() is {Stream.CanSeek: true} &&
+        features.Get<IPackageFeature>() is { } packageFeature &&
+        packageFeature.Capabilities.HasFlag(PackageCapabilities.Reload);
 
     /// <summary>
     /// Attempts to replace the underlying stream with a copy of it, whether it can be written to or not.
@@ -20,9 +26,8 @@ static class WriteableStreamExtensions
     /// </summary>
     public static bool UseCopyOfStream(this IFeatureCollection features)
     {
-        if (features.Get<IPackageStreamFeature>() is {Stream.CanSeek: true} feature &&
-            features.Get<IPackageFeature>() is { } packageFeature &&
-            packageFeature.Capabilities.HasFlag(PackageCapabilities.Reload))
+        if (features.CanUseCopyOfStream() &&
+            features.Get<IPackageStreamFeature>() is { } feature)
         {
             var tempStream = new FileStream(Path.GetTempFileName(), FileMode.Create, FileAccess.ReadWrite, FileShare.None, defaultBufferSize, FileOptions.DeleteOnClose);
 

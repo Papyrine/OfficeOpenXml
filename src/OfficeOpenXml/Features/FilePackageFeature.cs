@@ -37,7 +37,7 @@ sealed class FilePackageFeature : StreamPackageFeature,
         }
 
         // A file that was opened for reading is never opened for writing. What has to be written, such as
-        // the rewritten target of a malformed link, goes to the copy that EnableWriteableStream made of it.
+        // the rewritten target of a malformed link, goes to a copy of it, which UseCopyOfStream makes first.
         if (Access == FileAccess.Read && access != FileAccess.Read)
         {
             return Stream;

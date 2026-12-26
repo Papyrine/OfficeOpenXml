@@ -28,13 +28,18 @@ static class PackageUriHandlingExtensions
             return features;
         }
 
-        if (packageFeature.Package.FileOpenAccess == FileAccess.Read && !features.EnableWriteableStream())
+        // A target can't be replaced in a package that is only read. That is done in a copy of what the package
+        // was opened on, which is only made once a part has such a target, because nearly no package has one.
+        // Where there couldn't be a copy, such a target stays an error.
+        var copyBeforeWriting = packageFeature.Package.FileOpenAccess == FileAccess.Read;
+
+        if (copyBeforeWriting && !features.CanEnableWriteableStream())
         {
             return features;
         }
 
         var relationships = features.GetRequired<IRelationshipFilterFeature>();
-        var newFeature = new MalformedUriHandlingPackage(packageFeature, features, relationships);
+        var newFeature = new MalformedUriHandlingPackage(packageFeature, features, relationships, copyBeforeWriting);
 
         relationships.AddFilter(newFeature.Filter);
         relationships.AddCreated(newFeature.Created);
@@ -143,10 +148,13 @@ static class PackageUriHandlingExtensions
         return true;
     }
 
-    sealed class MalformedUriHandlingPackage(IPackageFeature package, IFeatureCollection features, IRelationshipFilterFeature relationships) : DelegatingPackageFeature(package),
+    sealed class MalformedUriHandlingPackage(IPackageFeature package, IFeatureCollection features, IRelationshipFilterFeature relationships, bool copyBeforeWriting) : DelegatingPackageFeature(package),
         IDisposable
     {
         readonly Dictionary<Uri, RewrittenUriCollection?> rewritten = [];
+
+        // Whether the package was opened for reading and still reads what it was opened on
+        bool copyBeforeWriting = copyBeforeWriting;
 
         public override PackageCapabilities Capabilities => base.Capabilities | PackageCapabilities.MalformedUri;
 
@@ -185,6 +193,14 @@ static class PackageUriHandlingExtensions
 
             if (!canWrite)
             {
+                // The first target that is replaced in a package that was opened for reading. From here on the
+                // package reads a copy, and what it was opened on is left as it is.
+                if (copyBeforeWriting)
+                {
+                    copyBeforeWriting = false;
+                    features.UseCopyOfStream();
+                }
+
                 base.Reload(access: FileAccess.ReadWrite);
             }
 

@@ -25,7 +25,9 @@ static class TemplateBuilderExtensions
 
         factory.Template += package =>
         {
-            var template = templateActivator(templateFactory);
+            // The template is closed once it is copied. It is read from its file and no longer from a copy of
+            // that, so the file would stay open until the template was finalized.
+            using var template = templateActivator(templateFactory);
             template.Clone(package);
 
             var typeFeature = package.Features.GetRequired<IDocumentTypeFeature<TType>>();
