@@ -18,14 +18,14 @@ public class SchemaAttribute
 
             return field ?? string.Empty;
         }
-        set;
+        init;
     }
 
     public required string Type { get; init; }
 
-    public OfficeVersion Version { get; set; }
+    public OfficeVersion Version { get; init; }
 
     public required string PropertyComments { get; init; }
 
-    public IEnumerable<Validator> Validators { get; set; } = [];
+    public IEnumerable<Validator> Validators { get; init; } = [];
 }

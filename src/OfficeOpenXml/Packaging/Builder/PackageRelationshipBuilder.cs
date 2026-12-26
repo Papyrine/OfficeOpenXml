@@ -22,9 +22,9 @@ sealed class PackageRelationshipBuilder : IPackageRelationship
     public Uri PartUri { get; }
 
     /// <summary>
-    /// Gets or sets the id of the relationship.
+    /// Gets the id of the relationship.
     /// </summary>
-    public string Id { get; set; }
+    public string Id { get; }
 
     /// <summary>
     /// Gets or sets the relationship type.
@@ -32,14 +32,14 @@ sealed class PackageRelationshipBuilder : IPackageRelationship
     public string RelationshipType { get; set; }
 
     /// <summary>
-    /// Gets or sets the source URI.
+    /// Gets the source URI.
     /// </summary>
-    public Uri SourceUri { get; set; }
+    public Uri SourceUri { get; }
 
     /// <summary>
-    /// Gets or sets the target mode.
+    /// Gets the target mode.
     /// </summary>
-    public TargetMode TargetMode { get; set; }
+    public TargetMode TargetMode { get; }
 
     /// <summary>
     /// Gets or sets the target uri.

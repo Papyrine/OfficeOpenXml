@@ -5,17 +5,17 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class Validator
 {
-    public IEnumerable<Argument> Arguments { get; set; } = [];
+    public IEnumerable<Argument> Arguments { get; init; } = [];
 
-    public QName? Type { get; set; }
+    public QName? Type { get; init; }
 
-    public bool IsList { get; set; }
+    public bool IsList { get; init; }
 
     public required string Name { get; init; }
 
-    public OfficeVersion? Version { get; set; }
+    public OfficeVersion? Version { get; init; }
 
-    public int? UnionId { get; set; }
+    public int? UnionId { get; init; }
 
-    public bool IsInitialVersion { get; set; }
+    public bool IsInitialVersion { get; init; }
 }

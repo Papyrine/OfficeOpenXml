@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class Argument
 {
-    public ArgumentType Type { get; set; }
+    public ArgumentType Type { get; init; }
 
     public string? Name { get; init; }
 

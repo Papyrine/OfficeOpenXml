@@ -12,6 +12,6 @@ public class SchemaElement
     public string? PropertyComments
     {
         get => field ?? PropertyName;
-        set;
+        init;
     }
 }

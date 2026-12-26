@@ -40,9 +40,9 @@ sealed class NumberValidator : VersionedValidator, IValidator, INameProvider
         set => maxExclusive = value;
     }
 
-    public bool IsNonNegative { get; set; }
+    public bool IsNonNegative { get; init; }
 
-    public bool IsPositive { get; set; }
+    public bool IsPositive { get; init; }
 
     public XmlQualifiedName? QName
     {

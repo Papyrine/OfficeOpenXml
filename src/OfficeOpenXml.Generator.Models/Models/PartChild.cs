@@ -5,17 +5,17 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class PartChild
 {
-    public bool MinOccursIsNonZero { get; set; }
+    public bool MinOccursIsNonZero { get; init; }
 
-    public bool MaxOccursGreatThanOne { get; set; }
+    public bool MaxOccursGreatThanOne { get; init; }
 
-    public bool IsDataPartReference { get; set; }
+    public bool IsDataPartReference { get; init; }
 
     public required string ApiName { get; init; }
 
     public required string Name { get; init; }
 
-    public bool HasFixedContent { get; set; }
+    public bool HasFixedContent { get; init; }
 
-    public bool IsSpecialEmbeddedPart { get; set; }
+    public bool IsSpecialEmbeddedPart { get; init; }
 }

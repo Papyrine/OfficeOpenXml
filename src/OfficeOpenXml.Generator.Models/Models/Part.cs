@@ -13,23 +13,23 @@ public class Part
 
     public bool HasFixedContent => ContentType is not null;
 
-    public string? ContentType { get; set; }
+    public string? ContentType { get; init; }
 
     public string? RelationshipType { get; init; }
 
     public string? Target { get; init; }
 
-    public OfficeVersion Version { get; set; }
+    public OfficeVersion Version { get; init; }
 
-    public QName? Root { get; set; }
+    public QName? Root { get; init; }
 
     public string? RootElement { get; init; }
 
-    public string? Extension { get; set; }
+    public string? Extension { get; init; }
 
     public required PartPaths Paths { get; init; }
 
-    public IEnumerable<PartChild> Children { get; set; } = [];
+    public IEnumerable<PartChild> Children { get; init; } = [];
 
     public IEnumerable<PartChild> GetPartConstraints() => Children.Where(c => !c.IsDataPartReference);
 

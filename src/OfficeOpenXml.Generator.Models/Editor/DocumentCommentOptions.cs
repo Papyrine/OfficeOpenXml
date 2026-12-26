@@ -3,19 +3,19 @@
 
 class DocumentCommentOptions
 {
-    public Paragraphs? Summary { get; set; }
+    public Paragraphs? Summary { get; init; }
 
-    public Paragraphs? Remarks { get; set; }
+    public Paragraphs? Remarks { get; init; }
 
     public Parameters Parameters
     {
         get => field ??= [];
-        set;
+        init;
     }
 
-    public string? Return { get; set; }
+    public string? Return { get; init; }
 
-    public bool TrailingNewLine { get; set; } = true;
+    public bool TrailingNewLine { get; init; } = true;
 
-    public bool TrailingNewLineTabs { get; set; } = true;
+    public bool TrailingNewLineTabs { get; init; } = true;
 }

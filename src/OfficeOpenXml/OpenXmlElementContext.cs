@@ -27,9 +27,9 @@ public class OpenXmlElementContext
     internal XmlReaderSettings XmlReaderSettings { get; }
 
     /// <summary>
-    /// Gets or sets load mode
+    /// Gets load mode
     /// </summary>
-    internal OpenXmlLoadMode LoadMode { get; set; } = OpenXmlLoadMode.Full;
+    internal OpenXmlLoadMode LoadMode { get; } = OpenXmlLoadMode.Full;
 
     /// <summary>
     /// Gets layers to be full populated, only effective when LoadMode==Lazy.

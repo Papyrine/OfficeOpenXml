@@ -9,5 +9,5 @@ public class StronglyTypedElement
 
     public required string ClassName { get; init; }
 
-    public string? PartClassName { get; set; }
+    public string? PartClassName { get; init; }
 }

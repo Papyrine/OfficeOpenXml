@@ -16,9 +16,9 @@ abstract class SemanticConstraint(SemanticValidationLevel level) : IValidator
 
     public virtual SemanticValidationLevel StateScope => SemanticValidationLevel;
 
-    public ApplicationType Application { get; set; } = ApplicationType.All;
+    public ApplicationType Application { get; init; } = ApplicationType.All;
 
-    public FileFormatVersions Version { get; set; } = FileFormatVersions.Office2007;
+    public FileFormatVersions Version { get; init; } = FileFormatVersions.Office2007;
 
     protected static bool TryFindAttribute(OpenXmlElement element, OpenXmlQualifiedName attribute, out AttributeCollection.AttributeEntry result)
     {

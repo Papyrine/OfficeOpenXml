@@ -10,7 +10,7 @@ sealed class RequiredValidator : VersionedValidator
 {
     public static IValidator Instance { get; } = new RequiredValidator();
 
-    public bool IsRequired { get; set; } = true;
+    public bool IsRequired { get; init; } = true;
 
     protected override void ValidateVersion(ValidationContext context)
     {

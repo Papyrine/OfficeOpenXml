@@ -5,11 +5,11 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class PartPaths
 {
-    public string? General { get; set; }
+    public string? General { get; init; }
 
-    public string? Word { get; set; }
+    public string? Word { get; init; }
 
-    public string? Excel { get; set; }
+    public string? Excel { get; init; }
 
-    public string? PowerPoint { get; set; }
+    public string? PowerPoint { get; init; }
 }

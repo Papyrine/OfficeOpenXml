@@ -9,5 +9,5 @@ public class NamespaceInfo
 
     public required string Uri { get; init; }
 
-    public OfficeVersion Version { get; set; }
+    public OfficeVersion Version { get; init; }
 }

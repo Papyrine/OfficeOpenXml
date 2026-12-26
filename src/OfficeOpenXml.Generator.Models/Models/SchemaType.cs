@@ -15,25 +15,25 @@ public class SchemaType
 
     public string? Part { get; init; }
 
-    public ParticleOrderType CompositeType { get; set; }
+    public ParticleOrderType CompositeType { get; init; }
 
     public required string BaseClass { get; init; }
 
-    public bool IsAbstract { get; set; }
+    public bool IsAbstract { get; init; }
 
-    public bool IsDerived { get; set; }
+    public bool IsDerived { get; init; }
 
-    public bool IsLeafText { get; set; }
+    public bool IsLeafText { get; init; }
 
-    public bool IsLeafElement { get; set; }
+    public bool IsLeafElement { get; init; }
 
-    public OfficeVersion Version { get; set; }
+    public OfficeVersion Version { get; init; }
 
-    public IEnumerable<SchemaAttribute> Attributes { get; set; } = [];
+    public IEnumerable<SchemaAttribute> Attributes { get; init; } = [];
 
-    public IEnumerable<SchemaElement> Children { get; set; } = [];
+    public IEnumerable<SchemaElement> Children { get; init; } = [];
 
-    public IEnumerable<TypedQName> AdditionalElements { get; set; } = [];
+    public IEnumerable<TypedQName> AdditionalElements { get; init; } = [];
 
     public IEnumerable<TypedQName> KnownChildren => field ??=
     [
@@ -73,7 +73,7 @@ public class SchemaType
         }
     }
 
-    public IEnumerable<Validator> Validators { get; set; } = [];
+    public IEnumerable<Validator> Validators { get; init; } = [];
 
     public Particle? Particle { get; set; }
 }

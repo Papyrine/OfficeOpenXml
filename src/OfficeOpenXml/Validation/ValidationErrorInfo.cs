@@ -22,12 +22,12 @@ public class ValidationErrorInfo
     /// <summary>
     /// Gets the unique identifier of this error.
     /// </summary>
-    public string Id { get; internal set; } = null!;
+    public string Id { get; internal init; } = null!;
 
     /// <summary>
     /// Gets the type of this error.
     /// </summary>
-    public ValidationErrorType ErrorType { get; internal set; }
+    public ValidationErrorType ErrorType { get; internal init; }
 
     /// <summary>
     /// Gets the description and the suggestion on how to resolve the errors.
@@ -89,7 +89,7 @@ public class ValidationErrorInfo
     /// <summary>
     /// Gets elements related with the invalid node.
     /// </summary>
-    public OpenXmlElement? RelatedNode { get; internal set; }
+    public OpenXmlElement? RelatedNode { get; internal init; }
 
     /// <summary>
     /// Gets parts related with the invalid node.

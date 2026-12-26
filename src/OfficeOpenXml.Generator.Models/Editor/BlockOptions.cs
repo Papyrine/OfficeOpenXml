@@ -9,7 +9,7 @@ public record BlockOptions
 
     public string? FinalText { get; init; }
 
-    public bool AddNewLineBeforeClosing { get; internal set; }
+    public bool AddNewLineBeforeClosing { get; init; }
 
     public bool IncludeTrailingNewline { get; init; } = true;
 }

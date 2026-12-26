@@ -63,17 +63,17 @@ sealed class StringValidator : VersionedValidator, INameProvider
         }
     }
 
-    public string? Pattern { get; set; }
+    public string? Pattern { get; init; }
 
-    public bool IsToken { get; set; }
+    public bool IsToken { get; init; }
 
-    public bool IsQName { get; set; }
+    public bool IsQName { get; init; }
 
-    public bool IsNcName { get; set; }
+    public bool IsNcName { get; init; }
 
-    public bool IsId { get; set; }
+    public bool IsId { get; init; }
 
-    public bool IsUri { get; set; }
+    public bool IsUri { get; init; }
 
     public long MinLength
     {

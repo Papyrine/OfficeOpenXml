@@ -3,9 +3,9 @@
 
 class IdentificationTreeNode(string text)
 {
-    public string Text { get; set; } = text;
+    public string Text { get; } = text;
 
-    public List<IdentificationTreeNode> Children { get; set; } = [];
+    public List<IdentificationTreeNode> Children { get; } = [];
 
     public string? Category { get; set; }
 

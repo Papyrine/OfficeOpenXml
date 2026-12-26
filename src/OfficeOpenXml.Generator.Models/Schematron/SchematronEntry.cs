@@ -9,9 +9,9 @@ public class SchematronEntry
 {
     public required QName Context { get; init; }
 
-    public string Test { get; set; } = string.Empty;
+    public string Test { get; init; } = string.Empty;
 
-    public OfficeVersion Version { get; set; }
+    public OfficeVersion Version { get; init; }
 
-    public OfficeApplication App { get; set; }
+    public OfficeApplication App { get; init; }
 }

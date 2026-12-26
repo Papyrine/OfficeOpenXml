@@ -14,17 +14,17 @@ public class Particle
         },
     ];
 
-    public bool RequireFilter { get; set; }
+    public bool RequireFilter { get; init; }
 
     public TypedQName? Name { get; init; }
 
-    public ParticleType Kind { get; set; }
+    public ParticleType Kind { get; init; }
 
     public string? Namespace { get; init; }
 
-    public IEnumerable<ParticleVersion> Occurs { get; set; } = defaultOccurs;
+    public IEnumerable<ParticleVersion> Occurs { get; init; } = defaultOccurs;
 
-    public OfficeVersion InitialVersion { get; set; }
+    public OfficeVersion InitialVersion { get; init; }
 
-    public IEnumerable<Particle> Items { get; set; } = [];
+    public IEnumerable<Particle> Items { get; init; } = [];
 }

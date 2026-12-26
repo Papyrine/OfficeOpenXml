@@ -33,19 +33,19 @@ sealed class OpenXmlPackageValidationResult
     public string? RelationshipType { get; set; }
 
     /// <summary>
-    /// Gets or sets the part that caused the event.
+    /// Gets the part that caused the event.
     /// </summary>
-    public OpenXmlPart? SubPart { get; internal set; }
+    public OpenXmlPart? SubPart { get; internal init; }
 
     /// <summary>
-    /// Gets or sets the part in which to process the validation.
+    /// Gets the part in which to process the validation.
     /// </summary>
-    public OpenXmlPart? Part { get; internal set; }
+    public OpenXmlPart? Part { get; internal init; }
 
-    internal string? MessageId { get; set; }
+    internal string? MessageId { get; init; }
 
     /// <summary>
-    /// Gets or sets the DataPartReferenceRelationship that caused the event.
+    /// Gets the DataPartReferenceRelationship that caused the event.
     /// </summary>
-    internal DataPartReferenceRelationship? DataPartReferenceRelationship { get; set; }
+    internal DataPartReferenceRelationship? DataPartReferenceRelationship { get; init; }
 }

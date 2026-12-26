@@ -11,7 +11,7 @@ class ValidationErrorEventArgs : EventArgs
     internal ValidationErrorEventArgs(ValidationErrorInfo validatoinError) => ValidationErrorInfo = validatoinError;
 
     /// <summary>
-    /// Gets or sets the validation error.
+    /// Gets the validation error.
     /// </summary>
-    internal ValidationErrorInfo ValidationErrorInfo { get; set; }
+    internal ValidationErrorInfo ValidationErrorInfo { get; }
 }

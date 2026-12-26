@@ -12,10 +12,10 @@ public class SchemaEnum
     public string Summary
     {
         get => field ?? $"Defines the {Name} enumeration.";
-        set;
+        init;
     }
 
-    public IEnumerable<SchemaEnumFacet> Facets { get; set; } = [];
+    public IEnumerable<SchemaEnumFacet> Facets { get; init; } = [];
 
-    public OfficeVersion Version { get; set; }
+    public OfficeVersion Version { get; init; }
 }
