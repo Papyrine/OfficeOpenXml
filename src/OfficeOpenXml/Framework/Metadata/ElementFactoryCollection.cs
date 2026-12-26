@@ -26,23 +26,48 @@ class ElementFactoryCollection
 
     public IEnumerable<ElementFactory> Elements => data;
 
+    // This is on a hot-path and using a dictionary adds substantial time to the lookup. Most child lists are small, so they
+    // are stored sorted, and searched without creating an ElementFactory to compare with: that was one for every element
+    // that is read.
     public OpenXmlElement? Create(in OpenXmlQualifiedName qname)
     {
-        if (data.Length == 0)
+        if (data.Length <= 4)
         {
+            for (var i = 0; i < data.Length; i++)
+            {
+                if (data[i].Type.Name.Equals(qname))
+                {
+                    return data[i].Create();
+                }
+            }
+
             return null;
         }
 
-        // This is on a hot-path and using a dictionary adds substantial time to the lookup. Most child lists are small, so using a sorted
-        // list to store them with a binary search improves overall performance.
-        var idx = Array.BinarySearch(data, new(new(qname, default), null!), ElementChildNameComparer.Instance);
+        var low = 0;
+        var high = data.Length - 1;
 
-        if (idx < 0)
+        while (low <= high)
         {
-            return null;
+            var middle = low + ((high - low) >> 1);
+            var comparison = data[middle].Type.Name.CompareTo(qname);
+
+            if (comparison == 0)
+            {
+                return data[middle].Create();
+            }
+
+            if (comparison < 0)
+            {
+                low = middle + 1;
+            }
+            else
+            {
+                high = middle - 1;
+            }
         }
 
-        return data[idx].Create();
+        return null;
     }
 
     class ElementChildNameComparer : IComparer<ElementFactory>

@@ -35,11 +35,97 @@ public class ElementLookupTests
         // Act/Assert
         foreach (var rootType in allTypedParts)
         {
-            var root = ((OpenXmlElement)Activator.CreateInstance(rootType)!)!;
+            var root = ((OpenXmlElement) Activator.CreateInstance(rootType)!)!;
             await Assert.That(feature.TryCreate(root.QName, out var created)).IsTrue();
             await Assert.That(created!.GetType()).IsEqualTo(rootType);
         }
     }
+
+    /// <summary>
+    /// Children are found by name in a sorted list, which is searched in two ways depending on its length.
+    /// </summary>
+    [Test]
+    public async Task EveryChildIsCreatedFromItsName()
+    {
+        var problems = new List<string>();
+        var unknown = new OpenXmlQualifiedName("urn:not-a-child", "missing");
+        var lists = 0;
+        var longLists = 0;
+
+        foreach (var type in GetBuiltInTypes())
+        {
+            if (type.GetConstructor([]) is null)
+            {
+                continue;
+            }
+
+            var children = ((OpenXmlElement) Activator.CreateInstance(type)!).Metadata.Children;
+            var names = children.Elements.Select(_ => _.Type.Name).ToList();
+
+            lists++;
+            if (names.Count > 4)
+            {
+                longLists++;
+            }
+
+            if (names.Distinct().Count() != names.Count)
+            {
+                problems.Add($"{type.FullName} has two children with the same name");
+            }
+
+            foreach (var name in names)
+            {
+                if (children.Create(name) is not { } child || !child.QName.Equals(name))
+                {
+                    problems.Add($"{type.FullName} didn't create {name}");
+                }
+            }
+
+            if (children.Create(unknown) is not null)
+            {
+                problems.Add($"{type.FullName} created {unknown}");
+            }
+        }
+
+        await Assert.That(problems).IsEmpty();
+        await Assert.That(lists - longLists).IsGreaterThan(100);
+        await Assert.That(longLists).IsGreaterThan(100);
+    }
+
+#if NET
+    /// <summary>
+    /// Reading creates each element this way, so anything more than the element adds up.
+    /// </summary>
+    [Test]
+    public async Task CreatingAChildOnlyAllocatesTheChild()
+    {
+        var fewChildren = new Spreadsheet.Row().Metadata.Children;
+        var manyChildren = new Wordprocessing.RunProperties().Metadata.Children;
+        var cell = new Spreadsheet.Cell().QName;
+        var bold = new Wordprocessing.Bold().QName;
+
+        await Assert.That(fewChildren.Count).IsLessThanOrEqualTo(4);
+        await Assert.That(manyChildren.Count).IsGreaterThan(4);
+        await Assert.That(fewChildren.Create(cell)).IsTypeOf<Spreadsheet.Cell>();
+        await Assert.That(manyChildren.Create(bold)).IsTypeOf<Wordprocessing.Bold>();
+        await Assert.That(Allocated(() => fewChildren.Create(cell))).IsEqualTo(Allocated(() => new Spreadsheet.Cell()));
+        await Assert.That(Allocated(() => manyChildren.Create(bold))).IsEqualTo(Allocated(() => new Wordprocessing.Bold()));
+    }
+
+    static long Allocated(Func<object?> create)
+    {
+        // Leaves out what is only created once
+        create();
+
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        for (var i = 0; i < 50; i++)
+        {
+            create();
+        }
+
+        return GC.GetAllocatedBytesForCurrentThread() - before;
+    }
+#endif
 
     static readonly Type[] typesFromFramework =
     [
@@ -51,12 +137,14 @@ public class ElementLookupTests
         typeof(OpenXmlUnknownElement),
     ];
 
-    static IEnumerable<LookupData> GetBuiltIn() => typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
-            .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).GetTypeInfo().IsAssignableFrom(t))
-            .Concat(typesFromFramework)
-            .Distinct()
-            .OrderBy(type => type.FullName, StringComparer.Ordinal)
-            .Select(type => new LookupData(type));
+    static IEnumerable<LookupData> GetBuiltIn() =>
+        GetBuiltInTypes().Select(type => new LookupData(type));
+
+    static IEnumerable<Type> GetBuiltInTypes() => typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
+        .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).GetTypeInfo().IsAssignableFrom(t))
+        .Concat(typesFromFramework)
+        .Distinct()
+        .OrderBy(type => type.FullName, StringComparer.Ordinal);
 
     sealed class CompositeRootElementFeature : IRootElementFeature
     {
@@ -90,7 +178,7 @@ public class ElementLookupTests
             {
                 if (type.GetConstructor([]) is not null)
                 {
-                    var instance = (OpenXmlElement)Activator.CreateInstance(type)!;
+                    var instance = (OpenXmlElement) Activator.CreateInstance(type)!;
                     return instance.Metadata.Children;
                 }
                 else
