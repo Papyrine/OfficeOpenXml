@@ -87,10 +87,6 @@ public static class VerifyElement
                     {
                         await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value).IsEqualTo(W15.SdtAppearance.BoundingBox);
                     }
-                    else
-                    {
-                        Console.WriteLine("There is no element appearance. This is enabled by default.");
-                    }
 
                     break;
 

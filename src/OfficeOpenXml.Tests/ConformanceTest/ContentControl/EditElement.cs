@@ -27,7 +27,6 @@ public static class EditElement
                     sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Where(e => e.Val == ConstStr.RunStyleValues.Placeholder).First().Remove();
                     sdtBlock.SdtContentBlock.Descendants<Text>().First().Text = ConstStr.TestStrings.ContentControlString2;
 
-                    Console.WriteLine(string.Format("Edit Content Control string and string style of target tag=[{0}], Remove is style(value=\"PlaceholderText\") element.", ConstStr.TestTagStrings.TagContent01));
                     break;
 
                 // Tag is "Test1.1.2"
@@ -41,7 +40,6 @@ public static class EditElement
 
                     sdtBlock.SdtContentBlock.Descendants<Text>().First().Text = ConstStr.TestStrings.ContentControlString1;
 
-                    Console.WriteLine(string.Format("Edit Content Control string and string style of target tag=[{0}], Remove is style(value=\"PlaceholderText\") element.", ConstStr.TestTagStrings.TagContent02));
                     break;
 
                 // Tag is "Test1.2.1"
@@ -55,14 +53,10 @@ public static class EditElement
                         appearance.Val = W15.SdtAppearance.Tags;
 
                         sdtBlock.SdtProperties.AppendChild(appearance);
-
-                        Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Append an appearance element(value=Tga).", ConstStr.TestTagStrings.TagContent03));
                     }
                     else
                     {
                         sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value = W15.SdtAppearance.Tags;
-
-                        Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Change an appearance attribute(value=Tga).", ConstStr.TestTagStrings.TagContent03));
                     }
 
                     break;
@@ -78,14 +72,10 @@ public static class EditElement
                         appearance.Val = W15.SdtAppearance.Hidden;
 
                         sdtBlock.SdtProperties.AppendChild(appearance);
-
-                        Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Append an appearance element(value=Hidden).", ConstStr.TestTagStrings.TagContent04));
                     }
                     else
                     {
                         sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value = W15.SdtAppearance.Hidden;
-
-                        Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Change an appearance attribute(value=Hidden).", ConstStr.TestTagStrings.TagContent04));
                     }
 
                     break;
@@ -101,14 +91,10 @@ public static class EditElement
                         appearance.Val = W15.SdtAppearance.BoundingBox;
 
                         sdtBlock.SdtProperties.AppendChild(appearance);
-
-                        Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Append an appearance element(value=BoundingBox).", ConstStr.TestTagStrings.TagContent05));
                     }
                     else
                     {
                         sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value = W15.SdtAppearance.BoundingBox;
-
-                        Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Change an appearance attribute(value=BoundingBox).", ConstStr.TestTagStrings.TagContent05));
                     }
 
                     break;
@@ -124,15 +110,11 @@ public static class EditElement
                         color.Val = ConstStr.TestColorValues.TestColor;
 
                         sdtBlock.SdtProperties.AppendChild(color);
-
-                        Console.WriteLine(string.Format("Edit Content Control a color element of target tag=[{0}], Append a Color element(value={1}).", ConstStr.TestTagStrings.TagContent06, ConstStr.TestColorValues.TestColor));
                     }
                     else
                     {
                         var color = sdtBlock.SdtProperties.Descendants<W15.Color>().First();
                         color.Val = ConstStr.TestColorValues.TestColor;
-
-                        Console.WriteLine(string.Format("Edit Content Control a color element of target tag=[{0}], Change a Color element value={1}.", ConstStr.TestTagStrings.TagContent06, ConstStr.TestColorValues.TestColor));
                     }
 
                     break;
@@ -145,8 +127,6 @@ public static class EditElement
                     if (sdtBlock.SdtProperties!.Descendants<W15.Color>().Any())
                     {
                         sdtBlock.SdtProperties.Descendants<W15.Color>().First().Remove();
-
-                        Console.WriteLine(string.Format("Edit Content Control a color element of target tag=[{0}], Removes the element.", ConstStr.TestTagStrings.TagContent07));
                     }
                     else
                     {
@@ -164,16 +144,12 @@ public static class EditElement
                     {
                         sdtRepeatedSection = sdtBlock.SdtProperties.Descendants<W15.SdtRepeatedSection>().First();
                         sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value = false;
-
-                        Console.WriteLine(string.Format("Edit Content Control a DoNotAllowInsertDeleteSection element of target tag=[{0}], Change The DoNotAllowInsertDeleteSection element. Its element in attribute value is false.", ConstStr.TestTagStrings.TagContent10));
                     }
                     else
                     {
                         sdtRepeatedSection = new();
                         sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value = false;
                         sdtBlock.SdtProperties.AppendChild(sdtRepeatedSection);
-
-                        Console.WriteLine(string.Format("Edit Content Control a DoNotAllowInsertDeleteSection element of target tag=[{0}], Append The DoNotAllowInsertDeleteSection element. Its element in attribute value is false.", ConstStr.TestTagStrings.TagContent10));
                     }
 
                     break;
@@ -187,7 +163,6 @@ public static class EditElement
                     if (sectionTitles.Any())
                     {
                         sectionTitles.First().Val = "TEST_TEST";
-                        Console.WriteLine("SectionTitle is detected and updated.");
                     }
                     else
                     {

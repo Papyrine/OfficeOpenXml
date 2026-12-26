@@ -18,8 +18,6 @@ public class TestEntities
     {
         using var package = PresentationDocument.Open(stream, true);
         package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value = themeId2;
-
-        Console.WriteLine("Edit theme id attribute. Set value is \"{0}\"", themeId2);
     }
 
     /// <summary>
@@ -42,8 +40,6 @@ public class TestEntities
     {
         using var package = PresentationDocument.Open(stream, true);
         package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = null;
-
-        Console.WriteLine("Delete theme id attribute.");
     }
 
     /// <summary>
@@ -66,8 +62,6 @@ public class TestEntities
     {
         using var package = PresentationDocument.Open(stream, true);
         package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = themeId1;
-
-        Console.WriteLine("Add theme id attribute.");
     }
 
     /// <summary>

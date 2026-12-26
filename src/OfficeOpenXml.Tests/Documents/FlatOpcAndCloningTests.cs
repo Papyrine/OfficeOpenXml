@@ -7,18 +7,6 @@ namespace OfficeOpenXml.Tests.Documents;
 
 public class FlatOpcAndCloningTests
 {
-    void PrintPackageParts(List<IPackagePart> packageParts, string title)
-    {
-        Console.WriteLine(title);
-
-        foreach (var part in packageParts)
-        {
-            Console.WriteLine($"- Uri: {part.Uri}, ContentType: {part.ContentType}");
-        }
-
-        Console.WriteLine(string.Empty);
-    }
-
     [Test]
     public async Task DocumentsHaveIdenticalParts()
     {
@@ -32,9 +20,6 @@ public class FlatOpcAndCloningTests
         // Act
         var docxPackageParts = docxDocument.GetPackage().GetParts().ToList();
         var flatOpcPackageParts = flatOpcDocument.GetPackage().GetParts().ToList();
-
-        PrintPackageParts(docxPackageParts, "HelloWorldDocx");
-        PrintPackageParts(flatOpcPackageParts, "HelloWorldXml");
 
         // Assert
         await Assert.That(docxPackageParts.Select(p => p.Uri).SequenceEqual(flatOpcPackageParts.Select(p => p.Uri))).IsTrue();

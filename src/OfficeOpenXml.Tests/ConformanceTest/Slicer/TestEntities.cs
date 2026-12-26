@@ -33,47 +33,38 @@ public class TestEntities
 
         // Change TableId attribute value of TableSlicerCache.
         tableSlicerCache1.TableId!.Value = 2;
-        Console.WriteLine("Edited TableSlicerCache attribute of TableId.");
 
         // Change Column attribute value.
 
         // Change Column attribute value of TableSlicerCache.
         tableSlicerCache1.Column!.Value = 2;
-        Console.WriteLine("Edited TableSlicerCache attribute of Column.");
 
         // Change SortOrder attribute value.
 
         // Change SortOrder attribute value of TableSlicerCache. Set value is Descending.
         tableSlicerCache1.SortOrder = X14.TabularSlicerCacheSortOrderValues.Descending;
-        Console.WriteLine("Edited TableSlicerCache attribute of SortOrder. Set value is Descending.");
 
         // Change SortOrder attribute value of TableSlicerCache. Set value is Ascending.
         tableSlicerCache2.SortOrder = X14.TabularSlicerCacheSortOrderValues.Ascending;
-        Console.WriteLine("Edited TableSlicerCache attribute of SortOrder. Set value is Ascending.");
 
         // Change CustomListSort attribute value.
 
         // Change CustomListSort attribute value of TableSlicerCache. Set value is false.
         tableSlicerCache1.CustomListSort = false;
-        Console.WriteLine("Edited TableSlicerCache attribute of CustomListSort. Set value is false.");
 
         // Change CustomListSort attribute value of TableSlicerCache. Set value is true.
         tableSlicerCache2.CustomListSort = true;
-        Console.WriteLine("Edited TableSlicerCache attribute of CustomListSort. Set value is true.");
 
         // Change CrossFilter attribute value.
 
         // Change CrossFilter attribute value of TableSlicerCache. Set value is None.
         tableSlicerCache1.CrossFilter = X14.SlicerCacheCrossFilterValues.None;
-        Console.WriteLine("Edited TableSlicerCache attribute of CrossFilter. Set value is None.");
 
         // Change CrossFilter attribute value of TableSlicerCache. Set value is ShowItemsWithDataAtTop.
         tableSlicerCache2.CrossFilter = X14.SlicerCacheCrossFilterValues.ShowItemsWithDataAtTop;
-        Console.WriteLine("Edited TableSlicerCache attribute of CrossFilter. Set value is ShowItemsWithDataAtTop.");
 
         // Change CrossFilter attribute value of TableSlicerCache. Set value is ShowItemsWithNoData.
         tableSlicerCache3.CrossFilter = X14.SlicerCacheCrossFilterValues.ShowItemsWithNoData;
-        Console.WriteLine("Edited TableSlicerCache attribute of CrossFilter. Set value is ShowItemsWithNoData.");
 
         var newTableSlicerCache1 = tableSlicerCache1.Clone() as X15.TableSlicerCache;
         var newTableSlicerCache2 = tableSlicerCache2.Clone() as X15.TableSlicerCache;
@@ -115,8 +106,6 @@ public class TestEntities
         extension.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
         extension.AppendChild<X15.SlicerCacheHideItemsWithNoData>(new());
         slicerCachePart2.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.AppendChild(extension);
-
-        Console.WriteLine("Added SlicerCacheHideItemsWithNoData element.");
     }
 
     /// <summary>

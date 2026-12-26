@@ -294,21 +294,17 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         var reader = XmlReader.Create(part.GetStream());
         reader.Read();
 
-        Console.WriteLine("verify the part contains XmlDeclaration");
         await Assert.That(reader.NodeType).IsEqualTo(XmlNodeType.XmlDeclaration);
-        Console.WriteLine("verify the version is 1.0");
         await Assert.That(reader.GetAttribute("version")).IsEqualTo("1.0");
 
         var standaloneValue = reader.GetAttribute("standalone");
 
         if (standalone.HasValue)
         {
-            Console.WriteLine("verify if the standalone is set correctly");
             await Assert.That(standaloneValue!.Equals(standalone.Value == true ? "yes" : "no", StringComparison.OrdinalIgnoreCase)).IsTrue().Because(string.Format("expected: {0} <> actual: {1}", standalone.Value == true ? "yes" : "no", standaloneValue));
         }
         else
         {
-            Console.WriteLine("verify the standalone is not presented");
             await Assert.That(standaloneValue is null).IsTrue().Because(string.Format("expected: null <> actual: {0}", standaloneValue));
         }
     }
@@ -383,7 +379,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         xmlReader.Read();
         xmlReader.Read();
 
-        Console.WriteLine("the element written out is a start element");
         await Assert.That(xmlReader.IsStartElement()).IsTrue().Because("Expected: True <> Actual: False");
 
         if (writeSource is OpenXmlReader)
@@ -504,18 +499,15 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// <returns></returns>
     async Task<bool> LoadCurrentElement(OpenXmlReader reader, XmlReader xreader)
     {
-        Console.WriteLine("LoadCurrentElement()");
         if (reader.IsEndElement || xreader.EOF)
         {
             try
             {
-                Console.WriteLine("Load current element from an EndElement or EOF, expect InvalidOperationException");
                 var element = reader.LoadCurrentElement();
                 Assert.Fail("Expect InvalidOperationException");
             }
             catch (InvalidOperationException)
             {
-                Console.WriteLine("Expected InvalidOperationException is thrown");
                 await Read(reader, xreader);
             }
         }
@@ -525,7 +517,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
             var element = reader.LoadCurrentElement();
             var skip = (isStart == true) && (reader.IsStartElement == false);
 
-            Console.WriteLine("check if the load is successful");
             await Assert.That(element).IsNotNull();
             await Assert.That(element.LocalName.Equals(
                     xreader.Name.Replace(xreader.Prefix + ":", string.Empty),
@@ -567,7 +558,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         else if (reader.ReadMiscNodes && IsMisc(xreader))
         {
             var loaded = reader.LoadCurrentElement();
-            Console.WriteLine("check if the current element is a misc element");
             await Assert.That(loaded is OpenXmlMiscNode).IsTrue().Because(string.Format("expect OpenXmlMiscNode, Actual{0}", loaded!.GetType().Name));
 
             Read(xreader);
@@ -605,16 +595,11 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// <param name="xTreader">the corresponding XmlReader</param>
     async Task TestStandaloneXml(OpenXmlReader reader, XmlReader xTreader, string standalone)
     {
-        Console.WriteLine("Test Standalone");
         if (!string.IsNullOrEmpty(standalone) && reader.StandaloneXml.HasValue == true)
         {
             await Assert.That(standalone.Equals(reader.StandaloneXml.Value ? "yes" : "no", StringComparison.OrdinalIgnoreCase)).IsTrue().Because(string.Format("expect: {0}  actual: {1}", standalone, reader.StandaloneXml));
         }
-        else if (string.IsNullOrEmpty(standalone) && reader.StandaloneXml.HasValue == false)
-        {
-            Console.WriteLine(" PASS! expect: NULL == actual: NULL");
-        }
-        else
+        else if (!string.IsNullOrEmpty(standalone) || reader.StandaloneXml.HasValue)
         {
             Assert.Fail(string.Format("Expect: {0} <> actual: {1}", string.IsNullOrEmpty(standalone) ? "Null" : "Not Null", reader.StandaloneXml.HasValue ? "Not Null" : "Null"));
         }
@@ -629,7 +614,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     {
         if (reader.Depth > 0)
         {
-            Console.WriteLine("Test HasAttributes");
             await Assert.That(reader.HasAttributes).IsEqualTo(xTreader.HasAttributes);
         }
     }
@@ -641,7 +625,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// <param name="xTreader">the corresponding XmlReader</param>
     async Task TestElementType(OpenXmlReader reader, XmlReader xTreader)
     {
-        Console.WriteLine("Test ElementType");
         var type = reader.ElementType;
 
         if (IsMisc(xTreader) || type == typeof(OpenXmlUnknownElement) || type == typeof(OpenXmlMiscNode))
@@ -659,12 +642,9 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// </summary>
     /// <param name="reader">the OpenXmlReader to be tested</param>
     /// <param name="xTreader">the corresponding XmlReader</param>
-    async Task TestIsMiscNode(OpenXmlReader reader, XmlReader xTreader)
-    {
-        // TODO: What is MiscNode? What is the definition?
-        Console.WriteLine("Test IsMiscNode");
+    // TODO: What is MiscNode? What is the definition?
+    async Task TestIsMiscNode(OpenXmlReader reader, XmlReader xTreader) =>
         await Assert.That(reader.IsMiscNode).IsEqualTo(IsMisc(xTreader));
-    }
 
     /// <summary>
     /// test IsStartElement of the OpenXmlReader
@@ -673,7 +653,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// <param name="xTreader">the corresponding XmlReader</param>
     async Task TestIsStartElement(OpenXmlReader reader, XmlReader xTreader)
     {
-        Console.WriteLine("Test IsStartElement");
         if (IsMisc(xTreader))
         {
             await Assert.That(reader.IsStartElement).IsFalse().Because(string.Format("Expect: FALSE <> actual: {0}", reader.IsStartElement));
@@ -691,7 +670,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// <param name="xTreader">the corresponding XmlReader</param>
     async Task TestIsEndElement(OpenXmlReader reader, XmlReader xTreader)
     {
-        Console.WriteLine("Test IsEndElement");
         if (IsMisc(xTreader))
         {
             await Assert.That(reader.IsEndElement).IsFalse().Because(string.Format("Expect: FALSE <> actual: {0}", reader.IsStartElement));
@@ -701,8 +679,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
             var isEndElement = reader.IsEndElement;
             var xtReaderIsEndElement = xTreader.NodeType == XmlNodeType.EndElement;
 
-            // if (isEndElement != xtReaderIsEndElement)
-            //    Console.WriteLine();
             await Assert.That(isEndElement).IsEqualTo(xtReaderIsEndElement);
         }
     }
@@ -712,11 +688,8 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// </summary>
     /// <param name="reader">the OpenXmlReader to be tested</param>
     /// <param name="xTreader">the corresponding XmlReader</param>
-    async Task TestEOF(OpenXmlReader reader, XmlReader xTreader)
-    {
-        Console.WriteLine("Test EOF");
+    async Task TestEOF(OpenXmlReader reader, XmlReader xTreader) =>
         await Assert.That(reader.EOF).IsEqualTo(xTreader.EOF);
-    }
 
     /// <summary>
     /// test LocalName of the OpenXmlReader
@@ -759,7 +732,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
             }
         }
 
-        Console.WriteLine("Test LocalName");
         await Assert.That(localName.Equals(reader.LocalName, StringComparison.OrdinalIgnoreCase)).IsTrue().Because(string.Format("Expect: {0} <> actual: {1}", localName, reader.LocalName));
     }
 
@@ -768,33 +740,24 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// </summary>
     /// <param name="reader">the OpenXmlReader to be tested</param>
     /// <param name="xTreader">the corresponding XmlReader</param>
-    async Task TestNameSpaceURI(OpenXmlReader reader, XmlReader xTreader)
-    {
-        Console.WriteLine("Test NameSpaceURI");
+    async Task TestNameSpaceURI(OpenXmlReader reader, XmlReader xTreader) =>
         await Assert.That(xTreader.NamespaceURI.Equals(reader.NamespaceUri, StringComparison.OrdinalIgnoreCase)).IsTrue().Because(string.Format("Expect: {0} <> actual: {1}", xTreader.NamespaceURI, reader.NamespaceUri));
-    }
 
     /// <summary>
     /// test Prefix of the OpenXmlReader
     /// </summary>
     /// <param name="reader">the OpenXmlReader to be tested</param>
     /// <param name="xTreader">the corresponding XmlReader</param>
-    async Task TestPrefix(OpenXmlReader reader, XmlReader xTreader)
-    {
-        Console.WriteLine("Test Prefix");
+    async Task TestPrefix(OpenXmlReader reader, XmlReader xTreader) =>
         await Assert.That(reader.Prefix.Equals(xTreader.Prefix, StringComparison.OrdinalIgnoreCase)).IsTrue().Because(string.Format("Expect: {0} <> actual: {1}", xTreader.Prefix, reader.Prefix));
-    }
 
     /// <summary>
     /// test Depth of the OpenXmlReader
     /// </summary>
     /// <param name="reader">the OpenXmlReader to be tested</param>
     /// <param name="xTreader">the corresponding XmlReader</param>
-    async Task TestDepth(OpenXmlReader reader, XmlReader xTreader)
-    {
-        Console.WriteLine("Test Depth");
+    async Task TestDepth(OpenXmlReader reader, XmlReader xTreader) =>
         await Assert.That(reader.Depth).IsEqualTo(xTreader.Depth);
-    }
 
     /// <summary>
     /// Test OpenXmlReader GetText() method, and verify the result with XmlReader
@@ -803,8 +766,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// <param name="XTreader">the corresponding XmlReader used to verify the result</param>
     async Task TestGetText(OpenXmlReader reader, XmlReader xreader)
     {
-        Console.WriteLine("Test GetText()");
-
         if (!reader.EOF &&
             reader.ElementType != typeof(OpenXmlMiscNode) &&
             reader.ElementType != typeof(OpenXmlUnknownElement) &&
@@ -845,7 +806,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     {
         // TODO:EndElement logic. Misc catch logic.
         var iscontinueRead = true;
-        Console.WriteLine("Read(OpenXmlReader, XmlReader)");
 
         var beforeIsStartElement = oreader.IsStartElement;
         var isOreadSuccessful = Read(oreader);
@@ -853,7 +813,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
 
         if (!isOreadSuccessful)
         {
-            Console.WriteLine("check if the pointer is on the end root element, or EOF");
             await Assert.That(treader.EOF || treader.NodeType == XmlNodeType.EndElement).IsTrue().Because("It's not either on EOF, nor end root element");
             return false;
         }
@@ -899,9 +858,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
 
             if (!isOreadSuccessful)
             {
-                Console.WriteLine("check if the Read returns correctly");
                 await Assert.That(oreader.EOF).IsTrue().Because("Expect: TRUE <> Actual: False");
-                Console.WriteLine("check if the OpenXmlRead matchs XmlReader");
                 await Assert.That(treader.EOF).IsTrue().Because("Expect: TRUE <> Actual: False");
             }
         }
@@ -921,8 +878,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// <returns>TRUE, if the ReadFirstChild success. FALSE, if not</returns>
     async Task<bool> ReadFirstChildOrMoveToNext(OpenXmlReader oreader, XmlReader treader)
     {
-        Console.WriteLine("ReadFirstChild()");
-
         if (treader.EOF || IsMisc(treader) || treader.NodeType == XmlNodeType.EndElement || oreader.IsEndElement)
         {
             await Assert.That(oreader.ReadFirstChild()).IsFalse().Because("ReadFirstChild on EOF, expect: False Actual: True");
@@ -975,7 +930,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// <returns>TRUE, if the ReadFirstChild success. FALSE, if not</returns>
     async Task<bool> ReadNextSibling(OpenXmlReader oreader, XmlReader treader)
     {
-        Console.WriteLine("ReadNextSibling()");
         var ofoundNextSibling = oreader.ReadNextSibling();
 
         var foundNextSibling = false;
@@ -1057,7 +1011,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
             }
         }
 
-        Console.WriteLine("check if the ReadNextSibling() results matches with XmlReader");
         await Assert.That(foundNextSibling).IsEqualTo(ofoundNextSibling);
 
         return ofoundNextSibling;
@@ -1072,7 +1025,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// <returns>Always return TRUE</returns>
     bool Skip(OpenXmlReader oreader, XmlReader treader)
     {
-        Console.WriteLine("Skip()");
         Skip(oreader);
         Skip(treader);
         if (!oreader.ReadMiscNodes)

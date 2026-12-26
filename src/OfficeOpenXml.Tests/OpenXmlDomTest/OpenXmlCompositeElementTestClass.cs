@@ -29,6 +29,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         yield return TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.Table;
     }
 
+    /// <summary>SheetViewsFSB has no rows, and none of its elements have both attributes and children.</summary>
+    public static IEnumerable<string> GetSpreadsheetDocumentsWithRows() =>
+        GetSpreadsheetDocuments().Where(_ => _ != TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetViewsFSB);
+
     public static IEnumerable<string> GetWordprocessingDocuments()
     {
         yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd;
@@ -190,7 +194,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [MethodDataSource(nameof(GetSpreadsheetDocuments))]
+    [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task InsertBeforeXSLTest(string testPath)
     {
         using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
@@ -220,7 +224,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [MethodDataSource(nameof(GetSpreadsheetDocuments))]
+    [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task InsertAfterXSLTest(string testPath)
     {
         using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
@@ -364,6 +368,13 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
         using var testfile = TestAssets.OpenFile(testPath, true);
         await RemoveAllTypedChildrenOnFile(testfile, GetLastSheetPart, GetAnyWithCompositeChild, typeof(OpenXmlCompositeElement));
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
+    public async Task RemoveAllLeafChildrenXSLTest(string testPath)
+    {
+        using var testfile = TestAssets.OpenFile(testPath, true);
         await RemoveAllTypedChildrenOnFile(testfile, GetLastSheetPart, GetAnyWithLeafChild, typeof(OpenXmlLeafElement));
     }
 
@@ -392,7 +403,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [MethodDataSource(nameof(GetSpreadsheetDocuments))]
+    [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task RemoveChildXSLTest(string testPath)
     {
         using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
@@ -461,7 +472,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [MethodDataSource(nameof(GetSpreadsheetDocuments))]
+    [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task ReplaceChildXSLTest(string testPath)
     {
         using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
@@ -489,12 +500,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [Test]
     public async Task OpenXmlAttributeValueTypeTest()
     {
-        Console.WriteLine("Constructing a default OpenXmlAttribute and assign it to another variable...");
         var oxaX = default(OpenXmlAttribute);
         var oxaY = oxaX;
         await Assert.That(oxaY).IsEqualTo(oxaX);
 
-        Console.WriteLine("Constructing OpenXmlAttribute w:rsidR and assigning it to another variable...");
         var wrsidR = new OpenXmlAttribute("w", "rsidR", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00B327F7");
         var wrsidP = new OpenXmlAttribute("w", "rsidP", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00EC35BB");
 
@@ -504,23 +513,17 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [Test]
     public async Task OpenXmlAttributeEqualTest()
     {
-        Console.WriteLine("Comparing two default OpenXmlAttribute...");
         var defaultA = default(OpenXmlAttribute);
         var defaultB = default(OpenXmlAttribute);
         await Assert.That(defaultB).IsEqualTo(defaultA);
 
         var wrsidRA = new OpenXmlAttribute("w", "rsidR", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00B327F7");
         var wrsidRB = new OpenXmlAttribute("w", "rsidR", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00B327F7");
-        Console.WriteLine("Comparing two {0} OpenXmlAttribute with value {1}...", wrsidRA.GetFullName(), wrsidRA.Value);
-        Console.WriteLine("HashCode for {0}: {1}", wrsidRA.XmlQualifiedName, wrsidRA.GetHashCode());
         await Assert.That(wrsidRB).IsEqualTo(wrsidRA);
         await Assert.That(wrsidRA.Equals((object)wrsidRB)).IsTrue().Because("Two OpenXmlAttribute with same leftBorders are NOT equal by Equals().");
 
         var wrsidR = new OpenXmlAttribute("w", "rsidR", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00B327F7");
         var wrsidP = new OpenXmlAttribute("w", "rsidP", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00EC35BB");
-        Console.WriteLine("HashCode for {0}: {1}", wrsidR.XmlQualifiedName, wrsidR.GetHashCode());
-        Console.WriteLine("HashCode for {0}: {1}", wrsidP.XmlQualifiedName, wrsidP.GetHashCode());
-        Console.WriteLine("Comparing two different OpenXmlAttribute with different value...");
         await Assert.That(wrsidP).IsNotEqualTo(wrsidR);
         await Assert.That(wrsidR.Equals((object)wrsidP)).IsFalse().Because("Two different OpenXmlAttribute with different value are equal by Equals().");
     }
@@ -540,11 +543,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         var dom = part!.RootElement;
         var e1 = dom!.Descendants().Where(d => !d.ExtendedAttributes.Any()).PickSecond();
 
-        await Assert.That(e1!.ExtendedAttributes).IsNotNull<string>();
+        await Assert.That(e1!.ExtendedAttributes).IsNotNull();
 
         var e2 = dom.Descendants().Where(d => !d.ExtendedAttributes.Any()).PickFirst(d => d != e1);
 
-        await Assert.That(e2!.ExtendedAttributes).IsNotNull<string>();
+        await Assert.That(e2!.ExtendedAttributes).IsNotNull();
         await Assert.That(e2.ExtendedAttributes).IsEquivalentTo(e1.ExtendedAttributes, CollectionOrdering.Matching);
     }
 
@@ -613,7 +616,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
         using var testfile = TestAssets.OpenFile(testPath, true);
-        await SetAttributeOnFile(testfile, GetMainPart, GetTextParagraph, source, GetMainPart, GetElementWithFixedAttributeOnly, GetExistingAttribute);
+        await SetAttributeOnFile(testfile, GetMainPart, GetAnyParagraph, source, GetMainPart, GetElementWithFixedAttributeOnly, GetExistingAttribute);
     }
 
     [Test]
@@ -673,10 +676,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task RemoveAttributeTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        await RemoveAttributeOnFile(testfile, GetMainPart, GetElementWithoutAttributes, GetFixedAttribute);
+        await RemoveAttributeOnFile(testfile, GetMainPart, GetElementWithUnsetAttribute, GetNonExistingFixedAttribute);
         await RemoveAttributeOnFile(testfile, GetMainPart, GetElementWithAttributes, GetExistingAttribute);
-        await RemoveAttributeOnFile(testfile, GetMainPart, GetElementWithMixedAttribute, GetExistingFixedAttribute);
+        AddExtendedAttributeOnFile(testfile, GetMainPart, GetElementWithFixedAttributeOnly);
         await RemoveAttributeOnFile(testfile, GetMainPart, GetElementWithMixedAttribute, GetNonExistingFixedAttribute);
+        await RemoveAttributeOnFile(testfile, GetMainPart, GetElementWithMixedAttribute, GetExistingFixedAttribute);
     }
 
     [Test]
@@ -797,6 +801,13 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         await GetOuterXmlOnFile(testfile, GetLastSheetPart, GetElementWithoutAttributes);
         await GetOuterXmlOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren);
         await GetOuterXmlOnFile(testfile, GetLastSheetPart, GetElementWithChildren);
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
+    public async Task GetOuterXmlWithAttributesAndChildrenXSLTest(string testPath)
+    {
+        using var testfile = TestAssets.OpenFile(testPath, true);
         await GetOuterXmlOnFile(testfile, GetLastSheetPart, GetElementWithAttributesAndChildren);
     }
 
@@ -834,6 +845,13 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         await CloneOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren);
         await CloneOnFile(testfile, GetLastSheetPart, GetElementWithoutAttributes);
         await CloneOnFile(testfile, GetLastSheetPart, GetElementWithChildren);
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
+    public async Task CloneWithAttributesAndChildrenXSLTest(string testPath)
+    {
+        using var testfile = TestAssets.OpenFile(testPath, true);
         await CloneOnFile(testfile, GetLastSheetPart, GetElementWithAttributesAndChildren);
     }
 
@@ -867,6 +885,13 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         await CloneNodeFalseOnFile(testfile, GetLastSheetPart, GetElementWithoutAttributes);
         await CloneNodeFalseOnFile(testfile, GetLastSheetPart, GetElementWithAttributesOnly);
         await CloneNodeFalseOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren);
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
+    public async Task CloneNodeFalseWithAttributesAndChildrenXSLTest(string testPath)
+    {
+        using var testfile = TestAssets.OpenFile(testPath, true);
         await CloneNodeFalseOnFile(testfile, GetLastSheetPart, GetElementWithAttributesAndChildren);
     }
 
@@ -919,6 +944,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
         using var testfile = TestAssets.OpenFile(testPath, true);
+        // Only elements that can have children accept inner XML
+        await RemoveAllChildrenOnFile(testfile, GetLastSheetPart, GetSheetData);
         await SetInnerXmlOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren, source, GetLastSheetPart, GetElementWithAttributesOnly);
         await SetInnerXmlOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren, source, GetLastSheetPart, GetElementWithChildren);
         await SetInnerXmlOnFile(testfile, GetLastSheetPart, GetElementWithChildren, source, GetLastSheetPart, GetElementWithAttributesAndChildren);
@@ -959,6 +986,13 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         await WriteToOnFile(testfile, GetLastSheetPart, GetSheetData);
         await WriteToOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren);
         await WriteToOnFile(testfile, GetLastSheetPart, GetElementWithChildren);
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
+    public async Task WriteToWithAttributesAndChildrenXSLTest(string testPath)
+    {
+        using var testfile = TestAssets.OpenFile(testPath, true);
         await WriteToOnFile(testfile, GetLastSheetPart, GetElementWithAttributesAndChildren);
     }
 
@@ -1112,9 +1146,9 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         GetTargetElement getAnyLeaf4Event = e => GetAnyLeaf(e).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getAnyComposite4Event = e => GetAnyComposite(e).SetEventHandler(ValidRemoveEventHandler);
 
-        await RemoveOnFile(testfile, GetAnyOpenXmlPart, getAnyChild4Event);
         await RemoveOnFile(testfile, GetAnyOpenXmlPart, getAnyLeaf4Event);
         await RemoveOnFile(testfile, GetAnyOpenXmlPart, getAnyComposite4Event);
+        await RemoveOnFile(testfile, GetAnyOpenXmlPart, getAnyChild4Event);
     }
 
     [Test]
@@ -1183,7 +1217,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task EventSetAttributesTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd, true);
+        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphDoc, true);
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
@@ -1224,7 +1258,9 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
 
         await ClearAllAttributesOnFile(testfile, GetMainPart, getElementWithoutAttributesNoEvent);
         await ClearAllAttributesOnFile(testfile, GetMainPart, getElementWithFixedAttributeOnlyNoEvent);
+        AddExtendedAttributeOnFile(testfile, GetMainPart, GetElementWithoutAttributes);
         await ClearAllAttributesOnFile(testfile, GetMainPart, getElementWithExtendedAttributeOnlyNoEvent);
+        AddExtendedAttributeOnFile(testfile, GetMainPart, GetElementWithFixedAttributeOnly);
         await ClearAllAttributesOnFile(testfile, GetMainPart, getElementWithMixedAttributeNoEvent);
     }
 
@@ -1717,12 +1753,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
         using var target = testfile.Open(true);
-        Console.WriteLine("Loading target MainPart...");
         var hostPart = target.MainPart();
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
+            Assert.Fail("Current hostPart is NOT reflectable.");
         }
 
         await AnnotationType(hostPart, GetBody);
@@ -1737,12 +1772,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
         using var target = testfile.Open(true);
-        Console.WriteLine("Loading target MainPart...");
         var hostPart = GetSlidePart(target)!;
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
+            Assert.Fail("Current hostPart is NOT reflectable.");
         }
 
         await AnnotationType(hostPart, GetSlideTextBody);
@@ -1757,12 +1791,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
         using var target = testfile.Open(true);
-        Console.WriteLine("Loading target MainPart...");
         var hostPart = GetLastSheetPart(target)!;
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
+            Assert.Fail("Current hostPart is NOT reflectable.");
         }
 
         await AnnotationType(hostPart, GetSheetData);
@@ -1832,11 +1865,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             .SelectMany(p => p.RootElement()!.Descendants<OpenXmlUnknownElement>())
             .ToList();
 
-        await StringEmptyAssertionExtensions.IsNotEmpty(Assert.That(unknowns));
+        await Assert.That(unknowns).IsNotEmpty();
 
         foreach (var unknown in unknowns)
         {
-            await Assert.That(unknown).IsNotNull<string>();
+            await Assert.That(unknown).IsNotNull();
         }
     }
 
@@ -1852,17 +1885,12 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         var element = doc!.Descendants().Where(e => e.LocalName == "lockedCanvas").FirstOrDefault();
         if (element is null)
         {
-            Console.WriteLine("Warning: No lockedCanvas element found in specified document.");
-            return;
+            Assert.Fail("No lockedCanvas element found in specified document.");
         }
 
         if (element is OpenXmlUnknownElement)
         {
             Assert.Fail(string.Format("Element {0} is loaded as OpenXmlUnknownElement, instead of expected LockedCanvasElement.", element.Path()));
-        }
-        else
-        {
-            Console.WriteLine("Element {0} is loaded as strongly type {1}.", element.Path(), element.GetType().FullName);
         }
     }
 
@@ -1873,7 +1901,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         try
         {
-            Console.WriteLine("Constructing Paragraph with OuterXml...");
             var xml = "<w:p xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" mc:Ignorable=\"w14\" " +
                 "xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:v=\"urn:schemas-microsoft-com:vml\" " +
             "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w:rsidR=\"00A35C47\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" >" +
@@ -1883,11 +1910,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             "</mc:AlternateContent></w:r>" +
             "</w:p>";
             var p = new Paragraph(xml);
-            Console.WriteLine("Constructed Paragraph without issues.");
 
-            Console.WriteLine("Accessing first child of Paragraph...");
             var r = p.FirstChild;
-            Console.WriteLine("No NullReferenceException thrown out anymore.");
         }
         catch (NullReferenceException ex)
         {
@@ -1919,19 +1943,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             {
                 Assert.Fail(string.Format("No mc:Ignorable attribute with value {0} exists", "w14"));
             }
-            else
-            {
-                Console.WriteLine("mc:Ignorable attribute with value {0} exists", "w14");
-            }
 
             var w14ns = fonts.OuterXml.Contains(@"xmlns:w14=""http://schemas.microsoft.com/office/word/2010/wordml");
             if (!w14ns)
             {
                 Assert.Fail("No w14 namespace declaration found.");
-            }
-            else
-            {
-                Console.WriteLine("w14 namespace declaration found on fonts element.");
             }
         }
 
@@ -1949,19 +1965,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             {
                 Assert.Fail(string.Format("No mc:Ignorable attribute with value {0} exists", "w14"));
             }
-            else
-            {
-                Console.WriteLine("mc:Ignorable attribute with value {0} exists", "w14");
-            }
 
             var w14ns = fonts.OuterXml.Contains(@"xmlns:w14=""http://schemas.microsoft.com/office/word/2010/wordml");
             if (!w14ns)
             {
                 Assert.Fail("No w14 namespace declaration found.");
-            }
-            else
-            {
-                Console.WriteLine("w14 namespace declaration found on fonts element.");
             }
         }
     }

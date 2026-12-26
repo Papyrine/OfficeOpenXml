@@ -99,8 +99,6 @@ public class TestEntities
         var rgbColorModelHex2 = extendedGuide2.Descendants<A.RgbColorModelHex>().First();
         rgbColorModelHex2.Val!.Value = color2;
 
-        Console.WriteLine("Edited the ExtendedGuideList element.");
-
         var presentationExtension2 = package.PresentationPart.RootElement.Descendants<PresentationExtension>().Where(e => e.Uri == NotesExtUri).Single();
 
         var notesGuideList = presentationExtension2.Descendants<P15.NotesGuideList>().Single();
@@ -120,8 +118,6 @@ public class TestEntities
 
         var rgbColorModelHex4 = extendedGuide4.Descendants<A.RgbColorModelHex>().First();
         rgbColorModelHex4.Val!.Value = color4;
-
-        Console.WriteLine("Edited the NotesGuideList element.");
     }
 
     /// <summary>
@@ -188,15 +184,11 @@ public class TestEntities
             rgbColorModelHex.Remove();
         }
 
-        Console.WriteLine("Deleted the RgbColorModelHex element.");
-
         // Delete ColorType element
         foreach (var colorType in package.PresentationPart.RootElement.Descendants<P15.ColorType>())
         {
             colorType.Remove();
         }
-
-        Console.WriteLine("Deleted the ColorType element.");
 
         // Delete ExtendedGuide element
         foreach (var extendedGuide in package.PresentationPart.RootElement.Descendants<P15.ExtendedGuide>())
@@ -204,15 +196,11 @@ public class TestEntities
             extendedGuide.Remove();
         }
 
-        Console.WriteLine("Deleted the ExtendedGuide element.");
-
         // Delete ExtendedGuideList element(P15.ExtendedGuideList = P15.SlideGuideList)
         foreach (P15.ExtendedGuideList extendedGuideList in package.PresentationPart.RootElement.Descendants<P15.SlideGuideList>())
         {
             extendedGuideList.Remove();
         }
-
-        Console.WriteLine("Deleted the ExtendedGuideList element.");
 
         // Delete PresentationExtension element
         foreach (var presentationExtension in package.PresentationPart.RootElement.Descendants<PresentationExtension>())
@@ -220,12 +208,9 @@ public class TestEntities
             presentationExtension.Remove();
         }
 
-        Console.WriteLine("Deleted the PresentationExtension element.");
-
         // Delete PresentationExtensionList element
         var presentationExtensionList = package.PresentationPart.RootElement.Descendants<PresentationExtensionList>().Single();
         presentationExtensionList.Remove();
-        Console.WriteLine("Deleted the PresentationExtensionList element.");
     }
 
     /// <summary>
@@ -277,19 +262,14 @@ public class TestEntities
         var presentationExtensionList = new PresentationExtensionList();
 
         colorType1.AppendChild(rgbColorModelHex1);
-        Console.WriteLine("Added RgbColorModelHex element. It SlideGuideList.");
 
         extendedGuide1.AppendChild(colorType1);
-        Console.WriteLine("Added ColorType element. It SlideGuideList.");
 
         slideGuideList.AppendChild(extendedGuide1);
-        Console.WriteLine("Added ExtendedGuide element. It SlideGuideList.");
 
         presentationExtension1.AppendChild(slideGuideList);
-        Console.WriteLine("Added SlideGuideList element. It SlideGuideList.");
 
         presentationExtensionList.AppendChild(presentationExtension1);
-        Console.WriteLine("Added PresentationExtension element. It SlideGuideList.");
 
         // Adding NotesGuide element
         var rgbColorModelHex2 = new A.RgbColorModelHex
@@ -310,22 +290,16 @@ public class TestEntities
         };
 
         colorType2.AppendChild(rgbColorModelHex2);
-        Console.WriteLine("Added RgbColorModelHex element. It SlideGuideList.");
 
         extendedGuide2.AppendChild(colorType2);
-        Console.WriteLine("Added ColorType element. It SlideGuideList.");
 
         notesGuideList.AppendChild(extendedGuide2);
-        Console.WriteLine("Added ExtendedGuide element. It SlideGuideList.");
 
         presentationExtension2.AppendChild(notesGuideList);
-        Console.WriteLine("Added SlideGuideList element. It SlideGuideList.");
 
         presentationExtensionList.AppendChild(presentationExtension2);
-        Console.WriteLine("Added PresentationExtension element. It SlideGuideList.");
 
         package.PresentationPart!.Presentation!.Append(presentationExtensionList);
-        Console.WriteLine("Added PresentationExtensionList element. It SlideGuideList.");
     }
 
     /// <summary>

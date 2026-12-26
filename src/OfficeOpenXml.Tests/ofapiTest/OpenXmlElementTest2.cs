@@ -92,8 +92,8 @@ public class OpenXmlElementTest2
         doc.MainDocumentPart!.Document = new(new Body(new Paragraph(new Run(), run)));
 
         target = run.GetPartUri();
-        await Assert.That(target).IsSameReferenceAs<string>(doc.MainDocumentPart.Uri);
-        await StringEqualsAssertionExtensions.IsEqualTo(Assert.That(target), new("/word/document.xml", UriKind.Relative));
+        await Assert.That(target).IsSameReferenceAs(doc.MainDocumentPart.Uri);
+        await Assert.That(target).IsEqualTo(new("/word/document.xml", UriKind.Relative));
     }
 
     /// <summary>

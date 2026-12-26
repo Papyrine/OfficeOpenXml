@@ -229,21 +229,24 @@ public class OpenXmlDomTestBase
     internal GetTargetElement GetElementWithParentAndSibling =>
         e => e.Descendants().Where(d => d.Parent is not null && d.Parent.ChildElements.Count > 1).First();
 
-    /// <summary>Gets element without children</summary>
+    /// <summary>Gets element without children, preferring one that could have some</summary>
     internal GetTargetElement GetElementWithoutChildren =>
-        e => e.Descendants<OpenXmlCompositeElement>().Where(d => d.ChildElements.Count == 0).FirstOrDefault();
+        e => e.Descendants<OpenXmlCompositeElement>().FirstOrDefault(d => d.ChildElements.Count == 0) ??
+             e.Descendants().FirstOrDefault(d => d.ChildElements.Count == 0);
 
     /// <summary>Gets element with ONE child</summary>
     internal GetTargetElement GetElementWithChild =>
         e => e.Descendants().Where(d => d.ChildElements.Count == 1).FirstOrDefault();
 
-    /// <summary>Gets element with children</summary>
+    /// <summary>Gets element with children, preferring one with several</summary>
     internal GetTargetElement GetElementWithChildren =>
-        e => e.Descendants().Where(d => d.ChildElements.Count > 1).FirstOrDefault();
+        e => e.Descendants().FirstOrDefault(d => d.ChildElements.Count > 1) ??
+             e.Descendants().FirstOrDefault(d => d.HasChildren);
 
-    /// <summary>Gets element with children</summary>
+    /// <summary>Gets element with attributes but no children, preferring one that could have some</summary>
     internal GetTargetElement GetElementWithAttributesOnly =>
-        e => e.Descendants<OpenXmlCompositeElement>().Where(d => d.GetAttributes().Count > 0 && d.ChildElements.Count == 0).FirstOrDefault();
+        e => e.Descendants<OpenXmlCompositeElement>().FirstOrDefault(d => d.GetAttributes().Count > 0 && d.ChildElements.Count == 0) ??
+             e.Descendants().FirstOrDefault(d => d.GetAttributes().Count > 0 && d.ChildElements.Count == 0);
 
     /// <summary>Gets element with children</summary>
     internal GetTargetElement GetElementWithAttributesAndChildren =>
@@ -260,6 +263,10 @@ public class OpenXmlDomTestBase
     /// <summary>Gets any composite element in descendant.</summary>
     internal GetTargetElement GetAnyComposite =>
         e => e.Descendants<OpenXmlCompositeElement>().PickSecond();
+
+    /// <summary>Gets any paragraph.</summary>
+    internal GetTargetElement GetAnyParagraph =>
+        e => e.Descendants<Paragraph>().PickSecond();
 
     /// <summary>Gets paragraph with text run only.</summary>
     internal GetTargetElement GetTextParagraph =>
@@ -379,7 +386,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
 
         await AppendCollection(hostPart, getHostElement, srcHostPart, getImportee, operationType);
@@ -388,26 +395,17 @@ public class OpenXmlDomTestBase
     async Task AppendCollection(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, AppendCollectionType operationType)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
-        Console.WriteLine("Loading root element from source part...");
         var srcMain = srcPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
-            Console.WriteLine("Looking for importing element in {0}...", srcPart.GetType().Name);
             var importHost = getImportee(srcMain!);
             if (importHost is not null)
             {
-                Console.WriteLine("Importing element found: {0}", importHost.Path());
-
                 var xBefore = ConvertToXElement(hostPart, hostElement);
 
-                Console.WriteLine("Importing {0} elements...", importHost.ChildElements.Count);
                 var originalElementCount = hostElement.ChildElements.Count;
                 var importElementsCount = importHost.ChildElements.Count;
                 var childPosition = originalElementCount;
@@ -425,12 +423,10 @@ public class OpenXmlDomTestBase
                         throw new InvalidOperationException("Invalid Operation Specified!");
                 }
 
-                Console.WriteLine("Saving changes...");
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
 
-                Console.WriteLine("Checking if children of current element increased by {0}...", importElementsCount);
                 await Assert.That(xBefore.Elements().Count()).IsEqualTo(xAfter.Elements().Count() - importElementsCount);
 
                 for (var i = 0; i < importElementsCount; i++)
@@ -441,12 +437,12 @@ public class OpenXmlDomTestBase
             }
             else
             {
-                Console.WriteLine("Warning: Importing element NOT found.");
+                Assert.Fail("Importing element NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -487,23 +483,15 @@ public class OpenXmlDomTestBase
     async Task PendTestBody(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, PendType operationType)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
-        Console.WriteLine("Loading root element from source part...");
         var srcMain = srcPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
-            Console.WriteLine("Looking for importing element in {0}...", srcPart.GetType().Name);
             var importElement = getImportee(srcMain!);
             if (importElement is not null)
             {
-                Console.WriteLine("Importing element found: {0}", importElement.Path());
-
                 var xBefore = ConvertToXElement(hostPart, hostElement);
 
                 int? childPosition = null;
@@ -524,24 +512,22 @@ public class OpenXmlDomTestBase
                         throw new InvalidOperationException("Invalid Operation Specified!");
                 }
 
-                Console.WriteLine("Saving changes...");
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
 
-                Console.WriteLine("Checking if children of current element increased by ONE...");
                 await Assert.That(xBefore.Elements().Count()).IsEqualTo(xAfter.Elements().Count() - 1);
 
                 await VerifyEqual(xAfter, XElement.Parse(importElementOuterXml), childPosition);
             }
             else
             {
-                Console.WriteLine("Warning: Importing element NOT found.");
+                Assert.Fail("Importing element NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -555,10 +541,8 @@ public class OpenXmlDomTestBase
     {
         ArgumentNullException.ThrowIfNull(pendOp);
 
-        Console.WriteLine("Pending child with {0}...", pendOp.GetMethodInfo().Name);
         var result = pendOp(pendee);
 
-        Console.WriteLine("Checking if returned element is reference equal to pass-in element...");
         await Assert.That(ReferenceEquals(result, pendee)).IsTrue().Because("Returned element is NOT reference equal to pass-in one!");
 
         return result;
@@ -584,7 +568,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
 
         await InsertTest(hostPart, getHostElement, srcHostPart, getSourceHost, getRef, InsertType.Before);
@@ -601,29 +585,18 @@ public class OpenXmlDomTestBase
     async Task InsertTest(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, GetTargetElement getRef, InsertType type)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
-        Console.WriteLine("Loading root element from source part...");
         var srcMain = srcPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
-            Console.WriteLine("Looking for reference element in {0}...", hostElement.GetType().Name);
             var refElement = getRef(hostElement);
             if (refElement is not null)
             {
-                Console.WriteLine("Reference element found: {0}", refElement.Path());
-
-                Console.WriteLine("Looking for importing element in {0}...", srcPart.GetType().Name);
                 var importElement = getImportee(srcMain!);
                 if (importElement is not null)
                 {
-                    Console.WriteLine("Importing element found: {0}", importElement.Path());
-
                     var xbefore = ConvertToXElement(hostPart, hostElement);
 
                     OpenXmlElement? result = null;
@@ -646,30 +619,27 @@ public class OpenXmlDomTestBase
                             throw new InvalidOperationException("Operation specified is invalid!!");
                     }
 
-                    Console.WriteLine("Saving changes...");
                     main.Save();
 
                     var xafter = ConvertToXElement(hostPart, hostElement);
 
-                    Console.WriteLine("Check if the child of  current element increased by ONE...");
                     await Assert.That(xbefore.Elements().Count()).IsEqualTo(xafter.Elements().Count() - 1);
 
-                    Console.WriteLine("Check if specified child inserted as expected...");
                     await VerifyEqual(xafter, XElement.Parse(insertElement), expectPos);
                 }
                 else
                 {
-                    Console.WriteLine("Warning: Importing element NOT found.");
+                    Assert.Fail("Importing element NOT found.");
                 }
             }
             else
             {
-                Console.WriteLine("Warning: Reference element NOT found.");
+                Assert.Fail("Reference element NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -687,10 +657,8 @@ public class OpenXmlDomTestBase
             throw new ArgumentNullException("insertOp|insertee");
         }
 
-        Console.WriteLine("New child element is {0} the reference child", insertOp.GetMethodInfo().Name);
         var result = insertOp(insertee, refChild);
 
-        Console.WriteLine("Check if the element inserted is the same as the element inserted");
         await Assert.That(ReferenceEquals(result, insertee)).IsTrue().Because("two elements are not the same");
 
         return result;
@@ -719,7 +687,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
 
         await InsertAt(hostPart, getHost, srcHostPart, getImportee, posType);
@@ -728,23 +696,15 @@ public class OpenXmlDomTestBase
     async Task InsertAt(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, InsertAtPosition posType)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
-        Console.WriteLine("Loading root element from source part...");
         var srcMain = srcPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
-            Console.WriteLine("Looking for importing element in {0}...", srcPart.GetType().Name);
             var importElement = getImportee(srcMain!);
             if (importElement is not null)
             {
-                Console.WriteLine("Importing element found: {0}", importElement.Path());
-
                 var xbefore = ConvertToXElement(hostPart, hostElement);
 
                 int expectPos;
@@ -774,25 +734,22 @@ public class OpenXmlDomTestBase
 
                 hostElement.InsertAt((OpenXmlElement) importElement.Clone(), expectPos);
 
-                Console.WriteLine("Saving changes...");
                 main.Save();
 
                 var xafter = ConvertToXElement(hostPart, hostElement);
 
-                Console.WriteLine("Check if the child of  current element increased by ONE...");
                 await Assert.That(xbefore.Elements().Count()).IsEqualTo(xafter.Elements().Count() - 1);
 
-                Console.WriteLine("Check if specified child inserted as expected...");
                 await VerifyEqual(xafter, XElement.Parse(insertElement), expectPos);
             }
             else
             {
-                Console.WriteLine("Warning: Importing element NOT found.");
+                Assert.Fail("Importing element NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -816,7 +773,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
 
         await InsertRelative(hostPart, getHost, srcHostPart, getImportee, posType);
@@ -825,23 +782,15 @@ public class OpenXmlDomTestBase
     async Task InsertRelative(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, InsertRel posType)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
-        Console.WriteLine("Loading root element from source part...");
         var srcMain = srcPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
-            Console.WriteLine("Looking for importing element in {0}...", srcPart.GetType().Name);
             var importElement = getImportee(srcMain!);
             if (importElement is not null)
             {
-                Console.WriteLine("Importing element found: {0}", importElement.Path());
-
                 var xBefore = ConvertToXElement(hostPart, hostElement.Parent!);
 
                 int expectPos;
@@ -861,25 +810,22 @@ public class OpenXmlDomTestBase
                         throw new InvalidOperationException("Invalid Operation Specified!");
                 }
 
-                Console.WriteLine("Saving changes...");
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement.Parent!);
 
-                Console.WriteLine("Check if the child of  current element increased by ONE...");
                 await Assert.That(xBefore.Elements().Count()).IsEqualTo(xAfter.Elements().Count() - 1);
 
-                Console.WriteLine("Check if specified element inserted as expected...");
                 await VerifyEqual(xAfter, XElement.Parse(insertElement), expectPos);
             }
             else
             {
-                Console.WriteLine("Warning: Importing element NOT found.");
+                Assert.Fail("Importing element NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -896,35 +842,21 @@ public class OpenXmlDomTestBase
 
     Task RemoveAllChildren(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element in {0}...", hostPart.GetType().Name);
         var main = hostPart.RootElement()!;
 
-        Console.WriteLine("Looking for host element...");
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
-            if (hostElement.ChildElements.Count == 0)
-            {
-                Console.WriteLine("Warning: The host element has NO children!");
-            }
-
-            Console.WriteLine("The host element have {0} children.", hostElement.ChildElements.Count);
-
-            Console.WriteLine("Remove all children from host element...");
             hostElement.RemoveAllChildren();
 
-            Console.WriteLine("Saving changes...");
             main.Save();
 
-            Console.WriteLine("Verifying host element has no children any more...");
             var xbefore = ConvertToXElement(hostPart, hostElement);
             return VerifyNoChildren(xbefore);
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
 
         return Task.CompletedTask;
@@ -940,15 +872,11 @@ public class OpenXmlDomTestBase
 
     async Task RemoveAllTypedChildren(OpenXmlPart hostPart, GetTargetElement getHost, Type deleteType)
     {
-        Console.WriteLine("Loading root element in {0}...", hostPart.GetType().Name);
         var main = hostPart.RootElement()!;
 
-        Console.WriteLine("Looking for host element...");
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             if (hostElement.ChildElements.Count != 0)
             {
                 Func<Type, Type, bool> isOfType =
@@ -956,40 +884,34 @@ public class OpenXmlDomTestBase
 
                 var childrenOfType = hostElement.ChildElements
                     .Where(c => isOfType(c.GetType(), deleteType)).ToArray();
-                Console.WriteLine("Host element have {0} children of type {1}.", childrenOfType.Length, deleteType.Name);
                 var childrenPosition = childrenOfType.Select(c => c.Index()).ToArray();
 
                 var xbefore = ConvertToXElement(hostPart, hostElement);
 
-                Console.WriteLine("Looking for RemoveAllChildren<T>() by reflecting...");
                 var flag = BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy;
                 var removeAll = typeof(OpenXmlElement).GetMethods(flag)
                     .Where(m => m.IsGenericMethod && m.Name.StartsWith("RemoveAllChildren"))
                     .First();
-                Console.WriteLine("Remove all children of {0} from host element...", deleteType.Name);
                 removeAll = removeAll.MakeGenericMethod(deleteType);
                 removeAll.Invoke(hostElement, null);
 
-                Console.WriteLine("Saving changes...");
                 main.Save();
 
-                Console.WriteLine("Verifying host element has no specified children element any more...");
                 var childrenOfTypeAfter = hostElement.ChildElements
                     .Where(c => isOfType(c.GetType(), deleteType));
                 await Assert.That(!childrenOfTypeAfter.Any()).IsTrue().Because(string.Format("Children of specified {0} still exists.", deleteType));
 
-                Console.WriteLine("Verifing children of specified type removed...");
                 var xAfter = ConvertToXElement(hostPart, hostElement);
                 await VerifyRemove(xAfter, xbefore, childrenPosition);
             }
             else
             {
-                Console.WriteLine("Warning: The host element has NO children!");
+                Assert.Fail("The host element has NO children!");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -1012,40 +934,32 @@ public class OpenXmlDomTestBase
     /// <param name="getDelete">delegate to return the element to be removed</param>
     Task RemoveChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getDelete)
     {
-        Console.WriteLine("Loading root element of {0}...", hostPart.GetType().Name);
         var main = hostPart.RootElement()!;
 
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             var deleteElement = getDelete(hostElement);
             if (deleteElement is not null)
             {
-                Console.WriteLine("Target element found: {0}", deleteElement.Path());
-
                 var childPosition = deleteElement is null ? -1 : deleteElement.Index();
                 var xBefore = ConvertToXElement(hostPart, hostElement);
 
-                Console.WriteLine("Removing specified child element...");
                 var result = hostElement.RemoveChild(deleteElement);
 
-                Console.WriteLine("Save the changes");
                 main.Save();
 
-                Console.WriteLine("Verifying child removed as expected...");
                 var xAfter = ConvertToXElement(hostPart, hostElement);
                 return VerifyRemove(xAfter, xBefore, childPosition);
             }
             else
             {
-                Console.WriteLine("Warning: Target element to remove NOT found.");
+                Assert.Fail("Target element to remove NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
 
         return Task.CompletedTask;
@@ -1070,40 +984,32 @@ public class OpenXmlDomTestBase
     /// <param name="getTarget">delegate to return target element, which will perform the remove operation</param>
     Task Remove(OpenXmlPart hostPart, GetTargetElement getTarget)
     {
-        Console.WriteLine("Loading root element of {0}...", hostPart.GetType().Name);
         var main = hostPart.RootElement()!;
 
         var targetElement = getTarget(main);
         if (targetElement is not null)
         {
-            Console.WriteLine("Target element found: {0}", targetElement.Path());
-
             var parent = targetElement.Parent;
             if (parent is not null)
             {
-                Console.WriteLine("Parent element found: {0}", parent.Path());
-
                 var targetPosition = targetElement is null ? -1 : targetElement.Index();
                 var xBefore = ConvertToXElement(hostPart, parent);
 
-                Console.WriteLine("Removing current element...");
                 targetElement!.Remove();
 
-                Console.WriteLine("Save the changes");
                 main.Save();
 
-                Console.WriteLine("Verifying target removed as expected...");
                 var xAfter = ConvertToXElement(hostPart, parent);
                 return VerifyRemove(xAfter, xBefore, targetPosition);
             }
             else
             {
-                Console.WriteLine("Warning: Parent of target element is NULL.");
+                Assert.Fail("Parent of target element is NULL.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Target element NOT found.");
+            Assert.Fail("Target element NOT found.");
         }
 
         return Task.CompletedTask;
@@ -1123,7 +1029,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
 
         await ReplaceChild(hostPart, getHost, getTarget, srcHostPart, getReplace, replaceType);
@@ -1132,28 +1038,18 @@ public class OpenXmlDomTestBase
     async Task ReplaceChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getTarget,
         OpenXmlPart srcPart, GetTargetElement getReplace, Type replaceType)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
-        Console.WriteLine("Loading root element from source part...");
         var srcMain = srcPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main)!;
-        Console.WriteLine("Found host element: {0}", hostElement.Path());
         var targetElement = getTarget(hostElement);
         if (targetElement is not null)
         {
-            Console.WriteLine("Target element found: {0}", targetElement.Path());
-
             var expectPos = targetElement.Index();
 
-            Console.WriteLine("Looking for importing element in {0}...", srcPart.GetType().Name);
             var importElement = getReplace(srcMain!);
             if (importElement is not null)
             {
-                Console.WriteLine("Importing element found: {0}", importElement.Path());
-
-                Console.WriteLine("Looking for ReplaceChild<T>() by reflecting...");
                 var flag = BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy;
                 var replaceChild = hostElement.GetType().GetMethods(flag)
                     .Where(m => m.IsGenericMethod && m.Name.StartsWith("ReplaceChild"))
@@ -1162,28 +1058,25 @@ public class OpenXmlDomTestBase
 
                 var xBefore = ConvertToXElement(hostPart, hostElement);
                 var xImport = ConvertToXElement(srcPart, importElement);
-                Console.WriteLine("Replacing child of {0} from host element...", replaceType.Name);
                 replaceChild = replaceChild.MakeGenericMethod(replaceType);
                 var result = replaceChild.Invoke(hostElement, [importElement.CloneNode(true), targetElement]);
 
-                Console.WriteLine("Saving changes...");
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
 
-                Console.WriteLine("Check if Count of ChildElement changed...");
                 await Assert.That(xAfter.Elements().Count()).IsEqualTo(xBefore.Elements().Count());
 
                 await VerifyEqual(xAfter, xImport, expectPos);
             }
             else
             {
-                Console.WriteLine("Warning: Importing element NOT found.");
+                Assert.Fail("Importing element NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Target element to be replaced NOT found.");
+            Assert.Fail("Target element to be replaced NOT found.");
         }
     }
 
@@ -1204,7 +1097,7 @@ public class OpenXmlDomTestBase
 
     internal GetTargetElement GetElementWithExtendedAttributeOnly =>
         e => e.Descendants()
-            .Where(d => d.ExtendedAttributes.Any() && d.GetAttributes().Count == 0)
+            .Where(d => d.ExtendedAttributes.Any() && d.GetAttributes().Count == d.ExtendedAttributes.Count())
             .FirstOrDefault();
 
     internal GetTargetElement GetElementWithAttributes =>
@@ -1216,6 +1109,11 @@ public class OpenXmlDomTestBase
         e => e.Descendants()
             .Where(d => d.GetAttributes().Count == 0)
             .FirstOrDefault();
+
+    /// <summary>Gets element without all of the attributes in its schema.</summary>
+    internal GetTargetElement GetElementWithUnsetAttribute =>
+        e => e.Descendants()
+            .FirstOrDefault(d => GetNonExistingFixedAttribute(d) != default);
 
     internal GetTargetElement GetElementWithNamespaceDeclarations =>
         e => e.Descendants().Union([e])
@@ -1256,7 +1154,8 @@ public class OpenXmlDomTestBase
     internal GetTargetNamespaceDeclaration GetNonExistingNamespaceDeclaration =>
         e => e.Ancestors()
             .SelectMany(a => a.NamespaceDeclarations)
-            .FirstOrDefault(an => !e.NamespaceDeclarations.Select(en => en.Key).Contains(an.Key));
+            .Append(new("undeclared", "http://undeclared"))
+            .First(an => !e.NamespaceDeclarations.Select(en => en.Key).Contains(an.Key));
 
     internal GetTargetNamespaceDeclaration GetExistingNamespaceDeclaration =>
         e => e.NamespaceDeclarations.PickSecond();
@@ -1272,7 +1171,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart is NOT reflectable.");
         }
 
         await GetAttribute(hostPart, getHost);
@@ -1280,26 +1179,21 @@ public class OpenXmlDomTestBase
 
     async Task GetAttribute(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
             var xAttribute = xBefore.Attributes().FirstOrDefault();
 
             var attribute = hostElement.GetAttribute(xAttribute!.Name.LocalName, xAttribute.Name.NamespaceName);
 
-            Console.WriteLine("Checking if attribute: {0} has correct value as XAttribute...", xAttribute.Name);
             await Assert.That(attribute.Value).IsEqualTo(xAttribute.Value);
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -1314,7 +1208,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart is NOT reflectable.");
         }
 
         await GetAttributes(hostPart, getHost);
@@ -1322,22 +1216,16 @@ public class OpenXmlDomTestBase
 
     async Task GetAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
             var attributes = hostElement.GetAttributes();
 
-            Console.WriteLine("Checking if attributes count is correct...");
             await Assert.That(attributes.Count).IsEqualTo(xBefore.Attributes().Where(xa => !xa.IsNamespaceDeclaration).Count());
 
-            Console.WriteLine("Checking if attributes returned correctly...");
             foreach (var a in attributes)
             {
                 var xa = xBefore.Attribute(a.GetXName());
@@ -1353,13 +1241,24 @@ public class OpenXmlDomTestBase
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
     #endregion GetAttributes
 
     #region SetAttribute(OpenXmlAttribute)
+
+    /// <summary>
+    /// Few of the test documents have extended attributes, so tests that need one add it first.
+    /// </summary>
+    private protected static void AddExtendedAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    {
+        using var target = testfile.Open(true);
+        var main = getHostPart(target)!.RootElement()!;
+        getHost(main)!.SetAttribute(new("ext", "extended", "http://extended", "value"));
+        main.Save();
+    }
 
     private protected async Task SetAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, GetTargetAttribute getAttribute)
@@ -1371,7 +1270,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
 
         await SetAttribute(hostPart, getHost, srcHostPart, getImportee, getAttribute);
@@ -1380,52 +1279,40 @@ public class OpenXmlDomTestBase
     static async Task SetAttribute(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, GetTargetAttribute getAttribute)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
-        Console.WriteLine("Loading root element from source part...");
         var srcMain = srcPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
 
-            Console.WriteLine("Looking for importing element in {0}...", srcPart.GetType().Name);
             var importElement = getImportee(srcMain!);
             if (importElement is not null)
             {
-                Console.WriteLine("Importing element found: {0}", importElement.Path());
-
                 var attribute = getAttribute(importElement);
                 if (attribute != default)
                 {
-                    Console.WriteLine("Setting attribute {0} with value {1}...", attribute.GetFullName(), attribute.Value);
-
                     hostElement.SetAttribute(attribute);
 
-                    Console.WriteLine("Saving changes...");
                     main.Save();
 
                     var xAfter = ConvertToXElement(hostPart, hostElement);
-                    Console.WriteLine("Verifying element: {0} was set to expected value: {1}", attribute.GetFullName(), attribute.Value);
                     await Assert.That(xAfter.Attribute(attribute.GetXName())!.Value).IsEqualTo(attribute.Value);
                 }
                 else
                 {
-                    Console.WriteLine("Warning: Setting Null attribute to host element...");
+                    Assert.Fail("Setting Null attribute to host element...");
                 }
             }
             else
             {
-                Console.WriteLine("Warning: Importing element NOT found.");
+                Assert.Fail("Importing element NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -1439,7 +1326,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
 
         await SetAttributes(hostPart, getHost, srcHostPart, getImportee);
@@ -1448,35 +1335,24 @@ public class OpenXmlDomTestBase
     static async Task SetAttributes(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
-        Console.WriteLine("Loading root element from source part...");
         var srcMain = srcPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
 
-            Console.WriteLine("Looking for importing element in {0}...", srcPart.GetType().Name);
             var importElement = getImportee(srcMain!);
             if (importElement is not null)
             {
-                Console.WriteLine("Importing element found: {0}", importElement.Path());
-
                 var attributes = importElement.GetAttributes().AsEnumerable();
 
-                Console.WriteLine("Setting attributes in batch...");
                 hostElement.SetAttributes(attributes);
 
-                Console.WriteLine("Saving changes...");
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
-                Console.WriteLine("Checking if count of current element attributes is expected value {0}...", xAfter.Attributes().Where(xa => !xa.IsNamespaceDeclaration).Count());
                 await Assert.That(xAfter.Attributes().Where(xa => !xa.IsNamespaceDeclaration).Count()).IsEqualTo(hostElement.GetAttributes().Count);
 
                 foreach (var a in attributes)
@@ -1491,12 +1367,12 @@ public class OpenXmlDomTestBase
             }
             else
             {
-                Console.WriteLine("Warning: Importing element NOT found.");
+                Assert.Fail("Importing element NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -1511,7 +1387,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart is NOT reflectable.");
         }
 
         await RemoveAttribute(hostPart, getHost, getRemoveAttribute);
@@ -1519,49 +1395,38 @@ public class OpenXmlDomTestBase
 
     async Task RemoveAttribute(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetAttribute getRemoveAttribute)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
 
             var attributes = hostElement.GetAttributes();       // Return non-live source of attributes
-            Console.WriteLine("Current host element {0} has {1} attributes.", hostElement.GetFullName(), hostElement.GetAttributes().Count);
             await Assert.That(xBefore.Attributes().Where(e => !e.IsNamespaceDeclaration).Count()).IsEqualTo(hostElement.GetAttributes().Count);
 
-            Console.WriteLine("Looking for target attribute to remove...");
             var remove = getRemoveAttribute(hostElement);
 
             if (remove != default)
             {
-                Console.WriteLine("Removing Attribute {0}", remove.GetFullName());
-
                 hostElement.RemoveAttribute(remove.LocalName, remove.NamespaceUri);
 
-                Console.WriteLine("Saving changes...");
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
-                Console.WriteLine("Checking attributes count...");
                 await Assert.That(xAfter.Attributes().Where(xa => !xa.IsNamespaceDeclaration).Count()).IsEqualTo(hostElement.GetAttributes().Count);
 
-                Console.WriteLine("Checking if attribute removed correctly...");
                 var a = xAfter.Attribute(remove.GetXName());
                 await Assert.That(a).IsNull();
             }
             else
             {
-                Console.WriteLine("Warning: Target attribute NOT found.");
+                Assert.Fail("Target attribute NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element which attribute to be removed NOT found.");
+            Assert.Fail("Host element which attribute to be removed NOT found.");
         }
     }
 
@@ -1576,7 +1441,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart is NOT reflectable.");
         }
 
         await ClearAllAttributes(hostPart, getHost);
@@ -1584,29 +1449,21 @@ public class OpenXmlDomTestBase
 
     async Task ClearAllAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             var attributes = hostElement.GetAttributes();
             var xBefore = ConvertToXElement(hostPart, hostElement);
 
-            Console.WriteLine("Clearing all attributes...");
             hostElement.ClearAllAttributes();
 
-            Console.WriteLine("Saving changes...");
             main.Save();
 
             var xAfter = ConvertToXElement(hostPart, hostElement);
-            Console.WriteLine("Checking if attributes count is ZERO now...");
             await Assert.That(xAfter.Attributes()).DoesNotContain(xa => !xa.IsNamespaceDeclaration);
 
-            Console.WriteLine("Checking if attributes returned correctly...");
             foreach (var a in attributes)
             {
                 XNamespace xns = a.NamespaceUri;
@@ -1615,7 +1472,7 @@ public class OpenXmlDomTestBase
         }
         else
         {
-            Console.WriteLine("Warning: Host element which attributes to be removed NOT found.");
+            Assert.Fail("Host element which attributes to be removed NOT found.");
         }
     }
 
@@ -1632,7 +1489,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
 
         await AddNamespaceDeclaration(hostPart, getHost, srcHostPart, getImportee, getNamespaceDeclaration);
@@ -1641,71 +1498,42 @@ public class OpenXmlDomTestBase
     async Task AddNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, GetTargetNamespaceDeclaration getNamespaceDeclaration)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
-        Console.WriteLine("Loading root element from source part...");
         var srcMain = srcPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
-            Console.WriteLine("NamespaceDeclarations returned by SDK before adding...");
             var namespaceDeclarations = hostElement.NamespaceDeclarations;
-            foreach (var ns in namespaceDeclarations)
-            {
-                Console.WriteLine("xmlns:{0} = {1}", ns.Key, ns.Value);
-            }
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
-            Console.WriteLine("NamespaceDeclarations returned by XLink on same element...");
-            foreach (var xa in xBefore.Attributes().Where(xa => xa.IsNamespaceDeclaration))
-            {
-                Console.WriteLine("xmlns:{0} = {1}", xa.Name.LocalName, xa.Value);
-            }
-
-            Console.WriteLine("Looking for importing element in {0}...", srcPart.GetType().Name);
             var importElement = getImportee(srcMain!);
             if (importElement is not null)
             {
-                Console.WriteLine("Importing element found: {0}", importElement.Path());
-
                 var newNs = getNamespaceDeclaration(importElement);
                 if (newNs.Key is not null || newNs.Value is not null)
                 {
-                    Console.WriteLine("Setting NamespaceDeclaration {0} with value {1}...", newNs.Key, newNs.Value);
-
                     if (!hostElement.NamespaceDeclarations.Where(e => (e.Key == newNs.Key && e.Value == newNs.Value)).Any())
                     {
                         hostElement.AddNamespaceDeclaration(newNs.Key!, newNs.Value);
 
-                        Console.WriteLine("NamespaceDeclarations returned by SDK after adding...");
-                        foreach (var ns in hostElement.NamespaceDeclarations)
-                        {
-                            Console.WriteLine("xmlns:{0} = {1}", ns.Key, ns.Value);
-                        }
-
                         await Assert.That(hostElement.NamespaceDeclarations).HasSingleItem(ns => ns.Key == newNs.Key);
                     }
 
-                    Console.WriteLine("Saving changes...");
                     main.Save();
                 }
                 else
                 {
-                    Console.WriteLine("Warning: Setting Null NamespaceDeclaration to host element...");
+                    Assert.Fail("Setting Null NamespaceDeclaration to host element...");
                 }
             }
             else
             {
-                Console.WriteLine("Warning: Importing element NOT found.");
+                Assert.Fail("Importing element NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
     #endregion AddNamespaceDeclaration
@@ -1719,7 +1547,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart is NOT reflectable.");
         }
 
         await RemoveNamespaceDeclaration(hostPart, getHost, getRemoveNS);
@@ -1727,60 +1555,33 @@ public class OpenXmlDomTestBase
 
     async Task RemoveNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetNamespaceDeclaration getRemoveNS)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
-            Console.WriteLine("NamespaceDeclarations returned by SDK before removing...");
             var namespaceDeclarations = hostElement.NamespaceDeclarations;
-            foreach (var ns in namespaceDeclarations)
-            {
-                Console.WriteLine("xmlns:{0} = {1}", ns.Key, ns.Value);
-            }
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
-            Console.WriteLine("NamespaceDeclarations returned by XLink on same element...");
-            foreach (var xa in xBefore.Attributes().Where(xa => xa.IsNamespaceDeclaration))
-            {
-                Console.WriteLine("xmlns:{0} = {1}", xa.Name.LocalName, xa.Value);
-            }
-
             var nss = hostElement.NamespaceDeclarations;       // Return non-live source of NamespaceDeclaration
-            Console.WriteLine("Current host element {0} has {1} NamespaceDeclarations.", hostElement.GetFullName(), nss.Count());
             await Assert.That(xBefore.Attributes().Where(xa => xa.IsNamespaceDeclaration && xa.Name != "xmlns").Count()).IsEqualTo(hostElement.NamespaceDeclarations.Count());
 
-            Console.WriteLine("Looking for target NamespaceDeclaration to remove...");
             var remove = getRemoveNS(hostElement);
             if (remove.Key is not null || remove.Value is not null)
             {
-                Console.WriteLine("Removing NamespaceDeclaration {0}:{1}", remove.Key, remove.Value);
-
                 hostElement.RemoveNamespaceDeclaration(remove.Key!);
-
-                Console.WriteLine("NamespaceDeclarations returned by SDK after removing...");
-                foreach (var ns in hostElement.NamespaceDeclarations)
-                {
-                    Console.WriteLine("xmlns:{0} = {1}", ns.Key, ns.Value);
-                }
 
                 await Assert.That(!hostElement.NamespaceDeclarations.Where(ns => ns.Key == remove.Key).Any()).IsTrue().Because(string.Format("NamespaceDeclaration {0} was NOT removed as expected.", remove.Key));
 
-                Console.WriteLine("Saving changes...");
                 main.Save();
             }
             else
             {
-                Console.WriteLine("Warning: Target NamespaceDeclaration NOT found.");
+                Assert.Fail("Target NamespaceDeclaration NOT found.");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element which NamespaceDeclaration to be removed NOT found.");
+            Assert.Fail("Host element which NamespaceDeclaration to be removed NOT found.");
         }
     }
     #endregion RemoveNamespaceDeclaration
@@ -1794,7 +1595,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart is NOT reflectable.");
         }
 
         await NamespaceDeclarations(hostPart, getHost);
@@ -1802,33 +1603,15 @@ public class OpenXmlDomTestBase
 
     async Task NamespaceDeclarations(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
-            Console.WriteLine("NamespaceDeclarations returned by SDK on the element...");
             var namespaceDeclarations = hostElement.NamespaceDeclarations;
-            foreach (var ns in namespaceDeclarations)
-            {
-                Console.WriteLine("xmlns:{0} = {1}", ns.Key, ns.Value);
-            }
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
-            Console.WriteLine("NamespaceDeclarations returned by XLink on same element...");
-            foreach (var xa in xBefore.Attributes().Where(xa => xa.IsNamespaceDeclaration && xa.Name.LocalName != "xmlns"))
-            {
-                Console.WriteLine("xmlns:{0} = {1}", xa.Name.LocalName, xa.Value);
-            }
-
-            Console.WriteLine("Checking if NamespaceDeclarations count is correct...");
             await Assert.That(namespaceDeclarations.Count()).IsEqualTo(xBefore.Attributes().Where(a => a.IsNamespaceDeclaration && a.Name.LocalName != "xmlns").Count());
 
-            Console.WriteLine("Checking if NamespaceDeclarations returned correctly...");
             foreach (var ns in namespaceDeclarations)
             {
                 var nsUri = xBefore.GetNamespaceOfPrefix(ns.Key)!.NamespaceName;
@@ -1844,7 +1627,7 @@ public class OpenXmlDomTestBase
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
     #endregion NamespaceDeclarations
@@ -1858,7 +1641,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Current HostPart is NOT reflectable.");
+            Assert.Fail("Current HostPart is NOT reflectable.");
         }
 
         await GetOuterXml(hostPart, getHost);
@@ -1866,19 +1649,14 @@ public class OpenXmlDomTestBase
 
     async Task GetOuterXml(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
             var outerXml = hostElement.OuterXml;
 
-            Console.WriteLine("Checking if XElement count vs OpenXmlElement Children Count...");
             await Assert.That(xBefore.Elements().Count()).IsEqualTo(hostElement.ChildElements.Count);
 
             var result = xBefore.Compare(XElement.Parse(outerXml));
@@ -1886,7 +1664,7 @@ public class OpenXmlDomTestBase
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -1901,7 +1679,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
+            Assert.Fail("Current hostPart is NOT reflectable.");
         }
 
         await Clone(hostPart, getHost);
@@ -1909,24 +1687,18 @@ public class OpenXmlDomTestBase
 
     async Task Clone(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
 
             // Clone() behaves as CloneNode(true) except it return object instead of OpenXmlElement
-            Console.WriteLine("Deep Clone ...");
             var clone = (OpenXmlElement) hostElement.Clone();
             var outerXml = clone.OuterXml;
             var xAfter = XElement.Parse(outerXml);
 
-            Console.WriteLine("Checking if XElement count vs OpenXmlElement Children Count...");
             await Assert.That(xBefore.Elements().Count()).IsEqualTo(hostElement.ChildElements.Count);
 
             var result = xBefore.Compare(XElement.Parse(outerXml));
@@ -1934,7 +1706,7 @@ public class OpenXmlDomTestBase
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -1945,7 +1717,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
+            Assert.Fail("Current hostPart is NOT reflectable.");
         }
 
         await CloneNodeFalse(hostPart, getHost);
@@ -1953,33 +1725,23 @@ public class OpenXmlDomTestBase
 
     async Task CloneNodeFalse(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
             var attributes = hostElement.GetAttributes();
             var xBefore = ConvertToXElement(hostPart, hostElement);
 
             // CloneNode(false) returns tag and attributes of current element
-            Console.WriteLine("Shallow Clone ...");
             var clone = hostElement.CloneNode(false);
 
             await Assert.That(clone.ChildElements).IsEmpty();
             await Assert.That(clone.GetFullName()).IsEqualTo(hostElement.GetFullName());
-            Console.WriteLine("Verifying attributes cloned exactly...");
             foreach (var ca in clone.GetAttributes())
             {
                 var result = attributes.Any(a => a.GetFullName() == ca.GetFullName() && a.Value == ca.Value);
-                if (result)
-                {
-                    Console.WriteLine("Verified same attribute {0}={1}", ca.GetFullName(), ca.Value);
-                }
-                else
+                if (!result)
                 {
                     Assert.Fail(string.Format("attribute {0} not found with expected value {1}", ca.GetFullName(), ca.Value));
                 }
@@ -1987,7 +1749,7 @@ public class OpenXmlDomTestBase
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -2002,7 +1764,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
+            Assert.Fail("Current hostPart is NOT reflectable.");
         }
 
         await GetInnerXml(hostPart, getHost);
@@ -2010,16 +1772,11 @@ public class OpenXmlDomTestBase
 
     async Task GetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}", hostElement.Path());
-
-            Console.WriteLine("Accumulating child elements' OuterXml...");
             var elementsXml = string.Empty;
             if (hostElement.HasChildren)
             {
@@ -2030,13 +1787,12 @@ public class OpenXmlDomTestBase
                 elementsXml = hostElement is OpenXmlLeafTextElement ? hostElement.InnerText : string.Empty;
             }
 
-            Console.WriteLine("Verifying InnerXml with accumulated child elements' OuterXml...");
             var innerXml = hostElement.InnerXml;
             await Assert.That(innerXml).IsEqualTo(elementsXml);
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -2050,7 +1806,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
 
         await SetInnerXml(hostPart, getHost, srcHostPart, getImportee);
@@ -2059,55 +1815,38 @@ public class OpenXmlDomTestBase
     async Task SetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement()!;
-        Console.WriteLine("Loading root element from source part...");
         var srcMain = srcPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found: {0}.", hostElement.Path());
-
-            Console.WriteLine("Looking for importing element in {0}...", srcPart.GetType().Name);
             var importHost = getImportee(srcMain!);
             if (importHost is not null)
             {
-                Console.WriteLine("Importing element found: {0}.", importHost.Path());
-
                 var xBefore = ConvertToXElement(hostPart, hostElement);
                 var fullName = hostElement.GetFullName();
                 var attributes = hostElement.GetAttributes();
 
-                Console.WriteLine("Accumulating {0} child elements' OuterXml of {1}...", importHost.ChildElements.Count, importHost.GetFullName());
                 var elementsXml = string.Empty;
                 elementsXml = importHost.ChildElements.Aggregate(elementsXml, (cs, e) => cs + e.OuterXml);
 
-                Console.WriteLine("Setting InnerXml...");
                 hostElement.InnerXml = elementsXml;
 
-                Console.WriteLine("Saving changes...");
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
 
                 await Assert.That(hostElement.GetFullName()).IsEqualTo(fullName);
-                Console.WriteLine("Verifying attributes are kept exactly...");
                 foreach (var ca in hostElement.GetAttributes())
                 {
                     var result = attributes.Any(a => a.GetFullName() == ca.GetFullName() && a.Value == ca.Value);
-                    if (result)
-                    {
-                        Console.WriteLine("Verified same attribute {0}={1}", ca.GetFullName(), ca.Value);
-                    }
-                    else
+                    if (!result)
                     {
                         Assert.Fail(string.Format("attribute {0} not found with expected value {1}", ca.GetFullName(), ca.Value));
                     }
                 }
 
-                Console.WriteLine("Checking if children element are set onto host...");
                 await Assert.That(xAfter.Elements().Count()).IsEqualTo(importHost.ChildElements.Count);
                 for (var i = 0; i < importHost.ChildElements.Count; i++)
                 {
@@ -2117,12 +1856,12 @@ public class OpenXmlDomTestBase
             }
             else
             {
-                Console.WriteLine("Warning: No Expected Element found");
+                Assert.Fail("No Expected Element found");
             }
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -2137,7 +1876,7 @@ public class OpenXmlDomTestBase
 
         if (!hostPart.IsReflectable())
         {
-            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
+            Assert.Fail("Either hostPart is NOT reflectable.");
         }
 
         await WriteTo(hostPart, getHost);
@@ -2145,18 +1884,13 @@ public class OpenXmlDomTestBase
 
     async Task WriteTo(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
         if (hostElement is not null)
         {
-            Console.WriteLine("Host element found with path: {0}.", hostElement.Path());
-
             var xBefore = ConvertToXElement(hostPart, hostElement);
 
-            Console.WriteLine("Writ content To cache...");
             var sb = new StringBuilder();
             using (var writer = XmlWriter.Create(sb))
             {
@@ -2166,16 +1900,14 @@ public class OpenXmlDomTestBase
             var outerXml = sb.ToString();
 
             var xAfter = XElement.Parse(outerXml);
-            Console.WriteLine("Checking if element count not changed...");
             await Assert.That(xBefore.Elements().Count()).IsEqualTo(xAfter.Elements().Count());
 
-            Console.WriteLine("Comparing element content...");
             var result = xBefore.Compare(xAfter);
             await Assert.That(result).IsTrue().Because("WriteTo returned different content from expected.");
         }
         else
         {
-            Console.WriteLine("Warning: Host element NOT found.");
+            Assert.Fail("Host element NOT found.");
         }
     }
 
@@ -2222,8 +1954,6 @@ public class OpenXmlDomTestBase
     // The events are raised synchronously, so their handlers can't use awaited assertions.
     static void ExpectedElementInserting(object? sender, ElementEventArgs args)
     {
-        Console.WriteLine("ElementInserting event caught.");
-        Console.WriteLine("[ElementInserting] Inserting {0} to {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
         SyncAssert.True(args.Element.Parent is null, "The element has a parent");
         SyncAssert.True(args.ParentElement is not null, "The event has no parent element");
 
@@ -2237,8 +1967,6 @@ public class OpenXmlDomTestBase
 
     static void ExpectedElementInserted(object? sender, ElementEventArgs args)
     {
-        Console.WriteLine("ElementInserted event caught.");
-        Console.WriteLine("[ElementInserted] Inserted {0} to {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
         SyncAssert.True(args.Element.Parent is not null, "The element has no parent");
         SyncAssert.True(args.Element.Parent == args.ParentElement, "The element's parent is not the event's parent element");
 
@@ -2252,8 +1980,6 @@ public class OpenXmlDomTestBase
 
     static void ExpectedElementRemoving(object? sender, ElementEventArgs args)
     {
-        Console.WriteLine("ElementRemoving event caught.");
-        Console.WriteLine("[ElementRemoving] Removing {0} from {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
         SyncAssert.True(args.Element.Parent is not null, "The element has no parent");
         SyncAssert.True(args.ParentElement is not null, "The event has no parent element");
         SyncAssert.True(args.Element.Parent == args.ParentElement, "The element's parent is not the event's parent element");
@@ -2268,8 +1994,6 @@ public class OpenXmlDomTestBase
 
     static void ExpectedElementRemoved(object? sender, ElementEventArgs args)
     {
-        Console.WriteLine("ElementRemoved event caught.");
-        Console.WriteLine("[ElementRemoved] Removed {0} from {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
         SyncAssert.True(args.Element.Parent is null, "The element has a parent");
         SyncAssert.True(args.ParentElement is not null, "The event has no parent element");
 
@@ -2294,138 +2018,85 @@ public class OpenXmlDomTestBase
     // RemoveAnnotations<T>()
     internal async Task AnnotationType(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
 
-        Console.WriteLine("Removing all annotations for setup...");
         hostElement!.RemoveAnnotations(typeof(object));
         var results = hostElement.Annotations(typeof(object));
-        if (results is null || !results.Any())
-        {
-            Console.WriteLine("Removed all annotations.");
-        }
+        await Assert.That(results).IsEmpty();
 
-        Console.WriteLine("Adding annotations...");
         var annotation = hostElement.FirstChild!;
         hostElement.AddAnnotation(annotation);
 
-        Console.WriteLine("Retrieving annotations...");
         var result = hostElement.Annotation(annotation.GetType());
-        if (annotation == result)
-        {
-            Console.WriteLine("Annotation retrieved is exactly same one as added.");
-        }
-        else
+        if (annotation != result)
         {
             Assert.Fail("Annotation retrieved is different from the one added.");
         }
 
-        Console.WriteLine("Retrieving annotations...");
         results = hostElement.Annotations(annotation.GetType());
         await Assert.That(results).HasSingleItem();
 
-        Console.WriteLine("Removing annotations for cleanup...");
         hostElement.RemoveAnnotations(annotation.GetType());
         results = hostElement.Annotations(annotation.GetType());
-        if (results is null || !results.Any())
-        {
-            Console.WriteLine("Removed all annotations.");
-        }
+        await Assert.That(results).IsEmpty();
     }
 
     internal async Task AnnotationT(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
 
-        Console.WriteLine("Removing all annotations for setup...");
         hostElement!.RemoveAnnotations<object>();
         var results = hostElement.Annotations<object>();
-        if (results is null || !results.Any())
-        {
-            Console.WriteLine("Removed all annotations.");
-        }
+        await Assert.That(results).IsEmpty();
 
-        Console.WriteLine("Adding annotations...");
         var annotation = hostElement.FirstChild!;
         hostElement.AddAnnotation(annotation);
 
-        Console.WriteLine("Retrieving annotations...");
         var result = hostElement.Annotation<OpenXmlElement>();
-        if (annotation == result)
-        {
-            Console.WriteLine("Annotation retrieved is exactly same one as added.");
-        }
-        else
+        if (annotation != result)
         {
             Assert.Fail("Annotation retrieved is different from the one added.");
         }
 
-        Console.WriteLine("Retrieving annotations...");
         var oResults = hostElement.Annotations<OpenXmlElement>();
         await Assert.That(oResults).HasSingleItem();
 
-        Console.WriteLine("Removing annotations for cleanup...");
         hostElement.RemoveAnnotations<OpenXmlElement>();
         results = hostElement.Annotations(annotation.GetType());
-        if (results is null || !results.Any())
-        {
-            Console.WriteLine("Removed all annotations.");
-        }
+        await Assert.That(results).IsEmpty();
     }
 
     internal async Task AnnotationArray(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
 
-        Console.WriteLine("Removing all annotations for setup...");
         hostElement!.RemoveAnnotations(typeof(object));
         var results = hostElement.Annotations(typeof(object));
-        if (results is null || !results.Any())
-        {
-            Console.WriteLine("Removed all annotations.");
-        }
+        await Assert.That(results).IsEmpty();
 
-        Console.WriteLine("Adding first child as annotation...");
         var annotation = hostElement.FirstChild;
         hostElement.AddAnnotation(annotation!);
 
-        Console.WriteLine("Adding annotations...");
         var annotations = hostElement.Elements().ToArray();
         hostElement.AddAnnotation(annotations);
 
-        Console.WriteLine("Adding last child as annotation...");
         annotation = hostElement.LastChild;
         hostElement.AddAnnotation(annotation!);
 
-        Console.WriteLine("Retrieving annotation...");
         var result = hostElement.Annotation(typeof(OpenXmlElement));
-        if (result == hostElement.FirstChild)
-        {
-            Console.WriteLine("Annotation retrieved is exactly same one as added.");
-        }
-        else
+        if (result != hostElement.FirstChild)
         {
             Assert.Fail("Annotation retrieved is different from the one added.");
         }
 
-        Console.WriteLine("Retrieving annotation of array...");
         var resultArray = hostElement.Annotation(typeof(OpenXmlElement[])) as OpenXmlElement[];
-        if (resultArray!.SequenceEqual(hostElement.Elements()))
-        {
-            Console.WriteLine("Annotation of array retrieved is exactly same one as added.");
-        }
-        else
+        if (!resultArray!.SequenceEqual(hostElement.Elements()))
         {
             Assert.Fail("Annotation of array retrieved is different from the one added.");
         }
@@ -2435,77 +2106,47 @@ public class OpenXmlDomTestBase
         expected[index++] = hostElement.FirstChild;
         expected[index++] = hostElement.LastChild;
 
-        Console.WriteLine("Retrieving annotations of OpenXmlElement...");
         results = hostElement.Annotations(typeof(OpenXmlElement));
         await Assert.That(results.Count()).IsEqualTo(expected.Length);
-        if (results.SequenceEqual(expected))
-        {
-            Console.WriteLine("Annotations retrieved are exactly same ones as added.");
-        }
-        else
+        if (!results.SequenceEqual(expected))
         {
             Assert.Fail("Annotations retrieved are different from the ones added.");
         }
 
-        Console.WriteLine("Removing annotations of OpenXmlElement...");
         hostElement.RemoveAnnotations(typeof(OpenXmlElement));
         results = hostElement.Annotations(typeof(OpenXmlElement));
-        if (results is null || !results.Any())
-        {
-            Console.WriteLine("Removed all annotations.");
-        }
+        await Assert.That(results).IsEmpty();
 
-        Console.WriteLine("Removing annotations for cleanup...");
         hostElement.RemoveAnnotations(typeof(object));
         results = hostElement.Annotations(typeof(object));
-        if (results is null || !results.Any())
-        {
-            Console.WriteLine("Removed all annotations.");
-        }
+        await Assert.That(results).IsEmpty();
     }
 
     internal async Task AnnotationCollection(OpenXmlPart hostPart, GetTargetElement getHost)
     {
-        Console.WriteLine("Loading root element from hosting part...");
         var main = hostPart.RootElement();
 
-        Console.WriteLine("Looking for target element in {0}...", hostPart.GetType().Name);
         var hostElement = getHost(main!);
 
-        Console.WriteLine("Removing all annotations for setup...");
         hostElement!.RemoveAnnotations(typeof(object));
         var results = hostElement.Annotations(typeof(object));
-        if (results is null || !results.Any())
-        {
-            Console.WriteLine("Removed all annotations.");
-        }
+        await Assert.That(results).IsEmpty();
 
-        Console.WriteLine("Adding collection annotations...");
         var annotations = hostElement.Elements();
         hostElement.AddAnnotation(annotations);
 
-        Console.WriteLine("Retrieving annotations...");
         var result = hostElement.Annotation(annotations.GetType());
-        if (annotations == result)
-        {
-            Console.WriteLine("Annotation retrieved is exactly same one as added.");
-        }
-        else
+        if (annotations != result)
         {
             Assert.Fail("Annotation retrieved is different from the one added.");
         }
 
-        Console.WriteLine("Retrieving annotations...");
         results = hostElement.Annotations(annotations.GetType());
         await Assert.That(results).HasSingleItem();
 
-        Console.WriteLine("Removing annotations for cleanup...");
         hostElement.RemoveAnnotations(annotations.GetType());
         results = hostElement.Annotations(annotations.GetType());
-        if (results is null || !results.Any())
-        {
-            Console.WriteLine("Removed all annotations.");
-        }
+        await Assert.That(results).IsEmpty();
     }
 
     #endregion Annotation
@@ -2520,7 +2161,6 @@ public class OpenXmlDomTestBase
     {
         ArgumentNullException.ThrowIfNull(targetElement);
 
-        Console.WriteLine("check if the current element has no children");
         await Assert.That(targetElement.HasElements).IsFalse().Because("Not all children are removed");
     }
 
@@ -2546,12 +2186,10 @@ public class OpenXmlDomTestBase
 
         if (childPosition is not null)
         {
-            Console.WriteLine("retrieve the child element of resultElement at position {0} to compare with originalElement", childPosition);
             targetElement = resultElement.Elements().ElementAt(childPosition.Value);
         }
         else
         {
-            Console.WriteLine("Compare the resultElement with the originalElement");
             targetElement = resultElement;
         }
 
@@ -2575,10 +2213,6 @@ public class OpenXmlDomTestBase
             Assert.Fail("Two List of elements have different count");
             pass = false;
         }
-        else if (!xElement.Any())
-        {
-            Console.WriteLine("Warning: 0 element is encountered");
-        }
 
         if (pass)
         {
@@ -2591,11 +2225,6 @@ public class OpenXmlDomTestBase
                     break;
                 }
             }
-        }
-
-        if (pass)
-        {
-            Console.WriteLine("the two list of elements are the same");
         }
     }
 
@@ -2617,14 +2246,10 @@ public class OpenXmlDomTestBase
             throw new IndexOutOfRangeException("the child position is out of range");
         }
 
-        Console.WriteLine("check if the targetElement's children is decreased by 1");
         await Assert.That(originalElement.Elements().Count()).IsEqualTo(resultElement.Elements().Count() + 1);
-
-        Console.WriteLine("check if all other child elements are matched, except the removed one");
 
         for (var i = 0; i < childPosition; i++)
         {
-            Console.WriteLine("check child elements at position {0}", i);
             await Assert.That(resultElement.Elements().ElementAt(i).Compare(originalElement.Elements().ElementAt(i))).IsTrue().Because(string.Format("the child elements at position {0} are not same", i));
         }
 
@@ -2632,7 +2257,6 @@ public class OpenXmlDomTestBase
         {
             for (var i = childPosition; i < resultElement.Elements().Count(); i++)
             {
-                Console.WriteLine("check child elements at position {0}", i);
                 await Assert.That(resultElement.Elements().ElementAt(i).Compare(originalElement.Elements().ElementAt(i + 1))).IsTrue().Because(string.Format("the child elements at position {0} are not same", i));
             }
         }
@@ -2658,10 +2282,8 @@ public class OpenXmlDomTestBase
             throw new IndexOutOfRangeException("Child position is out of range");
         }
 
-        Console.WriteLine("check if the targetElement's children is decreased as expected");
         await Assert.That(originalElement.Elements().Count()).IsEqualTo(resultElement.Elements().Count() + childrenPosition.Count());
 
-        Console.WriteLine("check if all other child elements are matched, except the removed one");
         for (var i = 0; i < originalElement.Elements().Count(); i++)
         {
             if (childrenPosition.Contains(i))
@@ -2670,7 +2292,6 @@ public class OpenXmlDomTestBase
             }
 
             var expectPos = i - childrenPosition.Count(j => j < i);
-            Console.WriteLine("Verifying child element at position ({0}:{1})...", i, expectPos);
             await Assert.That(resultElement.Elements().ElementAt(expectPos).Compare(originalElement.Elements().ElementAt(i))).IsTrue().Because(string.Format("Child element at position ({0}:{1}) is NOT same.", i, expectPos));
         }
     }

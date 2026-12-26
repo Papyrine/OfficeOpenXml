@@ -50,8 +50,6 @@ public class TestEntities
         var workbookProperties = workbookExtensionList.Descendants<X15.WorkbookProperties>().Single();
         workbookProperties.ChartTrackingReferenceBase!.Value = false;
 
-        Console.WriteLine("Edited ChartTrackingReferenceBase value.");
-
         var absolutePath = package.WorkbookPart.Workbook.AbsolutePath;
         await Assert.That(absolutePath is not null).IsTrue().Because("Unable to obtain the X15ac.AbsolutePath.");
         absolutePath!.Url = string.Empty;
@@ -96,11 +94,8 @@ public class TestEntities
         var workbookExtension = workbookExtensionList.Descendants<WorkbookExtension>().Where(e => e.Uri == WorkbookPrExtUri).Single();
         workbookExtension.Remove();
 
-        Console.WriteLine("Deleted workbookPr element.");
-
         var absolutePath = package.WorkbookPart.Workbook.AbsolutePath;
         absolutePath!.Remove();
-        Console.WriteLine("Deleted AbsolutePath element.");
     }
 
     /// <summary>
@@ -147,14 +142,12 @@ public class TestEntities
             Requires = "x15"
         };
         alternateContentChoice.Append(absolutePath);
-        Console.WriteLine("Added AbsolutePath element.");
 
         var alternateContent = new AlternateContent();
         alternateContent.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
         alternateContent.Append(alternateContentChoice);
 
         package.WorkbookPart.Workbook.InsertAfter(alternateContent, package.WorkbookPart.Workbook.Descendants<WorkbookProperties>().First());
-        Console.WriteLine("Added AlternateContentChoice element.");
 
         var workbookExtensionList = package.WorkbookPart.Workbook.Descendants<WorkbookExtensionList>().Single();
         var workbookExtension = new WorkbookExtension
@@ -168,8 +161,6 @@ public class TestEntities
 
         workbookExtension.AppendChild(workbookProperties);
         workbookExtensionList.AppendChild(workbookExtension);
-
-        Console.WriteLine("Added workbookPr element.");
     }
 
     /// <summary>

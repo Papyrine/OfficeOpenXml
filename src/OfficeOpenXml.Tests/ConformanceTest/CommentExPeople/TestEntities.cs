@@ -42,8 +42,6 @@ public class TestEntities
         person.Author!.Value = editAuthor;
         presenceInfo.ProviderId!.Value = editProviderId;
         presenceInfo.UserId!.Value = editUserId;
-
-        Console.WriteLine("PresenceInfo in PeoplePart is updated");
     }
 
     /// <summary>

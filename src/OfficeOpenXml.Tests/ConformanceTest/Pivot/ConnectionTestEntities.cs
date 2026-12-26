@@ -95,11 +95,9 @@ public class ConnectionTestEntities
 
         var oleDbPrpoperties = connection.OleDbPrpoperties;
         oleDbPrpoperties!.Connection = ConnectionString;
-        Console.WriteLine("Edited the OleDbPrpoperties connection");
 
         var dbCommand = oleDbPrpoperties.DbCommand;
         dbCommand!.Text = DBCommandText;
-        Console.WriteLine("Edited the DbCommand.");
     }
 
     internal async Task VerifyElement(Stream stream)
@@ -124,13 +122,10 @@ public class ConnectionTestEntities
         var oleDbPrpoperties = connection.OleDbPrpoperties;
 
         oleDbPrpoperties!.DbCommand!.Remove();
-        Console.WriteLine("Deleted The DbCommand.");
 
         oleDbPrpoperties.Remove();
-        Console.WriteLine("Deleted The OleDbPrpoperties.");
 
         connection.Parent!.Parent!.Parent!.Remove();
-        Console.WriteLine("Deleted The Connection.");
     }
 
     internal async Task VerifyDeletedElement(Stream stream)
@@ -185,16 +180,12 @@ public class ConnectionTestEntities
         var connectionExtensionList = new ConnectionExtensionList();
 
         connectionExtension.AppendChild(x15connection);
-        Console.WriteLine("Added the X15.Connection.");
 
         connectionExtensionList.AppendChild(connectionExtension);
-        Console.WriteLine("Added the ConnectionExtension.");
 
         connection.AppendChild(connectionExtensionList);
-        Console.WriteLine("Added the ConnectionExtensionList.");
 
         package.WorkbookPart.ConnectionsPart!.Connections!.Append(connection);
-        Console.WriteLine("Added the Connection.");
     }
 
     internal async Task VerifyAddedElement(Stream stream)

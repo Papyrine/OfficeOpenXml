@@ -2340,7 +2340,6 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             WrapChildrenWithElement(target, unknownElement11, children);
 
             var muhost = ChooseElementBetween(target, host.Path(), target.Path());
-            Console.WriteLine("Setting @MustUnderstand with value: {0} on {1}", unknownElement11.Prefix, muhost.Path());
             muhost.SetMustUnderstand(unknownElement11.Prefix);
 
             return host.Path();
@@ -3352,7 +3351,6 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
             var children = new List<OpenXmlElement>();
             var acb = WrapEachChildWithChoice_OneFallback(host!, children);
-            Console.WriteLine("Setting mc:Ignorable = {0} @{1}...", unknownElement11.Prefix, acb.Path());
             acb.SetIgnorable(unknownElement11.Prefix);
             acb.AddNamespaceDeclaration(unknownElement11.Prefix, unknownElement11.NamespaceUri);
             acb.SetAttribute(unknownAttribute11);
@@ -3496,14 +3494,12 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             children.Add(c.CloneNode(true));
         }
 
-        Console.WriteLine("Appending AlaternateContent element without choice and fallback...");
         var acb = new AlternateContent();
         return e.AppendChild(acb);
     }
 
     AlternateContent WrapWithChoice(OpenXmlElement e, List<OpenXmlElement> children)
     {
-        Console.WriteLine("Appending child elements to Choice...");
         var choice = new AlternateContentChoice();
         foreach (var prefix in e.ChildElements.Select(c => c.Prefix).Distinct())
         {
@@ -3518,7 +3514,6 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
         e.RemoveAllChildren();
 
-        Console.WriteLine("Appending a choice to AlaternateContent element...");
         var acb = new AlternateContent();
         acb.AppendChild(choice);
         return e.AppendChild(acb);
@@ -3531,7 +3526,6 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         {
             children.Add(c.CloneNode(true));
 
-            Console.WriteLine("Appending a choice to Alternate Content element...");
             var choice = new AlternateContentChoice();
             var prefix = c.Prefix;
             choice.SetRequires(prefix);
@@ -3550,7 +3544,6 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         {
             children.Add(c.CloneNode(true));
 
-            Console.WriteLine("Appending a choice to Alternate Content element...");
             var choice = new AlternateContentChoice();
             var prefix = c.Prefix;
             choice.SetRequires(prefix);
@@ -3572,18 +3565,15 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         {
             children.Add(c.CloneNode(true));
 
-            Console.WriteLine("Appending a choice to Alternate Content element...");
             var choice = new AlternateContentChoice();
             var prefix = c.Prefix;
             choice.SetRequires(prefix);
             choice.AppendChild(c.CloneNode(true));
             acb.AppendChild(choice);
 
-            Console.WriteLine("Appending same child element as Choice to Fallback...");
             fallback.AppendChild(c.CloneNode(true));
         }
 
-        Console.WriteLine("Appending fallback to Alternate Content element...");
         acb.AppendChild(fallback);
         e.RemoveAllChildren();
         return e.AppendChild(acb);
@@ -3597,7 +3587,6 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         {
             children.Add(c.CloneNode(true));
 
-            Console.WriteLine("Appending a choice to Alternate Content element...");
             var choice = new AlternateContentChoice();
             var prefix = c.Prefix;
             choice.SetRequires(prefix);
@@ -3605,11 +3594,9 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             choice.AppendChild(c.CloneNode(true));
             acb.AppendChild(choice);
 
-            Console.WriteLine("Appending same child element as Choice to Fallback...");
             fallback.AppendChild(c.CloneNode(true));
         }
 
-        Console.WriteLine("Appending fallback to Alternate Content element...");
         acb.AppendChild(fallback);
         e.RemoveAllChildren();
         e.SetAttribute(unknownAttribute11); // append unknown element/attribute to make its ns resolvable
@@ -3619,21 +3606,18 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     AlternateContent WrapEachChildWithChoice_LeadingFallback(OpenXmlElement e, List<OpenXmlElement> children)
     {
         var acb = new AlternateContent();
-        Console.WriteLine("Appending fallback to Alternate Content element...");
         var fallback = new AlternateContentFallback();
         acb.AppendChild(fallback);
         foreach (var c in e.ChildElements)
         {
             children.Add(c.CloneNode(true));
 
-            Console.WriteLine("Appending a choice to Alternate Content element...");
             var choice = new AlternateContentChoice();
             var prefix = c.Prefix;
             choice.SetRequires(prefix);
             choice.AppendChild(c.CloneNode(true));
             acb.AppendChild(choice);
 
-            Console.WriteLine("Appending same child element as Choice to Fallback...");
             fallback.AppendChild(c.CloneNode(true));
         }
 
@@ -3723,7 +3707,6 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void WrapChildrenWithElement(OpenXmlElement host, OpenXmlElement wrapper, List<OpenXmlElement> children)
     {
-        Console.WriteLine("Moving child elements from {0} to {1}...", host.Path(), wrapper.Path());
         foreach (var d in host.ChildElements)
         {
             wrapper.AppendChild(d.CloneNode(true));
@@ -3759,13 +3742,8 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
     {
-        Console.WriteLine("Verifying {0} attribute is set correctly.", mcName);
         var hasAttribute = host.GetAttributes().Where(a => a.LocalName == mcName && a.Value == expectedValue).FirstOrDefault() != default(OpenXmlAttribute);
-        if (hasAttribute)
-        {
-            Console.WriteLine("{0} is set correctly.", mcName);
-        }
-        else
+        if (!hasAttribute)
         {
             Assert.Fail(string.Format("{0} does NOT exist or is set wrong value.", mcName));
         }
@@ -3773,15 +3751,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyNoMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
     {
-        Console.WriteLine("Verifing {0} attribute is filtered out...", mcName);
         var hasAttribute = host.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == expectedValue).FirstOrDefault() != default(OpenXmlAttribute);
         if (hasAttribute)
         {
             Assert.Fail(string.Format("{0} attribute still exist on host element:{1}", mcName, host.Path()));
-        }
-        else
-        {
-            Console.WriteLine("{0} attribute does NOT exist on host element:{1}", mcName, host.Path());
         }
     }
 
@@ -3797,26 +3770,16 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyNoAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
-        Console.WriteLine("Verifying attribute {0} does NOT exist....", expectedAttribute.GetFullName());
         var exist = host.GetAttributes().Any(a => a == expectedAttribute);
         if (exist)
         {
             Assert.Fail(string.Format("Verifyied attribute {0} exist with value {1}.", expectedAttribute.GetFullName(), expectedAttribute.Value));
         }
-        else
-        {
-            Console.WriteLine("Verified attribute {0} NOT exist with value {1}.", expectedAttribute.GetFullName(), expectedAttribute.Value);
-        }
     }
 
     void VerifyExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
-        Console.WriteLine("Verifying unknown attribute is loaded as extended...");
-        if (host.ExtendedAttributes.Any(ea => ea == expectedAttribute))
-        {
-            Console.WriteLine("Verified attribute {0} from unknown ns is loaded as Extended attribute.", expectedAttribute.GetFullName());
-        }
-        else
+        if (!host.ExtendedAttributes.Any(ea => ea == expectedAttribute))
         {
             Assert.Fail(string.Format("Attribute {0} from unknown ns is NOT loaded as Extended attribute.", expectedAttribute.GetFullName()));
         }
@@ -3824,13 +3787,8 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyNoExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
-        Console.WriteLine("Verifying unknown attribute is ignored...");
         var verified = !host.ExtendedAttributes.Any(ea => ea == expectedAttribute);
-        if (verified)
-        {
-            Console.WriteLine("Attribute {0} from unknown ns is NOT loaded as Extended attribute.", expectedAttribute.GetFullName());
-        }
-        else
+        if (!verified)
         {
             Assert.Fail(string.Format("Attribute {0} from unknown ns is loaded as Extended attribute.", expectedAttribute.GetFullName()));
         }
@@ -3838,13 +3796,8 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyKnownAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
-        Console.WriteLine("Verifying known attribute is loaded as built-in attribute...");
         var verified = (host.GetAttributes().First() == expectedAttribute) && host.ExtendedAttributes.All(ea => ea != expectedAttribute);
-        if (verified)
-        {
-            Console.WriteLine("Verified attribute {0} from kown ns is loaded as built-in attribute.", expectedAttribute.GetFullName());
-        }
-        else
+        if (!verified)
         {
             Assert.Fail(string.Format("Attribute {0} from known ns is NOT loaded as built-in attribute.", expectedAttribute.GetFullName()));
         }
@@ -3858,27 +3811,17 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyNoUnknownElement(OpenXmlElement host, OpenXmlElement expectedElement)
     {
-        Console.WriteLine("Verifying unknown element is ignored...");
         var unknown = (host is OpenXmlUnknownElement) && host.ToXElement().Compare(expectedElement.ToXElement());
         if (unknown)
         {
             Assert.Fail(string.Format("Element {0} from unknown ns is loaded as OpenXmlUnknownElement.", expectedElement.GetFullName()));
         }
-        else
-        {
-            Console.WriteLine("Element {0} from unknown ns is NOT loaded as OpenXmlUnknownElement.", expectedElement.GetFullName());
-        }
     }
 
     void VerifyKnownElement(OpenXmlElement host, OpenXmlElement expectedElement)
     {
-        Console.WriteLine("Verifying known element is loaded as strongly typed...");
         var known = !(host is OpenXmlUnknownElement) && host.ToXElement().Compare(expectedElement.ToXElement());
-        if (known)
-        {
-            Console.WriteLine("Verified element {0} from kown ns is loaded as strongly typed {1}.", expectedElement.GetFullName(), host.GetType().FullName);
-        }
-        else
+        if (!known)
         {
             Assert.Fail(string.Format("Element {0} from known ns is NOT loaded as strongly typed.", expectedElement.GetFullName()));
         }
@@ -3886,35 +3829,20 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyUnknownChildren(OpenXmlElement host, List<OpenXmlElement> children)
     {
-        if (host is OpenXmlUnknownElement)
-        {
-            Console.WriteLine("Warning: Host element {0} IS OpenXmlUnknownElement.", host.GetFullName());
-        }
-
-        Console.WriteLine("Verifying content of unknown element is loaded as OpenXmlUnkownElement...");
         for (var i = 0; i < children.Count; i++)
         {
             if (!(host.ChildElements[i] is OpenXmlUnknownElement) || !host.ChildElements[i].ToXElement().Compare(children[i].ToXElement()))
             {
                 Assert.Fail(string.Format("Element {0} under unknown element is NOT loaded as OpenXmlUnknownElement.", host.ChildElements[i].GetFullName()));
             }
-            else
-            {
-                Console.WriteLine("Verified element {0} under unknown element is loaded as OpenXmlUnknownElement.", host.ChildElements[i].GetFullName());
-            }
         }
     }
 
     void VerifyKnownChildren(OpenXmlElement parent, List<OpenXmlElement> children)
     {
-        Console.WriteLine("Verifying each child element is loaded as strongly typed element...");
         for (var i = 0; i < children.Count; i++)
         {
-            if (!(parent.ChildElements[i] is OpenXmlUnknownElement) && parent.ChildElements[i].ToXElement().Compare(children[i].ToXElement()))
-            {
-                Console.WriteLine("Verified child element {0} is loaded as {1}.", parent.ChildElements[i].GetFullName(), parent.ChildElements[i].GetType().FullName);
-            }
-            else
+            if (parent.ChildElements[i] is OpenXmlUnknownElement || !parent.ChildElements[i].ToXElement().Compare(children[i].ToXElement()))
             {
                 Assert.Fail(string.Format("Child elements {0} is NOT loaded as strongly typed or changed.", parent.ChildElements[i].GetFullName()));
             }
@@ -3923,13 +3851,8 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyNoUnkownChild(OpenXmlElement host, string qualified)
     {
-        Console.WriteLine("Verifying NO unknown child element exist...");
         var hasUnknown = host.ChildElements.Any(c => (c is OpenXmlUnknownElement) && (c.GetFullName() == qualified));
-        if (!hasUnknown)
-        {
-            Console.WriteLine("Verified NO element {0} from unknown ns exist.", qualified);
-        }
-        else
+        if (hasUnknown)
         {
             Assert.Fail(string.Format("Element {0} from unknown ns is loaded as OpenXmlUnknownElement.", qualified));
         }

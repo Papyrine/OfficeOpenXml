@@ -48,8 +48,6 @@ public class TestEntities
         var comment = GetComment(package.PresentationPart!.SlideParts, 1);
         var threadingInfo = comment.CommentExtensionList!.Descendants<P15.ThreadingInfo>().Single();
         threadingInfo.TimeZoneBias!.Value = timeZoneBiasValue;
-
-        Console.WriteLine("Edited ThreadingInfo value.");
     }
 
     /// <summary>
@@ -75,10 +73,8 @@ public class TestEntities
         var threadingInfo = commentExtension.Descendants<P15.ThreadingInfo>().Single();
 
         threadingInfo.Remove();
-        Console.WriteLine("Deleted ThreadingInfo element.");
 
         commentExtension.Remove();
-        Console.WriteLine("Deleted ThreadingInfo extension element.");
     }
 
     /// <summary>
@@ -113,8 +109,6 @@ public class TestEntities
         };
         commentExtension.AppendChild(threadingInfo);
         comment.CommentExtensionList!.AppendChild(commentExtension);
-
-        Console.WriteLine("Added ThreadingInfo element.");
     }
 
     /// <summary>

@@ -160,8 +160,6 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     {
         using var stream = GetStream(TestDataStorage.V2FxTestFiles.ForTestCase.Bug571679_Brownbag, true);
         using var package = PresentationDocument.Open(stream, true);
-        Console.WriteLine("Opening file that contains duplicated namespace declarations...");
-        Console.WriteLine("Part that contains duplicated namespace declarations /ppt/diagrams/data3.xml.");
 
         foreach (var part in package.DescendantParts().Where(p => p.IsReflectable()))
         {
@@ -240,14 +238,12 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     [Test]
     public async Task LoadParagraphWithRedefinedPrefixTest()
     {
-        Console.WriteLine("Constructing a Paragraph with rawxml...");
         var rawxml = "<w:p w:rsidR=\"006B669D\" w:rsidRDefault=\"006B669D\" w:rsidP=\"006B669D\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:myw=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" >\n"
             + "	<w12:r xmlns:w12=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" >\n"
             + "		<w:t xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xml:space=\"preserve\">This is the text in this paragraph. </w:t>\n"
             + "	</w12:r>\n"
             + "</w:p>\n";
 
-        Console.WriteLine(rawxml);
         var para = new Wordprocessing.Paragraph(rawxml);
         await Assert.That(para.NamespaceDeclarations.Count()).IsEqualTo(2);
         var run = para.FirstChild;
@@ -260,7 +256,6 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         await Assert.That(text.Prefix).IsEqualTo("w");
         await Assert.That(text.NamespaceUri).IsEqualTo(text.NamespaceDeclarations.ElementAt(0).Value);
         await Assert.That(run.NamespaceUri).IsEqualTo(text.NamespaceUri);
-        Console.WriteLine("OuterXml of Paragraph:\n{0}", para.OuterXml);
     }
 
     [Arguments(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm)]

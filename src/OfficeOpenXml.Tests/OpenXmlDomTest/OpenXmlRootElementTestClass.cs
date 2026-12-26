@@ -33,9 +33,9 @@ public class OpenXmlRootElementTestClass
         {
             var root = part.RootElement();
 
-            await Assert.That(root).IsNotNull<string>();
+            await Assert.That(root).IsNotNull();
             await Assert.That(part.GetType().Name).IsNotNull();
-            await Assert.That(part.Uri).IsNotNull<string>();
+            await Assert.That(part.Uri).IsNotNull();
             await Assert.That(root.GetFullName()).IsNotNull();
         }
     }

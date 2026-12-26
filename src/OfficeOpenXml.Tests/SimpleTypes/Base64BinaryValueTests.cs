@@ -18,8 +18,5 @@ public class Base64BinaryValueTests : OpenXmlComparableSimpleReferenceTests<stri
         NullValue2 = new Base64BinaryValue();
 
         LargeValue = new Base64BinaryValue(largeString);
-
-        Console.WriteLine(smallString);
-        Console.WriteLine(largeString);
     }
 }

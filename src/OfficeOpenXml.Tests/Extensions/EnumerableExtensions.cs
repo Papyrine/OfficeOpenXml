@@ -11,14 +11,9 @@ public static class EnumerableExtensions
     /// <returns>chosen element of source collection</returns>
     public static TSource? PickSecond<TSource>(this IEnumerable<TSource> source)
     {
-        var chosenElement = source.Skip(1).FirstOrDefault();
-        if (chosenElement is not null)
-        {
-            return chosenElement;
-        }
-
-        chosenElement = source.FirstOrDefault();
-        return chosenElement;
+        // Not a null check on the second item, because that would never be true for structs
+        var firstTwo = source.Take(2).ToList();
+        return firstTwo.LastOrDefault();
 
         // This used to return a random element.  Bad idea for a test suite.
         // int index = new Random ().Next(source.Count());

@@ -649,7 +649,7 @@ public class OpenXmlElementTest
 
         await Assert.That(p.ChildElements.Count).IsEqualTo(4);
 
-        using var enumerator = p.ChildElements.GetEnumerator();
+        var enumerator = p.ChildElements.GetEnumerator();
         await Assert.That(enumerator.MoveNext()).IsTrue();
         await Assert.That(enumerator.Current).IsSameReferenceAs(pPr);
 

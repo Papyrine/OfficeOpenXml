@@ -39,8 +39,6 @@ public class TestEntities
         using var package = PresentationDocument.Open(stream, true);
         var chartTrackingReferenceBased = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<P15.ChartTrackingReferenceBased>().Single();
         chartTrackingReferenceBased.Val!.Value = true;
-
-        Console.WriteLine("Edited ChartTrackingReferenceBase value.");
     }
 
     /// <summary>
@@ -65,8 +63,6 @@ public class TestEntities
 
         chartTrackingReferenceBased.Remove();
         presentationPropertiesExtension.Remove();
-
-        Console.WriteLine("Deleted chartTrackingReferenceBased element.");
     }
 
     /// <summary>
@@ -99,8 +95,6 @@ public class TestEntities
 
         presentationPropertiesExtension.AppendChild(chartTrackingReferenceBased);
         package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.AppendChild(presentationPropertiesExtension);
-
-        Console.WriteLine("Added ChartTrackingReferenceBased element.");
     }
 
     /// <summary>
