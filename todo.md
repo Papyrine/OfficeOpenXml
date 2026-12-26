@@ -140,21 +140,16 @@ Do these in order.
 
 0.1.0 was published on 2026-12-25, from the tag `0.1.0`. Releasing a version is described in the CI section of [claude.md](claude.md).
 
-- [ ] **Check the name.** Nobody has looked into whether Microsoft has a claim on `OfficeOpenXml`, which is close to "Office Open XML", the name of the file formats. The ID of a package on nuget.org can't be changed, and a version can be unlisted but not deleted. So a new name would mean a new package, which costs more with each release and each package that moves to this one. That EPPlus uses the same namespace is known and accepted.
 - [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906] and [#1941]. This doesn't have to come before the items below.
   - Set the version in `Directory.Build.props` and add it to `changelog.md`. Pushing the tag `1.0.0` publishes it.
   - Push `main` first and wait for the Build and AOT workflows. The run of the tag builds and tests again before it publishes, but a tag on a commit that fails has to be moved.
   - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and change the version in the upgrade guide. Leave it unset until then: with 0.1.0 as the baseline, the breaking changes that 1.0.0 is for would fail the build.
   - A package that was built with 0.x needs a new release if it uses something that 1.0.0 removed or changed.
-- [ ] **Release `Verify.OfficeOpenXml`.** The packages below use `Verify.OpenXml` in their tests, and it only accepts documents from `DocumentFormat.OpenXml`. The version for this library is finished, in the repository VerifyTests/Verify.OfficeOpenXml, which isn't public yet.
-  - It references `OfficeOpenXml` 1.0.0, which isn't on NuGet, so its build fails (`NU1101`). Change that to 0.1.0. All its tests passed with a local build of this library.
-  - Then run its Build workflow again, make the repository public, and release it.
-  - On .NET it references Morph, which uses `DocumentFormat.OpenXml` (3.5.1, in Morph 1.48.1). The plan is to move Morph to this library as well. Decide whether that comes before this release: until Morph has moved, a project that uses `Verify.OfficeOpenXml` gets both libraries.
+- [ ] **Make the repository VerifyTests/Verify.OfficeOpenXml public.** `Verify.OfficeOpenXml` 1.0.0 is on NuGet, but its repository is still internal. The packages below need it in place of `Verify.OpenXml`, which only accepts documents from `DocumentFormat.OpenXml`.
   - It is a copy of [Verify.OpenXml](https://github.com/VerifyTests/Verify.OpenXml) 2.2.3, so a fix in one is usually needed in the other.
-- [ ] **Move the packages that use OpenXmlKit**, by following [the guide](docs/UpgradeFromOpenXmlKit.md). They have to go in this order, because each uses the ones before it. All use OpenXmlKit 1.2.0 and `DocumentFormat.OpenXml` 3.5.1.
-  1. [OpenXmlHtml](https://github.com/Papyrine/OpenXmlHtml). Moved into this repository as the `OfficeOpenXml.Html` package, and released in 0.2.0. [The guide](docs/UpgradeFromOpenXmlHtml.md) covers moving to it. The old repository and package are unchanged.
-  2. [Excelsior](https://github.com/Papyrine/Excelsior). Not tried yet.
-  3. [Parchment](https://github.com/Papyrine/Parchment). Not tried yet.
+- [ ] **Move the packages that use OpenXmlKit**, by following the guides for [OpenXmlKit](docs/UpgradeFromOpenXmlKit.md) and [OpenXmlHtml](docs/UpgradeFromOpenXmlHtml.md). They have to go in this order, because Parchment uses Excelsior. Both use OpenXmlKit 1.2.0, OpenXmlHtml 2.0.0 and `DocumentFormat.OpenXml` 3.5.1.
+  1. [Excelsior](https://github.com/Papyrine/Excelsior). Not tried yet.
+  2. [Parchment](https://github.com/Papyrine/Parchment). Not tried yet.
 
   Until a package has moved, apps that use it together with this library have to pass documents between them as bytes, because the types are different.
 - [ ] **Decide what happens to OpenXmlKit.** Suggested: once those packages have moved, deprecate it on NuGet with `OfficeOpenXml` as the replacement, and link to the guide from its readme.
