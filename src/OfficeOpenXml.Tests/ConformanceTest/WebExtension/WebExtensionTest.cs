@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Tests.WebExtensionClass;
 using static OfficeOpenXml.Tests.TestAssets;
 using A = OfficeOpenXml.Drawing;
 using We = OfficeOpenXml.Office2013.WebExtension;
@@ -86,8 +85,7 @@ public class WebExtensionTest
             return iv;
         }
 
-        using var stream = new MemoryStream();
-        WebExtensionData.CreatePackage(stream);
+        using var stream = GetStream(Generated.WebExtension, true);
 
         // make sure the file created is valid
         await VerifyValidator(stream);

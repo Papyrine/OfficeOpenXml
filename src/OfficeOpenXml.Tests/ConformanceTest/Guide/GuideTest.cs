@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Tests.GuideClass;
+using static OfficeOpenXml.Tests.TestAssets;
 
 namespace OfficeOpenXml.Tests.GuideTest;
 
@@ -10,8 +10,7 @@ public class GuideTest
     [Test]
     public async Task Guide01EditElement()
     {
-        using var stream = new MemoryStream();
-        GeneratedDocument.CreatePackage(stream);
+        using var stream = GetStream(Generated.Guide, true);
         var testEntities = new TestEntities(stream);
 
         testEntities.EditElement(stream);
@@ -21,8 +20,7 @@ public class GuideTest
     [Test]
     public async Task Guide03DeleteAddElement()
     {
-        using var stream = new MemoryStream();
-        GeneratedDocument.CreatePackage(stream);
+        using var stream = GetStream(Generated.Guide, true);
         var testEntities = new TestEntities(stream);
 
         testEntities.DeleteElement(stream);

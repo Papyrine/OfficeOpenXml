@@ -1,20 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using static OfficeOpenXml.Tests.TestAssets;
+
 namespace OfficeOpenXml.Tests;
 
-public abstract class ConformanceTestBase
-<TGeneratedCode, TPackage, TElement>         where TElement : OpenXmlElement
+public abstract class ConformanceTestBase<TPackage, TElement>
+    where TElement : OpenXmlElement
     where TPackage : OpenXmlPackage
-    where TGeneratedCode : IGeneratedDocument, new()
 {
     protected delegate Task ElementHandler(TElement element);
 
-    protected async Task SimpleReadWriteTest(ElementHandler preTest, Action<TElement> update, ElementHandler postTest)
+    protected async Task SimpleReadWriteTest(string document, ElementHandler preTest, Action<TElement> update, ElementHandler postTest)
     {
-        using var stream = new MemoryStream();
-        var generator = new TGeneratedCode();
-        generator.CreatePackage(stream);
+        using var stream = GetStream(document, true);
 
         using (var package = OpenDocument(stream, true))
         {

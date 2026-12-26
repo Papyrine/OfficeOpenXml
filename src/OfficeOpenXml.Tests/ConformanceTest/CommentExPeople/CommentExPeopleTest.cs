@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Tests.CommentExPeopleClass;
+using static OfficeOpenXml.Tests.TestAssets;
 
 namespace OfficeOpenXml.Tests.CommentExPeople;
 
@@ -16,9 +16,7 @@ public class CommentExPeopleTest
     [Test]
     public async Task CommentExPeople01ReadElement()
     {
-        using var stream = new MemoryStream();
-        var generatedDocument = new GeneratedDocument();
-        generatedDocument.CreatePackage(stream);
+        using var stream = GetStream(Generated.CommentExPeople, true);
 
         var testEntities = new TestEntities();
         await testEntities.ReadElements(stream);
@@ -30,9 +28,7 @@ public class CommentExPeopleTest
     [Test]
     public async Task CommentExPeople02EditElement()
     {
-        using var stream = new MemoryStream();
-        var generatedDocument = new GeneratedDocument();
-        generatedDocument.CreatePackage(stream);
+        using var stream = GetStream(Generated.CommentExPeople, true);
 
         var testEntities = new TestEntities();
         testEntities.EditElements(stream);

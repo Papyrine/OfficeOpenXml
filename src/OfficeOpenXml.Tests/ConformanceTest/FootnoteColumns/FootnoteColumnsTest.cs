@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Tests.FootnoteColumnsClass;
+using static OfficeOpenXml.Tests.TestAssets;
 using W15 = OfficeOpenXml.Office2013.Word;
 
 namespace OfficeOpenXml.Tests.FootnoteColumns;
@@ -10,7 +10,7 @@ namespace OfficeOpenXml.Tests.FootnoteColumns;
 /// Test for Footnote Column
 /// </summary>
 public class FootnoteColumnsTest :
-    ConformanceTestBase<GeneratedDocument, WordprocessingDocument, W15.FootnoteColumns>
+    ConformanceTestBase<WordprocessingDocument, W15.FootnoteColumns>
 {
     const int originalValue = 4;
     const int modifiedValue = 99;
@@ -20,6 +20,7 @@ public class FootnoteColumnsTest :
     /// </summary>
     [Test]
     public Task FootnoteColumnsReadWriteTest() => SimpleReadWriteTest(
+        Generated.FootnoteColumns,
         async e =>
         {
             await Assert.That(e.Val!.Value).IsEqualTo(originalValue);

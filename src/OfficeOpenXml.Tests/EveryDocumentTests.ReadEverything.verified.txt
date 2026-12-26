@@ -1,4 +1,4 @@
-﻿888 documents, of which 884 open
+﻿904 documents, of which 900 open
 
 # Documents and parts that throw: 7
 
@@ -82,7 +82,7 @@ OfficeOpenXml.Wordprocessing.TableIndentation.Width (Int32Value)
   1 in 1 document:
     TestFiles.Strict01.docx
 
-# Elements without a class: 37
+# Elements without a class: 38
 
 <:worksheetEx14> of http://schemas.openxmlformats.org/spreadsheetml/2006/main in <x:ext> OfficeOpenXml.Spreadsheet.WorksheetExtension
   3 in 1 document:
@@ -248,6 +248,10 @@ OfficeOpenXml.Wordprocessing.TableIndentation.Width (Int32Value)
 <x15:absPath> of http://schemas.microsoft.com/office/spreadsheetml/2010/11/main in <mc:Choice> OfficeOpenXml.AlternateContentChoice
   1 in 1 document:
     TestFiles.Youtube.xlsx
+
+<x15:workbookPr15> of http://schemas.microsoft.com/office/spreadsheetml/2010/11/main in <x:ext> OfficeOpenXml.Spreadsheet.WorkbookExtension
+  1 in 1 document:
+    Generated.Pivot.xlsx
 
 <xcalcf:calcFeatures> of http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures in <x:ext> OfficeOpenXml.Spreadsheet.WorkbookExtension
   1 in 1 document:

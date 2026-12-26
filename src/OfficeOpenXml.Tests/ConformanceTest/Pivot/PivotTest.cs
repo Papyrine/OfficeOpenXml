@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Tests.PivotClass;
+using static OfficeOpenXml.Tests.TestAssets;
 
 namespace OfficeOpenXml.Tests.Pivot;
 
@@ -10,8 +10,7 @@ public class PivotTest
     [Test]
     public async Task PivotConnection01EditElement()
     {
-        using var stream = new MemoryStream();
-        ConnectionGeneratedDocument.CreatePackage(stream);
+        using var stream = GetStream(Generated.Pivot, true);
 
         var connectionTestEntities = new ConnectionTestEntities(stream);
 
@@ -22,8 +21,7 @@ public class PivotTest
     [Test]
     public async Task PivotConnection03DeleteElement()
     {
-        using var stream = new MemoryStream();
-        ConnectionGeneratedDocument.CreatePackage(stream);
+        using var stream = GetStream(Generated.Pivot, true);
 
         var connectionTestEntities = new ConnectionTestEntities(stream);
 
@@ -34,8 +32,7 @@ public class PivotTest
     [Test]
     public async Task PivotConnection03AddElement()
     {
-        using var stream = new MemoryStream();
-        ConnectionGeneratedDocument.CreatePackage(stream);
+        using var stream = GetStream(Generated.Pivot, true);
 
         var connectionTestEntities = new ConnectionTestEntities(stream);
 

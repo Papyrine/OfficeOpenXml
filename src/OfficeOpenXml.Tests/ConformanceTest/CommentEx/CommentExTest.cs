@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Tests.CommentExClass;
 using static OfficeOpenXml.Tests.TestAssets;
 
 namespace OfficeOpenXml.Tests.CommentEx;
@@ -28,8 +27,7 @@ public class CommentExTest
     [Test]
     public async Task CommentEx02VerifyEdit()
     {
-        using var stream = new MemoryStream();
-        GeneratedDocument.Generate(stream);
+        using var stream = GetStream(Generated.CommentEx, true);
 
         TestEntities.EditElements(stream);
         await TestEntities.VerifyElements(stream);
@@ -41,8 +39,7 @@ public class CommentExTest
     [Test]
     public async Task CommentEx04VerifyDelete()
     {
-        using var stream = new MemoryStream();
-        GeneratedDocument.Generate(stream);
+        using var stream = GetStream(Generated.CommentEx, true);
 
         TestEntities.DeleteElements(stream);
         await TestEntities.VerifyDeletedElements(stream);

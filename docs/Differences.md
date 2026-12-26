@@ -209,4 +209,5 @@ These don't affect the package, but matter when merging from upstream:
 - Upstream tests that import `OfficeOpenXml.Wordprocessing` under the alias `Word` need another name for it, because `Word` is now also a namespace.
 - Upstream's `samples` projects are now tests, in the `Samples` folder of `src/OfficeOpenXml.Tests`. The document task sample made an invalid file, which is fixed.
 - Tests use TUnit instead of xunit, so upstream's new tests need converting. Many of them compare with [Verify](https://github.com/VerifyTests/Verify) snapshots.
+- Upstream's tests build 16 of their documents with large generated classes, most of them named `GeneratedDocument`. Here those documents are files, in `src/OfficeOpenXml.Tests.Assets/assets/Generated`, and the classes are deleted. When upstream changes one of the classes, make the file again.
 - Building needs the .NET 11 SDK.
