@@ -38,7 +38,6 @@ public class TableTests
         // Arrange
         var table = new Table();
         var tableGrid = new TableGrid(new GridColumn(), new GridColumn(), new GridColumn());
-        var tableGrid1 = new TableGrid();
 
         // Act
         table.AppendChild(tableGrid);

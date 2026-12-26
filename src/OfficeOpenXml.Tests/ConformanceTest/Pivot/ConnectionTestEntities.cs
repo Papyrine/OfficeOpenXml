@@ -78,8 +78,6 @@ public class ConnectionTestEntities
         var oleDbPrpoperties = connection!.OleDbPrpoperties;
         await Assert.That(oleDbPrpoperties is not null).IsTrue().Because("Unable to obtain the X15.OleDbPrpoperties");
 
-        var dbTables = oleDbPrpoperties!.DbTables;
-
         string connectionString = oleDbPrpoperties.Connection!;
         await Assert.That(connectionString is not null).IsTrue().Because("Unable to obtain the X15.OleDbPrpoperties on Connection");
 
@@ -146,8 +144,6 @@ public class ConnectionTestEntities
     internal void AddElement(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, true);
-        var connectionsPart = package.WorkbookPart!.ConnectionsPart;
-        var connectionNum = connectionsPart!.Connections!.Descendants<X15.Connection>().Count();
 
         var x15connection = new X15.Connection
         {

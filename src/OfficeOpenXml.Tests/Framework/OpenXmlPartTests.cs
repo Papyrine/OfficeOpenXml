@@ -66,11 +66,12 @@ public class OpenXmlPartTests
         var contentTypeFeature = Substitute.For<IContentTypeFeature>();
         var expectedUri = new Uri(FilePath, UriKind.Relative);
 
-        partExtensionFeature.TryGetExtension(ContentType, out var expectedExt).Returns(callInfo =>
-        {
-            callInfo[1] = ExpectedExt;
-            return true;
-        });
+        partExtensionFeature.TryGetExtension(ContentType, out _)
+            .Returns(callInfo =>
+            {
+                callInfo[1] = ExpectedExt;
+                return true;
+            });
 
         partUriFeature.CreatePartUri(ContentType, OpenXmlPackage.Uri, string.Empty, string.Empty, ExpectedExt).Returns(expectedUri);
 

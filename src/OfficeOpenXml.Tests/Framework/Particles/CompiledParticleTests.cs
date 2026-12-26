@@ -8,7 +8,6 @@ public class CompiledParticleTests
     [Test]
     public async Task InvalidElementTest()
     {
-        var t1 = new T1();
         var t2 = new T2();
         var particle = new ElementParticle(T1.ElementType, 0, 1)
             .Compile();

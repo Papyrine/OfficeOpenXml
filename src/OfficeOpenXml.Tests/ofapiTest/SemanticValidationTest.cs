@@ -51,9 +51,11 @@ public class SemanticValidationTest
     [Test]
     public async Task UT4Bug683087()
     {
-        var sf = new ServerFormat();
-        sf.Culture = "test";
-        sf.Format = "test";
+        var sf = new ServerFormat
+        {
+            Culture = "test",
+            Format = "test"
+        };
         var errors = new OpenXmlValidator(FileFormatVersions.Office2010).Validate(sf);
 
         await Assert.That(errors).HasSingleItem();

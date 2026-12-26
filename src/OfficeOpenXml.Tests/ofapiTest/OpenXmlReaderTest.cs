@@ -126,7 +126,7 @@ public class OpenXmlReaderTest
         {
             await Assert.That(reader.EOF).IsFalse();
 
-            var moved = reader.Read();
+            reader.Read();
 
             // bug #248145
             // call Skip on root start
@@ -139,8 +139,8 @@ public class OpenXmlReaderTest
         {
             await Assert.That(reader.EOF).IsFalse();
 
-            var moved = reader.Read();
-            moved = reader.ReadFirstChild();
+            reader.Read();
+            reader.ReadFirstChild();
 
             reader.Skip();
             await Assert.That(reader.IsEndElement).IsTrue(); // should on Body end now.
@@ -307,7 +307,7 @@ public class OpenXmlReaderTest
         // case bug #253890
         using (var reader = OpenXmlReader.Create(body.FirstChild!, true))
         {
-            var moved = reader.Read();
+            reader.Read();
 
             reader.ReadNextSibling();
             await Assert.That(reader.EOF).IsTrue();
@@ -316,10 +316,10 @@ public class OpenXmlReaderTest
         // case bug #253890
         using (var reader = OpenXmlReader.Create(body.FirstChild!, true))
         {
-            var moved = reader.Read();
-            moved = reader.Read();
-            moved = reader.ReadNextSibling();
-            moved = reader.ReadNextSibling();
+            reader.Read();
+            reader.Read();
+            reader.ReadNextSibling();
+            var moved = reader.ReadNextSibling();
             await Assert.That(moved).IsFalse();
             await Assert.That(reader.EOF).IsFalse();
             await Assert.That(reader.Depth).IsEqualTo(0);

@@ -217,9 +217,11 @@ public class OpenXmlCompositeElementTest
 
         var properties = new ExtendedProperties.Properties();
         var property = properties.AppendChild(new ExtendedProperties.TitlesOfParts());
-        property.VTVector = new();
-        property.VTVector.BaseType = VariantTypes.VectorBaseValues.Lpstr;
-        property.VTVector.Size = 1;
+        property.VTVector = new()
+        {
+            BaseType = VariantTypes.VectorBaseValues.Lpstr,
+            Size = 1
+        };
         property.VTVector.AppendChild(new VariantTypes.VTLPSTR());
 
         await Assert.That(properties.OuterXml).IsEqualTo(propertiesXml);

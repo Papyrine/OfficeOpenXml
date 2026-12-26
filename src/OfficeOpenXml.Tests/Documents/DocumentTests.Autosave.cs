@@ -94,7 +94,7 @@ public abstract partial class DocumentTests<T>
 
         Assert.ThrowsExactly<OpenXmlPackageException>(() =>
         {
-            using (var package = Open(stream, true))
+            using (Open(stream, true))
             {
             }
         });
@@ -107,7 +107,7 @@ public abstract partial class DocumentTests<T>
         using var stream = file.Open();
         Assert.Throws<OpenXmlPackageException>(() =>
         {
-            using (var package = Open(stream, true))
+            using (Open(stream, true))
             {
             }
         });

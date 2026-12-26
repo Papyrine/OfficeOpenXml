@@ -674,8 +674,6 @@ public class PptxTests01
         using var doc = PresentationDocument.Open(stream, true);
         var corePart = doc.CoreFilePropertiesPart;
         var appPart = doc.ExtendedFilePropertiesPart;
-        var custFilePropsPart = doc.CustomFilePropertiesPart;
-
         var thumbNailPart = doc.ThumbnailPart;
 
         doc.DeletePart(corePart!);

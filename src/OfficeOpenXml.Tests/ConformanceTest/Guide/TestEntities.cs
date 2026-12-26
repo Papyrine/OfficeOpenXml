@@ -79,8 +79,7 @@ public class TestEntities
     internal void EditElement(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, true);
-        var presentationExtensionList = package.PresentationPart!.RootElement!.Descendants<PresentationExtensionList>().Single();
-        var presentationExtension1 = package.PresentationPart.RootElement.Descendants<PresentationExtension>().Where(e => e.Uri == SldExtUri).Single();
+        var presentationExtension1 = package.PresentationPart!.RootElement!.Descendants<PresentationExtension>().Where(e => e.Uri == SldExtUri).Single();
         P15.ExtendedGuideList extendedGuideList1 = presentationExtension1.Descendants<P15.SlideGuideList>().Single();
 
         // Editing Guide(1) element
@@ -129,7 +128,6 @@ public class TestEntities
     {
         using var package = PresentationDocument.Open(stream, false);
         // Verify ExtendedGuideList
-        var presentationExtensionList = package.PresentationPart!.RootElement!.Descendants<PresentationExtensionList>().Single();
         var presentationExtension1 = package.PresentationPart.RootElement.Descendants<PresentationExtension>().Where(e => e.Uri == SldExtUri).Single();
         P15.ExtendedGuideList extendedGuideList1 = presentationExtension1.Descendants<P15.SlideGuideList>().Single();
 

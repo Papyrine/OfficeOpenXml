@@ -543,7 +543,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
             Val = 1
         });
         lvl.AddNamespaceDeclaration("O15", "http://O15.com");
-        var ac = lvl.AppendChild(new AlternateContent(
+        lvl.AppendChild(new AlternateContent(
             new AlternateContentChoice
             {
                 Requires = "O15"
@@ -652,7 +652,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
 
         // =========== case for xsd:choice ==============
         var shapeTaget = new ShapeTarget();
-        var wrongBg = shapeTaget.AppendChild(new Background());
+        shapeTaget.AppendChild(new Background());
 
         await Assert.That(shapeTaget.BackgroundAnimation).IsNull();
 

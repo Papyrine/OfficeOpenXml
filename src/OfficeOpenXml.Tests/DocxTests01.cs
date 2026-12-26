@@ -90,8 +90,6 @@ public class DocxTests01
     {
         using var stream = GetStream(TestFiles.UnknownElement);
         using var doc = WordprocessingDocument.Open(stream, false);
-        var mdp = doc.MainDocumentPart;
-        var cnt = mdp!.Document!.Descendants().Count();
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
         var errs = v.Validate(doc);
 
@@ -195,7 +193,7 @@ public class DocxTests01
 
         doc.DeletePart(mdp!);
 
-        var wpcp = doc.AddNewPart<RibbonExtensibilityPart>();
+        doc.AddNewPart<RibbonExtensibilityPart>();
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
         var errs = v.Validate(doc);
 
@@ -273,7 +271,6 @@ public class DocxTests01
         using var stream = GetStream(TestFiles.Hyperlink, true);
         using var doc = WordprocessingDocument.Open(stream, true);
         var mdp = doc.MainDocumentPart;
-        var hl = mdp!.HyperlinkRelationships;
 
         mdp.AddExternalRelationship(
             ResourceRelationshipType,
@@ -308,7 +305,6 @@ public class DocxTests01
         using var stream = GetStream(TestFiles.Document, true);
         using var package = Package.Open(stream, FileMode.Open, FileAccess.ReadWrite);
         using var doc = WordprocessingDocument.Open(package);
-        var cnt = doc.MainDocumentPart!.Document!.Descendants().Count();
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
         await Assert.That(v.Validate(doc)).IsEmpty();
@@ -325,8 +321,6 @@ public class DocxTests01
         };
 
         using var doc = WordprocessingDocument.Open(package, openSettings);
-        var cnt = doc.MainDocumentPart!.Document!.Descendants().Count();
-        var s = doc.MarkupCompatibilityProcessSettings;
 
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
@@ -423,10 +417,10 @@ public class DocxTests01
         var mdp = doc.MainDocumentPart;
         mdp!.AddAnnotation("Test");
 
-        var firstAnno = mdp.Annotation(typeof(string));
-        var f = mdp.Annotation<string>();
-        var a1 = mdp.Annotations(typeof(string));
-        var a2 = mdp.Annotations<string>();
+        mdp.Annotation(typeof(string));
+        mdp.Annotation<string>();
+        mdp.Annotations(typeof(string));
+        mdp.Annotations<string>();
 
         mdp.RemoveAnnotations<string>();
         mdp.RemoveAnnotations(typeof(string));
@@ -528,9 +522,6 @@ public class DocxTests01
     {
         using var stream = GetStream(TestFiles.Document);
         using var doc = WordprocessingDocument.Open(stream, false);
-        var mdp = doc.MainDocumentPart;
-        var firstPara = mdp!.Document!.Body!.LastChild;
-        var p = firstPara!.LookupPrefix("http://schemas.openxmlformats.org/wordprocessingml/2006/main");
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
         await Assert.That(v.Validate(doc)).IsEmpty();
@@ -554,10 +545,6 @@ public class DocxTests01
     {
         using var stream = GetStream(TestFiles.Document);
         using var doc = WordprocessingDocument.Open(stream, false);
-        var mdp = doc.MainDocumentPart;
-        var firstPara = mdp!.Document!.Body!.FirstChild;
-        var s = firstPara!.InnerXml;
-        var s2 = firstPara.InnerText;
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
         await Assert.That(v.Validate(doc)).IsEmpty();

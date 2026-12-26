@@ -41,7 +41,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var invalidValue3 = "Invalid 1.0 String!";
         var invalidValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(BooleanValue);
         await Assert.That(defaultObj).IsNull();
 
@@ -49,12 +48,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((BooleanValue) new BooleanValue(maxValue).Clone(), maxValue, maxValue == true ? "1" : "0");
 
-        var objA = new BooleanValue();
-        objA.Value = minValue;
+        var objA = new BooleanValue
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue == true ? "1" : "0");
 
-        var objB = new BooleanValue();
-        objB.InnerText = minValue.ToString().ToLower(); // True -> true, False -> false
+        var objB = new BooleanValue
+        {
+            InnerText = minValue.ToString().ToLower() // True -> true, False -> false
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString().ToLower());
 
         objB = minValue;
@@ -75,8 +78,10 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
-        objA = new();
-        objA.InnerText = specialValue0;
+        objA = new()
+        {
+            InnerText = specialValue0
+        };
         await SimpleValueValidTest(objA, false, specialValue0);
         objA.InnerText = specialValue1;
         await SimpleValueValidTest(objA, true, specialValue1);
@@ -93,32 +98,46 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = defaultValue;
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValueFalse;
+        objA = new()
+        {
+            InnerText = invalidValueFalse
+        };
         await VerifyInvalid(objA, invalidValueFalse);
 
-        objA = new();
-        objA.InnerText = invalidValueTrue;
+        objA = new()
+        {
+            InnerText = invalidValueTrue
+        };
         await VerifyInvalid(objA, invalidValueTrue);
 
-        objA = new();
-        objA.InnerText = invalidValueOff;
+        objA = new()
+        {
+            InnerText = invalidValueOff
+        };
         await VerifyInvalid(objA, invalidValueOff);
 
-        objA = new();
-        objA.InnerText = invalidValueOn;
+        objA = new()
+        {
+            InnerText = invalidValueOn
+        };
         await VerifyInvalid(objA, invalidValueOn);
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
 
-        objA = new();
-        objA.InnerText = invalidValue2;
+        objA = new()
+        {
+            InnerText = invalidValue2
+        };
         await VerifyInvalid(objA, invalidValue2);
 
-        objA = new();
-        objA.InnerText = invalidValue3;
+        objA = new()
+        {
+            InnerText = invalidValue3
+        };
         await VerifyInvalid(objA, invalidValue3);
     }
 
@@ -131,7 +150,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         byte validValue = 50;
         var invalidValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(ByteValue);
         await Assert.That(defaultObj).IsNull();
 
@@ -139,12 +157,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((ByteValue) new ByteValue(maxValue).Clone(), maxValue, maxValue.ToString());
 
-        var objA = new ByteValue();
-        objA.Value = minValue;
+        var objA = new ByteValue
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString());
 
-        var objB = new ByteValue();
-        objB.InnerText = minValue.ToString();
+        var objB = new ByteValue
+        {
+            InnerText = minValue.ToString()
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString());
 
         objB = minValue;
@@ -173,21 +195,21 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(byte);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
     }
 
     [Test]
     public async Task SByteValueTest()
     {
-        var defaultValue = default(sbyte);
         var maxValue = sbyte.MaxValue;
         var minValue = sbyte.MinValue;
         sbyte validValue = 50;
         var invalidValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(SByteValue);
         await Assert.That(defaultObj).IsNull();
 
@@ -195,12 +217,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((SByteValue) new SByteValue(maxValue).Clone(), maxValue, maxValue.ToString());
 
-        var objA = new SByteValue();
-        objA.Value = minValue;
+        var objA = new SByteValue
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString());
 
-        var objB = new SByteValue();
-        objB.InnerText = minValue.ToString();
+        var objB = new SByteValue
+        {
+            InnerText = minValue.ToString()
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString());
 
         objB = minValue;
@@ -229,8 +255,10 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(sbyte);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
     }
 
@@ -251,12 +279,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((UInt16Value) new UInt16Value(maxValue).Clone(), maxValue, maxValue.ToString());
 
-        var objA = new UInt16Value();
-        objA.Value = minValue;
+        var objA = new UInt16Value
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString());
 
-        var objB = new UInt16Value();
-        objB.InnerText = minValue.ToString();
+        var objB = new UInt16Value
+        {
+            InnerText = minValue.ToString()
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString());
 
         objB = minValue;
@@ -285,8 +317,10 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(ushort);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
     }
 
@@ -307,12 +341,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((UInt32Value) new UInt32Value(maxValue).Clone(), maxValue, maxValue.ToString());
 
-        var objA = new UInt32Value();
-        objA.Value = minValue;
+        var objA = new UInt32Value
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString());
 
-        var objB = new UInt32Value();
-        objB.InnerText = minValue.ToString();
+        var objB = new UInt32Value
+        {
+            InnerText = minValue.ToString()
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString());
 
         objB = minValue;
@@ -341,8 +379,10 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(uint);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
     }
 
@@ -363,12 +403,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((Int32Value) new Int32Value(maxValue).Clone(), maxValue, maxValue.ToString());
 
-        var objA = new Int32Value();
-        objA.Value = minValue;
+        var objA = new Int32Value
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString());
 
-        var objB = new Int32Value();
-        objB.InnerText = minValue.ToString();
+        var objB = new Int32Value
+        {
+            InnerText = minValue.ToString()
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString());
 
         objB = minValue;
@@ -397,8 +441,10 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(int);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
     }
 
@@ -419,12 +465,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((UInt64Value) new UInt64Value(maxValue).Clone(), maxValue, maxValue.ToString());
 
-        var objA = new UInt64Value();
-        objA.Value = minValue;
+        var objA = new UInt64Value
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString());
 
-        var objB = new UInt64Value();
-        objB.InnerText = minValue.ToString();
+        var objB = new UInt64Value
+        {
+            InnerText = minValue.ToString()
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString());
 
         objB = minValue;
@@ -453,8 +503,10 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(ulong);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
     }
 
@@ -475,12 +527,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((Int64Value) new Int64Value(maxValue).Clone(), maxValue, maxValue.ToString());
 
-        var objA = new Int64Value();
-        objA.Value = minValue;
+        var objA = new Int64Value
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString());
 
-        var objB = new Int64Value();
-        objB.InnerText = minValue.ToString();
+        var objB = new Int64Value
+        {
+            InnerText = minValue.ToString()
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString());
 
         objB = minValue;
@@ -512,8 +568,10 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(long);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
     }
 
@@ -534,12 +592,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((IntegerValue) new IntegerValue(maxValue).Clone(), maxValue, maxValue.ToString());
 
-        var objA = new IntegerValue();
-        objA.Value = minValue;
+        var objA = new IntegerValue
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString());
 
-        var objB = new IntegerValue();
-        objB.InnerText = minValue.ToString();
+        var objB = new IntegerValue
+        {
+            InnerText = minValue.ToString()
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString());
 
         objB = minValue;
@@ -571,8 +633,10 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(long);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
     }
 
@@ -598,12 +662,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((DecimalValue) new DecimalValue(maxValue).Clone(), maxValue, maxValue.ToString(CultureInfo.InvariantCulture));
 
-        var objA = new DecimalValue();
-        objA.Value = minValue;
+        var objA = new DecimalValue
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString(CultureInfo.InvariantCulture));
 
-        var objB = new DecimalValue();
-        objB.InnerText = minValue.ToString();
+        var objB = new DecimalValue
+        {
+            InnerText = minValue.ToString()
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString(CultureInfo.InvariantCulture));
 
         objB = minValue;
@@ -638,8 +706,10 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(decimal);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
     }
 
@@ -674,12 +744,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((SingleValue) new SingleValue(maxValue).Clone(), maxValue, maxValue.ToString("R", CultureInfo.InvariantCulture));
 
-        var objA = new SingleValue();
-        objA.Value = minValue;
+        var objA = new SingleValue
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString("R", CultureInfo.InvariantCulture));
 
-        var objB = new SingleValue();
-        objB.InnerText = minValue.ToString("R", CultureInfo.InvariantCulture);
+        var objB = new SingleValue
+        {
+            InnerText = minValue.ToString("R", CultureInfo.InvariantCulture)
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString("R", CultureInfo.InvariantCulture));
 
         objB = minValue;
@@ -699,20 +773,28 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest(new SingleValue(specialNaN), specialNaN, specialNaN.ToString("R", CultureInfo.InvariantCulture));
 
-        objA = new();
-        objA.InnerText = specialStringINF;
+        objA = new()
+        {
+            InnerText = specialStringINF
+        };
         await SimpleValueValidTest(objA, float.PositiveInfinity, specialStringINF);
 
-        objA = new();
-        objA.InnerText = specialStringNINF;
+        objA = new()
+        {
+            InnerText = specialStringNINF
+        };
         await SimpleValueValidTest(objA, float.NegativeInfinity, specialStringNINF);
 
-        objA = new();
-        objA.InnerText = specialStringInfinity;
+        objA = new()
+        {
+            InnerText = specialStringInfinity
+        };
         await SimpleValueValidTest(objA, float.PositiveInfinity, specialStringInfinity);
 
-        objA = new();
-        objA.InnerText = specialStringNInfinity;
+        objA = new()
+        {
+            InnerText = specialStringNInfinity
+        };
         await SimpleValueValidTest(objA, float.NegativeInfinity, specialStringNInfinity);
 
         objA = new(validValue);
@@ -732,29 +814,39 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(float);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidStringValue;
+        objA = new()
+        {
+            InnerText = invalidStringValue
+        };
         await VerifyInvalid(objA, invalidStringValue);
 
-        objA = new();
-        objA.InnerText = invalidStringINF;
+        objA = new()
+        {
+            InnerText = invalidStringINF
+        };
         await VerifyInvalid(objA, invalidStringINF);
 
-        objA = new();
-        objA.InnerText = invalidStringNINF;
+        objA = new()
+        {
+            InnerText = invalidStringNINF
+        };
         await VerifyInvalid(objA, invalidStringNINF);
 
         // .NET ignores the case of infinity, but .NET Framework doesn't
-        objA = new();
-        objA.InnerText = lowerCaseInfinity;
+        objA = new()
+        {
+            InnerText = lowerCaseInfinity
+        };
 #if NET
         await SimpleValueValidTest(objA, float.PositiveInfinity, lowerCaseInfinity);
 #else
         await VerifyInvalid(objA, lowerCaseInfinity);
 #endif
 
-        objA = new();
-        objA.InnerText = lowerCaseNInfinity;
+        objA = new()
+        {
+            InnerText = lowerCaseNInfinity
+        };
 #if NET
         await SimpleValueValidTest(objA, float.NegativeInfinity, lowerCaseNInfinity);
 #else
@@ -785,7 +877,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var invalidStringNINF = "-Inf";
         var invalidStringValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString(CultureInfo.InvariantCulture);
         var defaultObj = default(DoubleValue);
         await Assert.That(defaultObj).IsNull();
 
@@ -793,12 +884,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((DoubleValue) new DoubleValue(maxValue).Clone(), maxValue, maxValue.ToString("R", CultureInfo.InvariantCulture));
 
-        var objA = new DoubleValue();
-        objA.Value = minValue;
+        var objA = new DoubleValue
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString("R", CultureInfo.InvariantCulture));
 
-        var objB = new DoubleValue();
-        objB.InnerText = minValue.ToString("R", CultureInfo.InvariantCulture);
+        var objB = new DoubleValue
+        {
+            InnerText = minValue.ToString("R", CultureInfo.InvariantCulture)
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString("R", CultureInfo.InvariantCulture));
 
         objB = minValue;
@@ -818,20 +913,28 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest(new DoubleValue(specialNaN), specialNaN, specialNaN.ToString("R", CultureInfo.InvariantCulture));
 
-        objA = new();
-        objA.InnerText = specialStringINF;
+        objA = new()
+        {
+            InnerText = specialStringINF
+        };
         await SimpleValueValidTest(objA, double.PositiveInfinity, specialStringINF);
 
-        objA = new();
-        objA.InnerText = specialStringNINF;
+        objA = new()
+        {
+            InnerText = specialStringNINF
+        };
         await SimpleValueValidTest(objA, double.NegativeInfinity, specialStringNINF);
 
-        objA = new();
-        objA.InnerText = specialStringInfinity;
+        objA = new()
+        {
+            InnerText = specialStringInfinity
+        };
         await SimpleValueValidTest(objA, double.PositiveInfinity, specialStringInfinity);
 
-        objA = new();
-        objA.InnerText = specialStringNInfinity;
+        objA = new()
+        {
+            InnerText = specialStringNInfinity
+        };
         await SimpleValueValidTest(objA, double.NegativeInfinity, specialStringNInfinity);
 
         objA = new(validValue);
@@ -851,29 +954,39 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(double);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidStringValue;
+        objA = new()
+        {
+            InnerText = invalidStringValue
+        };
         await VerifyInvalid(objA, invalidStringValue);
 
-        objA = new();
-        objA.InnerText = invalidStringINF;
+        objA = new()
+        {
+            InnerText = invalidStringINF
+        };
         await VerifyInvalid(objA, invalidStringINF);
 
-        objA = new();
-        objA.InnerText = invalidStringNINF;
+        objA = new()
+        {
+            InnerText = invalidStringNINF
+        };
         await VerifyInvalid(objA, invalidStringNINF);
 
         // .NET ignores the case of infinity, but .NET Framework doesn't
-        objA = new();
-        objA.InnerText = lowerCaseInfinity;
+        objA = new()
+        {
+            InnerText = lowerCaseInfinity
+        };
 #if NET
         await SimpleValueValidTest(objA, double.PositiveInfinity, lowerCaseInfinity);
 #else
         await VerifyInvalid(objA, lowerCaseInfinity);
 #endif
 
-        objA = new();
-        objA.InnerText = lowerCaseNInfinity;
+        objA = new()
+        {
+            InnerText = lowerCaseNInfinity
+        };
 #if NET
         await SimpleValueValidTest(objA, double.NegativeInfinity, lowerCaseNInfinity);
 #else
@@ -903,12 +1016,16 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         await SimpleValueValidTest((DateTimeValue) new DateTimeValue(maxValue).Clone(), maxValue, maxValue.ToString(datatimePattern));
 
-        var objA = new DateTimeValue();
-        objA.Value = minValue;
+        var objA = new DateTimeValue
+        {
+            Value = minValue
+        };
         await SimpleValueValidTest(objA, minValue, minValue.ToString(datatimePattern));
 
-        var objB = new DateTimeValue();
-        objB.InnerText = minValue.ToString(datatimePattern);
+        var objB = new DateTimeValue
+        {
+            InnerText = minValue.ToString(datatimePattern)
+        };
         await SimpleValueValidTest(objB, minValue, minValue.ToString(datatimePattern));
 
         objB = minValue;
@@ -937,8 +1054,10 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var val = default(DateTime);
         await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
-        objA = new();
-        objA.InnerText = invalidValue;
+        objA = new()
+        {
+            InnerText = invalidValue
+        };
         await VerifyInvalid(objA, invalidValue);
     }
 

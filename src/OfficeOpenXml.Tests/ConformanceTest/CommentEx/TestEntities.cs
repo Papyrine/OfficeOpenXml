@@ -164,7 +164,7 @@ public static class TestEntities
 
         // 2.3 Verifying comment parent-child relationship, Case of parent attribute appending.
         commentEx = GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID3);
-        var comEx = GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID2);
+        GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID2);
         await Assert.That(GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID2).ParaId!.Value).IsEqualTo(commentEx.ParaIdParent!.Value);
 
         // 2.4 Verifying commentEx done attribute, Case of value "1" setting.

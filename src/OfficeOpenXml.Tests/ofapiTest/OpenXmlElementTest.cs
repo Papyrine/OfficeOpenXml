@@ -367,7 +367,7 @@ public class OpenXmlElementTest
     {
         var para = new Paragraph();
         var r1 = para.AppendChild(new Run());
-        var b1 = r1.AppendChild(new RunProperties()).AppendChild(new Bold());
+        r1.AppendChild(new RunProperties()).AppendChild(new Bold());
         var t1 = r1.AppendChild(new Text());
 
         var bkStart = para.AppendChild(new BookmarkStart());
@@ -583,12 +583,14 @@ public class OpenXmlElementTest
 
         // Shallow clone mc element
         var acb = body.Descendants<AlternateContent>().First();
-        acb.MCAttributes = new();
-        acb.MCAttributes.Ignorable = "w14";
-        acb.MCAttributes.MustUnderstand = "wp";
-        acb.MCAttributes.PreserveAttributes = "a";
-        acb.MCAttributes.PreserveElements = "w14";
-        acb.MCAttributes.ProcessContent = "wp";
+        acb.MCAttributes = new()
+        {
+            Ignorable = "w14",
+            MustUnderstand = "wp",
+            PreserveAttributes = "a",
+            PreserveElements = "w14",
+            ProcessContent = "wp"
+        };
         var clonedAcb = acb.CloneNode(false);
         await Assert.That(clonedAcb.MCAttributes).IsNotNull();
         await Assert.That(clonedAcb.MCAttributes.Ignorable!.Value).IsEqualTo(acb.MCAttributes.Ignorable.Value);
@@ -707,8 +709,10 @@ public class OpenXmlElementTest
     [Test]
     public async Task NSDeclTest()
     {
-        var p = new Paragraph();
-        p.ParagraphId = "123";
+        var p = new Paragraph
+        {
+            ParagraphId = "123"
+        };
 
         // NamespaceDeclarations is not null
         await Assert.That(p.NamespaceDeclarations).IsEmpty();

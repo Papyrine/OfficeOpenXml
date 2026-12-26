@@ -103,8 +103,10 @@ public class McValidationTest
         element.AddNamespaceDeclaration("o15", "http://o15.com");
         log.Validate(validator, element);
 
-        run.MCAttributes = new();
-        run.MCAttributes.Ignorable = "o15";
+        run.MCAttributes = new()
+        {
+            Ignorable = "o15"
+        };
         log.Validate(validator, element);
 
         run.AddNamespaceDeclaration("w15", "http://w15.com");

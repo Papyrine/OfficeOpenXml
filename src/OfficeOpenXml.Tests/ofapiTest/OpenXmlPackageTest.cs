@@ -52,7 +52,7 @@ public class OpenXmlPackageTest
         // since the SDK will change contents when closing the package.
         static Stream NormalizeDocument(Stream input)
         {
-            using (var doc = WordprocessingDocument.Open(input, true))
+            using (WordprocessingDocument.Open(input, true))
             {
             }
 
@@ -606,7 +606,7 @@ public class OpenXmlPackageTest
         using var ms = new MemoryStream();
 
         // Note - if a main part is not created, then no type is persisted
-        using (var emptySpreadsheet = SpreadsheetDocument.Create(ms, SpreadsheetDocumentType.MacroEnabledTemplate))
+        using (SpreadsheetDocument.Create(ms, SpreadsheetDocumentType.MacroEnabledTemplate))
         {
         }
 

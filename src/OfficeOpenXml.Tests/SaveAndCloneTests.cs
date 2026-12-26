@@ -19,7 +19,7 @@ public class SaveAndCloneTests
         using var clone = source.Clone();
         var body = clone.MainDocumentPart!.Document!.Body;
         body!.InsertBefore(new Paragraph(new Run(new Text("Hello World"))), body.FirstChild);
-        using (var temp = clone.Clone(file.Path))
+        using (clone.Clone(file.Path))
         {
             // clean up the temp package.
         }
@@ -443,7 +443,7 @@ public class SaveAndCloneTests
         using var presentation = PresentationDocument.Create(stream, PresentationDocumentType.Presentation);
 
         var presentationPart = presentation.AddPresentationPart();
-        var slidePart = presentationPart.AddNewPart<SlidePart>();
+        presentationPart.AddNewPart<SlidePart>();
 
         // Act
         using var duplicate = presentation.Clone();
