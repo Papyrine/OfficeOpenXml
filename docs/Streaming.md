@@ -666,7 +666,7 @@ When a part cannot be written, or the target refuses a write, there is no packag
 
 ## Migration guide
 
-Side-by-side ports of realistic documents from the standard DOM API to `OfficeOpenXml.Streaming`. Each pair below produces the same document — the outputs are snapshotted with [Verify.OpenXml](https://github.com/VerifyTests/Verify.OpenXml) in [`MigrationGuide`](/src/OfficeOpenXml.Tests/Streaming/MigrationGuide) so both sides are guaranteed to produce valid, structurally identical files.
+Side-by-side ports of realistic documents from the standard DOM API to `OfficeOpenXml.Streaming`. Each pair below produces the same document — the outputs are snapshotted with [Verify.OfficeOpenXml](https://github.com/VerifyTests/Verify.OfficeOpenXml) in [`MigrationGuide`](/src/OfficeOpenXml.Tests/Streaming/MigrationGuide) so both sides are guaranteed to produce valid, structurally identical files.
 
 
 ### General migration pattern

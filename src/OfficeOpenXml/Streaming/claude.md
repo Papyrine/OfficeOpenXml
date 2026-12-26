@@ -36,4 +36,4 @@ It shares nothing with `OfficeOpenXml.Word`. It takes ordinary elements, and wri
 
 ## Tests
 
-They are in `src/OfficeOpenXml.Tests/Streaming`. The snapshots of the packages use [Verify.OpenXML](https://github.com/VerifyTests/Verify.OpenXML), which is built on `DocumentFormat.OpenXml`, so it can be given a stream but not a document from this library. Dispose the writer before verifying its stream, in an explicit `await using (...) { }` block, or the package isn't finished.
+They are in `src/OfficeOpenXml.Tests/Streaming`. The snapshots of the packages use [Verify.OfficeOpenXml](https://github.com/VerifyTests/Verify.OfficeOpenXml), which is built on the released `OfficeOpenXml` package, and runs against the build of this repository. Dispose the writer before verifying its stream, in an explicit `await using (...) { }` block, or the package isn't finished.

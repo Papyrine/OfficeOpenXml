@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup Condition="!$(IsFramework)">
-    <PackageReference Include="Verify.OpenXML" />
+    <PackageReference Include="Verify.OfficeOpenXml" />
   </ItemGroup>
 
   <!-- .NET includes these, and restore fails if they are referenced there -->

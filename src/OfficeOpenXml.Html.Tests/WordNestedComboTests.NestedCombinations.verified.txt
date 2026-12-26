@@ -5,7 +5,7 @@
       Number: 1,
       Text:
 Nested Tables
-Outer cell 1	Inne r A Inne r B Inne r C Inne r D
+Outer cell 1	Inner A Inner B Inner C Inner D
 Outer cell 2	Plain text
 List Inside Table
 Feature	Details
@@ -24,14 +24,14 @@ Bold and italic inside link
 Deeply Nested Formatting
 Bold inside italic inside strikethrough
 Superscript underlined
-    },
-    {
-      Number: 2,
-      Text:
 Bold red 16pt span
 Bold italic highlighted
 Bold code
 Formatting Inside Table Cells
+    },
+    {
+      Number: 2,
+      Text:
 Bold cell	Italic cell	Link cell
 Styled span	Code cell	Highlighted
 Bold italic underline	Super/sub	Deleted Inserted
@@ -57,13 +57,13 @@ Rich Blockquote
 Important: This blockquote contains formatting, links, and code.
 • Bullet inside blockquote
 • Another bullet
+Preformatted With Formatting
+Line 1: plain Line 2: bold in pre Line 3: colored in pre
+Bold and italic in heading
     },
     {
       Number: 3,
       Text:
-Preformatted With Formatting
-Line 1: plain Line 2: bold in pre Line 3: colored in pre
-Bold and italic in heading
 Link inside heading
 Code in heading
 Rich Definition List
@@ -83,16 +83,16 @@ Large green link text
 Quotation Combos
 She said “hello world” emphatically.
 Bold with “quoted” text
-    },
-    {
-      Number: 4,
-      Text:
 Figure With Rich Caption
 Figure 1: A chart showing growth over time
 Section A
 ———
 Section B
 Contact John Doe at john@example.com
+    },
+    {
+      Number: 4,
+      Text:
 Click to expand
 Hidden content with italic and link.
     }

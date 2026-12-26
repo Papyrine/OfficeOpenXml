@@ -13,7 +13,7 @@
     <PackageReference Include="ProjectFiles" PrivateAssets="all" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
     <PackageReference Include="TUnit" />
-    <PackageReference Include="Verify.OpenXML" />
+    <PackageReference Include="Verify.OfficeOpenXml" />
     <PackageReference Include="Verify.TUnit" />
     <ProjectReference Include="..\OfficeOpenXml.Html\OfficeOpenXml.Html.csproj" />
   </ItemGroup>

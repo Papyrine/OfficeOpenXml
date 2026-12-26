@@ -7,7 +7,7 @@ public static class ModuleInitializer
         VerifierSettings.DontScrubDateTimes();
         VerifierSettings.DontScrubGuids();
         VerifierSettings.UseSsimForPng();
-        VerifyOpenXml.UseLetterPageSize = false;
+        VerifyOfficeOpenXml.UseLetterPageSize = false;
         VerifierSettings.Inline(maxLines: 15, applyMaxLinesToExisting: true);
         VerifierSettings.InitializePlugins();
         VerifyOpenXmlConverter.Initialize();
