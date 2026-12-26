@@ -2,6 +2,18 @@
 
 The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Html` packages. Versions before 1.0.0 can have breaking changes.
 
+## 0.3.0
+
+- Reading, creating, changing and validating documents takes less time and memory. Compared with `DocumentFormat.OpenXml` 3.5.1, reading a document took 42% to 76% less time and 16% to 58% less memory, creating one 15% to 24% less time, and validating one 29% less time. Changing a document and saving it took 23% to 61% less time, except that adding a slide to a presentation took the same.
+- A document that is opened for reading is no longer copied to a temporary file first. Its file now stays open until the document is closed, so Windows doesn't let anything else write to the file, move it or delete it meanwhile. A stream that the document was opened on has to stay open and unchanged that long.
+- `Append` has an overload for one element, which creates no array. `Append(null)` no longer compiles. It did nothing, so remove the call, or cast `null` to `OpenXmlElement`.
+- `ChildElements[i]` reads from an array of the children, so a loop over them by index no longer gets slower with every child.
+- `CreateFromTemplate` closes the template once it is copied.
+- The constructor of `ValidationErrorInfo` is now internal. Only the library can set its properties, so an instance made elsewhere was always empty.
+- `OfficeOpenXml.Html` has no changes of its own.
+
+The measurements: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Differences.md#measurements
+
 ## 0.2.0
 
 - New package `OfficeOpenXml.Html`, which converts HTML to Word and Excel content. It was the OpenXmlHtml package. It needs .NET 10 or later, and always has the same version as `OfficeOpenXml`.
