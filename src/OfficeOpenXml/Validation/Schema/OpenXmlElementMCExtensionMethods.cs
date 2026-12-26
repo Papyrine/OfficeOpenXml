@@ -22,7 +22,7 @@ static class OpenXmlElementMCExtensionMethods
         if (next is null && mcTier != parent)
         {
             // the child must be under element in ProcessContent or ACB
-            if (mcTier is AlternateContentChoice || mcTier is AlternateContentFallback)
+            if (mcTier is AlternateContentChoice or AlternateContentFallback)
             {
                 mcTier = mcTier.Parent;
             }

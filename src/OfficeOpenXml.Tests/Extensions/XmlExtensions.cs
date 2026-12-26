@@ -70,7 +70,8 @@ public static class XmlExtensions
         {
             return true;
         }
-        else if (falseValues.Contains(source.Value) && falseValues.Contains(target.Value))
+
+        if (falseValues.Contains(source.Value) && falseValues.Contains(target.Value))
         {
             return true;
         }

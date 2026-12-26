@@ -4,7 +4,7 @@
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-partial class PartFeatureCollection(OpenXmlPart part) :
+class PartFeatureCollection(OpenXmlPart part) :
     FeatureCollectionBase,
     ITargetFeature,
     IPartConstraintFeature,

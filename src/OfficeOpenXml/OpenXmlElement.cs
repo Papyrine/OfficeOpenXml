@@ -15,7 +15,7 @@ namespace OfficeOpenXml;
 /// <remarks>
 /// Annotations will not be cloned when calling <see cref="Clone"/> and <see cref="CloneNode(bool)"/>.
 /// </remarks>
-public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
+public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     ICloneable
 {
     // What most elements don't have is kept in one object, so that it only costs each element one reference
@@ -2133,7 +2133,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         if (!(element is OpenXmlUnknownElement) && !(element is OpenXmlMiscNode))
         {
             // must be composite element or leaf element.
-            Debug.Assert(element is OpenXmlCompositeElement || element is OpenXmlLeafElement);
+            Debug.Assert(element is OpenXmlCompositeElement or OpenXmlLeafElement);
             return true;
         }
 

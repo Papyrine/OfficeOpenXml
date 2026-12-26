@@ -17,7 +17,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment;
 /// </remarks>
 [Obsolete("Unused type, prefer OfficeOpenXml.Presentation.CommentPropertiesExtension", true)]
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public partial class CommentPropertiesExtension : OfficeOpenXml.Presentation.CommentPropertiesExtension
+public class CommentPropertiesExtension : OfficeOpenXml.Presentation.CommentPropertiesExtension
 {
     /// <summary>
     /// Initializes a new instance of the CommentPropertiesExtension class.

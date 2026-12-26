@@ -6,7 +6,7 @@ namespace OfficeOpenXml.Packaging;
 /// <summary>
 /// Defines StylesPart. The StylesPart served as the base class of StylesWithEffectsPart and StyleDefinitionsPart.
 /// </summary>
-public abstract partial class StylesPart : OpenXmlPart
+public abstract class StylesPart : OpenXmlPart
 {
     Wordprocessing.Styles? rootEle;
 

@@ -23,7 +23,7 @@ public class XlsxTests01
         var errs = v.Validate(doc);
         var cnt = errs.Count();
 
-        await Assert.That(cnt == 1 || cnt == 0).IsTrue();
+        await Assert.That(cnt is 1 or 0).IsTrue();
     }
 
     [Test]
@@ -40,7 +40,7 @@ public class XlsxTests01
         var errs = v.Validate(doc);
         var cnt = errs.Count();
 
-        await Assert.That(cnt == 1 || cnt == 0).IsTrue();
+        await Assert.That(cnt is 1 or 0).IsTrue();
     }
 
     [Test]
@@ -134,7 +134,7 @@ public class XlsxTests01
         var errs = v.Validate(doc);
         var cnt = errs.Count();
 
-        await Assert.That(cnt == 1 || cnt == 0).IsTrue();
+        await Assert.That(cnt is 1 or 0).IsTrue();
     }
 
     [Test]
@@ -151,7 +151,7 @@ public class XlsxTests01
         var errs = v.Validate(doc);
         var cnt = errs.Count();
 
-        await Assert.That(cnt == 1 || cnt == 0).IsTrue();
+        await Assert.That(cnt is 1 or 0).IsTrue();
     }
 
     [Test]

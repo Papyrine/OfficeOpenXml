@@ -9,7 +9,7 @@ namespace OfficeOpenXml.Packaging;
 /// <summary>
 /// Represents a base class for strong typed Open XML document classes.
 /// </summary>
-public abstract partial class OpenXmlPackage : OpenXmlPartContainer, IDisposable
+public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
 {
     internal static Uri Uri { get; } = new("/", UriKind.Relative);
 

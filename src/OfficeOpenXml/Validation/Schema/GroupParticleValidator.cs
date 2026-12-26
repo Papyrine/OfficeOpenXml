@@ -46,9 +46,7 @@ class GroupParticleValidator : CompositeParticleValidator
 
         var childParticle = ParticleConstraint.ChildrenParticles[0];
 
-        Debug.Assert(childParticle.ParticleType == ParticleType.All ||
-                    childParticle.ParticleType == ParticleType.Choice ||
-                    childParticle.ParticleType == ParticleType.Sequence);
+        Debug.Assert(childParticle.ParticleType is ParticleType.All or ParticleType.Choice or ParticleType.Sequence);
 
         childParticle.ParticleValidator?.TryMatch(particleMatchInfo, validationContext);
     }

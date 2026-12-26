@@ -5,7 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-partial class PackageFeatureCollection(OpenXmlPackage package) :
+class PackageFeatureCollection(OpenXmlPackage package) :
     FeatureCollectionBase(FeatureCollection.Default),
     IPartFactoryFeature,
     IApplicationTypeFeature,

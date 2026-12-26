@@ -3629,7 +3629,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var acb = new AlternateContent();
         var choice = new AlternateContentChoice();
         var elements = e.ChildElements.Concat([e])
-            .Where(d => !(d is OpenXmlUnknownElement || d is OpenXmlMiscNode))
+            .Where(d => !(d is OpenXmlUnknownElement or OpenXmlMiscNode))
             .Select(d => d.Prefix)
             .Distinct();
 

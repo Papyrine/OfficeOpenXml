@@ -47,7 +47,7 @@ public class ConditionalFormatStyleTests
         const int Padding = 12;
         const int Base = 2;
 
-        var valueIsTrue = value == "true" || value == "1";
+        var valueIsTrue = value is "true" or "1";
 
         var element = new ConditionalFormatStyle();
         var xml = $"<w:{element.LocalName} xmlns:w=\"{element.NamespaceUri}\" w:{localName}=\"{value}\" />";

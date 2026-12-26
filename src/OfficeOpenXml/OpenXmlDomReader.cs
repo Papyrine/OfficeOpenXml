@@ -143,7 +143,7 @@ public class OpenXmlDomReader : OpenXmlReader
 
             if (!IsMiscNode)
             {
-                if (elementState == ElementState.Start || elementState == ElementState.LeafStart)
+                if (elementState is ElementState.Start or ElementState.LeafStart)
                 {
                     return true;
                 }
@@ -387,9 +387,7 @@ public class OpenXmlDomReader : OpenXmlReader
                 break;
 
             default:
-                Debug.Assert(elementState == ElementState.Start ||
-                    elementState == ElementState.End ||
-                    elementState == ElementState.EOF);
+                Debug.Assert(elementState is ElementState.Start or ElementState.End or ElementState.EOF);
                 return false;
         }
 
@@ -518,9 +516,7 @@ public class OpenXmlDomReader : OpenXmlReader
                 return;
 
             default:
-                Debug.Assert(elementState == ElementState.Start ||
-                    elementState == ElementState.End ||
-                    elementState == ElementState.EOF);
+                Debug.Assert(elementState is ElementState.Start or ElementState.End or ElementState.EOF);
                 return;
         }
     }

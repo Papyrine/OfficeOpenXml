@@ -70,7 +70,7 @@ sealed class WordDocumentParagraphIdCollectionFeature(
                 set.Remove(paraId);
             }
         }
-        else if (obj.Type == EventType.Reloading || obj.Type == EventType.Adding)
+        else if (obj.Type is EventType.Reloading or EventType.Adding)
         {
             if (IsParagraphContainerPart(obj.Argument.Part))
             {

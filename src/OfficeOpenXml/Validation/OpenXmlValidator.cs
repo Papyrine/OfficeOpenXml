@@ -169,9 +169,7 @@ public class OpenXmlValidator
             throw new ArgumentOutOfRangeException(nameof(openXmlElement), ExceptionMessages.CannotValidateMiscNode);
         }
 
-        if (openXmlElement is AlternateContent ||
-            openXmlElement is AlternateContentChoice ||
-            openXmlElement is AlternateContentFallback)
+        if (openXmlElement is AlternateContent or AlternateContentChoice or AlternateContentFallback)
         {
             throw new ArgumentOutOfRangeException(nameof(openXmlElement), ExceptionMessages.CannotValidateAcbElement);
         }

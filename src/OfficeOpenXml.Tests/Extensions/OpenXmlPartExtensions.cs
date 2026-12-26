@@ -5,7 +5,7 @@ using Sources = OfficeOpenXml.Bibliography.Sources;
 
 namespace OfficeOpenXml.Tests;
 
-public static partial class OpenXmlPartExtensions
+public static class OpenXmlPartExtensions
 {
     /// <summary>
     /// Check if current <paramref name="part"/> is main part of the package.
@@ -14,7 +14,7 @@ public static partial class OpenXmlPartExtensions
     /// <returns>Return true if <paramref name="part"/> is main part of the package.</returns>
     public static bool IsMainPart(this OpenXmlPartContainer part)
     {
-        if (part is MainDocumentPart || part is WorkbookPart || part is PresentationPart)
+        if (part is MainDocumentPart or WorkbookPart or PresentationPart)
         {
             return true;
         }
@@ -163,7 +163,8 @@ public static partial class OpenXmlPartExtensions
             {
                 return new Sources(xmlDoc.DocumentElement!.OuterXml);
             }
-            else if (part.IsInkPart())
+
+            if (part.IsInkPart())
             {
                 return new InkML.Ink(xmlDoc.DocumentElement!.OuterXml);
             }

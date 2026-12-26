@@ -297,17 +297,13 @@ public class ParticleTests
                 var propValue = prop.GetValue(value);
 
                 // Ignore certain properties
-                if (propName == nameof(ParticleConstraint.Version) ||
-                    propName == "RequireFilter" ||
-                    propName == "ParticleValidator" ||
-                    propName == "UnboundedMaxOccurs" ||
-                    propName == "CanOccursMoreThanOne")
+                if (propName is nameof(ParticleConstraint.Version) or "RequireFilter" or "ParticleValidator" or "UnboundedMaxOccurs" or "CanOccursMoreThanOne")
                 {
                     continue;
                 }
 
                 // Handle MinOccurs and MaxOccurs - only include if not default value of 1
-                if (propName == nameof(ParticleConstraint.MinOccurs) || propName == nameof(ParticleConstraint.MaxOccurs))
+                if (propName is nameof(ParticleConstraint.MinOccurs) or nameof(ParticleConstraint.MaxOccurs))
                 {
                     if (propValue is int intValue && intValue != 1)
                     {

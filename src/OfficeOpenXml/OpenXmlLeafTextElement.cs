@@ -159,10 +159,7 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
                         break;
                     }
                     else if (string.IsNullOrEmpty(RawInnerText) &&
-                             (xmlReader.NodeType == XmlNodeType.Text ||
-                              xmlReader.NodeType == XmlNodeType.CDATA ||
-                              xmlReader.NodeType == XmlNodeType.SignificantWhitespace ||
-                              xmlReader.NodeType == XmlNodeType.Whitespace /* O15:#3024890 */))
+                             xmlReader.NodeType is XmlNodeType.Text or XmlNodeType.CDATA or XmlNodeType.SignificantWhitespace or XmlNodeType.Whitespace)
                     {
                         // text or CDATA
                         // scenario: normal text element <Application>Microsoft Office Word</Application>

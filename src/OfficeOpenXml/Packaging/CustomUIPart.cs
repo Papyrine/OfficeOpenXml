@@ -6,7 +6,7 @@ namespace OfficeOpenXml.Packaging;
 /// <summary>
 /// Defines CustomUiPart. The CustomUiPart served as the base class of RibbonExtensibilityPart and QuickAccessToolbarCustomizationsPart.
 /// </summary>
-public abstract partial class CustomUIPart : OpenXmlPart
+public abstract class CustomUIPart : OpenXmlPart
 {
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     Office.CustomUI.CustomUI? rootEle;

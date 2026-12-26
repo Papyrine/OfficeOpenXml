@@ -16,10 +16,10 @@ static class ValidatorExtension
     {
         Debug.Assert(openXmlElement is not null);
 
-        Debug.Assert(!(openXmlElement is OpenXmlUnknownElement || openXmlElement is OpenXmlMiscNode));
+        Debug.Assert(!(openXmlElement is OpenXmlUnknownElement or OpenXmlMiscNode));
 
         // Can not just validate AlternateContent / Choice / Fallback
-        Debug.Assert(!(openXmlElement is AlternateContentChoice || openXmlElement is AlternateContentFallback));
+        Debug.Assert(!(openXmlElement is AlternateContentChoice or AlternateContentFallback));
 
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
 

@@ -10,7 +10,7 @@ namespace OfficeOpenXml.Packaging;
 /// <summary>
 /// Defines the base class for OpenXmlPackage and OpenXmlPart.
 /// </summary>
-public abstract partial class OpenXmlPartContainer
+public abstract class OpenXmlPartContainer
 {
     private protected IFeatureCollection? _features;
 

@@ -10,7 +10,7 @@ using OfficeOpenXml.Packaging;
 /// <summary>
 /// An implementation of <see cref="OpenXmlPackage"/> that provides strongly-typed services.
 /// </summary>
-abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart>(OpenXmlPackage package) :
+abstract class TypedPackageFeatureCollection<TDocumentType, TMainPart>(OpenXmlPackage package) :
     PackageFeatureCollection(package),
     IMainPartFeature,
     IDocumentTypeFeature<TDocumentType>,

@@ -41,7 +41,7 @@ public partial class TableLook
 
         var updated = new OpenXmlQualifiedName(qname.Namespace, strictTranslationLocalName);
 
-        var isValueTrue = value == "true" || value == "1";
+        var isValueTrue = value is "true" or "1";
         var attribute = RawState.Attributes[updated];
 
         if (attribute.HasValue)

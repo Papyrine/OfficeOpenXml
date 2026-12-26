@@ -9,7 +9,7 @@ namespace OfficeOpenXml.Packaging;
 /// <summary>
 /// Represents an abstract base class for all OpenXml parts.
 /// </summary>
-public abstract partial class OpenXmlPart : OpenXmlPartContainer
+public abstract class OpenXmlPart : OpenXmlPartContainer
 {
     // Internal so it can be read without checking if the part is disposed
     internal OpenXmlPackage? _openXmlPackage;

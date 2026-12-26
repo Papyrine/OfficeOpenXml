@@ -22,13 +22,7 @@ static class FileFormatVersionExtensions
     /// </summary>
     /// <param name="version">The version to check</param>
     /// <returns>True if a known version, otherwise false</returns>
-    public static bool Any(this FileFormatVersions version) => version == FileFormatVersions.Office2007
-            || version == FileFormatVersions.Office2010
-            || version == FileFormatVersions.Office2013
-            || version == FileFormatVersions.Office2016
-            || version == FileFormatVersions.Office2019
-            || version == FileFormatVersions.Office2021
-            || version == FileFormatVersions.Microsoft365;
+    public static bool Any(this FileFormatVersions version) => version is FileFormatVersions.Office2007 or FileFormatVersions.Office2010 or FileFormatVersions.Office2013 or FileFormatVersions.Office2016 or FileFormatVersions.Office2019 or FileFormatVersions.Office2021 or FileFormatVersions.Microsoft365;
 
     /// <summary>
     /// Determines if the supplied version is valid for all versions

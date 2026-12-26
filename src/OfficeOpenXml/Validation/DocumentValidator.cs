@@ -142,13 +142,13 @@ sealed class DocumentValidator
             return;
         }
 
-        if (openxmlElement is OpenXmlUnknownElement || openxmlElement is OpenXmlMiscNode)
+        if (openxmlElement is OpenXmlUnknownElement or OpenXmlMiscNode)
         {
             return;
         }
 
         // Can not just validate AlternateContent / Choice / Fallback
-        if (openxmlElement is AlternateContentChoice || openxmlElement is AlternateContentFallback || openxmlElement is AlternateContentChoice)
+        if (openxmlElement is AlternateContentChoice or AlternateContentFallback or AlternateContentChoice)
         {
             return;
         }

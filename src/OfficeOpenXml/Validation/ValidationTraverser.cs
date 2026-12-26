@@ -127,7 +127,7 @@ static class ValidationTraverser
             }
             else
             {
-                Debug.Assert(element is AlternateContentChoice || element is AlternateContentFallback);
+                Debug.Assert(element is AlternateContentChoice or AlternateContentFallback);
                 Debug.Assert(element.Parent is not null && element.Parent is AlternateContent);
 
                 // should not be here, otherwise, wrong case ( the parent is not AlternateContent).

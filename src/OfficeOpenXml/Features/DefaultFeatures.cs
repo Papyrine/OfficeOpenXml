@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Features;
 
-partial class DefaultFeatures : IFeatureCollection
+class DefaultFeatures : IFeatureCollection
 {
     IOpenXmlNamespaceResolver? openXmlNamespaceResolver;
     IElementMetadataFactoryFeature? elementMetadata;

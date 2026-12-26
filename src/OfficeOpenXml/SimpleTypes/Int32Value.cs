@@ -72,7 +72,7 @@ public class Int32Value : OpenXmlComparableSimpleValue<int>
 
         var thousandths = ToThousandths(percent);
 
-        if (thousandths < int.MinValue || thousandths > int.MaxValue)
+        if (thousandths is < int.MinValue or > int.MaxValue)
         {
             return false;
         }

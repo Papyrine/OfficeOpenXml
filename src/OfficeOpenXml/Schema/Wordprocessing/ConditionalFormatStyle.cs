@@ -57,7 +57,7 @@ public partial class ConditionalFormatStyle
 
         var updated = new OpenXmlQualifiedName(qname.Namespace, "val");
 
-        var isValueTrue = value == "true" || value == "1";
+        var isValueTrue = value is "true" or "1";
         var attribute = RawState.Attributes[updated];
 
         if (attribute.HasValue)

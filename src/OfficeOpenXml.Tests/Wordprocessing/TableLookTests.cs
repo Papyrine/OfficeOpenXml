@@ -29,7 +29,7 @@ public class TableLookTests
         const int Padding = 4;
         const int Base = 16;
 
-        var valueIsTrue = value == "true" || value == "1";
+        var valueIsTrue = value is "true" or "1";
         var element = new TableLook();
         var xml = $"<w:{element.LocalName} xmlns:w=\"{element.NamespaceUri}\" w:{localName}=\"{value}\" />";
 

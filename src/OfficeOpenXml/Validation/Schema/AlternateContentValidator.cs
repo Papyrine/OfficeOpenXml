@@ -188,7 +188,7 @@ class AlternateContentValidator
     {
         if (attribute.NamespaceUri == "http://www.w3.org/XML/1998/namespace")
         {
-            if (attribute.LocalName == "space" || attribute.LocalName == "lang")
+            if (attribute.LocalName is "space" or "lang")
             {
                 return true;
             }
