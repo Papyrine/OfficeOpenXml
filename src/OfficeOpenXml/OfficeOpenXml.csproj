@@ -65,6 +65,7 @@ Most of the API is low level, with a class for each XML element in the file form
   </ItemGroup>
 
   <ItemGroup Condition="$(IsFramework)">
+    <PackageReference Include="Microsoft.Bcl.HashCode" />
     <Reference Include="System" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.Xml" />
