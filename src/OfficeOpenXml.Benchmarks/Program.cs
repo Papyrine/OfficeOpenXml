@@ -16,6 +16,13 @@ public static class Program
     {
         ArgumentNullException.ThrowIfNull(input);
 
+        // Not a benchmark: what a loaded worksheet keeps in memory
+        if (input is ["retained", ..])
+        {
+            RetainedMemory.Run(input);
+            return;
+        }
+
         var switcher = new BenchmarkSwitcher(typeof(Program).Assembly);
         var config = new CustomConfig();
 

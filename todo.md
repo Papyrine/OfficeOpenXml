@@ -74,8 +74,7 @@ How to measure:
 The items:
 
 - [ ] **Measure the streaming benchmarks here.** The numbers in `docs/Streaming.md` were measured in OpenXmlKit on .NET 10, and compare with upstream's package. The code is in `src/OfficeOpenXml.Benchmarks/Streaming`. Ask before starting this run too.
-- [ ] **Port the four stacked pull requests, one commit each.** Each of them also contains the commits of the ones before it, so the diffs on GitHub show too much. Use these instead, after `git fetch --no-tags https://github.com/dotnet/Open-XML-SDK pull/2169/head`:
-  1. [#2148], `git diff 431ab05c 321b2be8`: elements keep less in memory. Claimed: 31% less for a large worksheet, together with [#2149].
+- [ ] **Port the stacked pull requests, one commit each.** Each of them also contains the commits of the ones before it, so the diffs on GitHub show too much. Use these instead, after `git fetch --no-tags https://github.com/dotnet/Open-XML-SDK pull/2169/head`:
   2. [#2149], `git diff 321b2be8 40a4c53e`: attribute values are created only when they are read.
   3. [#2150], `git diff 40a4c53e f5c01f40`: loading no longer gets slower with depth.
   4. [#2169], `git diff f5c01f40 62058e0e`: `ChildElements[i]` uses a cached array. Claimed: 165 µs to 64 ns with 100,000 children.
@@ -203,7 +202,7 @@ Do these in order.
 
 ## Reviewed, nothing to do
 
-- Already here: [#2164], [#2168], [#2172], [#2176], [#2177], [#2178].
+- Already here: [#2148], [#2164], [#2168], [#2172], [#2176], [#2177], [#2178].
 - [#2094]: looking up child factories without allocating is here. [#2150] replaces the rest of it, and it makes [#1844] unnecessary.
 - [#2076] adds cancellation tokens that are only checked once, before opening.
 - [#1959] is a prototype for a single element.
@@ -429,7 +428,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2064] | `318fadb0` |
 | [#2074] | `84dad9ce` |
 | [#2075] | `7aa9cc01` |
-| [#2148] | `321b2be8` |
 | [#2149] | `40a4c53e` |
 | [#2150] | `f5c01f40` |
 | [#2151] | `0d74d1bc` |

@@ -16,4 +16,20 @@ public class OpenXmlElementParsingTests
         var properties = new NonVisualDrawingProperties(OuterXml);
         await Assert.That(properties).IsNotNull();
     }
+
+    [Test]
+    public async Task MetadataIsTheSameAsInTheFeatureCollection()
+    {
+        // An element gets its metadata without its feature collection, which has to give the same one
+        var cell = new Spreadsheet.Cell("""<x:c xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main" r="A1"><x:v>3</x:v></x:c>""");
+        var metadata = cell.Metadata;
+
+        await Assert.That(cell.Features.Get<IElementMetadata>()).IsSameReferenceAs(metadata);
+        await Assert.That(cell.CellReference!.Value).IsEqualTo("A1");
+
+        var unread = new Spreadsheet.Cell();
+
+        await Assert.That(unread.Features.Get<IElementMetadata>()).IsSameReferenceAs(unread.Metadata);
+        await Assert.That(unread.Metadata).IsSameReferenceAs(metadata);
+    }
 }

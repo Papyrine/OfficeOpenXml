@@ -3,24 +3,16 @@
 
 using OfficeOpenXml;
 
-readonly struct AttributeCollection : IEnumerable<AttributeCollection.AttributeEntry>
+readonly struct AttributeCollection(ReadOnlyArray<AttributeMetadata> tags, OpenXmlSimpleType?[] data) : IEnumerable<AttributeCollection.AttributeEntry>
 {
-    readonly OpenXmlSimpleType?[] data;
-    readonly ReadOnlyArray<AttributeMetadata> attributes;
+    readonly OpenXmlSimpleType?[] data = data;
+    readonly ReadOnlyArray<AttributeMetadata> attributes = tags;
 
-    public AttributeCollection(ReadOnlyArray<AttributeMetadata> tags)
-    {
-        attributes = tags;
-
-        if (tags.Length == 0)
-        {
-            data = [];
-        }
-        else
-        {
-            data = new OpenXmlSimpleType[tags.Length];
-        }
-    }
+    /// <summary>
+    /// Makes room for the values of the given attributes. An <see cref="AttributeCollection"/> shows them.
+    /// </summary>
+    public static OpenXmlSimpleType?[] CreateData(ReadOnlyArray<AttributeMetadata> tags)
+        => tags.Length == 0 ? [] : new OpenXmlSimpleType[tags.Length];
 
     public bool IsEmpty => data is null;
 

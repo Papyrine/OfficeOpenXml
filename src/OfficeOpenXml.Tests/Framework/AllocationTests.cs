@@ -1,9 +1,10 @@
 ﻿#if NET
-
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Wordprocessing;
 using Cell = OfficeOpenXml.Spreadsheet.Cell;
 using CellValue = OfficeOpenXml.Spreadsheet.CellValue;
+using CellValues = OfficeOpenXml.Spreadsheet.CellValues;
+using Row = OfficeOpenXml.Spreadsheet.Row;
 
 namespace OfficeOpenXml.Framework.Tests;
 
@@ -55,6 +56,51 @@ public class AllocationTests
         await Assert.That(Allocated(() => _ = paragraphs[index++].HasAttributes)).IsEqualTo(0);
         await Assert.That(paragraphs[0].HasAttributes).IsFalse();
         await Assert.That(paragraphs[0].GetAttributes()).IsEmpty();
+    }
+
+    [Test]
+    public async Task ElementsThatAreReadHaveNoFeatureCollection()
+    {
+        // One for each element adds up in a large document. Getting Features creates it, so that only allocates for an
+        // element that was read without one.
+        var cells = ReadCells("""<x:c r="A1" t="s"><x:v>3</x:v></x:c>""");
+        var index = 0;
+        var valueIndex = 0;
+
+        await Assert.That(cells[0].CellReference!.Value).IsEqualTo("A1");
+        await Assert.That(cells[0].DataType!.Value).IsEqualTo(CellValues.SharedString);
+        await Assert.That(cells[0].CellValue!.Text).IsEqualTo("3");
+        await Assert.That(Allocated(() => _ = cells[index++].Features)).IsGreaterThan(0);
+        await Assert.That(Allocated(() => _ = cells[valueIndex++].CellValue!.Features)).IsGreaterThan(0);
+
+        // Nothing more once it is there
+        index = 0;
+        await Assert.That(Allocated(() => _ = cells[index++].Features)).IsEqualTo(0);
+    }
+
+    [Test]
+    public async Task ElementsThatAreReadWithoutAttributesHaveNoRoomForThem()
+    {
+        // An element looks up its metadata to create its children. That shouldn't make room for attributes, which
+        // getting one of them does.
+        var cells = ReadCells("<x:c><x:v>3</x:v></x:c>");
+        var index = 0;
+
+        await Assert.That(cells[0].CellValue!.Text).IsEqualTo("3");
+        await Assert.That(Allocated(() => _ = cells[index++].CellReference)).IsGreaterThan(0);
+        await Assert.That(cells[0].CellReference).IsNull();
+
+        index = 0;
+        await Assert.That(Allocated(() => _ = cells[index++].CellReference)).IsEqualTo(0);
+    }
+
+    // More cells than Allocated makes calls, so that each call gets a cell that wasn't used yet
+    static Cell[] ReadCells(string cell)
+    {
+        var cells = string.Concat(Enumerable.Repeat(cell, 60));
+        var row = new Row($"""<x:row xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">{cells}</x:row>""");
+
+        return row.Elements<Cell>().ToArray();
     }
 
     static long Allocated(Action action)

@@ -15,83 +15,58 @@ namespace OfficeOpenXml;
 /// <remarks>
 /// Annotations will not be cloned when calling <see cref="Clone"/> and <see cref="CloneNode(bool)"/>.
 /// </remarks>
-public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, ICloneable
+public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
+    ICloneable
 {
-    string rawOuterXml = string.Empty;
+    // What most elements don't have is kept in one object, so that it only costs each element one reference
+    RareElementState? rareState;
 
-    internal MiscAttrContainer? MiscAttrContainer { get; set; }
+    RareElementState RareState => rareState ??= new();
 
     // attributes not defined in schema
     List<OpenXmlAttribute>? ExtendedAttributesField
     {
-        get
-        {
-            if (MiscAttrContainer is null)
-            {
-                return null;
-            }
-            else
-            {
-                return MiscAttrContainer.ExtendedAttributesField;
-            }
-        }
+        get => rareState?.ExtendedAttributesField;
 
         set
         {
-            MiscAttrContainer ??= new();
-
-            MiscAttrContainer.ExtendedAttributesField = value;
+            if (value is not null || rareState is not null)
+            {
+                RareState.ExtendedAttributesField = value;
+            }
         }
     }
 
     /// <summary>
     /// Gets a <see cref="IFeatureCollection"/> for the current element. This feature collection will be read-only, but will inherit features from its parent part and package if available.
     /// </summary>
-    public IFeatureCollection Features => field ??= CreateFeatures();
+    public IFeatureCollection Features => RareState.Features ??= CreateFeatures();
 
     private protected virtual IFeatureCollection CreateFeatures() => new ElementFeatureCollection(this);
 
     MarkupCompatibilityAttributes? McAttributesFiled
     {
-        get
-        {
-            if (MiscAttrContainer is null)
-            {
-                return null;
-            }
-            else
-            {
-                return MiscAttrContainer.McAttributes;
-            }
-        }
+        get => rareState?.McAttributes;
 
         set
         {
-            MiscAttrContainer ??= new();
-
-            MiscAttrContainer.McAttributes = value;
+            if (value is not null || rareState is not null)
+            {
+                RareState.McAttributes = value;
+            }
         }
     }
 
     internal List<KeyValuePair<string, string>>? NamespaceDeclField
     {
-        get
-        {
-            if (MiscAttrContainer is null)
-            {
-                return null;
-            }
-            else
-            {
-                return MiscAttrContainer.NsMappings;
-            }
-        }
+        get => rareState?.NsMappings;
 
         set
         {
-            MiscAttrContainer ??= new();
-
-            MiscAttrContainer.NsMappings = value;
+            if (value is not null || rareState is not null)
+            {
+                RareState.NsMappings = value;
+            }
         }
     }
 
@@ -130,19 +105,29 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
     /// <summary>
     /// Gets a value indicating whether the inner raw xml is parsed.
     /// </summary>
-    internal bool XmlParsed => string.IsNullOrEmpty(rawOuterXml);
+    internal bool XmlParsed => string.IsNullOrEmpty(rareState?.RawOuterXml);
 
     /// <summary>
     /// Gets or sets the raw OuterXml.
     /// </summary>
     internal string RawOuterXml
     {
-        get => rawOuterXml;
+        get => rareState?.RawOuterXml ?? string.Empty;
 
-        set => rawOuterXml = value ?? string.Empty;
+        set
+        {
+            if (!string.IsNullOrEmpty(value) || rareState is not null)
+            {
+                RareState.RawOuterXml = value;
+            }
+        }
     }
 
-    ElementMetadataState state;
+    // The metadata and the attribute values are two fields and not one ElementMetadataState, because a struct with both
+    // can't be assigned in one step: another thread could read it half written. They are also created at different
+    // times: an element needs its metadata to create its children, whether or not it has attributes.
+    IElementMetadata? metadata;
+    OpenXmlSimpleType?[]? attributeData;
 
     /// <summary>
     /// Gets an array of fixed attributes (attributes that are defined in the schema) without forcing any parsing of the element.
@@ -152,16 +137,25 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
     {
         get
         {
-            if (state.IsEmpty)
-            {
-                state = new(Metadata);
-            }
+            var elementMetadata = Metadata;
 
-            return state;
+            return new(elementMetadata, attributeData ??= AttributeCollection.CreateData(elementMetadata.Attributes));
         }
     }
 
-    internal IElementMetadata Metadata => Features.GetRequired<IElementMetadata>();
+    /// <summary>
+    /// Gets the attribute values that are already stored, without making room for them. Until an attribute is set or
+    /// loaded there is none, and making it would be most of what reading or writing an element allocates.
+    /// </summary>
+    AttributeCollection StoredAttributes
+        => attributeData is null ? default : new(Metadata.Attributes, attributeData);
+
+    internal IElementMetadata Metadata => metadata ??= CreateMetadata();
+
+    // Doesn't use Features, because that creates a feature collection for the element. The feature collection gets the
+    // metadata from here, so the two can't differ.
+    IElementMetadata CreateMetadata()
+        => ElementFeatureCollection.GetInherited<IElementMetadataFactoryFeature>(this).GetMetadata(this);
 
     /// <summary>
     /// Gets an array of fixed attributes which will be parsed out if they are not yet parsed. If parsing is not required, please
@@ -219,18 +213,15 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
     /// </summary>
     internal virtual bool HasEditedValues()
     {
-        if (!state.IsEmpty)
+        foreach (var attribute in StoredAttributes)
         {
-            foreach (var attribute in state.Attributes)
+            if (attribute.Value is {IsAsLoaded: false})
             {
-                if (attribute.Value is { IsAsLoaded: false })
-                {
-                    return true;
-                }
+                return true;
             }
         }
 
-        return McAttributesFiled is { IsAsLoaded: false };
+        return McAttributesFiled is {IsAsLoaded: false};
     }
 
     /// <summary>
@@ -269,16 +260,11 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
                 return true;
             }
 
-            // Until an attribute is set or loaded there is no state, and creating it would be most of what writing an
-            // element allocates
-            if (!state.IsEmpty)
+            foreach (var value in StoredAttributes)
             {
-                foreach (var value in state.Attributes)
+                if (value.Value is not null)
                 {
-                    if (value.Value is not null)
-                    {
-                        return true;
-                    }
+                    return true;
                 }
             }
 
@@ -323,11 +309,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
     /// <summary>
     /// Gets the parent element of the current element.
     /// </summary>
-    public OpenXmlElement? Parent
-    {
-        get;
-        internal set;
-    }
+    public OpenXmlElement? Parent { get; internal set; }
 
     /// <summary>
     /// Gets the namespace URI of the current element.
@@ -464,7 +446,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
                 NamespaceDeclField = null;
                 ExtendedAttributesField = null;
 
-                foreach (var attribute in RawState.Attributes)
+                foreach (var attribute in StoredAttributes)
                 {
                     attribute.Value = null;
                 }
@@ -472,14 +454,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
                 MCAttributes = null;
             }
 
-            if (!string.IsNullOrEmpty(value))
-            {
-                RawOuterXml = value;
-            }
-            else
-            {
-                rawOuterXml = string.Empty;
-            }
+            RawOuterXml = value;
         }
     }
 
@@ -1531,11 +1506,9 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
         // read attributes
         if (xmlReader.HasAttributes)
         {
-            var resolver = Features.GetNamespaceResolver();
-
             while (xmlReader.MoveToNextAttribute())
             {
-                if (!TrySetFixedAttribute(new(xmlReader.NamespaceURI, xmlReader.LocalName), xmlReader.Value, ((XmlConvertingReader)xmlReader).StrictRelationshipFound))
+                if (!TrySetFixedAttribute(new(xmlReader.NamespaceURI, xmlReader.LocalName), xmlReader.Value, ((XmlConvertingReader) xmlReader).StrictRelationshipFound))
                 {
                     if (xmlReader.NamespaceURI == AlternateContent.MarkupCompatibilityNamespace)
                     {
@@ -1573,7 +1546,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
 
             RemoveAttributesBasedonMC();
 
-            foreach (var attribute in RawState.Attributes)
+            foreach (var attribute in StoredAttributes)
             {
                 attribute.Value?.MarkAsLoaded();
             }
@@ -1805,7 +1778,8 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
     {
         var newElement = default(OpenXmlElement);
 
-        if (Features.GetNamespaceResolver().IsKnown(qname.Namespace))
+        // Doesn't use Features, because this is called for each child that is read
+        if (ElementFeatureCollection.GetInherited<IOpenXmlNamespaceResolver>(this).IsKnown(qname.Namespace))
         {
             newElement = ElementFactory(qname);
 
@@ -1854,7 +1828,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
 
                 if (attribute.Value is not null)
                 {
-                    RawState.Attributes[i].Value = (OpenXmlSimpleType)attribute.Value.Clone();
+                    RawState.Attributes[i].Value = (OpenXmlSimpleType) attribute.Value.Clone();
                 }
             }
 
@@ -1881,27 +1855,27 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
 
         if (source.Ignorable is not null)
         {
-            target.Ignorable = (StringValue)source.Ignorable.Clone();
+            target.Ignorable = (StringValue) source.Ignorable.Clone();
         }
 
         if (source.MustUnderstand is not null)
         {
-            target.MustUnderstand = (StringValue)source.MustUnderstand.Clone();
+            target.MustUnderstand = (StringValue) source.MustUnderstand.Clone();
         }
 
         if (source.PreserveAttributes is not null)
         {
-            target.PreserveAttributes = (StringValue)source.PreserveAttributes.Clone();
+            target.PreserveAttributes = (StringValue) source.PreserveAttributes.Clone();
         }
 
         if (source.PreserveElements is not null)
         {
-            target.PreserveElements = (StringValue)source.PreserveElements.Clone();
+            target.PreserveElements = (StringValue) source.PreserveElements.Clone();
         }
 
         if (source.ProcessContent is not null)
         {
-            target.ProcessContent = (StringValue)source.ProcessContent.Clone();
+            target.ProcessContent = (StringValue) source.ProcessContent.Clone();
         }
 
         return target;
@@ -1932,7 +1906,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
     /// For <see cref="OpenXmlUnknownElement"/>, always returns <c>false</c>
     /// For <see cref="OpenXmlMiscNode"/>, always returns <c>true</c>
     /// </summary>
-    internal FileFormatVersions InitialVersion => RawState.Metadata.Availability;
+    internal FileFormatVersions InitialVersion => Metadata.Availability;
 
     #endregion
 
@@ -2063,8 +2037,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
                         return string.Equals(namespaceURI, xmlReader.NamespaceURI, StringComparison.Ordinal) && string.Equals(localName, xmlReader.LocalName, StringComparison.Ordinal);
                     }
                 }
-            }
-            while (xmlReader.NodeType == XmlNodeType.Whitespace);
+            } while (xmlReader.NodeType == XmlNodeType.Whitespace);
         }
 
         return false;
@@ -2593,13 +2566,13 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
     internal class ElementFeatureCollection(OpenXmlElement owner) : IFeatureCollection
     {
         AnnotationsFeature? annotationsFeature;
-        IElementMetadata? elementMetadataFeature;
 
         public bool IsReadOnly => true;
 
         public int Revision => GetPartFeatures()?.Revision ?? 0;
 
-        public virtual IFeatureCollection Default => FeatureCollection.Default;
+        // What an element falls back to. GetInherited uses it too, for elements that have no feature collection.
+        static IFeatureCollection Default => FeatureCollection.Default;
 
         public object? this[Type key]
         {
@@ -2612,10 +2585,10 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
 
                 if (key == typeof(IElementMetadata))
                 {
-                    return elementMetadataFeature ??= CreateMetadata();
+                    return owner.Metadata;
                 }
 
-                return GetPartFeatures()?[key] ?? Default?[key];
+                return GetInherited(owner, key);
             }
 
             set => throw new NotImplementedException();
@@ -2625,11 +2598,21 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
 
         IFeatureCollection? GetPartFeatures() => owner.GetPart()?.Features;
 
-        IElementMetadata CreateMetadata() => this.GetRequired<IElementMetadataFactoryFeature>().GetMetadata(owner);
+        /// <summary>
+        /// Gets a feature as the feature collection of an element does for everything but its own two features, without
+        /// creating that collection.
+        /// </summary>
+        internal static TFeature GetInherited<TFeature>(OpenXmlElement owner)
+            => GetInherited(owner, typeof(TFeature)) is TFeature feature
+                ? feature
+                : throw new NotSupportedException(SR.Format(ExceptionMessages.FeatureNotRegistered, typeof(TFeature).FullName));
+
+        static object? GetInherited(OpenXmlElement owner, Type key)
+            => owner.GetPart()?.Features[key] ?? Default[key];
 
         public void Set<TFeature>(TFeature? instance) => this[typeof(TFeature)] = instance;
 
-        public TFeature? Get<TFeature>() => (TFeature?)this[typeof(TFeature)];
+        public TFeature? Get<TFeature>() => (TFeature?) this[typeof(TFeature)];
 
         public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => FeatureCollection.CreateEnumerator(this, [typeof(AnnotationsFeature), typeof(IElementMetadata)], default, GetPartFeatures(), Default);
 

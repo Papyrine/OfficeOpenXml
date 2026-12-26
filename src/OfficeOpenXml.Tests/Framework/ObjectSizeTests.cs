@@ -8,17 +8,17 @@ namespace OfficeOpenXml.Framework.Tests;
 
 public class ObjectSizeTests
 {
-    [Arguments(typeof(TestOpenXmlElement), 64, 80, 0, 6)]
-    [Arguments(typeof(TestOpenXmlElement.FeatureCollection), 24, 40, 0, 3)]
+    [Arguments(typeof(TestOpenXmlElement), 40, 56, 0, 5)]
+    [Arguments(typeof(TestOpenXmlElement.FeatureCollection), 16, 32, 0, 2)]
     [Arguments(typeof(TestOpenXmlPackage), 24, 40, 3, 5)]
     [Arguments(typeof(TestOpenXmlPackage.FeatureCollection), 96, 112, 0, 11)]
     [Arguments(typeof(TestOpenXmlPart), 32, 48, 7, 5)]
     [Arguments(typeof(TestOpenXmlPart.FeatureCollection), 48, 64, 0, 5)]
     [Arguments(typeof(TestOpenXmlPartContainer), 8, 24, 0, 1)]
-    [Arguments(typeof(TestOpenXmlCompositeElement), 72, 88, 0, 7)]
-    [Arguments(typeof(TestOpenXmlLeafElement), 72, 88, 0, 7)]
-    [Arguments(typeof(TestOpenXmlLeafTextElement), 80, 96, 0, 8)]
-    [Arguments(typeof(OpenXmlUnknownElement), 104, 120, 0, 11)]
+    [Arguments(typeof(TestOpenXmlCompositeElement), 48, 64, 0, 6)]
+    [Arguments(typeof(TestOpenXmlLeafElement), 48, 64, 0, 6)]
+    [Arguments(typeof(TestOpenXmlLeafTextElement), 56, 72, 0, 7)]
+    [Arguments(typeof(OpenXmlUnknownElement), 80, 96, 0, 10)]
     [Arguments(typeof(StringValue), 16, 32, 6, 4)]
     [Arguments(typeof(BooleanValue), 16, 32, 4, 6)]
     [Arguments(typeof(Int32Value), 16, 32, 1, 6)]
