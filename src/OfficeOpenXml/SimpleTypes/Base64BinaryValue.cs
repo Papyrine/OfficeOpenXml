@@ -33,7 +33,7 @@ public class Base64BinaryValue : StringValue
     /// The source <see cref="Base64BinaryValue"/> class.
     /// </param>
     public Base64BinaryValue(Base64BinaryValue source)
-        : base(source?.InnerText)
+        : base((StringValue) source)
     {
     }
 

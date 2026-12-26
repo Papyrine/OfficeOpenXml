@@ -87,39 +87,39 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new BooleanValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = defaultValue;
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValueFalse;
-        await InvalidOperation(objA, invalidValueFalse, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValueFalse);
 
         objA = new();
         objA.InnerText = invalidValueTrue;
-        await InvalidOperation(objA, invalidValueTrue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValueTrue);
 
         objA = new();
         objA.InnerText = invalidValueOff;
-        await InvalidOperation(objA, invalidValueOff, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValueOff);
 
         objA = new();
         objA.InnerText = invalidValueOn;
-        await InvalidOperation(objA, invalidValueOn, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValueOn);
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
 
         objA = new();
         objA.InnerText = invalidValue2;
-        await InvalidOperation(objA, invalidValue2, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue2);
 
         objA = new();
         objA.InnerText = invalidValue3;
-        await InvalidOperation(objA, invalidValue3, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue3);
     }
 
     [Test]
@@ -167,15 +167,15 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new ByteValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(byte);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
     }
 
     [Test]
@@ -223,15 +223,15 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new SByteValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(sbyte);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
     }
 
     [Test]
@@ -279,15 +279,15 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new UInt16Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(ushort);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
     }
 
     [Test]
@@ -335,15 +335,15 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new UInt32Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(uint);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
     }
 
     [Test]
@@ -391,15 +391,15 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new Int32Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(int);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
     }
 
     [Test]
@@ -447,15 +447,15 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new UInt64Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(ulong);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
     }
 
     [Test]
@@ -506,15 +506,15 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new Int64Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(long);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
     }
 
     [Test]
@@ -565,15 +565,15 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new IntegerValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(long);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
     }
 
     [Test]
@@ -632,15 +632,15 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new DecimalValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(decimal);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
     }
 
     [Test]
@@ -660,8 +660,8 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var specialStringNINF = "-INF";
         var specialStringInfinity = "Infinity";
         var specialStringNInfinity = "-Infinity";
-        var invalidStringInfinity = "infinity";
-        var invalidStringNInfinity = "-infinity";
+        var lowerCaseInfinity = "infinity";
+        var lowerCaseNInfinity = "-infinity";
         var invalidStringINF = "Inf";
         var invalidStringNINF = "-Inf";
         var invalidStringValue = "Invalid String!";
@@ -726,31 +726,40 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new SingleValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(float);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidStringValue;
-        await InvalidOperation(objA, invalidStringValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidStringValue);
 
         objA = new();
         objA.InnerText = invalidStringINF;
-        await InvalidOperation(objA, invalidStringINF, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidStringINF);
 
         objA = new();
         objA.InnerText = invalidStringNINF;
-        await InvalidOperation(objA, invalidStringNINF, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidStringNINF);
+
+        // .NET ignores the case of infinity, but .NET Framework doesn't
+        objA = new();
+        objA.InnerText = lowerCaseInfinity;
+#if NET
+        await SimpleValueValidTest(objA, float.PositiveInfinity, lowerCaseInfinity);
+#else
+        await VerifyInvalid(objA, lowerCaseInfinity);
+#endif
 
         objA = new();
-        objA.InnerText = invalidStringInfinity;
-        await InvalidOperation(objA, invalidStringInfinity, (a, b) => ActionOfCompare(a, b));
-
-        objA = new();
-        objA.InnerText = invalidStringNInfinity;
-        await InvalidOperation(objA, invalidStringNInfinity, (a, b) => ActionOfCompare(a, b));
+        objA.InnerText = lowerCaseNInfinity;
+#if NET
+        await SimpleValueValidTest(objA, float.NegativeInfinity, lowerCaseNInfinity);
+#else
+        await VerifyInvalid(objA, lowerCaseNInfinity);
+#endif
     }
 
     [Test]
@@ -770,8 +779,8 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var specialStringNINF = "-INF";
         var specialStringInfinity = "Infinity";
         var specialStringNInfinity = "-Infinity";
-        var invalidStringInfinity = "infinity";
-        var invalidStringNInfinity = "-infinity";
+        var lowerCaseInfinity = "infinity";
+        var lowerCaseNInfinity = "-infinity";
         var invalidStringINF = "Inf";
         var invalidStringNINF = "-Inf";
         var invalidStringValue = "Invalid String!";
@@ -836,31 +845,40 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new DoubleValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(double);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidStringValue;
-        await InvalidOperation(objA, invalidStringValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidStringValue);
 
         objA = new();
         objA.InnerText = invalidStringINF;
-        await InvalidOperation(objA, invalidStringINF, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidStringINF);
 
         objA = new();
         objA.InnerText = invalidStringNINF;
-        await InvalidOperation(objA, invalidStringNINF, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidStringNINF);
+
+        // .NET ignores the case of infinity, but .NET Framework doesn't
+        objA = new();
+        objA.InnerText = lowerCaseInfinity;
+#if NET
+        await SimpleValueValidTest(objA, double.PositiveInfinity, lowerCaseInfinity);
+#else
+        await VerifyInvalid(objA, lowerCaseInfinity);
+#endif
 
         objA = new();
-        objA.InnerText = invalidStringInfinity;
-        await InvalidOperation(objA, invalidStringInfinity, (a, b) => ActionOfCompare(a, b));
-
-        objA = new();
-        objA.InnerText = invalidStringNInfinity;
-        await InvalidOperation(objA, invalidStringNInfinity, (a, b) => ActionOfCompare(a, b));
+        objA.InnerText = lowerCaseNInfinity;
+#if NET
+        await SimpleValueValidTest(objA, double.NegativeInfinity, lowerCaseNInfinity);
+#else
+        await VerifyInvalid(objA, lowerCaseNInfinity);
+#endif
     }
 
     [Test]
@@ -913,42 +931,26 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         objA = null;
         objB = null;
-        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await Assert.That(() => new DateTimeValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = default(DateTime);
-        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidValue;
-        await InvalidOperation(objA, invalidValue, (a, b) => ActionOfCompare(a, b));
+        await VerifyInvalid(objA, invalidValue);
     }
 
     #region Common Functions
 
-    async Task InvalidOperation<T>(OpenXmlSimpleValue<T> a, OpenXmlSimpleValue<T> b,
-        Func<OpenXmlSimpleValue<T>, OpenXmlSimpleValue<T>, Task> action)
-        where T : struct =>
-        await Assert.That(() => action(a, b)).Throws<Exception>();
-
-    async Task InvalidOperation<T1, T2>(
-        OpenXmlSimpleValue<T1> a, T2 b,
-        Func<OpenXmlSimpleValue<T1>, T2, Task> action)
-        where T1 : struct =>
-        await Assert.That(() => action(a, b)).Throws<Exception>();
-
-    async Task ActionOfCompare<T>(OpenXmlSimpleValue<T> a, OpenXmlSimpleValue<T> b)
+    /// <summary>Text that can't be read is kept, but it isn't a value.</summary>
+    internal static async Task VerifyInvalid<T>(OpenXmlSimpleValue<T> value, string text)
         where T : struct
     {
-        await Assert.That(b.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
-        await Assert.That(b.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
-    }
-
-    async Task ActionOfCompare<T1, T2>(OpenXmlSimpleValue<T1> a, T2 b)
-        where T1 : struct
-    {
-        await Assert.That(b!.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
-        await Assert.That(b.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
+        await Assert.That(value.InnerText).IsEqualTo(text);
+        await Assert.That(value.HasValue).IsFalse();
+        await Assert.That(() => value.Value).Throws<FormatException>();
     }
 
     async Task SimpleValueValidTest<T>(OpenXmlSimpleValue<T> oxObj, T expectedValue, string expectedText)

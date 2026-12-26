@@ -990,7 +990,8 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         {
             var (host, target) = await LocateElements(package, partUri, hostPath, targetPath);
 
-            VerifyNoMcAttribute(host, "ProcessContent", unknownElement11.GetFullName());
+            VerifyNoMcAttribute(host, "Ignorable", unknownElement11.Prefix);
+            VerifyMcAttribute(host, "ProcessContent", unknownElement11.GetFullName());
             await VerifyUnknownElement(target!.LastChild!, unknownElement11);
             VerifyUnknownChildren(target.LastChild!, expected);
         }
@@ -3751,7 +3752,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyNoMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
     {
-        var hasAttribute = host.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == expectedValue).FirstOrDefault() != default(OpenXmlAttribute);
+        var hasAttribute = host.GetAttributes().Where(a => a.LocalName == mcName && a.Value == expectedValue).FirstOrDefault() != default(OpenXmlAttribute);
         if (hasAttribute)
         {
             Assert.Fail($"{mcName} attribute still exist on host element:{host.Path()}");
