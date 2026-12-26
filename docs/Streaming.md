@@ -1282,7 +1282,7 @@ await using (var presentation = new StreamingPresentationBuilder(stream, leaveOp
 
 ## Benchmarks
 
-These were measured in OpenXmlKit, before it was merged into this library, and compare with `DocumentFormat.OpenXml` 3.5.1. They ran on .NET 10.0 with `BenchmarkDotNet` + `MemoryDiagnoser`, unless stated otherwise. Source in [`src/OfficeOpenXml.Benchmarks/Streaming`](/src/OfficeOpenXml.Benchmarks/Streaming). Run with:
+These compare the standard API of this library with its streaming writer. They were measured on 2026-12-26 with commit `d48065f8`, on .NET 11.0.1 with `BenchmarkDotNet` + `MemoryDiagnoser`, on Windows 11 with an AMD Ryzen 9 5900X. Source in [`src/OfficeOpenXml.Benchmarks/Streaming`](/src/OfficeOpenXml.Benchmarks/Streaming). Run with:
 
 ```
 dotnet run -c Release --project src/OfficeOpenXml.Benchmarks -- --filter "*ForwardOnly*"
@@ -1296,34 +1296,34 @@ Writes each document to a discarding stream so the numbers reflect the writer's 
 
 | Scenario | Approach | Mean | Allocated | Δ time | Δ alloc |
 |---|---|---:|---:|---:|---:|
-| Simple (1 paragraph) | Standard | 28.0 µs | 54 KB | | |
-| | ForwardOnly | 31.3 µs | 27 KB | +12% | **-50%** |
-| Medium (20 paragraphs) | Standard | 78.6 µs | 81 KB | | |
-| | ForwardOnly | 59.8 µs | 53 KB | -24% | -35% |
-| Complex (100 paragraphs + styles) | Standard | 543 µs | 367 KB | | |
-| | ForwardOnly | 324 µs | 288 KB | **-40%** | -22% |
+| Simple (1 paragraph) | Standard | 30.1 µs | 54 KB | | |
+| | ForwardOnly | 27.8 µs | 27 KB | -8% | **-50%** |
+| Medium (20 paragraphs) | Standard | 54.9 µs | 68 KB | | |
+| | ForwardOnly | 48.2 µs | 40 KB | -12% | -41% |
+| Complex (100 paragraphs + styles) | Standard | 309 µs | 258 KB | | |
+| | ForwardOnly | 251 µs | 179 KB | **-19%** | -31% |
 
 #### Spreadsheet
 
 | Scenario | Approach | Mean | Allocated | Δ time | Δ alloc |
 |---|---|---:|---:|---:|---:|
-| Simple (1 sheet, 1 row) | Standard | 80.3 µs | 84 KB | | |
-| | ForwardOnly | 55.3 µs | 46 KB | -31% | -46% |
-| Medium (100 rows × 10 cols) | Standard | 786 µs | 810 KB | | |
-| | ForwardOnly | 707 µs | 681 KB | -10% | -16% |
-| Complex (3 sheets × 500 rows × 10 cols) | Standard | 19.8 ms | 10.7 MB | | |
-| | ForwardOnly | 11.3 ms | 9.5 MB | **-43%** | -11% |
+| Simple (1 sheet, 1 row) | Standard | 78.9 µs | 85 KB | | |
+| | ForwardOnly | 47.6 µs | 46 KB | **-40%** | -46% |
+| Medium (100 rows × 10 cols) | Standard | 612 µs | 460 KB | | |
+| | ForwardOnly | 492 µs | 332 KB | -20% | -28% |
+| Complex (3 sheets × 500 rows × 10 cols) | Standard | 8.81 ms | 5.56 MB | | |
+| | ForwardOnly | 7.23 ms | 4.40 MB | -18% | -21% |
 
 #### Presentation
 
 | Scenario | Approach | Mean | Allocated | Δ time | Δ alloc |
 |---|---|---:|---:|---:|---:|
-| Simple (1 slide) | Standard | 118 µs | 85 KB | | |
-| | ForwardOnly | 54.9 µs | 46 KB | **-54%** | -46% |
-| Medium (10 slides) | Standard | 304 µs | 283 KB | | |
-| | ForwardOnly | 194 µs | 160 KB | -36% | -43% |
-| Complex (30 slides × 5 shapes) | Standard | 1.58 ms | 1.21 MB | | |
-| | ForwardOnly | 1.29 ms | 829 KB | -18% | -31% |
+| Simple (1 slide) | Standard | 77.3 µs | 85 KB | | |
+| | ForwardOnly | 47.1 µs | 46 KB | **-39%** | -46% |
+| Medium (10 slides) | Standard | 252 µs | 280 KB | | |
+| | ForwardOnly | 164 µs | 157 KB | -35% | -44% |
+| Complex (30 slides × 5 shapes) | Standard | 1.36 ms | 1.00 MB | | |
+| | ForwardOnly | 1.04 ms | 646 KB | -24% | -37% |
 
 ### I/O scenarios (`IoScenarioBenchmarks`)
 
@@ -1331,29 +1331,29 @@ Real sinks with a large document (2,000 paragraphs for Word, 10,000 rows × 10 c
 
 | Sink | Document | Approach | Mean | Allocated | Δ time | Δ alloc |
 |---|---|---|---:|---:|---:|---:|
-| Non-seekable | Word | Standard | 9.3 ms | 6.40 MB | | |
-| | | ForwardOnly | 6.8 ms | 4.86 MB | **-27%** | -24% |
-| Non-seekable | Spreadsheet | Standard | 190 ms | 75.89 MB | | |
-| | | ForwardOnly | 181 ms | 63.35 MB | -5% | -17% |
-| File (disk) | Word | Standard | 27.0 ms | 6.38 MB | | |
-| | | ForwardOnly | 17.9 ms | 4.86 MB | **-33%** | -24% |
-| File (disk) | Spreadsheet | Standard | 156.9 ms | 75.39 MB | | |
-| | | ForwardOnly | 148.5 ms | 63.35 MB | -5% | -16% |
+| Non-seekable | Word | Standard | 5.8 ms | 4.27 MB | | |
+| | | ForwardOnly | 4.1 ms | 2.72 MB | **-30%** | -36% |
+| Non-seekable | Spreadsheet | Standard | 77.8 ms | 41.72 MB | | |
+| | | ForwardOnly | 63.1 ms | 29.17 MB | -19% | -30% |
+| File (disk) | Word | Standard | 5.2 ms | 4.25 MB | | |
+| | | ForwardOnly | 4.4 ms | 2.72 MB | -16% | -36% |
+| File (disk) | Spreadsheet | Standard | 56.8 ms | 41.21 MB | | |
+| | | ForwardOnly | 53.8 ms | 29.17 MB | -5% | -29% |
 
 ### Rows written as they are enumerated (`WorksheetRowsBenchmarks`)
 
-The same rows of 10 numbers, in a worksheet built whole and passed to `AddWorksheet` separately. Measured on .NET 11.0. Peak heap is from a separate run that wrote to a file.
+The same rows of 10 numbers, in a worksheet built whole and passed to `AddWorksheet` separately. Peak heap is the largest managed heap that a separate run saw while it wrote to a file.
 
 | Rows | Approach | Mean | Allocated | Peak heap | Δ time |
 |---:|---|---:|---:|---:|---:|
-| 1,000 | Whole | 7.28 ms | 6.44 MB | | |
-| | Row by row | 5.98 ms | 6.44 MB | | -18% |
-| 100,000 | Whole | 1,457 ms | 640 MB | 458 MB | |
-| | Row by row | 598 ms | 640 MB | 17 MB | **-59%** |
+| 1,000 | Whole | 5.11 ms | 2.94 MB | | |
+| | Row by row | 4.54 ms | 2.94 MB | | -11% |
+| 100,000 | Whole | 803 ms | 298 MB | 299 MB | |
+| | Row by row | 443 ms | 298 MB | 16 MB | **-45%** |
 
 ### Takeaways
 
- * **Allocation savings are consistent across every scenario** — the streaming writer avoids the `MemoryStream` buffer and the standard API's package-management overhead, saving 11-50% depending on document size and shape.
- * **Biggest time wins are on small-to-medium documents** (Word, Presentation) where the standard API's per-package fixed cost dominates. Writer overhead is up to 54% lower.
- * **On huge element trees (100K+ cells) the time delta narrows** to ~5-10%. The cost of constructing the tree itself dominates, and the saved MemoryStream buffer is a smaller fraction of total work — but the memory savings remain proportional.
- * **One case is roughly neutral on time**: writing a single trivial paragraph to a Word document. Writer overhead is comparable — but allocations are still halved.
+ * **Allocation savings are consistent across every scenario** — the streaming writer avoids the `MemoryStream` buffer and the standard API's package-management overhead, saving 21-50% depending on document size and shape.
+ * **Biggest time wins are on small documents** (Spreadsheet, Presentation) where the standard API's per-package fixed cost dominates. Writer overhead is up to 40% lower.
+ * **On huge element trees (100K+ cells) the time delta narrows** to 5-19%. The cost of constructing the tree itself dominates, and the saved MemoryStream buffer is a smaller fraction of total work — but the memory savings remain proportional.
+ * **The smallest time win is a single trivial paragraph in a Word document**, at 8% — but allocations are still halved.

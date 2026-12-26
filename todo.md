@@ -60,19 +60,17 @@ None of the test documents has `a14:m`, `a16:rowId` or `a16:colId`, so each need
 
 ## 4. Performance
 
-Do these in order, and measure after each one. `docs/Differences.md` has the results of the `Scenarios` benchmarks at `7305a9a5`, from before all of them.
+Nothing is open. `docs/Differences.md` has the results of the `Scenarios` benchmarks at `d48065f8`, after everything that was here, and `docs/Streaming.md` those of the streaming benchmarks.
 
-How to measure:
+How to measure, for the next change:
 
-- Ask the maintainer before starting a run. All of the scenarios take about 35 minutes, and the computer has to be idle. For one item, only run the scenarios that it affects, with `--filter`.
+- Ask the maintainer before starting a run. All of the scenarios take about 45 minutes, and the computer has to be idle. For one change, only run the scenarios that it affects, with `--filter`. Add `--launchCount 1` for a first look in one process.
 - Start when the CPU use has been below 10% for half a minute, and log it during the run, for example with `typeperf`. Other builds on the same computer change the results.
 - Each scenario runs in three processes. `*-report-full-compressed.json` has the times of each. Only trust a difference that shows in all three, because processes with the same library differed by up to 12%.
+- Compare the two libraries within one run. In a second run on the same day, the times of upstream's package were up to 10% higher, and its first use in a new process took a quarter of the time.
 - A run that is stopped leaves the folder `src/OfficeOpenXml.Benchmarks/.bdn` behind. Git ignores it, and it can be deleted.
-- After the last item, run all of them and update the measurements in `docs/Differences.md`: the tables, the commits and the summary in bold.
-
-The items:
-
-- [ ] **Measure the streaming benchmarks here.** The numbers in `docs/Streaming.md` were measured in OpenXmlKit on .NET 10, and compare with upstream's package. The code is in `src/OfficeOpenXml.Benchmarks/Streaming`. Ask before starting this run too.
+- After a change that the scenarios show, run all of them and update the measurements in `docs/Differences.md`: the tables, the commit and the summary in bold.
+- The streaming benchmarks take about 10 minutes: `--filter "*ForwardOnlyBenchmarks*" "*FileSpreadsheetBenchmarks*" "*FileWordBenchmarks*" "*NonSeekableSpreadsheetBenchmarks*" "*NonSeekableWordBenchmarks*" "*WorksheetRowsBenchmarks*"`.
 
 ## 5. Investigations
 
@@ -115,14 +113,6 @@ The items:
   - Setting searches the list of allowed children for each existing child. [Issue 2163](https://github.com/dotnet/Open-XML-SDK/issues/2163) has two ideas: a dictionary in `CompiledParticle.Find`, and one pass over the children in `ParticleCollection.Set` where there are now two.
   - Reading compares each child, and gets its metadata through `Features`, in `Framework/Schema/ParticleExtensions.cs`. Measure again, now that elements get their metadata when they are parsed ([#2150]).
 - [ ] **Escaping instead of removing.** Excel can store control characters in text as `_x0002_`. Check whether saving could do that where the schema allows it, so that nothing is lost. Relevant to [#2064].
-- [ ] **Why two uses are slower than upstream.** Validating a Word document and writing a large worksheet with `OpenXmlWriter` both took 8% longer than with upstream's 3.5.1, measured at `7ee4f14f`. The cause isn't known.
-  - Measure them again first: `Validate` in `WordScenarios` and `CreateWithWriter` in `SpreadsheetScenarios`. `d9b2f3e2` changed code that both use. Opening and validating the same document now allocates 5% less than with upstream, where it allocated slightly more before.
-  - Both differences were in every process, so they weren't noise. Validating took 28.6 to 29.2 ms, and 26.7 to 27.3 ms with upstream. Writing took 108 to 114 ms, and 101 to 105 ms with upstream.
-  - Reading the differences with 3.5.1 in the validation code didn't show a cause. Apart from style, they are bug fixes and upstream's own changes.
-  - The writer allocated 352 bytes more for each row. `GetAttributes` explains 288 of them, see section 4. The other 64 aren't explained. They may be the enumerator of the list, which .NET can sometimes keep off the heap. [#2174] should remove both, but that may not be all of the extra time.
-  - Find out whether it comes from this fork or from the 40 commits that upstream made after 3.5.1. To do that, compare with a build of `431ab05c`, which is in the history here. `nuget.config` blocks packages that nuget.org hasn't signed, so reference the built assemblies and not a package.
-  - If it comes from this fork, look at what changes the compiled code: the newer compiler, one assembly instead of two, and Squash. Removing the `Squash` package reference from `OfficeOpenXml.csproj` leaves that step out.
-  - One use was faster, also without a known cause: reading a Word document as the first thing in a new process took 3% less time.
 - [ ] **Performance on net472.** All comparisons with upstream used net10.0. `docs/Differences.md` names two reasons why net472 can be different. The benchmarks project only targets net11.0, so it needs net472 as well.
 - [ ] **An async reader ([#2075], [#1910]).** Neither can be ported. [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. Needs its own design, if anyone needs it.
 - [ ] **Why the whole generator gained less than its stages.** Low priority, because it only affects building this repository. `302ae0aa` made the stages about 34 ms faster together, but a full run only 16 ms (from 196 to 181 ms). It may be garbage collection. Those were measured on .NET 10 with an older compiler, so measure both versions again: `--filter "*Generator*"`.

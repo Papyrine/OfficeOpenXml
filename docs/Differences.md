@@ -4,7 +4,7 @@ How this fork differs from [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-
 
 Last compared on 2026-12-24, against upstream commit [`431ab05c`](https://github.com/dotnet/Open-XML-SDK/commit/431ab05cf160248cc3885a4a766026d4f8243792) (40 commits after v3.5.1).
 
-**What ships is one package and assembly instead of four, with its own name, namespaces, version and supported frameworks, some bug fixes, and two new APIs from OpenXmlKit.** The rest of the changes are to code style, CI, tests, samples and build-time dependencies.
+**What ships is one package and assembly instead of four, with its own name, namespaces, version and supported frameworks, some bug fixes, less time and memory for most uses, and two new APIs from OpenXmlKit.** The rest of the changes are to code style, CI, tests, samples and build-time dependencies.
 
 ## Packages and assemblies
 
@@ -77,53 +77,57 @@ These are changed in the API that both have:
 
 To notice changes, string and list attribute values are 8 bytes larger in memory. The other values are the same size.
 
-No other difference is expected, but [the measurements](#measurements) show one use that is slower. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, combining the assemblies only moved code, and the code style changes don't change what the code does. Two things make the compiled net472 code slightly different:
+No other difference is expected, and [the measurements](#measurements) show no use that is slower. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, combining the assemblies only moved code, and the code style changes don't change what the code does. Two things make the compiled net472 code slightly different:
 
 - Upstream compiles .NET Framework with `peverify-compat`, which makes the compiler copy some structs held in read-only fields before using them. This fork doesn't.
 - Upstream has its own versions of newer .NET APIs for .NET Framework. This fork uses the ones from [Polyfill](https://github.com/SimonCropp/Polyfill).
 
 ### Measurements
 
-**Creating a worksheet and reading its cells took 6% to 33% less time than with upstream's package, and 14% to 25% less memory. Creating a Word document took 13% less memory. The other common uses took the same time and memory, except that reading the text of a presentation was 2% slower.**
+**Reading a document took 42% to 76% less time than with upstream's package, and 16% to 58% less memory. Creating one took 15% to 24% less time and 35% to 42% less memory, and validating one took 29% less time. Changing a document and saving it took 23% to 61% less time, except that adding a slide to a presentation took the same time and memory.**
 
 | | Upstream | This fork | Time ratio | Upstream allocated | This fork allocated |
 |---|--:|--:|--:|--:|--:|
 | **Word** | | | | | |
-| Create a document | 0.52 ms | 0.52 ms | 1.00 | 0.49 MB | **0.43 MB** |
-| Read the text | 8.58 ms | 8.35 ms | 0.97 | 3.93 MB | 3.97 MB |
-| Replace text and save | 10.47 ms | 10.85 ms | 1.04 | 5.25 MB | 5.23 MB |
-| Validate | 27.32 ms | 27.62 ms | 1.01 | 17.42 MB | 16.59 MB |
+| Create a document | 0.51 ms | 0.44 ms | **0.85** | 0.49 MB | **0.32 MB** |
+| Read the text | 8.45 ms | 3.60 ms | **0.43** | 3.93 MB | **2.20 MB** |
+| Read the text of 5,000 paragraphs in ten nested tables | 9.10 ms | 2.21 ms | **0.24** | 2.83 MB | **1.28 MB** |
+| Replace text and save | 10.77 ms | 6.24 ms | **0.58** | 5.25 MB | **3.70 MB** |
+| Validate | 28.35 ms | 20.15 ms | **0.71** | 18.08 MB | **15.22 MB** |
 | **Excel** | | | | | |
-| Create, 10,000 cells | 12.93 ms | 10.85 ms | **0.84** | 8.59 MB | **6.53 MB** |
-| Create with `OpenXmlWriter`, 100,000 cells | 103.94 ms | 98.18 ms | **0.94** | 83.90 MB | **66.65 MB** |
-| Read the cells | 96.31 ms | 78.09 ms | **0.81** | 33.78 MB | **29.04 MB** |
-| Read the cells with `OpenXmlReader` | 49.00 ms | 49.93 ms | 1.02 | 33.32 MB | **28.56 MB** |
-| Read the cells of a workbook that is open for editing | 114.16 ms | 76.37 ms | **0.67** | 40.89 MB | **30.87 MB** |
-| Update a cell and save | 89.18 ms | 88.53 ms | 0.99 | 32.78 MB | 31.91 MB |
+| Create, 10,000 cells | 14.19 ms | 10.78 ms | **0.76** | 8.59 MB | **5.25 MB** |
+| Create with `OpenXmlWriter`, 100,000 cells | 110.31 ms | 91.12 ms | **0.83** | 83.89 MB | **48.72 MB** |
+| Read the cells | 101.97 ms | 27.01 ms | **0.26** | 33.78 MB | **15.21 MB** |
+| Read the cells with `OpenXmlReader` | 49.84 ms | 28.95 ms | **0.58** | 33.31 MB | **14.90 MB** |
+| Read the cells of a workbook that is open for editing | 121.75 ms | 31.29 ms | **0.26** | 40.89 MB | **17.09 MB** |
+| Update a cell and save | 97.66 ms | 37.65 ms | **0.39** | 32.78 MB | **18.91 MB** |
 | **PowerPoint** | | | | | |
-| Read the text | 3.37 ms | 3.45 ms | **1.02** | 2.81 MB | 2.82 MB |
-| Replace text and save | 3.97 ms | 3.87 ms | 0.98 | 6.02 MB | 5.99 MB |
-| Add a slide and save | 2.20 ms | 2.20 ms | 1.00 | 5.35 MB | 5.35 MB |
+| Read the text | 3.59 ms | 1.52 ms | **0.42** | 2.81 MB | **2.35 MB** |
+| Replace text and save | 4.07 ms | 3.14 ms | **0.77** | 6.02 MB | 5.80 MB |
+| Add a slide and save | 2.13 ms | 2.08 ms | 0.98 | 5.35 MB | 5.33 MB |
 | **First use in a new process** | | | | | |
-| Create a Word document | 93.20 ms | 90.83 ms | 0.97 | 0.49 MB | **0.43 MB** |
-| Read the text of a Word document | 240.83 ms | 235.52 ms | 0.98 | 3.96 MB | 4.00 MB |
+| Create a Word document | 23.71 ms | 23.21 ms | 0.98 | 0.49 MB | **0.32 MB** |
+| Read the text of a Word document | 185.42 ms | 162.88 ms | 0.88 | 3.96 MB | **2.20 MB** |
 
-- A time ratio in bold was lower, or higher, in all three processes. The other differences in time are no larger than those between processes that run the same library. Memory in bold differs by more than 10%.
-- **Reading the text of a presentation**: the cause isn't known. The slowest process with upstream's package took 3.40 ms, and the fastest with this fork 3.41 ms.
-- **First use**: creating was faster in 18 of the 20 processes than upstream's median, and reading in all 20.
+- A time ratio in bold was lower in all three processes. The other differences in time are no larger than those between processes that run the same library. Memory in bold differs by more than 10%.
+- **First use**: creating was faster in 19 of the 20 processes than upstream's median, and reading in all 20.
 
 What is done for nearly every element, so that small costs add up:
 
 | | Upstream | This fork | Time ratio | Upstream allocated | This fork allocated |
 |---|--:|--:|--:|--:|--:|
-| Set five child properties of `RunProperties` | 4,759 ns | 1,520 ns | 0.32 | 13,176 B | 1,112 B |
-| Create a `Cell` with a `CellValue` | 117 ns | 79 ns | 0.68 | 416 B | 224 B |
-| Get a child property that is set | 90 ns | 51 ns | 0.57 | 384 B | 0 B |
-| Get a child property that isn't set | 88 ns | 59 ns | 0.67 | 320 B | 0 B |
-| `HasAttributes` of a new `Paragraph` | 47 ns | 6 ns | 0.13 | 216 B | 88 B |
-| Build and write 100 paragraphs | 95.8 µs | 85.3 µs | 0.89 | 141,056 B | 113,056 B |
+| Set five child properties of `RunProperties` | 4,963 ns | 1,034 ns | 0.21 | 13,176 B | 728 B |
+| Create a `Cell` with a `CellValue` | 125 ns | 65 ns | 0.52 | 416 B | 136 B |
+| Get a child property that is set | 93 ns | 11 ns | 0.12 | 384 B | 0 B |
+| Get a child property that isn't set | 95 ns | 14 ns | 0.15 | 320 B | 0 B |
+| `HasAttributes` of a new `Paragraph` | 52 ns | 6 ns | 0.12 | 216 B | 64 B |
+| Build 100 paragraphs with `Append`, one element at a time | 2,970 ns | 2,544 ns | 0.86 | 36,888 B | 20,064 B |
+| Read 1,000 children with `ChildElements[i]` | 762.5 µs | 6.1 µs | 0.01 | 0 B | 8,024 B |
+| Build and write 100 paragraphs | 101.7 µs | 64.8 µs | 0.64 | 141,056 B | 68,192 B |
 
-Measured on 2026-12-26 with commit `7305a9a5`, and the second table on 2026-12-25 with commit `4a9792bb`, against `DocumentFormat.OpenXml` 3.5.1 from NuGet. That is upstream's latest release, and doesn't have the 40 later commits that are in this fork. This fork used its net11.0 build and upstream's package its net10.0 build, on .NET 11.0.1, on Windows 11 with an AMD Ryzen 9 5900X. The times are averages over three processes for each library, or 20 for first use. To measure again:
+Every time in this table was lower in all three processes. Reading children by index allocates here, because the first read after the children change makes an array of them.
+
+Measured on 2026-12-26 with commit `d48065f8`, against `DocumentFormat.OpenXml` 3.5.1 from NuGet. That is upstream's latest release, and doesn't have the 40 later commits that are in this fork. This fork used its net11.0 build and upstream's package its net10.0 build, on .NET 11.0.1, on Windows 11 with an AMD Ryzen 9 5900X. The times are averages over three processes for each library, or 20 for first use. To measure again:
 
 ```bash
 dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scenarios*"
