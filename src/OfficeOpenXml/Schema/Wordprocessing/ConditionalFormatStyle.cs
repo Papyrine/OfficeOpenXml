@@ -7,18 +7,42 @@ public partial class ConditionalFormatStyle
 {
     static readonly Dictionary<string, long> attributeMap = new(StringComparer.Ordinal)
     {
-        { "firstRow", 0x800 },
-        { "lastRow", 0x400 },
-        { "firstColumn", 0x200 },
-        { "lastColumn", 0x100 },
-        { "oddVBand", 0x080 },
-        { "evenVBand", 0x040 },
-        { "oddHBand", 0x020 },
-        { "evenHBand", 0x010 },
-        { "firstRowLastColumn", 0x008 },
-        { "firstRowFirstColumn", 0x004 },
-        { "lastRowFirstColumn", 0x002 },
-        { "lastRowLastColumn", 0x001 },
+        {
+            "firstRow", 0x800
+        },
+        {
+            "lastRow", 0x400
+        },
+        {
+            "firstColumn", 0x200
+        },
+        {
+            "lastColumn", 0x100
+        },
+        {
+            "oddVBand", 0x080
+        },
+        {
+            "evenVBand", 0x040
+        },
+        {
+            "oddHBand", 0x020
+        },
+        {
+            "evenHBand", 0x010
+        },
+        {
+            "firstRowLastColumn", 0x008
+        },
+        {
+            "firstRowFirstColumn", 0x004
+        },
+        {
+            "lastRowFirstColumn", 0x002
+        },
+        {
+            "lastRowLastColumn", 0x001
+        },
     };
 
     /// <remarks>
@@ -36,9 +60,9 @@ public partial class ConditionalFormatStyle
         var isValueTrue = value == "true" || value == "1";
         var attribute = RawState.Attributes[updated];
 
-        if (attribute.Value is OpenXmlSimpleType simpleType)
+        if (attribute.HasValue)
         {
-            var current = StringToValue(simpleType.InnerText);
+            var current = StringToValue(attribute.InnerText);
             var combined = isValueTrue ? (current | result) : (current & ~result);
 
             value = ValueToString(combined);

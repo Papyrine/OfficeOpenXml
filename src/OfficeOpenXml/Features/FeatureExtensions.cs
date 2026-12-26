@@ -23,6 +23,9 @@ public static class FeatureExtensions
             return feature;
         }
 
-        throw new NotSupportedException(SR.Format(ExceptionMessages.FeatureNotRegistered, typeof(TFeature).FullName));
+        throw NotRegistered<TFeature>();
     }
+
+    internal static NotSupportedException NotRegistered<TFeature>()
+        => new(SR.Format(ExceptionMessages.FeatureNotRegistered, typeof(TFeature).FullName));
 }

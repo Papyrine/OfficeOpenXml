@@ -9,12 +9,24 @@ public partial class TableLook
 
     static readonly Dictionary<string, long> attributeMap = new(StringComparer.Ordinal)
     {
-        { "firstRow", 0x0020 },
-        { "lastRow", 0x040 },
-        { "firstColumn", 0x080 },
-        { "lastColumn", 0x100 },
-        { "noHBand", 0x200 },
-        { "noVBand", 0x400 },
+        {
+            "firstRow", 0x0020
+        },
+        {
+            "lastRow", 0x040
+        },
+        {
+            "firstColumn", 0x080
+        },
+        {
+            "lastColumn", 0x100
+        },
+        {
+            "noHBand", 0x200
+        },
+        {
+            "noVBand", 0x400
+        },
     };
 
     /// <remarks>
@@ -32,9 +44,9 @@ public partial class TableLook
         var isValueTrue = value == "true" || value == "1";
         var attribute = RawState.Attributes[updated];
 
-        if (attribute.Value is OpenXmlSimpleType simpleType)
+        if (attribute.HasValue)
         {
-            var current = StringToValue(simpleType.InnerText);
+            var current = StringToValue(attribute.InnerText);
             var combined = isValueTrue ? (current | result) : (current & ~result);
 
             value = ValueToString(combined);

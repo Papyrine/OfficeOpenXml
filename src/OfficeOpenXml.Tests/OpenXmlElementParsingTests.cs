@@ -18,6 +18,77 @@ public class OpenXmlElementParsingTests
     }
 
     [Test]
+    public async Task AttributesKeepTheirTextUntilTheValueIsRead()
+    {
+        var cell = new Spreadsheet.Cell("""<x:c xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main" r="A1"><x:v>3</x:v></x:c>""");
+        var entry = cell.ParsedState.Attributes.GetProperty(nameof(Spreadsheet.Cell.CellReference));
+
+        await Assert.That(entry.HasValue).IsTrue();
+        await Assert.That(entry.InnerText).IsEqualTo("A1");
+        await Assert.That(entry.RawValue).IsTypeOf<string>();
+        await Assert.That(cell.GetAttribute("r", "").Value).IsEqualTo("A1");
+        await Assert.That(cell.OuterXml).Contains("r=\"A1\"");
+        await Assert.That(entry.RawValue).IsTypeOf<string>();
+
+        // Reading the value creates it. Every later read gets the same one, so that it can be changed in place.
+        var reference = cell.CellReference;
+
+        await Assert.That(reference!.Value).IsEqualTo("A1");
+        await Assert.That(entry.RawValue).IsTypeOf<StringValue>();
+        await Assert.That(cell.CellReference).IsSameReferenceAs(reference);
+
+        reference.Value = "B2";
+
+        await Assert.That(cell.CellReference!.Value).IsEqualTo("B2");
+        await Assert.That(entry.InnerText).IsEqualTo("B2");
+        await Assert.That(cell.OuterXml).Contains("r=\"B2\"");
+    }
+
+    [Test]
+    public async Task SettingAttributeTextChangesTheValueThatWasRead()
+    {
+        var cell = new Spreadsheet.Cell("""<x:c xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main" r="A1" />""");
+        var reference = cell.CellReference!;
+
+        cell.SetAttribute(new("r", "", "B2"));
+
+        await Assert.That(reference.Value).IsEqualTo("B2");
+        await Assert.That(cell.CellReference).IsSameReferenceAs(reference);
+
+        cell.RemoveAttribute("r", "");
+
+        await Assert.That(cell.CellReference).IsNull();
+        await Assert.That(cell.HasAttributes).IsFalse();
+
+        // Without a value that was read, the text replaces the text
+        cell.SetAttribute(new("r", "", "C3"));
+        cell.SetAttribute(new("r", "", "D4"));
+
+        await Assert.That(cell.CellReference!.Value).IsEqualTo("D4");
+    }
+
+    [Test]
+    public async Task ClonesKeepAttributesThatWereNotRead()
+    {
+        var cell = new Spreadsheet.Cell("""<x:c xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main" r="A1" s="2" t="s"><x:v>3</x:v></x:c>""");
+
+        // One value is read before cloning, the others aren't
+        await Assert.That(cell.StyleIndex!.Value).IsEqualTo(2u);
+
+        var clone = (Spreadsheet.Cell) cell.CloneNode(true);
+
+        await Assert.That(clone.OuterXml).IsEqualTo(cell.OuterXml);
+        await Assert.That(clone.CellReference!.Value).IsEqualTo("A1");
+        await Assert.That(clone.StyleIndex!.Value).IsEqualTo(2u);
+        await Assert.That(clone.StyleIndex).IsNotSameReferenceAs(cell.StyleIndex);
+        await Assert.That(clone.DataType!.Value).IsEqualTo(Spreadsheet.CellValues.SharedString);
+
+        clone.CellReference.Value = "B2";
+
+        await Assert.That(cell.CellReference!.Value).IsEqualTo("A1");
+    }
+
+    [Test]
     public async Task MetadataIsTheSameAsInTheFeatureCollection()
     {
         // An element gets its metadata without its feature collection, which has to give the same one

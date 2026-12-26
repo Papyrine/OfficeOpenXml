@@ -239,6 +239,19 @@ public class UnchangedPartTests
                 First<Paragraph>(_).SetAttribute(new("w", "rsidR", w, "00B22222"));
                 First<Paragraph>(_).RsidParagraphAddition!.Value = "00C33333";
             }),
+            ("SetAttribute after the value was read", _ =>
+            {
+                var paragraph = First<Paragraph>(_);
+                Use(paragraph.RsidParagraphAddition!);
+                paragraph.SetAttribute(new("w", "rsidR", w, "00B22222"));
+            }),
+            ("Value that was read before and after SetAttribute", _ =>
+            {
+                var paragraph = First<Paragraph>(_);
+                var before = paragraph.RsidParagraphAddition!;
+                paragraph.SetAttribute(new("w", "rsidR", w, "00B22222"));
+                before.Value = "00C33333";
+            }),
 
             // Namespaces and markup compatibility
             ("AddNamespaceDeclaration", _ => _.AddNamespaceDeclaration("y", "urn:y")),
@@ -701,6 +714,12 @@ public class UnchangedPartTests
             _ = element.NamespaceDeclarations.Count();
             _ = element.MCAttributes;
             _ = element.Prefix;
+
+            // The value of an attribute is only created from its text when it is read
+            foreach (var attribute in element.ParsedState.Attributes)
+            {
+                _ = attribute.Value;
+            }
         }
     }
 

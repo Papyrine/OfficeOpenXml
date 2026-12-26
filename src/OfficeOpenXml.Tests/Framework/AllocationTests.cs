@@ -94,6 +94,20 @@ public class AllocationTests
         await Assert.That(Allocated(() => _ = cells[index++].CellReference)).IsEqualTo(0);
     }
 
+    [Test]
+    public async Task ClonesWithoutSchemaAttributesHaveNoRoomForThem()
+    {
+        // An element can have attributes without any of those in its schema, and its clone would never use the room
+        var clones = ReadCells("""<x:c xmlns:other="urn:other" other:name="1"><x:v>3</x:v></x:c>""")
+            .Select(_ => (Cell) _.CloneNode(true))
+            .ToArray();
+        var index = 0;
+
+        await Assert.That(clones[0].GetAttribute("name", "urn:other").Value).IsEqualTo("1");
+        await Assert.That(clones[0].CellValue!.Text).IsEqualTo("3");
+        await Assert.That(Allocated(() => _ = clones[index++].CellReference)).IsGreaterThan(0);
+    }
+
     // More cells than Allocated makes calls, so that each call gets a cell that wasn't used yet
     static Cell[] ReadCells(string cell)
     {

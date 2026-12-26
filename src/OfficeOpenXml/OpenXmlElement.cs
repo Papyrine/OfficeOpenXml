@@ -44,6 +44,9 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
     private protected virtual IFeatureCollection CreateFeatures() => new ElementFeatureCollection(this);
 
+    // Doesn't use Features, because that creates a feature collection for the element
+    IOpenXmlNamespaceResolver NamespaceResolver => ElementFeatureCollection.GetInherited<IOpenXmlNamespaceResolver>(this);
+
     MarkupCompatibilityAttributes? McAttributesFiled
     {
         get => rareState?.McAttributes;
@@ -127,7 +130,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     // can't be assigned in one step: another thread could read it half written. They are also created at different
     // times: an element needs its metadata to create its children, whether or not it has attributes.
     IElementMetadata? metadata;
-    OpenXmlSimpleType?[]? attributeData;
+    object?[]? attributeData;
 
     /// <summary>
     /// Gets an array of fixed attributes (attributes that are defined in the schema) without forcing any parsing of the element.
@@ -213,9 +216,10 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// </summary>
     internal virtual bool HasEditedValues()
     {
+        // An attribute that still only has its text is as it was loaded, and has no value yet. This must not create it.
         foreach (var attribute in StoredAttributes)
         {
-            if (attribute.Value is {IsAsLoaded: false})
+            if (attribute.RawValue is OpenXmlSimpleType {IsAsLoaded: false})
             {
                 return true;
             }
@@ -260,9 +264,9 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
                 return true;
             }
 
-            foreach (var value in StoredAttributes)
+            foreach (var attribute in StoredAttributes)
             {
-                if (value.Value is not null)
+                if (attribute.HasValue)
                 {
                     return true;
                 }
@@ -339,7 +343,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
                 return prefix;
             }
 
-            return Features.GetNamespaceResolver().LookupPrefix(QName.Namespace.Uri) ?? string.Empty;
+            return NamespaceResolver.LookupPrefix(QName.Namespace.Uri) ?? string.Empty;
         }
     }
 
@@ -401,7 +405,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
             else
             {
                 using (TextReader stringReader = new StringReader(RawOuterXml))
-                using (var xmlReader = XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver()))
+                using (var xmlReader = XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver))
                 {
                     xmlReader.Read();
                     return xmlReader.ReadInnerXml();
@@ -491,10 +495,10 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         {
             foreach (var attribute in ParsedState.Attributes)
             {
-                if (attribute.Value is not null && attribute.Property.QName.Equals(qname))
+                if (attribute.HasValue && attribute.Property.QName.Equals(qname))
                 {
-                    var prefix = Features.GetNamespaceResolver().LookupPrefix(qname.Namespace.Uri) ?? string.Empty;
-                    return new(qname, prefix, attribute.Value.InnerText);
+                    var prefix = NamespaceResolver.LookupPrefix(qname.Namespace.Uri) ?? string.Empty;
+                    return new(qname, prefix, attribute.InnerText);
                 }
             }
 
@@ -525,16 +529,16 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     {
         if (HasAttributes)
         {
-            var resolver = Features.GetNamespaceResolver();
+            var resolver = NamespaceResolver;
             var attributes = new List<OpenXmlAttribute>(ParsedState.Attributes.Length);
 
             foreach (var attribute in ParsedState.Attributes)
             {
-                if (attribute.Value is not null)
+                if (attribute.HasValue)
                 {
                     var qname = attribute.Property.QName;
                     var prefix = resolver.LookupPrefix(qname.Namespace.Uri) ?? string.Empty;
-                    attributes.Add(new(qname, prefix, attribute.Value.InnerText));
+                    attributes.Add(new(qname, prefix, attribute.InnerText));
                 }
             }
 
@@ -1066,7 +1070,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
             // in this case, we use the predefined prefix
             if (string.IsNullOrEmpty(prefix))
             {
-                prefix = Features.GetNamespaceResolver().LookupPrefix(QName.Namespace.Uri);
+                prefix = NamespaceResolver.LookupPrefix(QName.Namespace.Uri);
             }
 
             xmlWriter.WriteStartElement(prefix, LocalName, NamespaceUri);
@@ -1425,7 +1429,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         {
             foreach (var attribute in ParsedState.Attributes)
             {
-                if (attribute.Value is not null)
+                if (attribute.HasValue)
                 {
                     var ns = attribute.Property.QName.Namespace.Uri;
                     var prefix = string.Empty;
@@ -1435,12 +1439,12 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
                         prefix = xmlWriter.LookupPrefix(ns);
                         if (string.IsNullOrEmpty(prefix))
                         {
-                            prefix = Features.GetNamespaceResolver().LookupPrefix(attribute.Property.QName.Namespace.Uri);
+                            prefix = NamespaceResolver.LookupPrefix(attribute.Property.QName.Namespace.Uri);
                         }
                     }
 
                     xmlWriter.WriteStartAttribute(prefix, attribute.Property.QName.Name, ns);
-                    xmlWriter.WriteString(attribute.Value.InnerText);
+                    xmlWriter.WriteString(attribute.InnerText);
                     xmlWriter.WriteEndAttribute();
                 }
             }
@@ -1486,12 +1490,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
             if (!attribute.IsNil)
             {
-                if (attribute.Value is null)
-                {
-                    attribute.Value = attribute.Property.CreateNew();
-                }
-
-                attribute.Value.InnerText = value;
+                attribute.InnerText = value;
                 return true;
             }
         }
@@ -1546,9 +1545,14 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
             RemoveAttributesBasedonMC();
 
+            // Most only have their text now, which counts as loaded. A value that was there before, or that was created
+            // for an attribute without text, was changed by setting its text.
             foreach (var attribute in StoredAttributes)
             {
-                attribute.Value?.MarkAsLoaded();
+                if (attribute.RawValue is OpenXmlSimpleType value)
+                {
+                    value.MarkAsLoaded();
+                }
             }
 
             McAttributesFiled?.MarkAsLoaded();
@@ -1617,7 +1621,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
         if (mcAttributes.MustUnderstand is not null && !string.IsNullOrEmpty(mcAttributes.MustUnderstand.Value))
         {
-            var resolver = Features.GetNamespaceResolver();
+            var resolver = NamespaceResolver;
             var prefixes = MCContext.GetPrefixes(mcAttributes.MustUnderstand.Value);
 
             foreach (var prefix in prefixes)
@@ -1653,7 +1657,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
         if (MCAttributes.MustUnderstand is not null && !string.IsNullOrEmpty(MCAttributes.MustUnderstand.Value))
         {
-            var resolver = Features.GetNamespaceResolver();
+            var resolver = NamespaceResolver;
             var prefixes = MCContext.GetPrefixes(MCAttributes.MustUnderstand.Value);
 
             foreach (var prefix in prefixes)
@@ -1757,11 +1761,11 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         if (OpenXmlElementContext is not null)
         {
             OpenXmlElementContext.XmlReaderSettings.DtdProcessing = DtdProcessing.Prohibit; // set to prohibit explicitly for security fix
-            return XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver(), OpenXmlElementContext.XmlReaderSettings);
+            return XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver, OpenXmlElementContext.XmlReaderSettings);
         }
         else
         {
-            return XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver(), OpenXmlElementContext.CreateDefaultXmlReaderSettings());
+            return XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver, OpenXmlElementContext.CreateDefaultXmlReaderSettings());
         }
     }
 
@@ -1778,8 +1782,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     {
         var newElement = default(OpenXmlElement);
 
-        // Doesn't use Features, because this is called for each child that is read
-        if (ElementFeatureCollection.GetInherited<IOpenXmlNamespaceResolver>(this).IsKnown(qname.Namespace))
+        if (NamespaceResolver.IsKnown(qname.Namespace))
         {
             newElement = ElementFactory(qname);
 
@@ -1821,14 +1824,23 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
                 ExtendedAttributesField = [.. container.ExtendedAttributesField];
             }
 
-            // Copy Attributes.
-            for (var i = 0; i < container.ParsedState.Attributes.Length; i++)
-            {
-                var attribute = container.ParsedState.Attributes[i];
+            // Copy Attributes. Room for them is only made here when there is one to copy, because an element can have
+            // attributes without any of those in its schema.
+            var source = container.ParsedState.Attributes;
 
-                if (attribute.Value is not null)
+            for (var i = 0; i < source.Length; i++)
+            {
+                switch (source[i].RawValue)
                 {
-                    RawState.Attributes[i].Value = (OpenXmlSimpleType) attribute.Value.Clone();
+                    case OpenXmlSimpleType value:
+                        var cloned = RawState.Attributes[i];
+                        cloned.Value = (OpenXmlSimpleType) value.Clone();
+                        break;
+
+                    case string text:
+                        var copied = RawState.Attributes[i];
+                        copied.InnerText = text;
+                        break;
                 }
             }
 
@@ -2387,7 +2399,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
         foreach (var attribute in RawState.Attributes)
         {
-            if (attribute.Value is not null)
+            if (attribute.HasValue)
             {
                 var action = OpenXmlElementContext.MCContext.GetAttributeAction(attribute.Property.QName, OpenXmlElementContext.MCSettings.TargetFileFormatVersions);
 
@@ -2605,7 +2617,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         internal static TFeature GetInherited<TFeature>(OpenXmlElement owner)
             => GetInherited(owner, typeof(TFeature)) is TFeature feature
                 ? feature
-                : throw new NotSupportedException(SR.Format(ExceptionMessages.FeatureNotRegistered, typeof(TFeature).FullName));
+                : throw FeatureExtensions.NotRegistered<TFeature>();
 
         static object? GetInherited(OpenXmlElement owner, Type key)
             => owner.GetPart()?.Features[key] ?? Default[key];
