@@ -45,17 +45,9 @@ public static class TestPackageExtensions
     /// Enumeration of all parts contained in an <see cref="OpenXmlPackage" />
     /// rather than just the direct relationship targets.
     /// </summary>
-    class OpenXmlParts : IEnumerable<OpenXmlPart>
+    /// <param name="package">The OpenXmlPackage to use to enumerate parts</param>
+    class OpenXmlParts(OpenXmlPackage package) : IEnumerable<OpenXmlPart>
     {
-        readonly OpenXmlPackage package;
-
-        /// <summary>
-        /// Initializes a new instance of the OpenXmlPackagePartIterator class using the supplied OpenXmlPackage class.
-        /// </summary>
-        /// <param name="package">The OpenXmlPackage to use to enumerate parts</param>
-        public OpenXmlParts(OpenXmlPackage package) =>
-            this.package = package;
-
         /// <summary>
         /// Gets an enumerator for parts in the whole package.
         /// </summary>

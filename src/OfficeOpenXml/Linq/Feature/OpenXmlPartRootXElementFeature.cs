@@ -3,7 +3,6 @@
 
 using System.Xml.Linq;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
 
 sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, IDisposable
 {
@@ -42,7 +41,7 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
                 null => new(new XDeclaration("1.0", "UTF-8", "yes")),
 
                 // The part has XML content that was loaded from the part stream.
-                { Document: { } } root => root.Document!,
+                { Document: { } document } => document,
 
                 // The part has XML content that was loaded from RootElement.OuterXml.
                 var root => new(new("1.0", "UTF-8", "yes"), root),

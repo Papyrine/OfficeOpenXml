@@ -222,7 +222,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
                 return Complete();
             }
 
-            if (collection.elementPath is not null && collection.elementPath.Type == ParticleType.All && !collection.elementPath.IsSibling(Path))
+            if (collection.elementPath is { Type: ParticleType.All } elementPath && !elementPath.IsSibling(Path))
             {
                 return Complete();
             }
@@ -263,7 +263,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             {
                 if (Current is null)
                 {
-                    Current = collection.element.FirstChild!;
+                    Current = collection.element.FirstChild;
 
                     if (Current is null)
                     {
@@ -272,7 +272,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
                 }
                 else
                 {
-                    Current = Current.Next!;
+                    Current = Current.Next;
 
                     if (IsComplete)
                     {
@@ -280,7 +280,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
                     }
                 }
 
-                Path = collection.compiled.Find(Current)!;
+                Path = collection.compiled.Find(Current);
             }
             while (Path is null);
         }

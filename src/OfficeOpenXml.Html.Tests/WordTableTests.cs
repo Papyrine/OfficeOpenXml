@@ -117,7 +117,7 @@ public class WordTableTests
     [Test]
     public Task EmptyTable() =>
         Verify(WordHtmlConverter.ToElements("<table></table>"))
-            .Snapshot("<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" />");
+            .Snapshot("""<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""");
 
     // Word measures pct widths in fiftieths of a percent, so 35% emits w:w="1750" w:type="pct".
     [Test]

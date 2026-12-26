@@ -4,7 +4,6 @@
 using System.Globalization;
 using System.Xml.Linq;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
 
 namespace OfficeOpenXml;
 
@@ -277,7 +276,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
         get
         {
             MakeSureParsed();
-            if (ExtendedAttributesField is not null && ExtendedAttributesField.Count != 0)
+            if (ExtendedAttributesField is { Count: > 0 })
             {
                 return true;
             }
@@ -311,10 +310,8 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
             {
                 return ExtendedAttributesField;
             }
-            else
-            {
-                return [];
-            }
+
+            return [];
         }
     }
 
@@ -418,13 +415,11 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
                 return w.ToString();
             }
-            else
-            {
-                using TextReader stringReader = new StringReader(RawOuterXml);
-                using var xmlReader = XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver);
-                xmlReader.Read();
-                return xmlReader.ReadInnerXml();
-            }
+
+            using TextReader stringReader = new StringReader(RawOuterXml);
+            using var xmlReader = XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver);
+            xmlReader.Read();
+            return xmlReader.ReadInnerXml();
         }
 
         set => throw new InvalidOperationException(ExceptionMessages.InnerXmlCannotBeSet);
@@ -448,10 +443,8 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
                 return w.ToString();
             }
-            else
-            {
-                return RawOuterXml;
-            }
+
+            return RawOuterXml;
         }
 
         internal set
@@ -1206,7 +1199,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// </summary>
     /// <param name="newChild">The <see cref="OpenXmlElement"/> element to append.</param>
     /// <returns>The <see cref="OpenXmlElement"/> element that was appended. </returns>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(newChild))]
     public virtual T? AppendChild<T>(T? newChild)
         where T : OpenXmlElement
         => throw new InvalidOperationException(ExceptionMessages.NonCompositeNoChild);
@@ -1217,7 +1210,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <param name="newChild">The <see cref="OpenXmlElement"/> element to insert.</param>
     /// <param name="referenceChild">The reference <see cref="OpenXmlElement"/> element. <paramref name="newChild"/> is placed after <paramref name="referenceChild"/>. </param>
     /// <returns>The <see cref="OpenXmlElement"/> element that was inserted.</returns>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(newChild))]
     public virtual T? InsertAfter<T>(T? newChild, OpenXmlElement? referenceChild)
         where T : OpenXmlElement
         => throw new InvalidOperationException(ExceptionMessages.NonCompositeNoChild);
@@ -1228,7 +1221,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <param name="newChild">The <see cref="OpenXmlElement"/> element to insert.</param>
     /// <param name="referenceChild">The reference <see cref="OpenXmlElement"/> element. <paramref name="newChild"/> is placed before <paramref name="referenceChild"/>.</param>
     /// <returns>The <see cref="OpenXmlElement"/> element that was inserted.</returns>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(newChild))]
     public virtual T? InsertBefore<T>(T? newChild, OpenXmlElement? referenceChild)
         where T : OpenXmlElement
         => throw new InvalidOperationException(ExceptionMessages.NonCompositeNoChild);
@@ -1280,7 +1273,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <param name="index">The zero-based index where the element is to be inserted.</param>
     /// <returns>The <see cref="OpenXmlElement"/> element that was inserted.</returns>
     /// <remarks>Returns <c>null</c>if <paramref name="newChild"/> equals <c>null</c>.</remarks>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(newChild))]
     public virtual T? InsertAt<T>(T? newChild, int index)
         where T : OpenXmlElement
         => throw new InvalidOperationException(ExceptionMessages.NonCompositeNoChild);
@@ -1290,7 +1283,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// </summary>
     /// <param name="newChild">The <see cref="OpenXmlElement"/> element to add.</param>
     /// <returns>The <see cref="OpenXmlElement"/> element that was added.</returns>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(newChild))]
     public virtual T? PrependChild<T>(T? newChild)
         where T : OpenXmlElement
         => throw new InvalidOperationException(ExceptionMessages.NonCompositeNoChild);
@@ -1300,7 +1293,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// </summary>
     /// <param name="oldChild">The child element to remove. </param>
     /// <returns>The element that was removed. </returns>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(oldChild))]
     public virtual T? RemoveChild<T>(T? oldChild)
         where T : OpenXmlElement
         => throw new InvalidOperationException(ExceptionMessages.NonCompositeNoChild);
@@ -1311,7 +1304,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <param name="newChild">The new child element to put in the list.</param>
     /// <param name="oldChild">The child element to replace in the list.</param>
     /// <returns>The <see cref="OpenXmlElement"/> element that was replaced.</returns>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(oldChild))]
     public virtual T? ReplaceChild<T>(OpenXmlElement newChild, T? oldChild)
         where T : OpenXmlElement
         => throw new InvalidOperationException(ExceptionMessages.NonCompositeNoChild);
@@ -1400,66 +1393,57 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
         {
             return ElementOrder.NotInSameTree;
         }
-        else if (ReferenceEquals(element1.Parent, element2.Parent))
+
+        if (ReferenceEquals(element1.Parent, element2.Parent))
         {
             return GetSiblingOrder(element1, element2);
         }
-        else
+
+        var element1Ancestors = new Stack<OpenXmlElement>();
+        var element2Ancestors = new Stack<OpenXmlElement>();
+
+        element1Ancestors.Push(element1);
+        element2Ancestors.Push(element2);
+
+        foreach (var ancestor in element1.Ancestors())
         {
-            var element1Ancestors = new Stack<OpenXmlElement>();
-            var element2Ancestors = new Stack<OpenXmlElement>();
-
-            element1Ancestors.Push(element1);
-            element2Ancestors.Push(element2);
-
-            foreach (var ancestor in element1.Ancestors())
-            {
-                element1Ancestors.Push(ancestor);
-            }
-
-            foreach (var ancestor in element2.Ancestors())
-            {
-                element2Ancestors.Push(ancestor);
-            }
-
-            var thisAncestor = element1Ancestors.Pop();
-            var targetAncestor = element2Ancestors.Pop();
-
-            if (thisAncestor == targetAncestor)
-            {
-                while (element1Ancestors.Count > 0 && element2Ancestors.Count > 0)
-                {
-                    thisAncestor = element1Ancestors.Pop();
-                    targetAncestor = element2Ancestors.Pop();
-
-                    var order = GetSiblingOrder(thisAncestor, targetAncestor);
-
-                    if (order == ElementOrder.Same)
-                    {
-                        continue;
-                    }
-                    else
-                    {
-                        return order;
-                    }
-                }
-
-                // case: one is ancestor of another
-                if (element1Ancestors.Count == 0)
-                {
-                    return ElementOrder.Before;
-                }
-                else
-                {
-                    return ElementOrder.After;
-                }
-            }
-            else
-            {
-                // case: not in same tree
-                return ElementOrder.NotInSameTree;
-            }
+            element1Ancestors.Push(ancestor);
         }
+
+        foreach (var ancestor in element2.Ancestors())
+        {
+            element2Ancestors.Push(ancestor);
+        }
+
+        var thisAncestor = element1Ancestors.Pop();
+        var targetAncestor = element2Ancestors.Pop();
+
+        if (thisAncestor == targetAncestor)
+        {
+            while (element1Ancestors.Count > 0 && element2Ancestors.Count > 0)
+            {
+                thisAncestor = element1Ancestors.Pop();
+                targetAncestor = element2Ancestors.Pop();
+
+                var order = GetSiblingOrder(thisAncestor, targetAncestor);
+
+                if (order != ElementOrder.Same)
+                {
+                    return order;
+                }
+            }
+
+            // case: one is ancestor of another
+            if (element1Ancestors.Count == 0)
+            {
+                return ElementOrder.Before;
+            }
+
+            return ElementOrder.After;
+        }
+
+        // case: not in same tree
+        return ElementOrder.NotInSameTree;
     }
 
     static ElementOrder GetSiblingOrder(OpenXmlElement element1, OpenXmlElement element2)
@@ -1663,7 +1647,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     {
         Debug.Assert(xmlReader.NodeType == XmlNodeType.Element);
 
-        if (context is not null && context.MCSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess)
+        if (context is { MCSettings.ProcessMode: not MarkupCompatibilityProcessMode.NoProcess })
         {
             context.MCContext.LookupNamespaceDelegate = xmlReader.LookupNamespace;
 
@@ -1690,7 +1674,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
     private protected static void PopMcContext(OpenXmlElementContext? context)
     {
-        if (context is not null && context.MCSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess)
+        if (context is { MCSettings.ProcessMode: not MarkupCompatibilityProcessMode.NoProcess })
         {
             context.MCContext.PopMCAttributes();
         }
@@ -1855,10 +1839,8 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
             context.XmlReaderSettings.DtdProcessing = DtdProcessing.Prohibit; // set to prohibit explicitly for security fix
             return XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver, context.XmlReaderSettings);
         }
-        else
-        {
-            return XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver, OpenXmlElementContext.CreateDefaultXmlReaderSettings());
-        }
+
+        return XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver, OpenXmlElementContext.CreateDefaultXmlReaderSettings());
     }
 
     internal OpenXmlElement ElementFactory(XmlReader xmlReader)
@@ -2116,10 +2098,8 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
         {
             return OpenXmlElementContext.IsXmlnsUri(nsUri);
         }
-        else
-        {
-            return nsUri == OpenXmlElementContext.XmlnsUri;
-        }
+
+        return nsUri == OpenXmlElementContext.XmlnsUri;
     }
 
     /// <summary>
@@ -2129,7 +2109,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <returns></returns>
     internal static bool IsKnownElement(OpenXmlElement element)
     {
-        if (!(element is OpenXmlUnknownElement) && !(element is OpenXmlMiscNode))
+        if (element is not (OpenXmlUnknownElement or OpenXmlMiscNode))
         {
             // must be composite element or leaf element.
             Debug.Assert(element is OpenXmlCompositeElement or OpenXmlLeafElement);
@@ -2446,7 +2426,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
         {
             var result = Features.Get<IOpenXmlNamespaceResolver>()?.LookupPrefix(AlternateContent.MarkupCompatibilityNamespace);
 
-            return result.IsNullOrEmpty() ? "mc" : result!;
+            return result.IsNullOrEmpty() ? "mc" : result;
         }
     }
 
@@ -2628,7 +2608,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     {
         var next = NextSibling();
 
-        while (next is not null && next is OpenXmlMiscNode)
+        while (next is OpenXmlMiscNode)
         {
             next = next.NextSibling();
         }
@@ -2650,10 +2630,8 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
         {
             return element.GetNextNonMiscElementSibling();
         }
-        else
-        {
-            return element;
-        }
+
+        return element;
     }
 
     /// <summary>

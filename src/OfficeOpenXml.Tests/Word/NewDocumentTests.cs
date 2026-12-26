@@ -66,7 +66,7 @@ public class NewDocumentTests
     public async Task EastAsianAndComplexScriptTextKeepsTheThemeFonts()
     {
         using var document = WDocument.Create();
-        var styles = DocumentAssert.PartXml(document, "styles")!;
+        var styles = DocumentAssert.PartXml(document, "styles");
 
         // Word's fallback for those scripts is the theme's body fonts, not Calibri. Naming a face
         // would be a change: anything other than the theme reference moves Arabic, Hebrew and CJK

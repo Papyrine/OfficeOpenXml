@@ -99,7 +99,7 @@ public class ElementScenarios
     public int ChildElementsByIndex()
     {
         // The children change each time, so that nothing is kept from the time before
-        var last = manyParagraphs.LastChild!;
+        var last = manyParagraphs.LastChild;
         manyParagraphs.RemoveChild(last);
         manyParagraphs.AppendChild(last);
 

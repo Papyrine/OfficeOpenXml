@@ -7,7 +7,7 @@ using OfficeOpenXml.Wordprocessing;
 [MemoryDiagnoser]
 public class WordBenchmarks
 {
-    const string simpleInline = "<b>Bold</b> and <i>italic</i> with <span style=\"color: red\">color</span>";
+    const string simpleInline = """<b>Bold</b> and <i>italic</i> with <span style="color: red">color</span>""";
 
     const string richParagraphs = """
         <h1>Report</h1>
@@ -112,7 +112,7 @@ public class WordBenchmarks
         for (var i = 0; i < 100; i++)
         {
             // TextContent preserves leading/trailing whitespace inside <a>.
-            links.Append($"<p><a href=\"https://example.com/page{i}\">  link {i}  </a></p>");
+            links.Append($"""<p><a href="https://example.com/page{i}">  link {i}  </a></p>""");
         }
         hyperlinkHeavy = links.ToString();
 
@@ -123,14 +123,14 @@ public class WordBenchmarks
         var lineHeights = new System.Text.StringBuilder();
         for (var i = 0; i < 100; i++)
         {
-            lineHeights.Append($"<p style=\"line-height: 1.5\">paragraph {i}</p>");
+            lineHeights.Append($"""<p style="line-height: 1.5">paragraph {i}</p>""");
         }
         lineHeightHeavy = lineHeights.ToString();
 
         var rtl = new System.Text.StringBuilder();
         for (var i = 0; i < 100; i++)
         {
-            rtl.Append($"<p style=\"direction: rtl\">paragraph {i}</p>");
+            rtl.Append($"""<p style="direction: rtl">paragraph {i}</p>""");
         }
         directionRtlHeavy = rtl.ToString();
 
@@ -140,7 +140,7 @@ public class WordBenchmarks
         var svg = new System.Text.StringBuilder();
         for (var i = 0; i < 100; i++)
         {
-            svg.Append("<svg width=\"100px \" height=\" 50px\" viewBox=\"0 0 100 50\"><rect width=\"10\" height=\"10\"/></svg>");
+            svg.Append("""<svg width="100px " height=" 50px" viewBox="0 0 100 50"><rect width="10" height="10"/></svg>""");
         }
         svgDimensionHeavy = svg.ToString();
     }

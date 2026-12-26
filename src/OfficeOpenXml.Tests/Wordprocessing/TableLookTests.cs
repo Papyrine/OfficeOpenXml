@@ -31,7 +31,7 @@ public class TableLookTests
 
         var valueIsTrue = value is "true" or "1";
         var element = new TableLook();
-        var xml = $"<w:{element.LocalName} xmlns:w=\"{element.NamespaceUri}\" w:{localName}=\"{value}\" />";
+        var xml = $"""<w:{element.LocalName} xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
 
         element.OuterXml = xml;
 

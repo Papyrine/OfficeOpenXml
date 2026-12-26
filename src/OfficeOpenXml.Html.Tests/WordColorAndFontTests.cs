@@ -2,7 +2,7 @@ public class WordColorAndFontTests
 {
     [Test]
     public Task FontColorAttribute() =>
-        Verify(WordHtmlConverter.ToParagraphs("<font color=\"#FF0000\">red text</font>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<font color="#FF0000">red text</font>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -17,7 +17,7 @@ public class WordColorAndFontTests
 
     [Test]
     public Task NamedColor() =>
-        Verify(WordHtmlConverter.ToParagraphs("<span style=\"color: blue\">blue text</span>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<span style="color: blue">blue text</span>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -32,7 +32,7 @@ public class WordColorAndFontTests
 
     [Test]
     public Task RgbColor() =>
-        Verify(WordHtmlConverter.ToParagraphs("<span style=\"color: rgb(0, 128, 0)\">green text</span>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<span style="color: rgb(0, 128, 0)">green text</span>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -47,7 +47,7 @@ public class WordColorAndFontTests
 
     [Test]
     public Task FontFace() =>
-        Verify(WordHtmlConverter.ToParagraphs("<font face=\"Arial\">arial text</font>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<font face="Arial">arial text</font>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -62,7 +62,7 @@ public class WordColorAndFontTests
 
     [Test]
     public Task FontSize() =>
-        Verify(WordHtmlConverter.ToParagraphs("<font size=\"14\">large text</font>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<font size="14">large text</font>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -77,7 +77,7 @@ public class WordColorAndFontTests
 
     [Test]
     public Task InlineStyleFontFamily() =>
-        Verify(WordHtmlConverter.ToParagraphs("<span style=\"font-family: Verdana\">verdana</span>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<span style="font-family: Verdana">verdana</span>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -92,7 +92,7 @@ public class WordColorAndFontTests
 
     [Test]
     public Task InlineStyleFontSizePt() =>
-        Verify(WordHtmlConverter.ToParagraphs("<span style=\"font-size: 24pt\">big text</span>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<span style="font-size: 24pt">big text</span>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -108,7 +108,7 @@ public class WordColorAndFontTests
     [Test]
     public Task MultipleStyles() =>
         Verify(WordHtmlConverter.ToParagraphs(
-            "<span style=\"font-weight: bold; font-style: italic; color: #0000FF; font-size: 16pt\">styled</span>"))
+            """<span style="font-weight: bold; font-style: italic; color: #0000FF; font-size: 16pt">styled</span>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -168,7 +168,7 @@ public class WordColorAndFontTests
 
     [Test]
     public Task ColorWithBold() =>
-        Verify(WordHtmlConverter.ToParagraphs("<b style=\"color: red\">bold red</b>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<b style="color: red">bold red</b>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">

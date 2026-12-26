@@ -206,22 +206,22 @@ public class StrictRelationshipSaveTests
                 package,
                 "/xl/workbook.xml",
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
-                $"<workbook xmlns=\"{strictMain}\" xmlns:r=\"{strictRelationships}\" conformance=\"strict\"><sheets><sheet name=\"Sheet1\" sheetId=\"1\" r:id=\"rId1\"/></sheets></workbook>");
+                $"""<workbook xmlns="{strictMain}" xmlns:r="{strictRelationships}" conformance="strict"><sheets><sheet name="Sheet1" sheetId="1" r:id="rId1"/></sheets></workbook>""");
             AddPart(
                 package,
                 "/xl/worksheets/sheet1.xml",
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
-                $"<worksheet xmlns=\"{strictMain}\"><sheetData/></worksheet>");
+                $"""<worksheet xmlns="{strictMain}"><sheetData/></worksheet>""");
             AddPart(
                 package,
                 "/xl/calcChain.xml",
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.calcChain+xml",
-                $"<calcChain xmlns=\"{strictMain}\"><c r=\"A1\" i=\"1\"/></calcChain>");
+                $"""<calcChain xmlns="{strictMain}"><c r="A1" i="1"/></calcChain>""");
             var properties = AddPart(
                 package,
                 "/docProps/app.xml",
                 "application/vnd.openxmlformats-officedocument.extended-properties+xml",
-                "<Properties xmlns=\"http://purl.oclc.org/ooxml/officeDocument/extendedProperties\"/>");
+                """<Properties xmlns="http://purl.oclc.org/ooxml/officeDocument/extendedProperties"/>""");
 
             package.CreateRelationship(workbook.Uri, TargetMode.Internal, $"{strictRelationships}/officeDocument", "rId1");
             package.CreateRelationship(properties.Uri, TargetMode.Internal, $"{strictRelationships}/extendedProperties", "rId2");

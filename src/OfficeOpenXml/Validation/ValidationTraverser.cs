@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 static class ValidationTraverser
 {
     public static IEnumerable<OpenXmlElement> Descendants(this OpenXmlElement? element, FileFormatVersions version = FileFormatVersions.Office2007, TraversalOptions options = TraversalOptions.None)
@@ -16,10 +14,8 @@ static class ValidationTraverser
         {
             return ValidatingTraverse(element, new(element.Features.GetNamespaceResolver(), false), version);
         }
-        else
-        {
-            return element.Descendants();
-        }
+
+        return element.Descendants();
     }
 
     /// <summary>
@@ -128,7 +124,7 @@ static class ValidationTraverser
             else
             {
                 Debug.Assert(element is AlternateContentChoice or AlternateContentFallback);
-                Debug.Assert(element.Parent is not null && element.Parent is AlternateContent);
+                Debug.Assert(element.Parent is AlternateContent);
 
                 // should not be here, otherwise, wrong case ( the parent is not AlternateContent).
             }

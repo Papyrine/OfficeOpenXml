@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 
 namespace OfficeOpenXml;
@@ -69,7 +68,7 @@ public class ListValue<T> : OpenXmlSimpleType,
             {
                 foreach (var itemValue in list!)
                 {
-                    if (itemValue is not null && !itemValue.IsValid)
+                    if (itemValue is { IsValid: false })
                     {
                         return false;
                     }

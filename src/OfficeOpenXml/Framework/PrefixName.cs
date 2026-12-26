@@ -17,13 +17,11 @@ readonly struct PrefixName(string prefix, string name)
 
             return new(string.Empty, name[start..]);
         }
-        else
-        {
-            var prefix = name[..idx];
-            var localName = name[(idx + 1)..];
 
-            return new(prefix, localName);
-        }
+        var prefix = name[..idx];
+        var localName = name[(idx + 1)..];
+
+        return new(prefix, localName);
     }
 
     /// <summary>

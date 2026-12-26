@@ -7,12 +7,11 @@ using OfficeOpenXml.Generator.Models;
 /// <summary>
 /// Represents an XName field.
 /// </summary>
-class FieldInfo : IComparable<FieldInfo>,
+class FieldInfo(QName qName, OpenXmlGeneratorServices services) :
+    IComparable<FieldInfo>,
     IEquatable<FieldInfo>
 {
     const string emptyNamespace = "NoNamespace";
-
-    readonly OpenXmlGeneratorServices services;
 
     readonly HashSet<SchemaType> elementMetadata = [];
     readonly HashSet<SchemaType> parentMetadata = [];
@@ -24,25 +23,14 @@ class FieldInfo : IComparable<FieldInfo>,
     readonly SortedSet<string> attributePropertyNames = new(StringComparer.Ordinal);
 
     /// <summary>
-    /// Initializes a new instance with the given <see cref="QName" />.
-    /// </summary>
-    /// <param name="qName">The <see cref="QName" />.</param>
-    public FieldInfo(QName qName, OpenXmlGeneratorServices services)
-    {
-        QName = qName;
-        FieldName = qName.Name;
-        this.services = services;
-    }
-
-    /// <summary>
     /// Gets the <see cref="QName" />.
     /// </summary>
-    public QName QName { get; }
+    public QName QName { get; } = qName;
 
     /// <summary>
     /// Gets or sets the field name, e.g., "document".
     /// </summary>
-    public string FieldName { get; set; }
+    public string FieldName { get; set; } = qName.Name;
 
     /// <summary>
     /// Gets the qualified field name, e.g., "W.document".

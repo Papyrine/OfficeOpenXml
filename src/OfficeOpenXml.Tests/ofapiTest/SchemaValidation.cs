@@ -13,10 +13,10 @@ static class SchemaValidation
     /// </remarks>
     public static List<ValidationErrorInfo> Validate(OpenXmlElement openXmlElement)
     {
-        Debug.Assert(!(openXmlElement is OpenXmlUnknownElement or OpenXmlMiscNode));
+        Debug.Assert(openXmlElement is not (OpenXmlUnknownElement or OpenXmlMiscNode));
 
         // Can not just validate AlternateContent / Choice / Fallback
-        Debug.Assert(!(openXmlElement is AlternateContentChoice or AlternateContentFallback));
+        Debug.Assert(openXmlElement is not (AlternateContentChoice or AlternateContentFallback));
 
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
 

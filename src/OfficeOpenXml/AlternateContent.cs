@@ -9,7 +9,7 @@ namespace OfficeOpenXml;
 /// </summary>
 public class AlternateContent : OpenXmlCompositeElement
 {
-    internal static readonly OpenXmlQualifiedName ElementQName = new(@"http://schemas.openxmlformats.org/markup-compatibility/2006", "AlternateContent");
+    internal static readonly OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/markup-compatibility/2006", "AlternateContent");
     internal static readonly OpenXmlSchemaType ElementType = new(ElementQName, default);
 
     /// <summary>

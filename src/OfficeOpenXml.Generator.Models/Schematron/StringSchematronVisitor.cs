@@ -156,7 +156,7 @@ class StringSchematronVisitor : SchematronVisitor<string>
         $"new AttributeValueConditionToAnother({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)}, {Literal(schematron.Items1)}, {Literal(schematron.Items2)})";
 
     public override string Visit(Schematron2_2 schematron) =>
-        $"new RelationshipTypeConstraint({Literal(schematron.Attribute)}, \"{schematron.RelationshipType}\")";
+        $"""new RelationshipTypeConstraint({Literal(schematron.Attribute)}, "{schematron.RelationshipType}")""";
 
     public override string Visit(Schematron2_3 schematron) =>
         $"new UniqueAttributeValueConstraint({Literal(schematron.Attribute)}, {Literal(schematron.IsLowerCase)}, {TypeOf(schematron.Parent)})";
@@ -165,10 +165,10 @@ class StringSchematronVisitor : SchematronVisitor<string>
         $"new RelationshipExistConstraint({Literal(schematron.Attribute)})";
 
     public override string Visit(Schematron3_1 schematron) =>
-        $"new ReferenceExistConstraint({Literal(schematron.Attribute)}, \"{schematron.Part}\", {TypeOf(schematron.Element)}, \"{schematron.Element}\", {Literal(schematron.ElementAttribute)})";
+        $"""new ReferenceExistConstraint({Literal(schematron.Attribute)}, "{schematron.Part}", {TypeOf(schematron.Element)}, "{schematron.Element}", {Literal(schematron.ElementAttribute)})""";
 
     public override string Visit(Schematron3_2 schematron) =>
-        $"new IndexReferenceConstraint({Literal(schematron.Attribute)}, \"{schematron.Part}\", {TypeOf(schematron.Parent)}, {TypeOf(schematron.Element)}, {schematron.Index})";
+        $"""new IndexReferenceConstraint({Literal(schematron.Attribute)}, "{schematron.Part}", {TypeOf(schematron.Parent)}, {TypeOf(schematron.Element)}, {schematron.Index})""";
 
     public override string Visit(Schematron3_3 schematron) =>
         $"new RootAttributeUniqueConstraint({Literal(schematron.Attribute)}, {Literal(schematron.IsCaseSensitive)})";
@@ -203,19 +203,9 @@ class StringSchematronVisitor : SchematronVisitor<string>
     static string Literal(IEnumerable<AttributeReference> attributes)
         => string.Join(", ", attributes.Select(Literal));
 
-    static string TypeOf(string name)
-    {
-        if (string.IsNullOrEmpty(name))
-        {
-            return "null";
-        }
+    static string TypeOf(ElementReference? name) => name is null ? "null" : $"""builder.CreateQName("{name.Name}")""";
 
-        return $"typeof({name})";
-    }
-
-    static string TypeOf(ElementReference? name) => name is null ? "null" : $"builder.CreateQName(\"{name.Name}\")";
-
-    static string Literal(AttributeReference a) => $"builder.CreateQName(\"{a.Name}\")";
+    static string Literal(AttributeReference a) => $"""builder.CreateQName("{a.Name}")""";
 
     static string Literal(bool b) => b ? "true" : "false";
 

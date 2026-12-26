@@ -238,7 +238,7 @@ public class OpenXmlWriterTest
         // Assert
         partStream.Position = 0;
         var xml = new StreamReader(partStream).ReadToEnd();
-        await Assert.That(xml).IsEqualTo("<?xml version=\"1.0\" encoding=\"utf-8\"?>");
+        await Assert.That(xml).IsEqualTo("""<?xml version="1.0" encoding="utf-8"?>""");
     }
 
     [Test]
@@ -264,7 +264,7 @@ public class OpenXmlWriterTest
         // Assert
         partStream.Position = 0;
         var xml = new StreamReader(partStream).ReadToEnd();
-        await Assert.That(xml).IsEqualTo("<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>");
+        await Assert.That(xml).IsEqualTo("""<?xml version="1.0" encoding="utf-8" standalone="yes"?>""");
     }
 
     [Test]
@@ -292,7 +292,7 @@ public class OpenXmlWriterTest
         // Assert
         partStream.Position = 0;
         var xml = new StreamReader(partStream).ReadToEnd();
-        await Assert.That(xml).IsEqualTo("<?xml version=\"1.0\" encoding=\"utf-8\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" />");
+        await Assert.That(xml).IsEqualTo("""<?xml version="1.0" encoding="utf-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""");
     }
 
     [Test]
@@ -327,7 +327,7 @@ public class OpenXmlWriterTest
         var stream = mdp.GetStream();
         stream.Position = 0;
         var xml = new StreamReader(stream).ReadToEnd();
-        await Assert.That(xml).IsEqualTo("<?xml version=\"1.0\" encoding=\"utf-8\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:pStyle w:val=\"Normal\" /></w:pPr></w:p></w:body></w:document>");
+        await Assert.That(xml).IsEqualTo("""<?xml version="1.0" encoding="utf-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle w:val="Normal" /></w:pPr></w:p></w:body></w:document>""");
     }
 
     [Test]
@@ -362,7 +362,7 @@ public class OpenXmlWriterTest
         var stream = mdp.GetStream();
         stream.Position = 0;
         var xml = new StreamReader(stream).ReadToEnd();
-        await Assert.That(xml).IsEqualTo("<?xml version=\"1.0\" encoding=\"utf-8\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:pStyle xmlns:q=\"http://schemas.openxmlformats.org/fake/namespace\" w:val=\"Normal\" /></w:pPr></w:p></w:body></w:document>");
+        await Assert.That(xml).IsEqualTo("""<?xml version="1.0" encoding="utf-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle xmlns:q="http://schemas.openxmlformats.org/fake/namespace" w:val="Normal" /></w:pPr></w:p></w:body></w:document>""");
     }
 
     [Test]
@@ -390,7 +390,7 @@ public class OpenXmlWriterTest
         var stream = mdp.GetStream();
         stream.Position = 0;
         var xml = new StreamReader(stream).ReadToEnd();
-        await Assert.That(xml).IsEqualTo("<?xml version=\"1.0\" encoding=\"utf-8\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body /></w:document>");
+        await Assert.That(xml).IsEqualTo("""<?xml version="1.0" encoding="utf-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body /></w:document>""");
     }
 
     [Test]
@@ -416,7 +416,7 @@ public class OpenXmlWriterTest
         var stream = mdp.GetStream();
         stream.Position = 0;
         var xml = new StreamReader(stream).ReadToEnd();
-        await Assert.That(xml).IsEqualTo("<?xml version=\"1.0\" encoding=\"utf-8\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" />");
+        await Assert.That(xml).IsEqualTo("""<?xml version="1.0" encoding="utf-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""");
     }
 
     [Test]
@@ -451,7 +451,7 @@ public class OpenXmlWriterTest
         var stream = mdp.GetStream();
         stream.Position = 0;
         var xml = new StreamReader(stream).ReadToEnd();
-        await Assert.That(xml).IsEqualTo("<?xml version=\"1.0\" encoding=\"utf-8\"?><w:body xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:p><w:r><w:t>Well, there's your problem</w:t></w:r></w:p></w:body>");
+        await Assert.That(xml).IsEqualTo("""<?xml version="1.0" encoding="utf-8"?><w:body xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:r><w:t>Well, there's your problem</w:t></w:r></w:p></w:body>""");
     }
 #endif
 
@@ -500,7 +500,7 @@ public class OpenXmlWriterTest
         var onlyOther = new Paragraph();
         onlyOther.SetAttribute(new("x", "custom", "urn:custom", "value"));
 
-        await Assert.That(WriteStartTag(withoutAny)).EndsWith("?><w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" />");
+        await Assert.That(WriteStartTag(withoutAny)).EndsWith("""?><w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""");
         await Assert.That(WriteStartTag(onlyOther)).Contains("x:custom=\"value\"");
         await Assert.That(WriteStartTag(onlyOther)).IsEqualTo(WriteStartTagFromList(onlyOther));
     }

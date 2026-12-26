@@ -2,8 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Globalization;
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 
 sealed class OpenXmlPackageValidationResult
 {
@@ -18,10 +16,8 @@ sealed class OpenXmlPackageValidationResult
             {
                 return ExceptionMessages.ResourceManager.GetString(MessageId, CultureInfo.CurrentCulture) ?? string.Empty;
             }
-            else
-            {
-                return field ?? string.Empty;
-            }
+
+            return field ?? string.Empty;
         }
 
         set;

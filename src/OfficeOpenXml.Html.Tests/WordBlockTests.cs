@@ -155,7 +155,7 @@ public class WordBlockTests
     [Test]
     public Task EmptyContainersAreNotParagraphs() =>
         Verify(WordHtmlConverter.ToElements("<ul></ul><section></section>"))
-            .Snapshot("<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" />");
+            .Snapshot("""<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""");
 
     // A trailing bare paragraph is still trimmed — an html fragment should not leave a dangling
     // blank line behind it. One carrying paragraph properties is not bare, so it survives.

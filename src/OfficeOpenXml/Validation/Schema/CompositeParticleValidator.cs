@@ -1,23 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 /// <summary>
 /// Base class for composite particle - sequence, choice, all, group. Defines some common functions.
 /// </summary>
-abstract class CompositeParticleValidator : ParticleValidator
+abstract class CompositeParticleValidator(CompositeParticle particleConstraint) : ParticleValidator
 {
     /// <summary>
     /// Gets the constraint to be validated.
     /// </summary>
-    protected CompositeParticle ParticleConstraint { get; }
-
-    /// <summary>
-    /// Initializes a new instance of the CompositeParticleValidator.
-    /// </summary>
-    /// <param name="particleConstraint"></param>
-    protected CompositeParticleValidator(CompositeParticle particleConstraint) => ParticleConstraint = particleConstraint;
+    protected CompositeParticle ParticleConstraint { get; } = particleConstraint;
 
     /// <summary>
     /// Be called on root particle of complex type.
@@ -41,18 +33,16 @@ abstract class CompositeParticleValidator : ParticleValidator
                 // no child, OK
                 return;
             }
-            else
+
+            var requiredElements = GetRequiredElements();
+
+            if (requiredElements.Count > 0)
             {
-                var requiredElements = GetRequiredElements();
-
-                if (requiredElements.Count > 0)
-                {
-                    errorInfo = validationContext.ComposeSchemaValidationError(element, null, "Sch_IncompleteContentExpectingComplex", GetExpectedChildrenMessage(element, requiredElements));
-                    validationContext.AddError(errorInfo);
-                }
-
-                return;
+                errorInfo = validationContext.ComposeSchemaValidationError(element, null, "Sch_IncompleteContentExpectingComplex", GetExpectedChildrenMessage(element, requiredElements));
+                validationContext.AddError(errorInfo);
             }
+
+            return;
         }
 
         var particleMatchInfo = new ParticleMatchInfo(child);
@@ -127,7 +117,8 @@ abstract class CompositeParticleValidator : ParticleValidator
                 {
                     break;
                 }
-                else if (childMatchInfo.Match == ParticleMatch.Matched)
+
+                if (childMatchInfo.Match == ParticleMatch.Matched)
                 {
                     matchCount++;
                     particleMatchInfo.LastMatchedElement = childMatchInfo.LastMatchedElement;
@@ -279,10 +270,8 @@ abstract class CompositeParticleValidator : ParticleValidator
 
                     return;
                 }
-                else
-                {
-                    expectedChildren = GetExpectedChildrenMessage(element, particleMatchInfo.ExpectedChildren);
-                }
+
+                expectedChildren = GetExpectedChildrenMessage(element, particleMatchInfo.ExpectedChildren);
 
                 break;
 

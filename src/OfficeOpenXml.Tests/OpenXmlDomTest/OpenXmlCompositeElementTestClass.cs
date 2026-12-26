@@ -1823,11 +1823,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         try
         {
-            var xml = "<w:p xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" mc:Ignorable=\"w14\" " +
-                "xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:v=\"urn:schemas-microsoft-com:vml\" " +
-            "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w:rsidR=\"00A35C47\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" >" +
+            var xml = """<w:p xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" mc:Ignorable="w14" """ +
+                """xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" """ +
+            """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:rsidR="00A35C47" w14:paraId="017B6C57" w14:editId="32F17AD3" >""" +
             "<w:r><mc:AlternateContent>" +
-            "<mc:Choice Requires=\"w14\"><w:drawing><v:rect/></w:drawing></mc:Choice>" +
+            """<mc:Choice Requires="w14"><w:drawing><v:rect/></w:drawing></mc:Choice>""" +
             "<mc:Fallback><w:pict><v:textbox/></w:pict></mc:Fallback>" +
             "</mc:AlternateContent></w:r>" +
             "</w:p>";
@@ -1837,7 +1837,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         }
         catch (NullReferenceException ex)
         {
-            Assert.Fail($"{ex.GetType().FullName} thrown out unexpected.\n{ex.ToString()}");
+            Assert.Fail($"{ex.GetType().FullName} thrown out unexpected.\n{ex}");
         }
     }
 
@@ -1863,10 +1863,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             var ignorable = fonts!.GetAttributes().FirstOrDefault(a => a.LocalName == "Ignorable" && a.Value == "w14");
             if (ignorable == default(OpenXmlAttribute))
             {
-                Assert.Fail($"No mc:Ignorable attribute with value {"w14"} exists");
+                Assert.Fail("No mc:Ignorable attribute with value w14 exists");
             }
 
-            var w14ns = fonts.OuterXml.Contains(@"xmlns:w14=""http://schemas.microsoft.com/office/word/2010/wordml");
+            var w14ns = fonts.OuterXml.Contains("""xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml""");
             if (!w14ns)
             {
                 Assert.Fail("No w14 namespace declaration found.");
@@ -1885,10 +1885,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             var ignorable = fonts!.GetAttributes().FirstOrDefault(a => a.LocalName == "Ignorable" && a.Value == "w14");
             if (ignorable == default(OpenXmlAttribute))
             {
-                Assert.Fail($"No mc:Ignorable attribute with value {"w14"} exists");
+                Assert.Fail("No mc:Ignorable attribute with value w14 exists");
             }
 
-            var w14ns = fonts.OuterXml.Contains(@"xmlns:w14=""http://schemas.microsoft.com/office/word/2010/wordml");
+            var w14ns = fonts.OuterXml.Contains("""xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml""");
             if (!w14ns)
             {
                 Assert.Fail("No w14 namespace declaration found.");
@@ -1901,10 +1901,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     // [Description("671248")]
     public async Task Bug671248_ExtendedAndMcAttributesAfterConstructingWithOuterXml()
     {
-        var paragraphXml = "<w:p xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"w14\" "
-            + "xmlns:w14=\"http://schemas.microsoft.com/office/word/2007/5/30/wordml\" "
-            + "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" "
-            + "w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" w:rsidR=\"00A35C47\"  />";
+        var paragraphXml = """<w:p xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14" """
+            + """xmlns:w14="http://schemas.microsoft.com/office/word/2007/5/30/wordml" """
+            + """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" """
+            + """w14:paraId="017B6C57" w14:editId="32F17AD3" w:rsidR="00A35C47"  />""";
         var p = new Paragraph(paragraphXml);
         await Assert.That(p.MCAttributes).IsNotNull();
         await Assert.That(p.NamespaceDeclarations.Count()).IsEqualTo(3);    // mc, w14, w

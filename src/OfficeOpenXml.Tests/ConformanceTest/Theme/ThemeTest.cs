@@ -18,7 +18,6 @@ public class ThemeTest
             doc.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = new("TEST");
         }
 
-        var testEntities = new TestEntities();
         TestEntities.EditAttribute(stream);
         await TestEntities.VerifyAttribute(stream);
     }
@@ -28,7 +27,6 @@ public class ThemeTest
     {
         using var stream = GetStream(Generated.Theme, true);
 
-        var testEntities = new TestEntities();
         TestEntities.DeletAttribute(stream);
         await TestEntities.VerifyDeletedAttribute(stream);
 

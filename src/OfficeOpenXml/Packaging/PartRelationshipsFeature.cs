@@ -2,9 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.IO.Packaging;
-using OfficeOpenXml;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
 
 sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
     IPartRelationshipsFeature,
@@ -129,7 +127,7 @@ sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
             if (relationship.RelationshipType == HyperlinkRelationship.RelationshipTypeConst)
             {
                 // Fix bug #517956 - both internal and external hyperlinks should be loaded as HyperlinkRelationship.
-                referenceRelationships.Add(relationship.Id, new HyperlinkRelationship(relationship.TargetUri, relationship.TargetMode == TargetMode.External ? true : false, relationship.Id)
+                referenceRelationships.Add(relationship.Id, new HyperlinkRelationship(relationship.TargetUri, relationship.TargetMode == TargetMode.External, relationship.Id)
                 {
                     Container = owner
                 });
@@ -257,14 +255,13 @@ sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
         {
             return part.Features.GetRequired<IPackagePartFeature>().Part.Relationships.Create(externalUri, mode, relationshipType, id);
         }
-        else if (owner is OpenXmlPackage package)
+
+        if (owner is OpenXmlPackage package)
         {
             return package.Features.GetRequired<IPackageFeature>().Package.Relationships.Create(externalUri, mode, relationshipType, id);
         }
-        else
-        {
-            throw new InvalidOperationException();
-        }
+
+        throw new InvalidOperationException();
     }
 
     bool DeleteRelationship(string id)
@@ -279,7 +276,8 @@ sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
                 part.Features.GetRequired<IPackagePartFeature>().Part.Relationships.Remove(id);
                 return true;
             }
-            else if (owner is OpenXmlPackage package)
+
+            if (owner is OpenXmlPackage package)
             {
                 package.Features.GetRequired<IPackageFeature>().Package.Relationships.Remove(id);
                 return true;

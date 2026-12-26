@@ -10,9 +10,9 @@ public class StreamingSpreadsheetDocumentTests
 {
     const string main = "xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"";
     const string compatibility = "xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\"";
-    const string leading = "<sheetViews><sheetView workbookViewId=\"0\"/></sheetViews><cols><col min=\"1\" max=\"1\" width=\"20\" customWidth=\"1\"/></cols>";
-    const string trailing = "<autoFilter ref=\"A1:B9\"/><mergeCells><mergeCell ref=\"A1:B1\"/></mergeCells>";
-    const string row = "<row r=\"1\" x14ac:dyDescent=\"0.25\"><c r=\"A1\"><v>9</v></c></row>";
+    const string leading = """<sheetViews><sheetView workbookViewId="0"/></sheetViews><cols><col min="1" max="1" width="20" customWidth="1"/></cols>""";
+    const string trailing = """<autoFilter ref="A1:B9"/><mergeCells><mergeCell ref="A1:B1"/></mergeCells>""";
+    const string row = """<row r="1" x14ac:dyDescent="0.25"><c r="A1"><v>9</v></c></row>""";
 
     // Enough that there is always something to write before the end.
     const int manyRows = 20_000;
@@ -76,7 +76,7 @@ public class StreamingSpreadsheetDocumentTests
             $"<worksheet {main}><sheetData/></worksheet>",
             $"<worksheet {main} {compatibility}>{leading}{trailing}</worksheet>",
             $"<worksheet {main} {compatibility}>{leading}<sheetData>{row}</sheetData>{trailing}</worksheet>",
-            "<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetData/></x:worksheet>")]
+            """<x:worksheet xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><x:sheetData/></x:worksheet>""")]
         string xml,
         [Matrix(false, true)] bool holdRows,
         [Matrix(0, 3)] int count)

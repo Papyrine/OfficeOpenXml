@@ -36,13 +36,13 @@ static class PackageGeneratorExtensions
             .ForAttributeWithMetadataName(
                 "OpenXmlPackageAttribute",
                 (node, _) => node.IsKind(SyntaxKind.ClassDeclaration),
-                (context, _) =>
+                (context, cancel) =>
                 {
                     var classNode = (ClassDeclarationSyntax) context.TargetNode;
 
                     if (context.Attributes[0].ConstructorArguments[0].Value is string packageName)
                     {
-                        var symbol = context.SemanticModel.GetDeclaredSymbol(context.TargetNode);
+                        var symbol = context.SemanticModel.GetDeclaredSymbol(context.TargetNode, cancel);
 
                         return new DefinedPackage(packageName, symbol.GetContainingNamespace(), classNode.GetContainingTypes());
                     }

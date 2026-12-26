@@ -18,7 +18,7 @@ public class PackageStructureTests
                 var part = _.CreatePart(new("/word/styles2.xml", UriKind.Relative), "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml");
                 using (var writer = new StreamWriter(part.GetStream(FileMode.Create)))
                 {
-                    writer.Write("<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"/>");
+                    writer.Write("""<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>""");
                 }
 
                 _.GetPart(document).CreateRelationship(part.Uri, TargetMode.Internal, $"{relationships}styles");

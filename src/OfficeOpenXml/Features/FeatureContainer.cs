@@ -29,6 +29,8 @@ struct FeatureContainer
                 return null;
             }
 
+            // This runs for nearly every element, and GetValueOrDefault is slower because it goes through an interface
+            // ReSharper disable once CanSimplifyDictionaryTryGetValueWithGetValueOrDefault
             return features.TryGetValue(key, out var value) ? value : null;
         }
 

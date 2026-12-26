@@ -12,7 +12,7 @@ public class JustificationTests
     public async Task JustificationAttributeTranslationTest(string localName, string value, string newValue)
     {
         var element = new Justification();
-        var xml = $"<w:tab xmlns:w=\"{element.NamespaceUri}\" w:{localName}=\"{value}\" />";
+        var xml = $"""<w:tab xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
 
         element.OuterXml = xml;
 

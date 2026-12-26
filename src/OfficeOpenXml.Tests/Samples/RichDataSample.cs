@@ -149,7 +149,7 @@ public static class RichDataSample
                 S = 3
             },
             new RichValue(
-                new Value(@"https://www.bing.com/search?q=seattle&amp;form=skydnc"),
+                new Value("https://www.bing.com/search?q=seattle&amp;form=skydnc"),
                 new Value("Learn more on Bing"))
             {
                 S = 4

@@ -12,7 +12,7 @@ public class ChartTrackingRefBasedTest
     {
         using var stream = GetStream(Generated.ChartTrackingRefBased, true);
 
-        var testEntities = new TestEntities(stream);
+        _ = new TestEntities(stream);
 
         TestEntities.EditElements(stream);
         await TestEntities.VerifyElements(stream);

@@ -1,4 +1,3 @@
-using OfficeOpenXml.Packaging;
 using W = OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Word;

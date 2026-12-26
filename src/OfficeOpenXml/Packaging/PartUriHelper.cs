@@ -121,12 +121,10 @@ sealed class PartUriHelper : IPartUriFeature
             // Use the default read-only NumberFormatInfo that is culture-independent (invariant).
             return count.ToString(NumberFormatInfo.InvariantInfo);
         }
-        else
-        {
-            sequenceNumbers.Add(contentType, 1);
 
-            // Certain contentTypes need to be numbered starting with 1.
-            return numberedContentTypes.Contains(contentType) ? "1" : string.Empty;
-        }
+        sequenceNumbers.Add(contentType, 1);
+
+        // Certain contentTypes need to be numbered starting with 1.
+        return numberedContentTypes.Contains(contentType) ? "1" : string.Empty;
     }
 }

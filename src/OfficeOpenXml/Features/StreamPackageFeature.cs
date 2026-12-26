@@ -3,9 +3,7 @@
 
 using System.IO.Compression;
 using System.IO.Packaging;
-using OfficeOpenXml;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
 
 class StreamPackageFeature : PackageFeatureBase,
     IDisposable,

@@ -199,7 +199,7 @@ class AnnotationsFeature
                         break;
                     }
 
-                    if (!(obj is T))
+                    if (obj is not T)
                     {
                         annotations[num++] = obj;
                     }

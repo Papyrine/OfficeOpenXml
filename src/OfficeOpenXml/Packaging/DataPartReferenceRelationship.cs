@@ -83,13 +83,12 @@ public class DataPartReferenceRelationship : ReferenceRelationship
         {
             return AudioReferenceRelationship.RelationshipTypeConst;
         }
-        else if (typeof(T) == typeof(MediaReferenceRelationship))
+
+        if (typeof(T) == typeof(MediaReferenceRelationship))
         {
             return MediaReferenceRelationship.RelationshipTypeConst;
         }
-        else
-        {
-            throw new InvalidOperationException(ExceptionMessages.DataPartReferenceIsNotAllowed);
-        }
+
+        throw new InvalidOperationException(ExceptionMessages.DataPartReferenceIsNotAllowed);
     }
 }

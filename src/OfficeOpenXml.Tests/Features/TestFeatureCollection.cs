@@ -10,7 +10,7 @@ class TestFeatureCollection : IFeatureCollection
 
     public object? this[Type key]
     {
-        get => types.TryGetValue(key, out var result) ? result : null;
+        get => types.GetValueOrDefault(key);
         set => types[key] = value;
     }
 

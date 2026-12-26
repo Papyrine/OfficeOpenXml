@@ -85,7 +85,7 @@ public class OpenXmlGeneratorServices
             return true;
         }
 
-        apiName = default!;
+        apiName = default;
         return false;
     }
 
@@ -95,7 +95,7 @@ public class OpenXmlGeneratorServices
 
     public string GetNamespaceApi(string uri) => prefixToApi[GetNamespaceInfoByUri(uri).Prefix];
 
-    public string? GetNamespaceApiByPrefix(string prefix) => prefixToApi.TryGetValue(prefix, out var result) ? result : null;
+    public string? GetNamespaceApiByPrefix(string prefix) => prefixToApi.GetValueOrDefault(prefix);
 
     public string FindClassName(TypedQName name, bool fullyQualified = true)
     {

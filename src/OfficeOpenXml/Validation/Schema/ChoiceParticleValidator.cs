@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 /// <summary>
 /// Choice particle validator.
 /// </summary>
@@ -22,7 +20,7 @@ class ChoiceParticleValidator : CompositeParticleValidator
     /// <param name="validationContext">The context information for validation.</param>
     public override void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
-        Debug.Assert(!(particleMatchInfo.StartElement is OpenXmlMiscNode));
+        Debug.Assert(particleMatchInfo.StartElement is not OpenXmlMiscNode);
 
         var next = particleMatchInfo.StartElement;
 
@@ -101,9 +99,7 @@ class ChoiceParticleValidator : CompositeParticleValidator
 
             return requiredElements;
         }
-        else
-        {
-            return false;
-        }
+
+        return false;
     }
 }

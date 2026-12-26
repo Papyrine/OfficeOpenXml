@@ -2,9 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.IO.Packaging;
-using OfficeOpenXml;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
 
 /// <summary>
 /// An implementation of <see cref="OpenXmlPackage"/> that provides strongly-typed services.

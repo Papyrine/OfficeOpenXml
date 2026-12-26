@@ -98,7 +98,7 @@ public class Int32ValueTests() : OpenXmlComparableSimpleValueTests<int>(
     public async Task ReadsThresholdOfElement(string threshold, int expected)
     {
         var container = new Drawing.EffectContainer(
-            $"<a:cont xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:biLevel thresh=\"{threshold}\" /></a:cont>");
+            $"""<a:cont xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:biLevel thresh="{threshold}" /></a:cont>""");
 
         var level = container.GetFirstChild<Drawing.BiLevel>();
 

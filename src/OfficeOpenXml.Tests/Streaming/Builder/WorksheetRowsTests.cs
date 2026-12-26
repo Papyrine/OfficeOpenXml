@@ -11,8 +11,8 @@ public class WorksheetRowsTests
     const string main = "xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"";
     const string relationships = "xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"";
     const string compatibility = "xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac xr\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\"";
-    const string leading = "<sheetPr><tabColor rgb=\"FFFF0000\"/></sheetPr><dimension ref=\"A1:B9\"/><sheetViews><sheetView workbookViewId=\"0\"/></sheetViews><sheetFormatPr defaultRowHeight=\"15\"/><cols><col min=\"1\" max=\"1\" width=\"20\" customWidth=\"1\"/></cols>";
-    const string trailing = "<autoFilter ref=\"A1:B9\"/><mergeCells><mergeCell ref=\"A1:B1\"/></mergeCells><pageMargins left=\"1\" right=\"1\" top=\"1\" bottom=\"1\" header=\"0\" footer=\"0\"/>";
+    const string leading = """<sheetPr><tabColor rgb="FFFF0000"/></sheetPr><dimension ref="A1:B9"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="20" customWidth="1"/></cols>""";
+    const string trailing = """<autoFilter ref="A1:B9"/><mergeCells><mergeCell ref="A1:B1"/></mergeCells><pageMargins left="1" right="1" top="1" bottom="1" header="0" footer="0"/>""";
 
     // The DOM decides what is right: the same rows, put into the worksheet and written with it.
     [Test]
@@ -21,7 +21,7 @@ public class WorksheetRowsTests
     [Arguments($"<worksheet {main}>{trailing}</worksheet>")]
     [Arguments($"<worksheet {main}>{leading}{trailing}</worksheet>")]
     [Arguments($"<worksheet {main}><sheetData/></worksheet>")]
-    [Arguments($"<worksheet {main}>{leading}<sheetData><row r=\"1\"><c r=\"A1\"><v>9</v></c></row></sheetData>{trailing}</worksheet>")]
+    [Arguments($"""<worksheet {main}>{leading}<sheetData><row r="1"><c r="A1"><v>9</v></c></row></sheetData>{trailing}</worksheet>""")]
     [Arguments($"<worksheet {main} {relationships} {compatibility} xr:uid=\"{{0}}\">{leading}<sheetData><row r=\"1\" x14ac:dyDescent=\"0.25\"/></sheetData>{trailing}<drawing r:id=\"rId1\"/><extLst><ext uri=\"a\"/></extLst></worksheet>")]
     public async Task SameAsWritingTheWorksheetWhole(string xml)
     {

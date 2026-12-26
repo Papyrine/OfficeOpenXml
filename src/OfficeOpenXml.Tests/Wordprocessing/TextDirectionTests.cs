@@ -15,7 +15,7 @@ public class TextDirectionTests
     public async Task TextDirectionTranslationTest(string localName, string value, string newValue)
     {
         var element = new TextDirection();
-        var xml = $"<w:tab xmlns:w=\"{element.NamespaceUri}\" w:{localName}=\"{value}\" />";
+        var xml = $"""<w:tab xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
 
         element.OuterXml = xml;
 

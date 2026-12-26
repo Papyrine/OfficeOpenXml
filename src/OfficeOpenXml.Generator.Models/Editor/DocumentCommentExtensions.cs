@@ -75,7 +75,7 @@ static class DocumentCommentExtensions
             }
             else if (summary is IEnumerable<object> list)
             {
-                writer.WriteLine("<list type=\"bullet\">");
+                writer.WriteLine("""<list type="bullet">""");
 
                 foreach (var item in list)
                 {

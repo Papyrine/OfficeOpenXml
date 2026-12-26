@@ -7,28 +7,19 @@ namespace OfficeOpenXml.Features;
 /// Holder for feature event args.
 /// </summary>
 /// <typeparam name="TArg">The type of the argument.</typeparam>
-public readonly struct FeatureEventArgs<TArg> : IEquatable<FeatureEventArgs<TArg>>
+/// <param name="type">Type of change.</param>
+/// <param name="arg">Argument of change.</param>
+public readonly struct FeatureEventArgs<TArg>(EventType type, TArg arg) : IEquatable<FeatureEventArgs<TArg>>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="FeatureEventArgs{TArg}"/> struct.
-    /// </summary>
-    /// <param name="type">Type of change.</param>
-    /// <param name="arg">Argument of change.</param>
-    public FeatureEventArgs(EventType type, TArg arg)
-    {
-        Type = type;
-        Argument = arg;
-    }
-
     /// <summary>
     /// Gets the event type.
     /// </summary>
-    public EventType Type { get; }
+    public EventType Type { get; } = type;
 
     /// <summary>
     /// Gets the argument.
     /// </summary>
-    public TArg Argument { get; }
+    public TArg Argument { get; } = arg;
 
     /// <inheritdoc/>
     public override bool Equals(object? obj) =>

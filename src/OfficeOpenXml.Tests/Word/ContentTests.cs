@@ -83,7 +83,7 @@ public class ContentTests
         // Without the style definition the link renders as ordinary text and only reveals itself
         // on hover, which reads as a bug rather than as a plain-text choice.
         await Assert.That(styles).Contains("w:styleId=\"Hyperlink\"");
-        await Assert.That(xml).Contains("<w:rStyle w:val=\"Hyperlink\" />");
+        await Assert.That(xml).Contains("""<w:rStyle w:val="Hyperlink" />""");
     }
 
     [Test]

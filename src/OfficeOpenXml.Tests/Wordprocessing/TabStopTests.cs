@@ -12,7 +12,7 @@ public class TabStopTests
     public async Task TabStopAttributeTranslationTest(string localName, string value, string newValue)
     {
         var element = new TabStop();
-        var xml = $"<w:tab xmlns:w=\"{element.NamespaceUri}\" w:{localName}=\"{value}\" />";
+        var xml = $"""<w:tab xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
 
         element.OuterXml = xml;
 

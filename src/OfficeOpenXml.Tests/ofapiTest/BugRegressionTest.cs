@@ -23,10 +23,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
         //  </xsd:sequence>
         // </xsd:complexType>
         var colorScale = new Spreadsheet.ColorScale(
-"<x:colorScale xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">" +
-"    <x:cfvo type=\"min\" val=\"0\" />" +
-"    <x:color theme=\"4\" />" +
-"    <x:color theme=\"6\" />" +
+"""<x:colorScale xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">""" +
+"""    <x:cfvo type="min" val="0" />""" +
+"""    <x:color theme="4" />""" +
+"""    <x:color theme="6" />""" +
 "</x:colorScale>");
 
         var results = validator.Validate(colorScale).ToList();

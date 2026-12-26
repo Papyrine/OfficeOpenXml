@@ -1,5 +1,4 @@
 using OfficeOpenXml.CustomProperties;
-using OfficeOpenXml.Packaging;
 
 namespace OfficeOpenXml.Word;
 

@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
 
 /// <summary>
 /// A collection of extensions to add a template as part of the <see cref="IPackageBuilder{TPackage}"/>.

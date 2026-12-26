@@ -6,41 +6,25 @@ namespace OfficeOpenXml.Packaging;
 /// <summary>
 /// Represents a (RelationshipId, OpenXmlPart) pair.
 /// </summary>
-public readonly struct IdPartPair : IEquatable<IdPartPair>
+/// <param name="id">The relationship ID.</param>
+/// <param name="part">The OpenXmlPart.</param>
+public readonly struct IdPartPair(string id, OpenXmlPart part) : IEquatable<IdPartPair>
 {
-    /// <summary>
-    /// Initializes a new instance of the IdPartPair with the specified id and part.
-    /// </summary>
-    /// <param name="id">The relationship ID.</param>
-    /// <param name="part">The OpenXmlPart.</param>
-    public IdPartPair(string id, OpenXmlPart part)
-    {
-        RelationshipId = id;
-        OpenXmlPart = part;
-    }
-
     /// <summary>
     /// Gets the relationship ID in the pair.
     /// </summary>
-    public string RelationshipId { get; }
+    public string RelationshipId { get; } = id;
 
     /// <summary>
     /// Gets the OpenXmlPart in the pair.
     /// </summary>
-    public OpenXmlPart OpenXmlPart { get; }
+    public OpenXmlPart OpenXmlPart { get; } = part;
 
     /// <inheritdoc/>
     public override bool Equals(object? obj) => obj is IdPartPair other && Equals(other);
 
     /// <inheritdoc/>
-    public override int GetHashCode()
-    {
-        var code = default(HashCode);
-
-        code.Add(RelationshipId, StringComparer.Ordinal);
-
-        return code.ToHashCode();
-    }
+    public override int GetHashCode() => HashCode.Combine(RelationshipId);
 
     /// <inheritdoc/>
     public bool Equals(IdPartPair other)

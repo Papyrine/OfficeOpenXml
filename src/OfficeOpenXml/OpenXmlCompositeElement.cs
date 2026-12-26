@@ -205,7 +205,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     }
 
     /// <inheritdoc/>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(newChild))]
     public override T? AppendChild<T>(T? newChild)
         where T : class
     {
@@ -246,7 +246,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     }
 
     /// <inheritdoc/>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(newChild))]
     public override T? InsertAfter<T>(T? newChild, OpenXmlElement? referenceChild)
         where T : class
     {
@@ -298,7 +298,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     }
 
     /// <inheritdoc/>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(newChild))]
     public override T? InsertBefore<T>(T? newChild, OpenXmlElement? referenceChild)
         where T : class
     {
@@ -360,7 +360,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     }
 
     /// <inheritdoc/>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(newChild))]
     public override T? InsertAt<T>(T? newChild, int index)
         where T : class
     {
@@ -409,7 +409,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     }
 
     /// <inheritdoc/>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(newChild))]
     public override T? PrependChild<T>(T? newChild)
         where T : class
     {
@@ -427,7 +427,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     }
 
     /// <inheritdoc/>
-    [return: NotNullIfNotNull("newChild")]
+    [return: NotNullIfNotNull(nameof(oldChild))]
     public override T? RemoveChild<T>(T? oldChild)
         where T : class
     {
@@ -519,7 +519,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     }
 
     /// <inheritdoc/>
-    [return: NotNullIfNotNull("oldChild")]
+    [return: NotNullIfNotNull(nameof(oldChild))]
     public override T? ReplaceChild<T>(OpenXmlElement newChild, T? oldChild)
         where T : class
     {
@@ -660,7 +660,8 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
                     xmlReader.Skip();
                     continue;
                 }
-                else if (xmlReader.NodeType == XmlNodeType.EndElement)
+
+                if (xmlReader.NodeType == XmlNodeType.EndElement)
                 {
                     Debug.Assert(string.Equals(xmlReader.LocalName, LocalName, StringComparison.Ordinal));
                     xmlReader.Skip(); // move to next node
@@ -685,7 +686,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
                 }
 
                 var mcContextPushed = false;
-                if (!(element is OpenXmlMiscNode))
+                if (element is not OpenXmlMiscNode)
                 {
                     // push MC context based on the context of the child element to be loaded
                     mcContextPushed = PushMcContext(xmlReader, context);
@@ -693,7 +694,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
 
                 // Process the element according to the MC behavior
                 var action = ElementAction.Normal;
-                if (context is not null && context.MCSettings.ProcessMode != Packaging.MarkupCompatibilityProcessMode.NoProcess)
+                if (context is { MCSettings.ProcessMode: not MarkupCompatibilityProcessMode.NoProcess })
                 {
                     action = context.MCContext.GetElementAction(element, context.MCSettings.TargetFileFormatVersions);
                 }

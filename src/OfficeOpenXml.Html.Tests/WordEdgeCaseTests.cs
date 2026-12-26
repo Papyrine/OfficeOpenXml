@@ -146,7 +146,7 @@ public class WordEdgeCaseTests
 
     [Test]
     public Task ImageAlt() =>
-        Verify(WordHtmlConverter.ToParagraphs("before <img alt=\"image description\"> after"))
+        Verify(WordHtmlConverter.ToParagraphs("""before <img alt="image description"> after"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -484,7 +484,7 @@ public class WordEdgeCaseTests
     [Arguments("<div>\n <strong>Title</strong>\n <p>Body</p>\n</div>", "Title|Body")]
     [Arguments("<b>bold</b>\n<p>para</p>\n<i>it</i>", "bold|para|it")]
     [Arguments("<p>a <b>b</b> </p><p> c</p>", "a b|c")]
-    [Arguments("<p><a href=\"#x\">link </a></p><p>next</p>", "link|next")]
+    [Arguments("""<p><a href="#x">link </a></p><p>next</p>""", "link|next")]
     [Arguments("<p>one<br> two </p>", "one↵two")]
     public async Task WhitespaceAtBlockEdgesIsNotContent(string html, string expected)
     {
@@ -506,7 +506,7 @@ public class WordEdgeCaseTests
     // Preformatted space is content at either end, and a list marker's own space is the marker's.
     [Test]
     [Arguments("<pre>  a  </pre>", "  a  ")]
-    [Arguments("<div style=\"white-space: pre-wrap\">  a  </div>", "  a  ")]
+    [Arguments("""<div style="white-space: pre-wrap">  a  </div>""", "  a  ")]
     [Arguments("<ul><li><ul><li>x</li></ul></li></ul>", "● |○ x")]
     public async Task SpaceThatIsContentIsNotTrimmed(string html, string expected)
     {

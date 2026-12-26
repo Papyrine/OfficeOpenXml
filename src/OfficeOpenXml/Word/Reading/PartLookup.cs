@@ -1,6 +1,3 @@
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
-
 /// <summary>
 /// Finds the package part an element is in: the one it was read from, or the one content being
 /// built has been appended to. Null for an element not in a part yet.

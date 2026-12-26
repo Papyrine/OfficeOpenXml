@@ -61,7 +61,8 @@ public class Base64BinaryValue : StringValue
             {
                 return false;
             }
-            else if (InnerText.Length == 0)
+
+            if (InnerText.Length == 0)
             {
                 return true;
             }

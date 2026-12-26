@@ -1,4 +1,3 @@
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Word;
 using A = OfficeOpenXml.Drawing;
 using DW = OfficeOpenXml.Drawing.Wordprocessing;

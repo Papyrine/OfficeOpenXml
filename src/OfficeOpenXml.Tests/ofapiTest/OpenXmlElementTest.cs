@@ -239,8 +239,8 @@ public class OpenXmlElementTest
     [Test]
     public async Task InnerXmlTest()
     {
-        var paragraphOuterXml = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
-        var paragraphInnerXml = "<w:r xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r>";
+        var paragraphOuterXml = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
+        var paragraphInnerXml = """<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r>""";
         var run1Text = "Run Text.";
         var run2Text = "Run 2.";
 
@@ -268,7 +268,7 @@ public class OpenXmlElementTest
         await Assert.That(r1.InnerText).IsEqualTo(run1Text);
         await Assert.That(r2!.InnerText).IsEqualTo(run2Text);
 
-        var newOuter = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
+        var newOuter = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
         await Assert.That(p.OuterXml).IsEqualTo(newOuter);
         await Assert.That(p.InnerXml).IsEqualTo(paragraphInnerXml);
         await Assert.That(p.InnerText).IsEqualTo(run1Text + run2Text);
@@ -465,8 +465,8 @@ public class OpenXmlElementTest
     [Test]
     public async Task LeafElementInnerXmlTest()
     {
-        var paragraphOuterXml = "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w:rsidP=\"001\"><w:pPr><w:wordWrap w:val=\"off\"><invalidElement /></w:wordWrap><w:jc w:val=\"right\" /></w:pPr><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
-        var paragraphInnerXml = "<w:pPr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:wordWrap w:val=\"off\"><invalidElement /></w:wordWrap><w:jc w:val=\"right\" /></w:pPr><w:r xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r>";
+        var paragraphOuterXml = """<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:rsidP="001"><w:pPr><w:wordWrap w:val="off"><invalidElement /></w:wordWrap><w:jc w:val="right" /></w:pPr><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
+        var paragraphInnerXml = """<w:pPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:wordWrap w:val="off"><invalidElement /></w:wordWrap><w:jc w:val="right" /></w:pPr><w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r>""";
         var wordWrapInnerText = "<invalidElement />";
 
         var p = new Paragraph(paragraphOuterXml);
@@ -490,8 +490,8 @@ public class OpenXmlElementTest
     [Test]
     public async Task LeafTextElementInnerXmlTest()
     {
-        var paragraphOuterXml = "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w:rsidP=\"001\"><w:r><w:t>Run Text.</w:t><w:t>Text 2.<invalidElement /></w:t></w:r></w:p>";
-        var paragraphInnerXml = "<w:r xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:t>Run Text.</w:t><w:t>Text 2.<invalidElement /></w:t></w:r>";
+        var paragraphOuterXml = """<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:rsidP="001"><w:r><w:t>Run Text.</w:t><w:t>Text 2.<invalidElement /></w:t></w:r></w:p>""";
+        var paragraphInnerXml = """<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:t>Run Text.</w:t><w:t>Text 2.<invalidElement /></w:t></w:r>""";
         var text1Text = "Run Text.";
         var text2Text = "Text 2.";
         var text2InnerXml = "Text 2.<invalidElement />";
@@ -607,26 +607,26 @@ public class OpenXmlElementTest
     public async Task OpenXmlElementConstructorOuterXmlTest()
     {
         // Check bug #484153.
-        var outerXmlWithXmlDecl = "<?xml version=\"1.0\" encoding=\"utf-8\"?><customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
+        var outerXmlWithXmlDecl = """<?xml version="1.0" encoding="utf-8"?><customUI  xmlns="http://schemas.microsoft.com/office/2006/01/customui"></customUI>""";
         var ex1 = Assert.ThrowsExactly<ArgumentException>(() => new Office.CustomUI.CustomUI(outerXmlWithXmlDecl));
         await Assert.That(ex1.Message).StartsWith(ExceptionMessages.InvalidOuterXml);
 
         // Valid outer xml
-        var validOuterXml = "<customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
+        var validOuterXml = """<customUI  xmlns="http://schemas.microsoft.com/office/2006/01/customui"></customUI>""";
         var cUi2 = new Office.CustomUI.CustomUI(validOuterXml);
         await Assert.That(cUi2.OuterXml).IsEqualTo(validOuterXml);
 
         // Valid outer xml but starting with whitespace.
-        var validOuterXmlWithWhitespaces = "     <customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
+        var validOuterXmlWithWhitespaces = """     <customUI  xmlns="http://schemas.microsoft.com/office/2006/01/customui"></customUI>""";
         var cUi3 = new Office.CustomUI.CustomUI(validOuterXmlWithWhitespaces);
 
         // The text is returned as it was given until the element is parsed.
         await Assert.That(cUi3.OuterXml).IsEqualTo(validOuterXmlWithWhitespaces);
 
         // verify bug #671248
-        var paragraphXml = "<w:p xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"w14\" " +
-                           "xmlns:w14=\"http://schemas.microsoft.com/office/word/2007/5/30/wordml\" " +
-                           "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" w:rsidR=\"00A35C47\"  />";
+        var paragraphXml = """<w:p xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14" """ +
+                           """xmlns:w14="http://schemas.microsoft.com/office/word/2007/5/30/wordml" """ +
+                           """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w14:paraId="017B6C57" w14:editId="32F17AD3" w:rsidR="00A35C47"  />""";
         var p = new Paragraph(paragraphXml);
         await Assert.That(p.MCAttributes).IsNotNull();
         await Assert.That(p.ExtendedAttributes.Count()).IsEqualTo(2);
@@ -723,7 +723,7 @@ public class OpenXmlElementTest
         await Assert.That(p.LookupPrefix("http://t")).IsNull();
         await Assert.That(p.LookupPrefix("http://schemas.microsoft.com/office/word/2010/wordml\"")).IsNull();
 
-        var xmlcontent = "<w:p xmlns:a=\"http://b\" w14:paraId=\"123\" t:tt=\"abcd\" xmlns:t=\"http://t\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" />";
+        var xmlcontent = """<w:p xmlns:a="http://b" w14:paraId="123" t:tt="abcd" xmlns:t="http://t" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""";
         await Assert.That(p.OuterXml).IsEqualTo(xmlcontent);
         await Assert.That(p.ExtendedAttributes).HasSingleItem();
         await Assert.That(p.NamespaceDeclarations).HasSingleItem();
@@ -809,14 +809,14 @@ public class OpenXmlElementTest
             await Assert.That(reader.NamespaceDeclarations).IsEmpty();
         }
 
-        var xml = "<document xmlns=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><body/></document>";
+        var xml = """<document xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><body/></document>""";
         using (var r1 = OpenXmlDomReader.Create(new Document(xml)))
         {
             r1.Read();
             await Assert.That(r1.NamespaceDeclarations).IsEmpty();
         }
 
-        xml = "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body a=\"1\"/></w:document>";
+        xml = """<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body a="1"/></w:document>""";
         using (var r1 = OpenXmlDomReader.Create(new Document(xml)))
         {
             r1.Read();
@@ -890,7 +890,7 @@ public class OpenXmlElementTest
     [Test]
     public async Task CloneTest()
     {
-        var xml = "<document xmlns=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><body a:b=\"2\" xmlns:a=\"http://a\"/></document>";
+        var xml = """<document xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><body a:b="2" xmlns:a="http://a"/></document>""";
         var node = new Document(xml);
         var nod1 = node.Clone() as Document;
 
@@ -905,7 +905,7 @@ public class OpenXmlElementTest
     [Test]
     public async Task LeafAndLeafTextElementLoadTest()
     {
-        var runOuterXml = "<w:r xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">" +
+        var runOuterXml = """<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">""" +
                           "<w:rPr><w:strike /><w:vanish><!-- comments is ok --></w:vanish><w:webHidden><w:invalidChild /></w:webHidden></w:rPr>" +
                           "<w:t>Run Text.</w:t><w:t><!-- comments is ok -->Text 2</w:t><w:t>Text 3.<invalidElement /></w:t></w:r>";
 
@@ -917,37 +917,37 @@ public class OpenXmlElementTest
         var varnish = openxmlElement.RunProperties.Vanish;
         await Assert.That(((OpenXmlMiscNode) varnish!.ShadowElement!.FirstChild!).XmlNodeType).IsEqualTo(XmlNodeType.Comment);
         await Assert.That(varnish.InnerXml).IsEqualTo("<!-- comments is ok -->");
-        await Assert.That(varnish.OuterXml).IsEqualTo("<w:vanish xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><!-- comments is ok --></w:vanish>");
+        await Assert.That(varnish.OuterXml).IsEqualTo("""<w:vanish xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><!-- comments is ok --></w:vanish>""");
 
         var webHidden = openxmlElement.RunProperties.WebHidden;
         await Assert.That(((OpenXmlUnknownElement) webHidden!.ShadowElement!.FirstChild!).LocalName).IsEqualTo("invalidChild");
-        await Assert.That(webHidden.InnerXml).IsEqualTo("<w:invalidChild xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" />");
-        await Assert.That(webHidden.OuterXml).IsEqualTo("<w:webHidden xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:invalidChild xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" /></w:webHidden>");
+        await Assert.That(webHidden.InnerXml).IsEqualTo("""<w:invalidChild xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""");
+        await Assert.That(webHidden.OuterXml).IsEqualTo("""<w:webHidden xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:invalidChild xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /></w:webHidden>""");
 
         var t1 = openxmlElement.GetFirstChild<Text>();
         await Assert.That(t1!.ShadowElement).IsNull();
         await Assert.That(t1.Text).IsEqualTo("Run Text.");
         await Assert.That(t1.InnerXml).IsEqualTo("Run Text.");
-        await Assert.That(t1.OuterXml).IsEqualTo("<w:t xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">Run Text.</w:t>");
+        await Assert.That(t1.OuterXml).IsEqualTo("""<w:t xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">Run Text.</w:t>""");
 
         var t2 = t1.NextSibling() as Text;
         await Assert.That(((OpenXmlMiscNode) t2!.ShadowElement!.FirstChild!).XmlNodeType).IsEqualTo(XmlNodeType.Comment);
         await Assert.That(t2.Text).IsEqualTo("Text 2");
         await Assert.That(t2.InnerXml).IsEqualTo("<!-- comments is ok -->Text 2");
-        await Assert.That(t2.OuterXml).IsEqualTo("<w:t xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><!-- comments is ok -->Text 2</w:t>");
+        await Assert.That(t2.OuterXml).IsEqualTo("""<w:t xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><!-- comments is ok -->Text 2</w:t>""");
 
         var t3 = t2.NextSibling() as Text;
         await Assert.That(((OpenXmlMiscNode) t3!.ShadowElement!.FirstChild!).XmlNodeType).IsEqualTo(XmlNodeType.Text);
         await Assert.That(((OpenXmlUnknownElement) t3.ShadowElement.LastChild!).LocalName).IsEqualTo("invalidElement");
         await Assert.That(t3.Text).IsEqualTo("Text 3.");
         await Assert.That(t3.InnerXml).IsEqualTo("Text 3.<invalidElement />");
-        await Assert.That(t3.OuterXml).IsEqualTo("<w:t xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">Text 3.<invalidElement /></w:t>");
+        await Assert.That(t3.OuterXml).IsEqualTo("""<w:t xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">Text 3.<invalidElement /></w:t>""");
 
         // bug #725597
-        var run = new Run("<w:r xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:t xml:space=\"preserve\"><w:rFonts w:hint=\"eastAsia\" /></w:t></w:r>");
+        var run = new Run("""<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:t xml:space="preserve"><w:rFonts w:hint="eastAsia" /></w:t></w:r>""");
         var text = run.FirstChild as Text;
-        await Assert.That(text!.InnerXml).IsEqualTo("<w:rFonts w:hint=\"eastAsia\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" />");
-        await Assert.That(text.OuterXml).IsEqualTo("<w:t xml:space=\"preserve\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:rFonts w:hint=\"eastAsia\" /></w:t>");
+        await Assert.That(text!.InnerXml).IsEqualTo("""<w:rFonts w:hint="eastAsia" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""");
+        await Assert.That(text.OuterXml).IsEqualTo("""<w:t xml:space="preserve" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:hint="eastAsia" /></w:t>""");
     }
 
     /// <summary>

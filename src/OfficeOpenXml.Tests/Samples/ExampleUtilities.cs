@@ -82,7 +82,7 @@ static class ExampleUtilities
                     }
 
                     // Save the new worksheet.
-                    worksheetPart.Worksheet!.Save();
+                    worksheetPart.Worksheet.Save();
                 }
             }
         }
@@ -122,7 +122,7 @@ static class ExampleUtilities
         var relationshipId = sheet.Id?.Value;
         WorksheetPart worksheetPart;
 
-        if (!(relationshipId is null))
+        if (relationshipId is not null)
         {
             worksheetPart = (WorksheetPart)workbookPart.GetPartById(relationshipId);
         }

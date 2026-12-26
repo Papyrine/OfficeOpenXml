@@ -41,11 +41,4 @@ public class M4Conformance
         var ele14 = doc.WorkbookPart!.GetPartById("rId1").GetPartById("rId2").GetPartById("rId1").RootElement!.LastChild!.FirstChild!.FirstChild;
         await Assert.That(ele14 is Office2010.Drawing.Charts.PivotOptions).IsTrue();
     }
-
-    static void CopyFileStream(byte[] srcBuffer, string fileName)
-    {
-        using var target = File.Create(fileName);
-        using var src = new MemoryStream(srcBuffer, false);
-        src.WriteTo(target);
-    }
 }

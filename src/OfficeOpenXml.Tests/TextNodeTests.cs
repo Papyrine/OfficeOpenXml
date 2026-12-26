@@ -10,7 +10,7 @@ public class TextNodeTests
     const string namespaceDeclaration = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"";
 
     [Test]
-    [Arguments("a &amp; b &lt;c&gt; &amp;amp; \"d\" 'e'")]
+    [Arguments("""a &amp; b &lt;c&gt; &amp;amp; "d" 'e'""")]
     [Arguments("a&#xD;b")]
     [Arguments("<![CDATA[a & b <c>]]>")]
     public async Task NextToChildElements(string text)
@@ -29,7 +29,7 @@ public class TextNodeTests
     [Arguments(" &#xD; ", " \r ")]
     public async Task NextToChildElementsOfTextElement(string text, string expected)
     {
-        var xml = $"<w:r {namespaceDeclaration}><w:t xml:space=\"preserve\">{text}<w:br /></w:t></w:r>";
+        var xml = $"""<w:r {namespaceDeclaration}><w:t xml:space="preserve">{text}<w:br /></w:t></w:r>""";
         var run = new Run(xml);
 
         await Assert.That(run.GetFirstChild<Text>()!.Text).IsEqualTo(expected);
@@ -41,11 +41,11 @@ public class TextNodeTests
     [Arguments("<![CDATA[a & b <c>]]>")]
     public async Task InUnknownElement(string text)
     {
-        var element = (OpenXmlUnknownElement)new Paragraph($"<w:p {namespaceDeclaration}><a:b xmlns:a=\"urn:a\">{text}</a:b></w:p>").FirstChild!;
+        var element = (OpenXmlUnknownElement)new Paragraph($"""<w:p {namespaceDeclaration}><a:b xmlns:a="urn:a">{text}</a:b></w:p>""").FirstChild!;
 
         await Assert.That(element.HasChildren).IsFalse();
         await Assert.That(element.Text).IsEqualTo("a & b <c>");
-        await Assert.That(element.OuterXml).IsEqualTo("<a:b xmlns:a=\"urn:a\">a &amp; b &lt;c&gt;</a:b>");
+        await Assert.That(element.OuterXml).IsEqualTo("""<a:b xmlns:a="urn:a">a &amp; b &lt;c&gt;</a:b>""");
     }
 
     [Test]

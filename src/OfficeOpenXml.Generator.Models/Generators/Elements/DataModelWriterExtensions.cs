@@ -10,12 +10,12 @@ public static class DataModelWriterExtensions
 {
     public static class AttributeStrings
     {
-        public const string ObsoleteClassWarn = "[Obsolete(\"Unused class, will be removed in a future version.\", false)]";
-        public const string ObsoletePropertyWarn = "[Obsolete(\"Unused property, will be removed in a future version.\", false)]";
-        public const string ObsoletePropertyError = "[Obsolete(\"Unused property, will be removed in a future version.\", true)]";
-        public const string ObsoleteAttributeWarn = "[Obsolete(\"Unused attribute, will be removed in a future version.\", false)]";
-        public const string ObsoleteAttributeError = "[Obsolete(\"Unused attribute, will be removed in a future version.\", true)]";
-        public const string ObsoleteChildWarn = "[Obsolete(\"Obsolete child element, will be removed in a future version.\", false)]";
+        public const string ObsoleteClassWarn = """[Obsolete("Unused class, will be removed in a future version.", false)]""";
+        public const string ObsoletePropertyWarn = """[Obsolete("Unused property, will be removed in a future version.", false)]""";
+        public const string ObsoletePropertyError = """[Obsolete("Unused property, will be removed in a future version.", true)]""";
+        public const string ObsoleteAttributeWarn = """[Obsolete("Unused attribute, will be removed in a future version.", false)]""";
+        public const string ObsoleteAttributeError = """[Obsolete("Unused attribute, will be removed in a future version.", true)]""";
+        public const string ObsoleteChildWarn = """[Obsolete("Obsolete child element, will be removed in a future version.", false)]""";
         public const string EditorBrowsableAlways = "[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Always)] ";
         public const string EditorBrowsableAdvanced = "[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Advanced)] ";
         public const string EditorBrowsableNever = "[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] ";
@@ -334,7 +334,7 @@ public static class DataModelWriterExtensions
             foreach (var child in element.KnownChildren)
             {
                 var name = services.FindClassName(child);
-                list.Add($"<see cref=\"{name}\" /> <c>&lt;{child.QName}></c>");
+                list.Add($"""<see cref="{name}" /> <c>&lt;{child.QName}></c>""");
             }
 
             var paragraphs = list.Count == 0
@@ -753,7 +753,7 @@ public static class DataModelWriterExtensions
                     [
                         with(false),
                         $"{f.Comments}.",
-                        $"When the item is serialized out as xml, its value is \"{f.Value}\".",
+                        $"""When the item is serialized out as xml, its value is "{f.Value}".""",
                         f.Version.IfAvailable(som.Version),
                     ],
                 });

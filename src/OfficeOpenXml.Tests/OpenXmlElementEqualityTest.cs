@@ -10,19 +10,17 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task NullTest()
     {
-        var paragraphOuterXmlrsidP001 = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
+        var paragraphOuterXmlrsidP001 = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
         var para = new Paragraph(paragraphOuterXmlrsidP001);
 
-#pragma warning disable xUnit2003 // Do not use equality check to test for null value
         await Assert.That(OpenXmlElementComparers.Default.Equals(null!, para)).IsFalse();
-#pragma warning restore xUnit2003 // Do not use equality check to test for null value
     }
 
     [Test]
     public async Task ReferenceEqualsTest()
     {
         // C:\src\Open-XML-SDK\data\schemas\schemas_openxmlformats_org_wordprocessingml_2006_main.json :: 13537
-        var paragraphOuterXmlrsidP001 = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
+        var paragraphOuterXmlrsidP001 = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
         var para = new Paragraph(paragraphOuterXmlrsidP001);
 
         await Assert.That(OpenXmlElementComparers.Default.Equals(para, para)).IsTrue();
@@ -32,8 +30,8 @@ public class OpenXmlElementEqualityTest
     public async Task AttributeTest()
     {
         // C:\src\Open-XML-SDK\data\schemas\schemas_openxmlformats_org_wordprocessingml_2006_main.json :: 13537
-        var paragraphOuterXmlrsidP001 = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
-        var paragraphOuterXmlrsidP002 = "<w:p w:rsidP=\"002\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
+        var paragraphOuterXmlrsidP001 = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
+        var paragraphOuterXmlrsidP002 = """<w:p w:rsidP="002" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
         var para = new Paragraph(paragraphOuterXmlrsidP001);
         var paraDifferentAttributeValue = new Paragraph(paragraphOuterXmlrsidP002);
 
@@ -56,10 +54,10 @@ public class OpenXmlElementEqualityTest
     public async Task ExtendedAttributeTest()
     {
         // C:\src\Open-XML-SDK\data\schemas\schemas_openxmlformats_org_wordprocessingml_2006_main.json :: 13537
-        var paragraphWithFooExtendedAttribute = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" foo=\"bar\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
-        var paragraphWithFooExtendedAttributeDifferent = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" foo=\"different\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
-        var paragraphWithBarExtendedAttribute = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" bar=\"different\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
-        var paragraphWithBarNoExtendedAttribute = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
+        var paragraphWithFooExtendedAttribute = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" foo="bar"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
+        var paragraphWithFooExtendedAttributeDifferent = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" foo="different"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
+        var paragraphWithBarExtendedAttribute = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" bar="different"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
+        var paragraphWithBarNoExtendedAttribute = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
         var para = new Paragraph(paragraphWithFooExtendedAttribute);
         var para2 = new Paragraph(paragraphWithFooExtendedAttribute);
         var paraFooExtendedAttribute = new Paragraph(paragraphWithFooExtendedAttributeDifferent);
@@ -103,8 +101,8 @@ public class OpenXmlElementEqualityTest
     public async Task DifferentChildValueTest()
     {
         // C:\src\Open-XML-SDK\data\schemas\schemas_openxmlformats_org_wordprocessingml_2006_main.json :: 13537
-        var paraChildRun1Xml = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 1.</w:t></w:r></w:p>";
-        var paraChildRun2Xml = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
+        var paraChildRun1Xml = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 1.</w:t></w:r></w:p>""";
+        var paraChildRun2Xml = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
         var paraChildRun1 = new Paragraph(paraChildRun1Xml);
         var paraChildRun2 = new Paragraph(paraChildRun2Xml);
 
@@ -122,8 +120,8 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task ChildrenOrderingSameButDifferentNamespace()
     {
-        var paraXml1 = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><m:r xmlns:m=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"/><w:r/></w:p>";
-        var paraXml2 = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r/><m:r xmlns:m=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"/></w:p>";
+        var paraXml1 = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><m:r xmlns:m="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/><w:r/></w:p>""";
+        var paraXml2 = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r/><m:r xmlns:m="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/></w:p>""";
         var para1 = new Paragraph(paraXml1);
         var para2 = new Paragraph(paraXml2);
 
@@ -141,8 +139,8 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task ChildrenOrderingDifferentChildren()
     {
-        var paraXml1 = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:sdt/><w:r/></w:p>";
-        var paraXml2 = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r/><w:sdt/></w:p>";
+        var paraXml1 = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:sdt/><w:r/></w:p>""";
+        var paraXml2 = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r/><w:sdt/></w:p>""";
         var para1 = new Paragraph(paraXml1);
         var para2 = new Paragraph(paraXml2);
 
@@ -157,8 +155,8 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task DifferentAmountOfChildrenTest()
     {
-        var paraChildRun1Xml = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r/></w:p>";
-        var paraChildRun2Xml = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r/><w:t/></w:p>";
+        var paraChildRun1Xml = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r/></w:p>""";
+        var paraChildRun2Xml = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r/><w:t/></w:p>""";
         var paraChildRun1 = new Paragraph(paraChildRun1Xml);
         var paraChildRun2 = new Paragraph(paraChildRun2Xml);
 
@@ -177,8 +175,8 @@ public class OpenXmlElementEqualityTest
     public async Task NamespaceDifferenceTest()
     {
         // C:\src\Open-XML-SDK\data\schemas\schemas_openxmlformats_org_wordprocessingml_2006_main.json :: 13537
-        var paraChildRun1Xml = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 1.</w:t></w:r></w:p>";
-        var paraChildRun2Xml = "<q:p q:rsidP=\"001\" xmlns:q=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><q:r><q:t>Run Text.</q:t><q:t>Run 1.</q:t></q:r></q:p>";
+        var paraChildRun1Xml = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 1.</w:t></w:r></w:p>""";
+        var paraChildRun2Xml = """<q:p q:rsidP="001" xmlns:q="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><q:r><q:t>Run Text.</q:t><q:t>Run 1.</q:t></q:r></q:p>""";
         var paraChildRun1 = new Paragraph(paraChildRun1Xml);
         var paraChildRun2 = new Paragraph(paraChildRun2Xml);
 
@@ -196,8 +194,8 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task AttributeOrderingTest()
     {
-        var paraXml1 = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w:rsidR=\"123\"/>";
-        var paraXml2 = "<w:p w:rsidR=\"123\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w:rsidP=\"001\"/>";
+        var paraXml1 = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:rsidR="123"/>""";
+        var paraXml2 = """<w:p w:rsidR="123" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:rsidP="001"/>""";
         var para1 = new Paragraph(paraXml1);
         var para2 = new Paragraph(paraXml2);
 
@@ -218,8 +216,8 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task ExtendedAttributeOrderingTest()
     {
-        var paraChildRun1Xml = "<w:p w:rsidR=\"123\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" foo1=\"bar1\" foo2=\"bar2\"/>";
-        var paraChildRun2Xml = "<w:p w:rsidR=\"123\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" foo2=\"bar2\" foo1=\"bar1\" />";
+        var paraChildRun1Xml = """<w:p w:rsidR="123" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" foo1="bar1" foo2="bar2"/>""";
+        var paraChildRun2Xml = """<w:p w:rsidR="123" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" foo2="bar2" foo1="bar1" />""";
         var para1 = new Paragraph(paraChildRun1Xml);
         var para2 = new Paragraph(paraChildRun2Xml);
 
@@ -238,7 +236,7 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task MarkupAttributeTest()
     {
-        var xml = "<w:p w:rsidR=\"123\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"/>";
+        var xml = """<w:p w:rsidR="123" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>""";
         var para1 = new Paragraph(xml);
         var para2 = new Paragraph(xml);
 
@@ -266,8 +264,8 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task IgnoreParseTest()
     {
-        var paraXml1 = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w:rsidR=\"123\"/>";
-        var paraXml2 = "<w:p w:rsidR=\"123\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w:rsidP=\"001\"/>";
+        var paraXml1 = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:rsidR="123"/>""";
+        var paraXml2 = """<w:p w:rsidR="123" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:rsidP="001"/>""";
         var para1 = new Paragraph(paraXml1);
         var para2 = new Paragraph(paraXml2);
 
@@ -288,7 +286,7 @@ public class OpenXmlElementEqualityTest
     {
         var hs = new HashSet<OpenXmlElement>(OpenXmlElementComparers.Default);
 
-        var paraXml = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 1.</w:t></w:r></w:p>";
+        var paraXml = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 1.</w:t></w:r></w:p>""";
         var para1 = new Paragraph(paraXml);
         var para2 = new Paragraph(paraXml);
 
@@ -302,7 +300,7 @@ public class OpenXmlElementEqualityTest
 
     const string wordNamespace = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"";
 
-    const string sheetViewXml = "<x:sheetView workbookViewId=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:selection sqref=\"A1 B2:C3\"/></x:sheetView>";
+    const string sheetViewXml = """<x:sheetView workbookViewId="0" xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><x:selection sqref="A1 B2:C3"/></x:sheetView>""";
 
     static readonly IEqualityComparer<OpenXmlElement> parsedComparer = OpenXmlElementComparers.Create(new()
     {
@@ -393,9 +391,9 @@ public class OpenXmlElementEqualityTest
     }
 
     [Test]
-    [Arguments("<u:foo xmlns:u=\"urn:a\"/>", "<u:bar xmlns:u=\"urn:a\"/>")]
-    [Arguments("<u:foo xmlns:u=\"urn:a\"/>", "<u:foo xmlns:u=\"urn:b\"/>")]
-    [Arguments("<u:foo xmlns:u=\"urn:a\">one</u:foo>", "<u:foo xmlns:u=\"urn:a\">two</u:foo>")]
+    [Arguments("""<u:foo xmlns:u="urn:a"/>""", """<u:bar xmlns:u="urn:a"/>""")]
+    [Arguments("""<u:foo xmlns:u="urn:a"/>""", """<u:foo xmlns:u="urn:b"/>""")]
+    [Arguments("""<u:foo xmlns:u="urn:a">one</u:foo>""", """<u:foo xmlns:u="urn:a">two</u:foo>""")]
     public async Task UnknownElementsWithDifferentNameOrTextAreNotEqual(string first, string second)
     {
         var firstParagraph = new Paragraph($"<w:p {wordNamespace}>{first}</w:p>");
@@ -411,7 +409,7 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task IdenticalUnknownElementsAreEqual()
     {
-        const string xml = $"<w:p {wordNamespace}><u:foo u:a=\"1\" xmlns:u=\"urn:a\">one</u:foo></w:p>";
+        const string xml = $"""<w:p {wordNamespace}><u:foo u:a="1" xmlns:u="urn:a">one</u:foo></w:p>""";
         var first = new Paragraph(xml);
         var second = new Paragraph(xml);
 

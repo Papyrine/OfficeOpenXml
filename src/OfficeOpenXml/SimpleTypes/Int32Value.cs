@@ -90,7 +90,7 @@ public class Int32Value : OpenXmlComparableSimpleValue<int>
     const decimal maxPercent = int.MaxValue / 1000 + 1;
 
     static bool IsPercentage([NotNullWhen(true)] string? input) =>
-        input is {Length: > 0} && input[input.Length - 1] == '%';
+        input is {Length: > 0} && input[^1] == '%';
 
 #if NET
     static ReadOnlySpan<char> Number(string percentage) => percentage.AsSpan(0, percentage.Length - 1);

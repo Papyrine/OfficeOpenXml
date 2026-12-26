@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Linq.Expressions;
-using OfficeOpenXml;
 
 class ElementMetadata : IElementMetadata
 {
@@ -131,10 +130,8 @@ class ElementMetadata : IElementMetadata
 
                 return this;
             }
-            else
-            {
-                throw new InvalidOperationException();
-            }
+
+            throw new InvalidOperationException();
         }
     }
 }

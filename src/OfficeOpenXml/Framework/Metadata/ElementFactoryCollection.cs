@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 /// <summary>
 /// A lookup that identifies properties on an <see cref="OpenXmlElement"/> and caches the schema information
 /// from those elements.

@@ -478,32 +478,32 @@ public class CompiledParticleTests
 
     class T1() : TestOpenXmlElement(ElementType)
     {
-        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name1"), new("ns", $"CT_name1"));
+        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name1"), new("ns", "CT_name1"));
     }
 
     class T2() : TestOpenXmlElement(ElementType)
     {
-        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name2"), new("ns", $"CT_name2"));
+        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name2"), new("ns", "CT_name2"));
     }
 
     class T3() : TestOpenXmlElement(ElementType)
     {
-        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name3"), new("ns", $"CT_name3"));
+        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name3"), new("ns", "CT_name3"));
     }
 
     class T4() : TestOpenXmlElement(ElementType)
     {
-        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name4"), new("ns", $"CT_name4"));
+        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name4"), new("ns", "CT_name4"));
     }
 
     class T5() : TestOpenXmlElement(ElementType)
     {
-        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name5"), new("ns", $"CT_name5"));
+        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name5"), new("ns", "CT_name5"));
     }
 
     class T6() : TestOpenXmlElement(ElementType)
     {
-        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name6"), new("ns", $"CT_name6"));
+        internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name6"), new("ns", "CT_name6"));
     }
 
     abstract class TestOpenXmlElement(OpenXmlSchemaType type) : OpenXmlElement

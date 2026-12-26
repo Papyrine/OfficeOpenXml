@@ -99,7 +99,8 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
         {
             throw new ArgumentOutOfRangeException(nameof(parent));
         }
-        else if (parent is not null && openXmlPackage is null)
+
+        if (parent is not null && openXmlPackage is null)
         {
             openXmlPackage = parent.OpenXmlPackage;
         }

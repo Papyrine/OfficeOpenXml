@@ -185,7 +185,7 @@ public class WordBasicTests
     [Test]
     public Task EmptyHtml() =>
         Verify(WordHtmlConverter.ToParagraphs(""))
-            .Snapshot("<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" />");
+            .Snapshot("""<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""");
 
     [Test]
     public Task HtmlEntities() =>

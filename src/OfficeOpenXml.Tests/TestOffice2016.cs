@@ -156,26 +156,4 @@ public class TestOffice2016
 
         return false;
     }
-
-    static string DumpOpenXmlObjectTree(OpenXmlElement startElement)
-    {
-        static void DumpOpenXmlObjectTreeRecursive(OpenXmlElement element, StringBuilder sb)
-        {
-            var depth = element.Ancestors().Count();
-
-            sb.Append(string.Empty.PadRight(depth * 2));
-            sb.AppendLine(element.GetType().FullName);
-
-            foreach (var item in element.Elements())
-            {
-                DumpOpenXmlObjectTreeRecursive(item, sb);
-            }
-        }
-
-        var result = new StringBuilder();
-
-        DumpOpenXmlObjectTreeRecursive(startElement, result);
-
-        return result.ToString();
-    }
 }

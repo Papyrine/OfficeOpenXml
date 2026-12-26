@@ -9,7 +9,7 @@ namespace OfficeOpenXml.Benchmarks;
 
 public class EqualityBenchmark
 {
-    const string fontXml = "<x:font xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sz val=\"11\" /><x:name val=\"Calibri\" /><x:family val=\"2\" /><x:scheme val=\"minor\" /></x:font>";
+    const string fontXml = """<x:font xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><x:sz val="11" /><x:name val="Calibri" /><x:family val="2" /><x:scheme val="minor" /></x:font>""";
 
     readonly IEqualityComparer<OpenXmlElement> defaultEqualityComparer = OpenXmlElementComparers.Default;
     readonly IEqualityComparer<OpenXmlElement> skipPrefixComparer = OpenXmlElementComparers.Create(new()

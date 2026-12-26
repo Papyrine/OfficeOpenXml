@@ -51,7 +51,7 @@ public class ConditionalFormatStyleTests
         var valueIsTrue = value is "true" or "1";
 
         var element = new ConditionalFormatStyle();
-        var xml = $"<w:{element.LocalName} xmlns:w=\"{element.NamespaceUri}\" w:{localName}=\"{value}\" />";
+        var xml = $"""<w:{element.LocalName} xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
 
         element.OuterXml = xml;
 

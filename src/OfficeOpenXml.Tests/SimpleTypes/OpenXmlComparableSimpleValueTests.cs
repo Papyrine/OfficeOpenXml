@@ -157,7 +157,7 @@ public abstract class OpenXmlComparableSimpleValueTests<T>(
         await Assert.That(nothing < SmallValue1).IsTrue();
         await Assert.That(nothing <= SmallValue1).IsTrue();
         await Assert.That(nothing > SmallValue1).IsFalse();
-        await Assert.That(nothing! >= SmallValue1).IsFalse();
+        await Assert.That(nothing >= SmallValue1).IsFalse();
     }
 
     [Test]

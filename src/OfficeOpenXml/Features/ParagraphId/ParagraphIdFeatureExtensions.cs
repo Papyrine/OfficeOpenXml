@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Features;
@@ -63,7 +62,8 @@ public static class ParagraphIdFeatureExtensions
             paraId = p.ParagraphId;
             return true;
         }
-        else if (element is TableRow row)
+
+        if (element is TableRow row)
         {
             paraId = row.ParagraphId;
             return true;

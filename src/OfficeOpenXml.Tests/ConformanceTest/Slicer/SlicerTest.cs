@@ -12,7 +12,6 @@ public class SlicerTest
     {
         using var stream = GetStream(Generated.Slicer, true);
 
-        var testEntities = new TestEntities();
         TestEntities.EditElements(stream);
         await TestEntities.VerifyElements(stream);
     }

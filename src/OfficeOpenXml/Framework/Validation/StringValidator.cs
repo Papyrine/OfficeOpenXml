@@ -191,7 +191,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
                     description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, ncName)),
                     errorType: ValidationErrorType.Schema);
             }
-            else if (current.Value.InnerText is not null && current.Value.InnerText.Length > 255)
+            else if (current.Value.InnerText is { Length: > 255 })
             {
                 context.CreateError(
                     id: id,

@@ -17,7 +17,7 @@ public class OpenXmlReaderTest
     [Test]
     public async Task DomReaderBasicTest()
     {
-        var paragraphOuterXml = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
+        var paragraphOuterXml = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
         var para = new Paragraph(paragraphOuterXml);
 
         var targetReader = OpenXmlReader.Create(para);
@@ -339,10 +339,10 @@ public class OpenXmlReaderTest
     [Test]
     public async Task PartReaderMiscNodeTest()
     {
-        var partText = "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">" +
+        var partText = """<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">""" +
                             "<!-- start body -->" +
                             "<w:body>" +
-                                "<w:p w:rsidP=\"001\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>" +
+                                """<w:p w:rsidP="001"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""" +
                            "</w:body>" +
                           "</w:document>";
 
@@ -394,9 +394,9 @@ public class OpenXmlReaderTest
     [Arguments(false)]
     public async Task PartReaderIgnoreWhitespaceTest(bool ignoreWhitespace)
     {
-        const string PartText = "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">" +
+        const string PartText = """<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">""" +
             "<w:body>" +
-            "<w:p w:rsidP=\"001\"><w:r><w:t>  </w:t></w:r></w:p>" +
+            """<w:p w:rsidP="001"><w:r><w:t>  </w:t></w:r></w:p>""" +
             "</w:body>" +
             "</w:document>";
 
@@ -598,11 +598,11 @@ public class OpenXmlReaderTest
     [Test]
     public async Task PartReaderBasicTest()
     {
-        var partText = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>" +
-                           "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">" +
+        var partText = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>""" +
+                           """<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">""" +
                            "<w:body>" +
-                           "<w:p w:rsidP=\"001\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>" +
-                           "<w:p w:rsidP=\"001\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>" +
+                           """<w:p w:rsidP="001"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""" +
+                           """<w:p w:rsidP="001"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""" +
                            "</w:body>" +
                            "</w:document>";
 

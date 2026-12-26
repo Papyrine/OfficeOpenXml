@@ -19,8 +19,8 @@ class SchemaTypeValidator
             return;
         }
 
-        Debug.Assert(!(theElement is OpenXmlUnknownElement));
-        Debug.Assert(!(theElement is OpenXmlMiscNode));
+        Debug.Assert(theElement is not OpenXmlUnknownElement);
+        Debug.Assert(theElement is not OpenXmlMiscNode);
 
         if (theElement.IsReservedElement())
         {
@@ -31,8 +31,8 @@ class SchemaTypeValidator
                 AlternateContentValidator.Validate(validationContext);
             }
 
-            Debug.Assert(!(theElement is AlternateContentChoice));
-            Debug.Assert(!(theElement is AlternateContentFallback));
+            Debug.Assert(theElement is not AlternateContentChoice);
+            Debug.Assert(theElement is not AlternateContentFallback);
 
             return;
         }
@@ -60,8 +60,8 @@ class SchemaTypeValidator
         {
             Debug.Assert(theElement is OpenXmlCompositeElement);
 
-            Debug.Assert(!(theElement is AlternateContentChoice));
-            Debug.Assert(!(theElement is AlternateContentFallback));
+            Debug.Assert(theElement is not AlternateContentChoice);
+            Debug.Assert(theElement is not AlternateContentFallback);
 
             if (theElement.Metadata.Particle is not null)
             {
@@ -150,7 +150,7 @@ class SchemaTypeValidator
         {
             foreach (var child in leafElement.ShadowElement.ChildElements)
             {
-                if (!(child is OpenXmlMiscNode))
+                if (child is not OpenXmlMiscNode)
                 {
                     var errorInfo = validationContext.ComposeSchemaValidationError(leafElement, null, "Sch_InvalidChildinLeafElement", leafElement.XmlQualifiedName.ToString());
                     validationContext.AddError(errorInfo);
@@ -172,7 +172,7 @@ class SchemaTypeValidator
 
         foreach (var child in element.ChildElements)
         {
-            if (!(child is OpenXmlMiscNode))
+            if (child is not OpenXmlMiscNode)
             {
                 var errorInfo = validationContext.ComposeSchemaValidationError(element, null, "Sch_InvalidChildinLeafElement", element.XmlQualifiedName.ToString());
                 validationContext.AddError(errorInfo);

@@ -140,12 +140,12 @@ public static class LinqGeneratorExtensions
 
             if (!string.IsNullOrEmpty(prefix))
             {
-                output.WriteLine($"    public static readonly XNamespace {prefix} = \"{namespaceName}\";");
+                output.WriteLine($"""    public static readonly XNamespace {prefix} = "{namespaceName}";""");
                 fieldRhsPrefix = $"{prefix} + ";
             }
             else
             {
-                output.WriteLine($"    public static readonly XNamespace Namespace = \"{namespaceName}\";");
+                output.WriteLine($"""    public static readonly XNamespace Namespace = "{namespaceName}";""");
                 fieldRhsPrefix = "Namespace + ";
             }
         }
@@ -204,20 +204,20 @@ public static class LinqGeneratorExtensions
                         ? fieldInfo.FieldName
                         : fieldInfo.QualifiedFieldName;
 
-                    return $"<see cref=\"{reference}\" />";
+                    return $"""<see cref="{reference}" />""";
                 }
 
                 if (string.IsNullOrEmpty(qName.Prefix))
                 {
-                    return $"<see cref=\"{emptyNamespace}.{qName.Name.Trim('_')}\" />";
+                    return $"""<see cref="{emptyNamespace}.{qName.Name.Trim('_')}" />""";
                 }
 
-                return $"<see cref=\"{qName}\" />";
+                return $"""<see cref="{qName}" />""";
             }
 
             // These have their namespace, because the file has no using for it and names repeat between namespaces.
             static string SeeMember(string name) =>
-                $"<see cref=\"{name}\" />";
+                $"""<see cref="{name}" />""";
 
             if (hasRemarks)
             {
@@ -282,7 +282,7 @@ public static class LinqGeneratorExtensions
             }
 
             // Emit field declaration.
-            output.WriteLine($"    public static readonly XName {info.FieldName} = {fieldRhsPrefix}\"{info.LocalName}\";");
+            output.WriteLine($"""    public static readonly XName {info.FieldName} = {fieldRhsPrefix}"{info.LocalName}";""");
         }
 
         // End class declaration.

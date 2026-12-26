@@ -1046,26 +1046,5 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         val = oxObj;
         await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleValue<T>).Name} operator result {val} does NOT equal to expected {expectedValue}.");
     }
-
-    static async Task SimpleValueValidTestNonGeneric(Int32Value oxObj, int expectedValue, string expectedText)
-    {
-        var stringValue = oxObj.InnerText;
-        await Assert.That(stringValue).IsEqualTo(expectedText);
-
-        stringValue = oxObj.ToString();
-        await Assert.That(stringValue).IsEqualTo(expectedText);
-
-        stringValue = oxObj;
-        await Assert.That(stringValue).IsEqualTo(expectedText);
-
-        await Assert.That(oxObj.HasValue).IsTrue().Because("Int32Value with valid value has NO value.");
-        await Assert.That(oxObj.Value).IsEqualTo(expectedValue);
-
-        int val = oxObj;
-        await Assert.That(val).IsEqualTo(expectedValue);
-
-        val = oxObj as OpenXmlSimpleValue<int>;
-        await Assert.That(val).IsEqualTo(expectedValue);
-    }
     #endregion Common Functions
 }

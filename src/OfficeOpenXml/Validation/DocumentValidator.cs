@@ -6,16 +6,9 @@
 /// <summary>
 /// DocumentValidator - defines a base class for document validator.
 /// </summary>
-sealed class DocumentValidator
+/// <param name="cache">The shared validation cache.</param>
+sealed class DocumentValidator(ValidationCache cache)
 {
-    readonly ValidationCache cache;
-
-    /// <summary>
-    /// Initializes a new instance of the DocumentValidator.
-    /// </summary>
-    /// <param name="cache">The shared validation cache.</param>
-    public DocumentValidator(ValidationCache cache) => this.cache = cache;
-
     /// <summary>
     /// Validates the specified Open XML package against the provided validation settings.
     /// </summary>

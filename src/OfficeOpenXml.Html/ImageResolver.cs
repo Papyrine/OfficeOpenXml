@@ -311,7 +311,7 @@ static class ImageResolver
     static bool IsRedirect(HttpResponseMessage response)
     {
         var code = (int)response.StatusCode;
-        return code is >= 300 and <= 399 && code != 304;
+        return code is >= 300 and <= 399 and not 304;
     }
 
     static string GuessContentType(string path) =>

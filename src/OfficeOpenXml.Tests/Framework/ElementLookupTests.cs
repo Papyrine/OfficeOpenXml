@@ -145,12 +145,9 @@ public class ElementLookupTests
         .Distinct()
         .OrderBy(type => type.FullName, StringComparer.Ordinal);
 
-    sealed class CompositeRootElementFeature : IRootElementFeature
+    sealed class CompositeRootElementFeature(params OpenXmlPackage[] packages) : IRootElementFeature
     {
-        readonly IRootElementFeature[] features;
-
-        public CompositeRootElementFeature(params OpenXmlPackage[] package) =>
-            features = package.Select(p => p.Features.GetRequired<IRootElementFeature>()).ToArray();
+        readonly IRootElementFeature[] features = packages.Select(_ => _.Features.GetRequired<IRootElementFeature>()).ToArray();
 
         public bool TryCreate(in OpenXmlQualifiedName qname, [NotNullWhen(true)] out OpenXmlElement? element)
         {

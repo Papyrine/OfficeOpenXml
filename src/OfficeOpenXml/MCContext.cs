@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 class MCContext
 {
     static readonly char[] separator = [' '];
@@ -179,10 +177,8 @@ class MCContext
         {
             return true;
         }
-        else
-        {
-            return false;
-        }
+
+        return false;
     }
 
     internal bool IsPreservedAttribute(in OpenXmlQualifiedName qname) => ContainsQName(qname, currentPreserveAttr);
@@ -291,16 +287,14 @@ class MCContext
         {
             return false;
         }
-        else
-        {
-            throw new InvalidMCContentException(SR.Format(ExceptionMessages.UnknowMCContent, value));
-        }
+
+        throw new InvalidMCContentException(SR.Format(ExceptionMessages.UnknowMCContent, value));
     }
 
     int PushIgnorable(MarkupCompatibilityAttributes? attr)
     {
         var ret = 0;
-        if (attr is not null && attr.Ignorable is not null && !attr.Ignorable.Value.IsNullOrEmpty())
+        if (attr?.Ignorable is not null && !attr.Ignorable.Value.IsNullOrEmpty())
         {
             foreach (var ns in ParsePrefixList(attr.Ignorable.Value, OnMcContextError))
             {
@@ -350,7 +344,7 @@ class MCContext
     int PushProcessContent(MarkupCompatibilityAttributes? attr)
     {
         var ret = 0;
-        if (attr is not null && attr.ProcessContent is not null && !attr.ProcessContent.Value.IsNullOrEmpty())
+        if (attr?.ProcessContent is not null && !attr.ProcessContent.Value.IsNullOrEmpty())
         {
             ret = PushQName(currentProcessContent, attr.ProcessContent.Value);
         }
@@ -430,10 +424,8 @@ class MCContext
                         chooce = false;
                         break;
                     }
-                    else
-                    {
-                        throw new InvalidMCContentException(SR.Format(ExceptionMessages.UnknowMCContent, req));
-                    }
+
+                    throw new InvalidMCContentException(SR.Format(ExceptionMessages.UnknowMCContent, req));
                 }
 
                 var ns = new OpenXmlNamespace(uri);

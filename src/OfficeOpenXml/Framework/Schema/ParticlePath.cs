@@ -18,10 +18,8 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
             {
                 return ParticleType.Invalid;
             }
-            else
-            {
-                return values[^1].Type;
-            }
+
+            return values[^1].Type;
         }
     }
 
@@ -51,7 +49,8 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
             {
                 return currentIndex.CompareTo(otherIndex);
             }
-            else if (currentParticleType == ParticleType.Sequence && otherParticleType == ParticleType.Sequence)
+
+            if (currentParticleType == ParticleType.Sequence && otherParticleType == ParticleType.Sequence)
             {
                 var compared = currentIndex.CompareTo(otherIndex);
 

@@ -106,7 +106,7 @@ public class WordPageLayoutTests
     [Test]
     [Arguments("<style>@page :first { margin: 3in } @page { margin: 1in }</style>")]
     [Arguments("<style>@page{margin:1in}</style>")]
-    [Arguments("<style>p { color: red }</style><STYLE type=\"text/css\">@PAGE { margin: 1in }</STYLE>")]
+    [Arguments("""<style>p { color: red }</style><STYLE type="text/css">@PAGE { margin: 1in }</STYLE>""")]
     [Arguments("<style>@page wide { margin: 3in }\n@page\n{ margin: 1in }</style>")]
     public async Task ThePageRuleWithoutASelectorIsTheOneUsed(string html)
     {

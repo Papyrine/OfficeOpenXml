@@ -23,7 +23,7 @@ public class PivotTest
     {
         using var stream = GetStream(Generated.Pivot, true);
 
-        var connectionTestEntities = new ConnectionTestEntities(stream);
+        _ = new ConnectionTestEntities(stream);
 
         ConnectionTestEntities.DeleteElement(stream);
         await ConnectionTestEntities.VerifyDeletedElement(stream);

@@ -61,8 +61,8 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleValueValidTest(objB, validValue1, validString1);
 
         objB = new();
-        objB.InnerText = validString2.ToString();
-        await SimpleValueValidTest(objB, validValue2, validString2.ToString());
+        objB.InnerText = validString2;
+        await SimpleValueValidTest(objB, validValue2, validString2);
 
         objB = validValue;
         await SimpleValueValidTest(objB, validValue, validString0);
@@ -218,40 +218,40 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     public async Task StringValueTest()
     {
         var validValue = "Normal String Content";
-        var specialString = @"</pPr>";
-        var specialString2 = @"</w:pPr>";
+        var specialString = "</pPr>";
+        var specialString2 = "</w:pPr>";
         var specialString3 = string.Empty;
 
         var defaultObj = default(StringValue);
         await Assert.That(defaultObj).IsNull();
 
-        await SimpleValueValidTest1(new StringValue(validValue), validValue, validValue.ToString());
+        await SimpleValueValidTest1(new StringValue(validValue), validValue, validValue);
 
-        await SimpleValueValidTest1((StringValue) new StringValue(validValue).Clone(), validValue, validValue.ToString());
+        await SimpleValueValidTest1((StringValue) new StringValue(validValue).Clone(), validValue, validValue);
 
         var objA = new StringValue();
         objA.Value = validValue;
-        await SimpleValueValidTest1(objA, validValue, validValue.ToString());
+        await SimpleValueValidTest1(objA, validValue, validValue);
 
         var objB = new StringValue();
-        objB.InnerText = validValue.ToString();
-        await SimpleValueValidTest1(objB, validValue, validValue.ToString());
+        objB.InnerText = validValue;
+        await SimpleValueValidTest1(objB, validValue, validValue);
 
-        await SimpleValueValidTest1(new StringValue(specialString2), specialString2, specialString2.ToString());
-
-        objB = new();
-        objB.InnerText = specialString.ToString();
-        await SimpleValueValidTest1(objB, specialString, specialString.ToString());
+        await SimpleValueValidTest1(new StringValue(specialString2), specialString2, specialString2);
 
         objB = new();
-        objB.InnerText = specialString3.ToString();
-        await SimpleValueValidTest1(objB, specialString3, specialString3.ToString());
+        objB.InnerText = specialString;
+        await SimpleValueValidTest1(objB, specialString, specialString);
+
+        objB = new();
+        objB.InnerText = specialString3;
+        await SimpleValueValidTest1(objB, specialString3, specialString3);
 
         objB = validValue;
-        await SimpleValueValidTest1(objB, validValue, validValue.ToString());
+        await SimpleValueValidTest1(objB, validValue, validValue);
 
         objA = new(validValue);
-        await SimpleValueValidTest1(new StringValue(objA), validValue, validValue.ToString());
+        await SimpleValueValidTest1(new StringValue(objA), validValue, validValue);
 
         objA = new(validValue);
         objB = new(validValue);
@@ -285,7 +285,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
         string? val = oxObj as OpenXmlSimpleType;
-        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
+        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{nameof(OpenXmlSimpleType)} operator result {val} does NOT equal to expected {expectedValue}.");
     }
     #endregion StringValue
 
@@ -294,43 +294,43 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     public async Task Base64BinaryValueTest()
     {
         var validValue = "Normal String Content";
-        var specialString = @"</pPr>";
-        var specialString2 = @"</w:pPr>";
+        var specialString = "</pPr>";
+        var specialString2 = "</w:pPr>";
         var specialString3 = string.Empty;
 
         var defaultObj = default(Base64BinaryValue);
         await Assert.That(defaultObj).IsNull();
 
-        await SimpleValueValidTest1(new(validValue), validValue, validValue.ToString());
+        await SimpleValueValidTest1(new(validValue), validValue, validValue);
 
-        await SimpleValueValidTest1((Base64BinaryValue) new Base64BinaryValue(validValue).Clone(), validValue, validValue.ToString());
+        await SimpleValueValidTest1((Base64BinaryValue) new Base64BinaryValue(validValue).Clone(), validValue, validValue);
 
         var objA = new Base64BinaryValue();
         objA.Value = validValue;
-        await SimpleValueValidTest1(objA, validValue, validValue.ToString());
+        await SimpleValueValidTest1(objA, validValue, validValue);
 
         var objB = new Base64BinaryValue();
-        objB.InnerText = validValue.ToString();
-        await SimpleValueValidTest1(objB, validValue, validValue.ToString());
+        objB.InnerText = validValue;
+        await SimpleValueValidTest1(objB, validValue, validValue);
 
-        await SimpleValueValidTest1(new(specialString2), specialString2, specialString2.ToString());
-
-        objB = new();
-        objB.InnerText = specialString.ToString();
-        await SimpleValueValidTest1(objB, specialString, specialString.ToString());
+        await SimpleValueValidTest1(new(specialString2), specialString2, specialString2);
 
         objB = new();
-        objB.InnerText = specialString3.ToString();
-        await SimpleValueValidTest1(objB, specialString3, specialString3.ToString());
+        objB.InnerText = specialString;
+        await SimpleValueValidTest1(objB, specialString, specialString);
+
+        objB = new();
+        objB.InnerText = specialString3;
+        await SimpleValueValidTest1(objB, specialString3, specialString3);
 
         objB = validValue;
-        await SimpleValueValidTest1(objB, validValue, validValue.ToString());
+        await SimpleValueValidTest1(objB, validValue, validValue);
 
         objB = Base64BinaryValue.FromString(validValue);
         await Assert.That(Base64BinaryValue.ToString(objB)).IsEqualTo(validValue);
 
         objA = new(validValue);
-        await SimpleValueValidTest1(new(objA), validValue, validValue.ToString());
+        await SimpleValueValidTest1(new(objA), validValue, validValue);
 
         objA = new(validValue);
         objB = new(validValue);
@@ -360,7 +360,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
         string? val = oxObj as OpenXmlSimpleType;
-        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
+        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{nameof(OpenXmlSimpleType)} operator result {val} does NOT equal to expected {expectedValue}.");
     }
     #endregion Base64BinaryValue
 
@@ -369,43 +369,43 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     public async Task HexBinaryValueTest()
     {
         var validValue = "Normal String Content";
-        var specialString = @"</pPr>";
-        var specialString2 = @"</w:pPr>";
+        var specialString = "</pPr>";
+        var specialString2 = "</w:pPr>";
         var specialString3 = string.Empty;
 
         var defaultObj = default(HexBinaryValue);
         await Assert.That(defaultObj).IsNull();
 
-        await SimpleValueValidTest(new(validValue), validValue, validValue.ToString());
+        await SimpleValueValidTest(new(validValue), validValue, validValue);
 
-        await SimpleValueValidTest((HexBinaryValue) new HexBinaryValue(validValue).Clone(), validValue, validValue.ToString());
+        await SimpleValueValidTest((HexBinaryValue) new HexBinaryValue(validValue).Clone(), validValue, validValue);
 
         var objA = new HexBinaryValue();
         objA.Value = validValue;
-        await SimpleValueValidTest(objA, validValue, validValue.ToString());
+        await SimpleValueValidTest(objA, validValue, validValue);
 
         var objB = new HexBinaryValue();
-        objB.InnerText = validValue.ToString();
-        await SimpleValueValidTest(objB, validValue, validValue.ToString());
+        objB.InnerText = validValue;
+        await SimpleValueValidTest(objB, validValue, validValue);
 
-        await SimpleValueValidTest(new(specialString2), specialString2, specialString2.ToString());
-
-        objB = new();
-        objB.InnerText = specialString.ToString();
-        await SimpleValueValidTest(objB, specialString, specialString.ToString());
+        await SimpleValueValidTest(new(specialString2), specialString2, specialString2);
 
         objB = new();
-        objB.InnerText = specialString3.ToString();
-        await SimpleValueValidTest(objB, specialString3, specialString3.ToString());
+        objB.InnerText = specialString;
+        await SimpleValueValidTest(objB, specialString, specialString);
+
+        objB = new();
+        objB.InnerText = specialString3;
+        await SimpleValueValidTest(objB, specialString3, specialString3);
 
         objB = validValue;
-        await SimpleValueValidTest(objB, validValue, validValue.ToString());
+        await SimpleValueValidTest(objB, validValue, validValue);
 
         objB = HexBinaryValue.FromString(validValue);
         await Assert.That(HexBinaryValue.ToString(objB)).IsEqualTo(validValue);
 
         objA = new(validValue);
-        await SimpleValueValidTest(new(objA), validValue, validValue.ToString());
+        await SimpleValueValidTest(new(objA), validValue, validValue);
 
         objA = new(validValue);
         objB = new(validValue);
@@ -435,7 +435,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
         string? val = oxObj as OpenXmlSimpleType;
-        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
+        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{nameof(OpenXmlSimpleType)} operator result {val} does NOT equal to expected {expectedValue}.");
     }
     #endregion HexBinaryValue
 
@@ -652,7 +652,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
         await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"Property Value {val} does NOT equal to expected {expectedValue}.");
 
-        await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
+        await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"{nameof(OpenXmlSimpleType)} operator result {val} does NOT equal to expected {expectedValue}.");
     }
 
     static async Task SimpleTypeValueValidTest(TrueFalseBlankValue oxObj, bool expectedValue, string expectedText)
@@ -670,7 +670,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(oxObj.Value.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
         var val = oxObj.Value;
-        await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
+        await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"{nameof(OpenXmlSimpleType)} operator result {val} does NOT equal to expected {expectedValue}.");
     }
 
     #endregion

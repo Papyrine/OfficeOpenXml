@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 partial class OpenXmlNamespaceResolver : IOpenXmlNamespaceResolver
 {
     // The namespaces listed here are somewhat obsolete ones that we need to support. Before we try to get the index of a namespace,
@@ -377,9 +375,9 @@ partial class OpenXmlNamespaceResolver : IOpenXmlNamespaceResolver
 
     public IDictionary<string, string> GetNamespacesInScope(XmlNamespaceScope scope) => _urlToPrefix;
 
-    public string? LookupNamespace(string prefix) => _prefixToUrl.TryGetValue(prefix, out var result) ? result : null;
+    public string? LookupNamespace(string prefix) => _prefixToUrl.GetValueOrDefault(prefix);
 
-    public string? LookupPrefix(string namespaceName) => _urlToPrefix.TryGetValue(namespaceName, out var result) ? result : null;
+    public string? LookupPrefix(string namespaceName) => _urlToPrefix.GetValueOrDefault(namespaceName);
 
     /// <inheritdoc />
     public bool TryGetTransitionalNamespace(OpenXmlNamespace ns, out OpenXmlNamespace transitionalNamespace)

@@ -1,5 +1,3 @@
-using OfficeOpenXml.Packaging;
-
 namespace OfficeOpenXml.Word;
 
 /// <summary>

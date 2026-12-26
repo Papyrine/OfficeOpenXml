@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 abstract class VersionedValidator : IValidator
 {
     FileFormatVersions? version;
@@ -34,14 +32,13 @@ abstract class VersionedValidator : IValidator
         {
             return version.AtLeast(initialVersion.Value);
         }
-        else if (this.version.HasValue)
+
+        if (this.version.HasValue)
         {
             return this.version.Value == version;
         }
-        else
-        {
-            return true;
-        }
+
+        return true;
     }
 
     protected abstract void ValidateVersion(ValidationContext context);

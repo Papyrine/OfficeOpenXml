@@ -36,7 +36,7 @@ Get an `InlineString` for use in a cell:
 <a id='snippet-ToInlineString'></a>
 ```cs
 var inlineString = SpreadsheetHtmlConverter.ToInlineString(
-    "<b>Revenue:</b> <font color=\"#008000\">$1.2M</font>");
+    """<b>Revenue:</b> <font color="#008000">$1.2M</font>""");
 ```
 <sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/SpreadsheetSamples.cs#L19-L24' title='Snippet source file'>snippet source</a> | <a href='#snippet-ToInlineString' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->

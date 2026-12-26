@@ -33,7 +33,7 @@ readonly struct ReadOnlyArray<T> : IEnumerable<T>
 
         readonly object IEnumerator.Current => Current!;
 
-        public bool MoveNext() => array is null ? false : ++index < array.Length;
+        public bool MoveNext() => array is not null && ++index < array.Length;
 
         readonly void IDisposable.Dispose()
         {

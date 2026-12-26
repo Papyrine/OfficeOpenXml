@@ -1,9 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
-
 static class FrameworkExtensions
 {
     public static bool IsNullOrEmpty([NotNullWhen(false)] this string? str)

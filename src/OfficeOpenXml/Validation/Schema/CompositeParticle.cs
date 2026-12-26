@@ -1,30 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 /// <summary>
 /// Particle constraint for sequence, choice, all, and group.
 /// </summary>
 [DebuggerDisplay("ParticleType={ParticleType}")]
-class CompositeParticle : ParticleConstraint
+class CompositeParticle(ParticleType particleType, int minOccurs, int maxOccurs, bool requireFilter = false, FileFormatVersions version = FileFormatVersions.Office2007, in ReadOnlyArray<ParticleConstraint> children = default) :
+    ParticleConstraint(particleType, minOccurs, maxOccurs, version)
 {
-    /// <summary>
-    /// Initializes a new instance of the CompositeParticle.
-    /// </summary>
-    public CompositeParticle(ParticleType particleType, int minOccurs, int maxOccurs, bool requireFilter = false, FileFormatVersions version = FileFormatVersions.Office2007, in ReadOnlyArray<ParticleConstraint> children = default)
-        : base(particleType, minOccurs, maxOccurs, version)
-    {
-        ChildrenParticles = children;
-        RequireFilter = requireFilter;
-    }
-
     /// <summary>
     /// Gets the children particles.
     /// </summary>
-    public ReadOnlyArray<ParticleConstraint> ChildrenParticles { get; }
+    public ReadOnlyArray<ParticleConstraint> ChildrenParticles { get; } = children;
 
-    public bool RequireFilter { get; }
+    public bool RequireFilter { get; } = requireFilter;
 
     public override ParticleConstraint? Build(FileFormatVersions version)
     {
@@ -103,7 +92,8 @@ class CompositeParticle : ParticleConstraint
             {
                 return;
             }
-            else if (children is null)
+
+            if (children is null)
             {
                 children = [];
             }
@@ -143,7 +133,8 @@ class CompositeParticle : ParticleConstraint
             {
                 return element1.Type == element2.Type;
             }
-            else if (requireFilter && constraint1.ParticleType == ParticleType.Group && constraint2.ParticleType == ParticleType.Group)
+
+            if (requireFilter && constraint1.ParticleType == ParticleType.Group && constraint2.ParticleType == ParticleType.Group)
             {
                 return true;
             }

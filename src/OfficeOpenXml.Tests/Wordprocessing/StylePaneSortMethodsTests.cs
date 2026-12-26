@@ -15,7 +15,7 @@ public class StylePaneSortMethodsTests
     public async Task StylePaneSortMethodAttributeTranslationXmlTests(string localName, string value, string newValue)
     {
         var element = new StylePaneSortMethods();
-        var xml = $"<w:tab xmlns:w=\"{element.NamespaceUri}\" w:{localName}=\"{value}\" />";
+        var xml = $"""<w:tab xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
         element.OuterXml = xml;
 
         await Assert.That(element.HasAttributes).IsTrue();

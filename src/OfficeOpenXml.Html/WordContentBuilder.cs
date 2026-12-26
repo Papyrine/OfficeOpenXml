@@ -851,7 +851,7 @@
             context.CurrentRuns[^1] is Run { LastChild: Break { Type: null } } closing &&
             closing.ChildElements.All(_ => _ is RunProperties or Break))
         {
-            closing.LastChild!.Remove();
+            closing.LastChild.Remove();
             if (closing.ChildElements.All(_ => _ is RunProperties))
             {
                 context.CurrentRuns.RemoveAt(context.CurrentRuns.Count - 1);

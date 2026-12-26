@@ -12,7 +12,7 @@ public class WorkBookPrTest
     {
         using var stream = GetStream(Generated.WorkbookPr, true);
 
-        var testEntities = new TestEntities(stream);
+        _ = new TestEntities(stream);
 
         await TestEntities.EditElements(stream);
         await TestEntities.VerifyElements(stream);

@@ -62,5 +62,5 @@ public class WordNestedTests
     [Test]
     public Task NestedColors() =>
         Verify(WordHtmlConverter.ToParagraphs(
-            "<span style=\"color: red\">outer <span style=\"color: blue\">inner</span> outer</span>"));
+            """<span style="color: red">outer <span style="color: blue">inner</span> outer</span>"""));
 }

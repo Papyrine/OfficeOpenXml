@@ -66,7 +66,7 @@ public class BuildTests
 
         // The point of the three-state toggle: an explicit off has to reach the file, or a run in a
         // bold style can never be un-bolded.
-        await Assert.That(xml).Contains("<w:b w:val=\"false\" />");
+        await Assert.That(xml).Contains("""<w:b w:val="false" />""");
     }
 
     [Test]
@@ -90,7 +90,7 @@ public class BuildTests
         document.Body.AddParagraph().AddRun("twelve point").Font.Size = 12;
 
         DocumentAssert.IsValid(document);
-        await Assert.That(DocumentAssert.MainPartXml(document)).Contains("<w:sz w:val=\"24\" />");
+        await Assert.That(DocumentAssert.MainPartXml(document)).Contains("""<w:sz w:val="24" />""");
     }
 
     [Test]
@@ -156,7 +156,7 @@ public class BuildTests
         DocumentAssert.IsValid(document);
 
         await Assert.That(xml).Contains("w:fill=\"E0E8F2\"");
-        await Assert.That(xml).Contains("<w:gridSpan w:val=\"2\" />");
+        await Assert.That(xml).Contains("""<w:gridSpan w:val="2" />""");
     }
 
     [Test]
@@ -214,10 +214,10 @@ public class BuildTests
         var styles = DocumentAssert.PartXml(document, "styles");
         DocumentAssert.IsValid(document);
 
-        await Assert.That(DocumentAssert.MainPartXml(document)).Contains("<w:pStyle w:val=\"Heading1\" />");
+        await Assert.That(DocumentAssert.MainPartXml(document)).Contains("""<w:pStyle w:val="Heading1" />""");
         // Level 0, because Word counts outline levels from zero. This is what puts a heading in the
         // navigation pane and in a generated table of contents.
-        await Assert.That(styles).Contains("<w:outlineLvl w:val=\"0\" />");
+        await Assert.That(styles).Contains("""<w:outlineLvl w:val="0" />""");
     }
 
     [Test]

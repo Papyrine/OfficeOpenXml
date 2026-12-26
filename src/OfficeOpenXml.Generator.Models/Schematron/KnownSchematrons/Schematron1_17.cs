@@ -20,7 +20,7 @@ record Schematron1_17(ElementReference Type, AttributeReference Attribute1, Attr
 
         var contextElements = ParseContext.ParseContextElement(data.Context);
 
-        var canEqual = tree.Root.Text == "<" ? false : true;
+        var canEqual = tree.Root.Text != "<";
 
         foreach (var type in contextElements)
         {

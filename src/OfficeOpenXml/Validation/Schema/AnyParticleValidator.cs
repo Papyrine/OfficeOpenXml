@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 /******************************************************
  * TODO: should we take care of "processContests"? - processContents = (lax | skip | strict) : strict
 ******************************************************/
@@ -59,11 +57,9 @@ class AnyParticleValidator : IParticleValidator
                     particleMatchInfo.LastMatchedElement = element;
                     return;
                 }
-                else
-                {
-                    particleMatchInfo.Match = ParticleMatch.Nomatch;
-                    return;
-                }
+
+                particleMatchInfo.Match = ParticleMatch.Nomatch;
+                return;
 
             case XsdAny.Other:
                 // Elements from any namespace that is not the target namespace of the parent element containing this element can be present.
@@ -74,11 +70,9 @@ class AnyParticleValidator : IParticleValidator
                     particleMatchInfo.LastMatchedElement = element;
                     return;
                 }
-                else
-                {
-                    particleMatchInfo.Match = ParticleMatch.Nomatch;
-                    return;
-                }
+
+                particleMatchInfo.Match = ParticleMatch.Nomatch;
+                return;
 
             case XsdAny.TargetNamespace:
                 if (element.Parent is not null && element.NamespaceUri == element.Parent.NamespaceUri)
@@ -87,11 +81,9 @@ class AnyParticleValidator : IParticleValidator
                     particleMatchInfo.LastMatchedElement = element;
                     return;
                 }
-                else
-                {
-                    particleMatchInfo.Match = ParticleMatch.Nomatch;
-                    return;
-                }
+
+                particleMatchInfo.Match = ParticleMatch.Nomatch;
+                return;
         }
 
         return;
@@ -104,7 +96,7 @@ class AnyParticleValidator : IParticleValidator
     /// <param name="validationContext">The context information for validation.</param>
     public void TryMatch(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
-        Debug.Assert(!(particleMatchInfo.StartElement is OpenXmlMiscNode));
+        Debug.Assert(particleMatchInfo.StartElement is not OpenXmlMiscNode);
 
         if (ParticleConstraint.MaxOccurs == 1)
         {
@@ -126,7 +118,8 @@ class AnyParticleValidator : IParticleValidator
                 {
                     break;
                 }
-                else if (nextParticleMatchInfo.Match == ParticleMatch.Matched)
+
+                if (nextParticleMatchInfo.Match == ParticleMatch.Matched)
                 {
                     matchCount++;
                     particleMatchInfo.LastMatchedElement = nextParticleMatchInfo.LastMatchedElement;

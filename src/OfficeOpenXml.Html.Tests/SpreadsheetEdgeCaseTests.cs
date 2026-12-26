@@ -88,7 +88,7 @@ public class SpreadsheetEdgeCaseTests
 
     [Test]
     public Task ImageAlt() =>
-        Verify(SpreadsheetHtmlConverter.ToInlineString("before <img alt=\"image description\"> after"))
+        Verify(SpreadsheetHtmlConverter.ToInlineString("""before <img alt="image description"> after"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">

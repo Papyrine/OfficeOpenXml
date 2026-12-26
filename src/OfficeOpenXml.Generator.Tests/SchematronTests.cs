@@ -15,7 +15,7 @@ public class SchematronTests
             // The generated name keeps the @, so this constraint never finds its attribute and never reports anything.
             // Fixing that makes validation report new errors for the real rules of this kind.
             "@s:id",
-            "matches(@s:val, \".{1}\")",
+            """matches(@s:val, ".{1}")""",
             "@s:x >= 0",
             "@s:x >= 1 and @s:x <= 5",
             "@s:id = 1",
@@ -64,7 +64,7 @@ public class SchematronTests
     [Arguments("Excel", "Office2010", " { Application = ApplicationType.Excel, Version = FileFormatVersions.Office2010 }")]
     public async Task ApplicationsAndVersions(string application, string version, string expected) =>
         await Assert.That(GetConstraints("@s:start < @s:end", application, version))
-            .IsEquivalentTo([$"    builder.AddConstraint(new AttributeValueLessEqualToAnother(builder.CreateQName(\"s:start\"), builder.CreateQName(\"s:end\"), false){expected});"]);
+            .IsEquivalentTo([$"""    builder.AddConstraint(new AttributeValueLessEqualToAnother(builder.CreateQName("s:start"), builder.CreateQName("s:end"), false){expected});"""]);
 
     static async Task VerifyConstraints(string[] rules)
     {

@@ -2,7 +2,7 @@ public class WordAnchorTests
 {
     [Test]
     public Task SimpleLink() =>
-        Verify(WordHtmlConverter.ToParagraphs("<a href=\"https://example.com\">Example</a>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<a href="https://example.com">Example</a>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -21,7 +21,7 @@ public class WordAnchorTests
 
     [Test]
     public Task LinkWithSameText() =>
-        Verify(WordHtmlConverter.ToParagraphs("<a href=\"https://example.com\">https://example.com</a>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<a href="https://example.com">https://example.com</a>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -37,7 +37,7 @@ public class WordAnchorTests
 
     [Test]
     public Task LinkWithFormatting() =>
-        Verify(WordHtmlConverter.ToParagraphs("<a href=\"https://example.com\"><b>Bold Link</b></a>"))
+        Verify(WordHtmlConverter.ToParagraphs("""<a href="https://example.com"><b>Bold Link</b></a>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -57,7 +57,7 @@ public class WordAnchorTests
 
     [Test]
     public Task LinkInText() =>
-        Verify(WordHtmlConverter.ToParagraphs("Visit <a href=\"https://example.com\">our site</a> for more info."));
+        Verify(WordHtmlConverter.ToParagraphs("""Visit <a href="https://example.com">our site</a> for more info."""));
 
     [Test]
     public Task LinkWithNoHref() =>

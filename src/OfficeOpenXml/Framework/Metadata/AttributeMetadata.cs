@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 abstract class AttributeMetadata
 {
     public XmlQualifiedName TypeName => Validators.GetSimpleTypeQualifiedName(Type);
@@ -50,18 +48,18 @@ abstract class AttributeMetadata
             {
                 return StringValidator.Instance;
             }
-            else if (instance.IsEnum || instance is OnOffValue || instance is TrueFalseBlankValue)
+
+            if (instance.IsEnum || instance is OnOffValue || instance is TrueFalseBlankValue)
             {
                 return EnumValidator.Instance;
             }
-            else if (instance is IEnumerable)
+
+            if (instance is IEnumerable)
             {
                 return ListValidator.Instance;
             }
-            else
-            {
-                return NumberValidator.Instance;
-            }
+
+            return NumberValidator.Instance;
         }
 
         [DebuggerDisplay("{PropertyName,nq}")]

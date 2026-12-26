@@ -17,7 +17,7 @@ public class IndentationTests
     public async Task IndendationAttributeTranslationTest(string localName, string value, string newLocalName)
     {
         var element = new Indentation();
-        var xml = $"<w:ind xmlns:w=\"{element.NamespaceUri}\" w:{localName}=\"{value}\" />";
+        var xml = $"""<w:ind xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
 
         element.OuterXml = xml;
 

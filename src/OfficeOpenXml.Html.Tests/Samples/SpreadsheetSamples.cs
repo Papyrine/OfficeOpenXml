@@ -19,7 +19,7 @@ public class SpreadsheetSamples
         #region ToInlineString
 
         var inlineString = SpreadsheetHtmlConverter.ToInlineString(
-            "<b>Revenue:</b> <font color=\"#008000\">$1.2M</font>");
+            """<b>Revenue:</b> <font color="#008000">$1.2M</font>""");
 
         #endregion
 

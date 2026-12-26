@@ -216,12 +216,12 @@ public class SpreadsheetBasicTests
     [Test]
     public Task EmptyHtml() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(""))
-            .Snapshot("<x:is xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" />");
+            .Snapshot("""<x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main" />""");
 
     [Test]
     public Task WhitespaceOnly() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString("   "))
-            .Snapshot("<x:is xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" />");
+            .Snapshot("""<x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main" />""");
 
     [Test]
     public Task HtmlEntities() =>

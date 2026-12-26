@@ -2,7 +2,7 @@ public class SpreadsheetAnchorTests
 {
     [Test]
     public Task SimpleLink() =>
-        Verify(SpreadsheetHtmlConverter.ToInlineString("<a href=\"https://example.com\">Example</a>"))
+        Verify(SpreadsheetHtmlConverter.ToInlineString("""<a href="https://example.com">Example</a>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -21,7 +21,7 @@ public class SpreadsheetAnchorTests
 
     [Test]
     public Task LinkWithSameText() =>
-        Verify(SpreadsheetHtmlConverter.ToInlineString("<a href=\"https://example.com\">https://example.com</a>"))
+        Verify(SpreadsheetHtmlConverter.ToInlineString("""<a href="https://example.com">https://example.com</a>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -37,7 +37,7 @@ public class SpreadsheetAnchorTests
 
     [Test]
     public Task LinkWithFormatting() =>
-        Verify(SpreadsheetHtmlConverter.ToInlineString("<a href=\"https://example.com\"><b>Bold Link</b></a>"))
+        Verify(SpreadsheetHtmlConverter.ToInlineString("""<a href="https://example.com"><b>Bold Link</b></a>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -57,7 +57,7 @@ public class SpreadsheetAnchorTests
 
     [Test]
     public Task LinkInText() =>
-        Verify(SpreadsheetHtmlConverter.ToInlineString("Visit <a href=\"https://example.com\">our site</a> for more info."));
+        Verify(SpreadsheetHtmlConverter.ToInlineString("""Visit <a href="https://example.com">our site</a> for more info."""));
 
     [Test]
     public Task LinkWithNoHref() =>
@@ -74,5 +74,5 @@ public class SpreadsheetAnchorTests
     [Test]
     public Task MultipleLinks() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "<a href=\"https://one.com\">One</a> and <a href=\"https://two.com\">Two</a>"));
+            """<a href="https://one.com">One</a> and <a href="https://two.com">Two</a>"""));
 }

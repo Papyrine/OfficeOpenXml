@@ -227,7 +227,7 @@ public class OpenXmlDomTestBase
 
     /// <summary>Gets element with parent and sibling. </summary>
     internal static GetTargetElement GetElementWithParentAndSibling =>
-        e => e.Descendants().First(d => d.Parent is not null && d.Parent.ChildElements.Count > 1);
+        e => e.Descendants().First(d => d.Parent is { ChildElements.Count: > 1 });
 
     /// <summary>Gets element without children, preferring one that could have some</summary>
     internal static GetTargetElement GetElementWithoutChildren =>
@@ -271,7 +271,7 @@ public class OpenXmlDomTestBase
     /// <summary>Gets paragraph with text run only.</summary>
     internal static GetTargetElement GetTextParagraph =>
         e => e.Descendants<Paragraph>()
-            .Where(p => p.ChildElements.Count(c => !(c is ParagraphProperties)) == 1)
+            .Where(p => p.ChildElements.Count(c => c is not ParagraphProperties) == 1)
             .Where(p => p.Descendants<Wordprocessing.Text>().Count() == 1)
             .PickSecond();
 
@@ -946,10 +946,8 @@ public class OpenXmlDomTestBase
                 var xAfter = ConvertToXElement(hostPart, hostElement);
                 return VerifyRemove(xAfter, xBefore, childPosition);
             }
-            else
-            {
-                Assert.Fail("Target element to remove NOT found.");
-            }
+
+            Assert.Fail("Target element to remove NOT found.");
         }
         else
         {
@@ -996,10 +994,8 @@ public class OpenXmlDomTestBase
                 var xAfter = ConvertToXElement(hostPart, parent);
                 return VerifyRemove(xAfter, xBefore, targetPosition);
             }
-            else
-            {
-                Assert.Fail("Parent of target element is NULL.");
-            }
+
+            Assert.Fail("Parent of target element is NULL.");
         }
         else
         {

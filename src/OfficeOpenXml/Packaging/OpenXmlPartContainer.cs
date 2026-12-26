@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.ObjectModel;
 using OfficeOpenXml.Features;
 
 namespace OfficeOpenXml.Packaging;
@@ -62,10 +61,8 @@ public abstract class OpenXmlPartContainer
         {
             return;
         }
-        else
-        {
-            throw new InvalidOperationException(ExceptionMessages.ReferenceRelationshipIsNotReferenced);
-        }
+
+        throw new InvalidOperationException(ExceptionMessages.ReferenceRelationshipIsNotReferenced);
     }
 
     /// <summary>
@@ -416,11 +413,9 @@ public abstract class OpenXmlPartContainer
         {
             return part;
         }
-        else
-        {
-            // return null;
-            throw new ArgumentOutOfRangeException(nameof(id));
-        }
+
+        // return null;
+        throw new ArgumentOutOfRangeException(nameof(id));
     }
 
     /// <summary>
@@ -503,10 +498,8 @@ public abstract class OpenXmlPartContainer
                     // This case should not exist in current design.
                     throw new InvalidOperationException(ExceptionMessages.MultipleRelationshipsToSamePart);
                 }
-                else
-                {
-                    oldId = idPartPair.Key;
-                }
+
+                oldId = idPartPair.Key;
             }
         }
 
@@ -977,10 +970,8 @@ public abstract class OpenXmlPartContainer
 
             return;
         }
-        else
-        {
-            throw new ArgumentOutOfRangeException(nameof(newPart));
-        }
+
+        throw new ArgumentOutOfRangeException(nameof(newPart));
     }
 
     /// <summary>
@@ -1007,12 +998,10 @@ public abstract class OpenXmlPartContainer
                     // Do NOT allow one sub part is referenced more than once.
                     throw new InvalidOperationException(ExceptionMessages.PartExistsWithDifferentRelationshipId);
                 }
-                else
-                {
-                    // just return it
-                    // an shared part
-                    return subPart;
-                }
+
+                // just return it
+                // an shared part
+                return subPart;
             }
         }
 
@@ -1027,31 +1016,25 @@ public abstract class OpenXmlPartContainer
             {
                 return AddSubPart(subPart, rId);
             }
-            else
+
+            // Bug #19351
+            // return SetSubPart(subPart, rId);
+            var child = GetSubPart(subPart.RelationshipType);
+
+            if (child is not null)
             {
-                // Bug #19351
-                // return SetSubPart(subPart, rId);
-                var child = GetSubPart(subPart.RelationshipType);
-
-                if (child is not null)
-                {
-                    throw new OpenXmlPackageException(ExceptionMessages.OnlyOnePartAllowed);
-                }
-
-                return SetSubPart(subPart, rId);
+                throw new OpenXmlPackageException(ExceptionMessages.OnlyOnePartAllowed);
             }
+
+            return SetSubPart(subPart, rId);
         }
-        else
+
+        if (subPart is ExtendedPart)
         {
-            if (subPart is ExtendedPart)
-            {
-                return AddSubPart(subPart, rId);
-            }
-            else
-            {
-                throw new InvalidOperationException(ExceptionMessages.AddedPartIsNotAllowed);
-            }
+            return AddSubPart(subPart, rId);
         }
+
+        throw new InvalidOperationException(ExceptionMessages.AddedPartIsNotAllowed);
     }
 
     /// <summary>
@@ -1095,10 +1078,8 @@ public abstract class OpenXmlPartContainer
 
             return part;
         }
-        else
-        {
-            return AddSubPartFromOtherPackage(part, false, rId);
-        }
+
+        return AddSubPartFromOtherPackage(part, false, rId);
     }
 
     // Add part which is from other package to this package
@@ -1131,77 +1112,75 @@ public abstract class OpenXmlPartContainer
 
             return child;
         }
-        else
+
+        // find the current extension of the file
+
+        // new a part and add it
+        child = CreateOpenXmlPart(part.RelationshipType);
+
+        // try to keep the same name
+        child.CreateInternal(InternalOpenXmlPackage, ThisOpenXmlPart, part.ContentType, part.Uri);
+
+        // if (keepIdAndUri)
+        // {
+        //    child.CreateInternal2(this.InternalOpenXmlPackage, this.ThisOpenXmlPart, part.ContentType, part.Uri);
+        // }
+        // else
+        // {
+        //    child.CreateInternal(this.InternalOpenXmlPackage, this.ThisOpenXmlPart, part.ContentType, null);
+        // }
+
+        // copy the stream
+        using (var stream = part.GetStream())
         {
-            // find the current extension of the file
-
-            // new a part and add it
-            child = CreateOpenXmlPart(part.RelationshipType);
-
-            // try to keep the same name
-            child.CreateInternal(InternalOpenXmlPackage, ThisOpenXmlPart, part.ContentType, part.Uri);
-
-            // if (keepIdAndUri)
-            // {
-            //    child.CreateInternal2(this.InternalOpenXmlPackage, this.ThisOpenXmlPart, part.ContentType, part.Uri);
-            // }
-            // else
-            // {
-            //    child.CreateInternal(this.InternalOpenXmlPackage, this.ThisOpenXmlPart, part.ContentType, null);
-            // }
-
-            // copy the stream
-            using (var stream = part.GetStream())
-            {
-                child.FeedData(stream);
-            }
-
-            ChildrenRelationshipParts.Add(child, rId);
-
-            // add to processed node list
-            partDictionary.Add(part, child);
-
-            // copy all the child parts recursively
-            // call AddSubPart( ) so that make sure all descendant parts are added to the package.
-            foreach (var idPartPair in part.Parts)
-            {
-                child.AddSubPartFromOtherPackage(idPartPair.OpenXmlPart, partDictionary, dataPartsDictionary, true, idPartPair.RelationshipId);
-            }
-
-            // copy all external relationships
-            foreach (var externalRel in part.ExternalRelationships)
-            {
-                child.AddExternalRelationship(externalRel.RelationshipType, externalRel.Uri, externalRel.Id);
-            }
-
-            // copy all hyperlink relationships
-            foreach (var hyperlinkRel in part.HyperlinkRelationships)
-            {
-                child.AddHyperlinkRelationship(hyperlinkRel.Uri, hyperlinkRel.IsExternal, hyperlinkRel.Id);
-            }
-
-            // First, we need copy the referenced media data part.
-            foreach (var dataPartReferenceRelationship in part.DataPartReferenceRelationships)
-            {
-                if (!dataPartsDictionary.ContainsKey(dataPartReferenceRelationship.DataPart))
-                {
-                    dataPartsDictionary.Add(dataPartReferenceRelationship.DataPart, null);
-                }
-            }
-
-            UpdateDataParts(dataPartsDictionary);
-
-            // then create data part reference relationship
-            foreach (var dataPartReferenceRelationship in part.DataPartReferenceRelationships)
-            {
-                if (dataPartsDictionary[dataPartReferenceRelationship.DataPart] is MediaDataPart newDataPart)
-                {
-                    child.Features.GetRequired<IReferenceRelationshipsFeature>().CreateDataPartRelationship(dataPartReferenceRelationship.RelationshipType, newDataPart, dataPartReferenceRelationship.Id);
-                }
-            }
-
-            return child;
+            child.FeedData(stream);
         }
+
+        ChildrenRelationshipParts.Add(child, rId);
+
+        // add to processed node list
+        partDictionary.Add(part, child);
+
+        // copy all the child parts recursively
+        // call AddSubPart( ) so that make sure all descendant parts are added to the package.
+        foreach (var idPartPair in part.Parts)
+        {
+            child.AddSubPartFromOtherPackage(idPartPair.OpenXmlPart, partDictionary, dataPartsDictionary, true, idPartPair.RelationshipId);
+        }
+
+        // copy all external relationships
+        foreach (var externalRel in part.ExternalRelationships)
+        {
+            child.AddExternalRelationship(externalRel.RelationshipType, externalRel.Uri, externalRel.Id);
+        }
+
+        // copy all hyperlink relationships
+        foreach (var hyperlinkRel in part.HyperlinkRelationships)
+        {
+            child.AddHyperlinkRelationship(hyperlinkRel.Uri, hyperlinkRel.IsExternal, hyperlinkRel.Id);
+        }
+
+        // First, we need copy the referenced media data part.
+        foreach (var dataPartReferenceRelationship in part.DataPartReferenceRelationships)
+        {
+            if (!dataPartsDictionary.ContainsKey(dataPartReferenceRelationship.DataPart))
+            {
+                dataPartsDictionary.Add(dataPartReferenceRelationship.DataPart, null);
+            }
+        }
+
+        UpdateDataParts(dataPartsDictionary);
+
+        // then create data part reference relationship
+        foreach (var dataPartReferenceRelationship in part.DataPartReferenceRelationships)
+        {
+            if (dataPartsDictionary[dataPartReferenceRelationship.DataPart] is MediaDataPart newDataPart)
+            {
+                child.Features.GetRequired<IReferenceRelationshipsFeature>().CreateDataPartRelationship(dataPartReferenceRelationship.RelationshipType, newDataPart, dataPartReferenceRelationship.Id);
+            }
+        }
+
+        return child;
     }
 
     void UpdateDataParts(Dictionary<DataPart, DataPart?> dataPartsDictionary)

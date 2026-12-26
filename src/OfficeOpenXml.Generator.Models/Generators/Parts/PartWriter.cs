@@ -335,7 +335,7 @@ public static class PartWriter
                 }
                 else
                 {
-                    writer.Write("_ => \".\",");
+                    writer.Write("""_ => ".",""");
                 }
             }
         }

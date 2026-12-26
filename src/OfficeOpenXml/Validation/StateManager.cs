@@ -29,10 +29,8 @@ class StateManager(ValidationContext context)
             {
                 return t;
             }
-            else
-            {
-                throw new InvalidOperationException(SR.Format("Value of incorrect type: '{0}'. Expecting '{1}'", value.GetType(), typeof(TValue)));
-            }
+
+            throw new InvalidOperationException(SR.Format("Value of incorrect type: '{0}'. Expecting '{1}'", value.GetType(), typeof(TValue)));
         }
 
         var result = factory(key, context);

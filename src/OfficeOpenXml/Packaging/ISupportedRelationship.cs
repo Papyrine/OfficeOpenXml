@@ -10,6 +10,4 @@ namespace OfficeOpenXml.Packaging;
 #pragma warning disable CA1040 // Avoid empty interfaces
 public interface ISupportedRelationship<TPart>
 #pragma warning restore CA1040 // Avoid empty interfaces
-    where TPart : OpenXmlPart
-{
-}
+    where TPart : OpenXmlPart;

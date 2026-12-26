@@ -39,8 +39,7 @@ class ExpectedChildren
     /// <param name="expectedChildren"></param>
     internal void Add(ExpectedChildren expectedChildren)
     {
-        if (expectedChildren.elements is not null &&
-            expectedChildren.elements.Count > 0)
+        if (expectedChildren.elements is { Count: > 0 })
         {
             // No lock, not safe for multi-thread
             elements ??= [];
@@ -51,8 +50,7 @@ class ExpectedChildren
             }
         }
 
-        if (expectedChildren.xsdanyNamespaces is not null &&
-            expectedChildren.xsdanyNamespaces.Count > 0)
+        if (expectedChildren.xsdanyNamespaces is { Count: > 0 })
         {
             // No lock, not safe for multi-thread
             xsdanyNamespaces ??= [];
@@ -96,7 +94,7 @@ class ExpectedChildren
     {
         if (elements is not null || xsdanyNamespaces is not null)
         {
-            Debug.Assert((elements is not null && elements.Count > 0) || (xsdanyNamespaces is not null && xsdanyNamespaces.Count > 0));
+            Debug.Assert(elements is { Count: > 0 } || xsdanyNamespaces is { Count: > 0 });
 
             var childrenNames = new List<string>();
 

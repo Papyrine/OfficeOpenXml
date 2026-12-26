@@ -3,7 +3,7 @@ public class WordMiscElementTests
     [Test]
     public Task AbbrTag() =>
         Verify(WordHtmlConverter.ToParagraphs(
-            "The <abbr title=\"World Health Organization\">WHO</abbr> recommends it."))
+            """The <abbr title="World Health Organization">WHO</abbr> recommends it."""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -22,7 +22,7 @@ public class WordMiscElementTests
     [Test]
     public Task AcronymTag() =>
         Verify(WordHtmlConverter.ToParagraphs(
-            "Use <acronym title=\"HyperText Markup Language\">HTML</acronym> for web pages."))
+            """Use <acronym title="HyperText Markup Language">HTML</acronym> for web pages."""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -41,7 +41,7 @@ public class WordMiscElementTests
     [Test]
     public Task TimeTag() =>
         Verify(WordHtmlConverter.ToParagraphs(
-            "The meeting is at <time datetime=\"14:00\">2 PM</time>."))
+            """The meeting is at <time datetime="14:00">2 PM</time>."""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -65,7 +65,7 @@ public class WordMiscElementTests
     [Test]
     public Task FigcaptionTag() =>
         Verify(WordHtmlConverter.ToParagraphs(
-            "<figure><img alt=\"Chart\"><figcaption>Figure 1: Sales data</figcaption></figure>"))
+            """<figure><img alt="Chart"><figcaption>Figure 1: Sales data</figcaption></figure>"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -83,7 +83,7 @@ public class WordMiscElementTests
     [Test]
     public Task SvgTag() =>
         Verify(WordHtmlConverter.ToParagraphs(
-            "before <svg width=\"100\" height=\"100\"><circle cx=\"50\" cy=\"50\" r=\"40\"/></svg> after"))
+            """before <svg width="100" height="100"><circle cx="50" cy="50" r="40"/></svg> after"""))
             .Snapshot(
                 """
                 <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">

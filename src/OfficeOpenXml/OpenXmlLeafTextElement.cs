@@ -48,10 +48,8 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
             {
                 return RawInnerText;
             }
-            else
-            {
-                return string.Empty;
-            }
+
+            return string.Empty;
         }
 
         protected set
@@ -72,16 +70,14 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
             {
                 return ShadowElement.InnerXml;
             }
-            else
-            {
-                using var w = new StringWriter(CultureInfo.InvariantCulture);
-                using (var writer2 = new XmlDOMTextWriter(w))
-                {
-                    WriteContentTo(writer2);
-                }
 
-                return w.ToString();
+            using var w = new StringWriter(CultureInfo.InvariantCulture);
+            using (var writer2 = new XmlDOMTextWriter(w))
+            {
+                WriteContentTo(writer2);
             }
+
+            return w.ToString();
         }
 
         set
@@ -158,7 +154,8 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
                         Debug.Assert(string.Equals(xmlReader.LocalName, LocalName, StringComparison.Ordinal));
                         break;
                     }
-                    else if (string.IsNullOrEmpty(RawInnerText) &&
+
+                    if (string.IsNullOrEmpty(RawInnerText) &&
                              xmlReader.NodeType is XmlNodeType.Text or XmlNodeType.CDATA or XmlNodeType.SignificantWhitespace or XmlNodeType.Whitespace)
                     {
                         // text or CDATA

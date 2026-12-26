@@ -97,7 +97,7 @@ public class OpenXmlPackageTest
             foreach (var originalPart in originalDoc.GetAllParts())
             {
                 await Assert.That(changedDocEnumerator.MoveNext()).IsTrue();
-                if (!(originalPart is MainDocumentPart) && !(originalPart is StyleDefinitionsPart))
+                if (originalPart is not (MainDocumentPart or StyleDefinitionsPart))
                 {
                     await Assert.That(changedDocEnumerator.Current.GetType()).IsEqualTo(originalPart.GetType());
                     await Assert.That(changedDocEnumerator.Current.GetStream().Length).IsEqualTo(originalPart.GetStream().Length);
@@ -799,18 +799,6 @@ public class OpenXmlPackageTest
         var aviDataPart = doc.CreateMediaDataPart(MediaDataPartType.Avi);
 
         await Assert.That(aviDataPart.Uri.OriginalString).EndsWith(".avi");
-    }
-
-    // TODO: Remove test copy
-    static void PrepareTestFile(string testFile, byte[] source)
-    {
-        if (File.Exists(testFile))
-        {
-            File.Delete(testFile);
-        }
-
-        using var writer = new BinaryWriter(new FileStream(testFile, FileMode.Create, FileAccess.ReadWrite));
-        writer.Write(source, 0, source.Length);
     }
 
     /// <summary>

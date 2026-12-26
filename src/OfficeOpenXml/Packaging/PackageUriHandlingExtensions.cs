@@ -4,7 +4,6 @@
 using System.IO.Packaging;
 using System.Xml.Linq;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
 
 static class PackageUriHandlingExtensions
 {

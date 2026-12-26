@@ -378,7 +378,7 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
         try
         {
             using var memoryStream = mainPart.CopyToMemoryStream();
-            var tempPart = AddExtendedPart(@"http://temp", MainPartContentType, @".xml");
+            var tempPart = AddExtendedPart("http://temp", MainPartContentType, ".xml");
 
             // Make a copy as we will remove old parts and need the originals later
             foreach (var idPartPair in mainPart.ChildrenRelationshipParts)

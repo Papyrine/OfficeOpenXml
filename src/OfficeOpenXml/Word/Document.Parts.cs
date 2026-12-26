@@ -1,5 +1,4 @@
 using System.Globalization;
-using OfficeOpenXml.Packaging;
 using DW = OfficeOpenXml.Drawing.Wordprocessing;
 using W = OfficeOpenXml.Wordprocessing;
 

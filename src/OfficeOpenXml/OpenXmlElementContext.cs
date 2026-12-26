@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
-
 namespace OfficeOpenXml;
 
 /// <summary>
@@ -10,7 +8,7 @@ namespace OfficeOpenXml;
 /// </summary>
 public class OpenXmlElementContext
 {
-    internal const string XmlnsUri = @"http://www.w3.org/2000/xmlns/";
+    internal const string XmlnsUri = "http://www.w3.org/2000/xmlns/";
     internal const string XmlnsPrefix = "xmlns";
 
     [AllowNull]

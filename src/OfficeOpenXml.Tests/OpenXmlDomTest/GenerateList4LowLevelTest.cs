@@ -268,7 +268,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         string hostPath;
         var prefix = "uns";
         var localname = "unknownEle";
-        var namespaceUri = @"http://test.openxmlsdk.microsoft.com/unknownns1";
+        var namespaceUri = "http://test.openxmlsdk.microsoft.com/unknownns1";
 
         using var testfile = OpenFile(path, true);
         using (var package = testfile.Open(true))

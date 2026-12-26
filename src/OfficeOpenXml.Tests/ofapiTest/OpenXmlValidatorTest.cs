@@ -2405,7 +2405,7 @@ public class OpenXmlValidatorTest
 
                 using (var sw = new StreamWriter(commentsPart.GetStream()))
                 {
-                    sw.WriteLine("<w:comments xmlns:w=\"{0}\" ><w:comment></w:comment></w:comments>", comments.NamespaceUri);
+                    sw.WriteLine("""<w:comments xmlns:w="{0}" ><w:comment></w:comment></w:comments>""", comments.NamespaceUri);
                 }
 
                 var validator = new OpenXmlValidator();
@@ -2415,7 +2415,7 @@ public class OpenXmlValidatorTest
 
                 using (var sw = new StreamWriter(commentsPart.GetStream()))
                 {
-                    sw.WriteLine("<w:comments xmlns:w=\"{0}\" ><w:commentX><invalid></w:comment></w:comments>", comments.NamespaceUri);
+                    sw.WriteLine("""<w:comments xmlns:w="{0}" ><w:commentX><invalid></w:comment></w:comments>""", comments.NamespaceUri);
                 }
 
                 errors = log.Validate(validator, commentsPart);
@@ -2853,9 +2853,9 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task SchemaValidationOnMcAttributeTest()
     {
-        var xml = "<w:document xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"w14\" " +
-                    "xmlns:w14=\"http://schemas.microsoft.com/office/word/2007/5/30/wordml\" " +
-                    "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" w:rsidR=\"00A35C47\"  /></w:body></w:document>";
+        var xml = """<w:document xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14" """ +
+                    """xmlns:w14="http://schemas.microsoft.com/office/word/2007/5/30/wordml" """ +
+                    """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p w14:paraId="017B6C57" w14:editId="32F17AD3" w:rsidR="00A35C47"  /></w:body></w:document>""";
 
         var element = new Document(xml);
 
@@ -2873,9 +2873,9 @@ public class OpenXmlValidatorTest
     public async Task NamespaceTest()
     {
         // the "w14" is a beta namespace in this xml fragment.
-        var xml = "<w:document xmlns:w14=\"http://schemas.microsoft.com/office/word/2007/5/30/wordml\" " +
-            "xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" " +
-        "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" mc:Ignorable=\"w14\"><w:body><w:p w:rsidR=\"00A35C47\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" /></w:body></w:document>";
+        var xml = """<w:document xmlns:w14="http://schemas.microsoft.com/office/word/2007/5/30/wordml" """ +
+            """xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" """ +
+        """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" mc:Ignorable="w14"><w:body><w:p w:rsidR="00A35C47" w14:paraId="017B6C57" w14:editId="32F17AD3" /></w:body></w:document>""";
 
         var element = new Document(xml);
         var p = element.Body!.FirstChild as Wordprocessing.Paragraph;

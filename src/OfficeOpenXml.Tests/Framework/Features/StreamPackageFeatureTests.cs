@@ -441,7 +441,7 @@ public class StreamPackageFeatureTests
         var stream = new MemoryStream();
         var package = Package.Open(stream, FileMode.CreateNew);
 
-        var part1 = package.CreatePart(StreamPackageFeatureTests.part1.Uri, StreamPackageFeatureTests.part1.ContentType)!;
+        var part1 = package.CreatePart(StreamPackageFeatureTests.part1.Uri, StreamPackageFeatureTests.part1.ContentType);
         part1.CreateRelationship(part1Relationship1.TargetUri, part1Relationship1.Mode, part1Relationship1.Relationship, part1Relationship1.Id);
 
         package.CreatePart(part2.Uri, part2.ContentType);

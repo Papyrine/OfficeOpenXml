@@ -121,7 +121,7 @@ public class ReaderNavigationTests
         using var document = CreateDocument();
         using (var writer = new StreamWriter(document.MainDocumentPart!.GetStream(FileMode.Create)))
         {
-            await writer.WriteAsync("<?xml version=\"1.0\"?><!--nothing else-->");
+            await writer.WriteAsync("""<?xml version="1.0"?><!--nothing else-->""");
         }
 
         using var reader = OpenXmlReader.Create(document.MainDocumentPart);

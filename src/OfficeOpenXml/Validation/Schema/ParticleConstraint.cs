@@ -1,46 +1,29 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#if NET
-#else
-#endif
-
-using OfficeOpenXml;
-
 /// <summary>
 /// A constraint data item for complex type.
 /// The ParticleType, MinOccurs, MaxOccurs means the constraint of this particle in the parent.
 /// </summary>
-abstract class ParticleConstraint
+abstract class ParticleConstraint(ParticleType type, int minOccurs, int maxOccurs, FileFormatVersions version)
 {
-    /// <summary>
-    /// Initializes a new instance of the ParticleConstraint.
-    /// </summary>
-    protected ParticleConstraint(ParticleType type, int minOccurs, int maxOccurs, FileFormatVersions version)
-    {
-        ParticleType = type;
-        MinOccurs = minOccurs;
-        MaxOccurs = maxOccurs;
-        Version = version;
-    }
-
     /// <summary>
     /// Gets the type of the particle.
     /// </summary>
-    public ParticleType ParticleType { get; }
+    public ParticleType ParticleType { get; } = type;
 
     /// <summary>
     /// Gets the minOccurs constraint.
     /// </summary>
-    public int MinOccurs { get; }
+    public int MinOccurs { get; } = minOccurs;
 
     /// <summary>
     /// Gets the maxOccurs constraint.
     /// 0 means "unbounded".
     /// </summary>
-    public int MaxOccurs { get; }
+    public int MaxOccurs { get; } = maxOccurs;
 
-    public FileFormatVersions Version { get; }
+    public FileFormatVersions Version { get; } = version;
 
     /// <summary>
     /// Gets a value indicating whether the maxOccurs is unbounded.

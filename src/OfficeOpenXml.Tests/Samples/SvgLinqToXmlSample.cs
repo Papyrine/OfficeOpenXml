@@ -14,7 +14,7 @@ public static class SvgLinqToXmlSample
     {
         using var presentationDocument = PresentationDocument.Open(stream, true);
         var presentationPart = presentationDocument.PresentationPart ??
-                                            throw new InvalidOperationException(@"PresentationDocument is invalid.");
+                                            throw new InvalidOperationException("PresentationDocument is invalid.");
 
         // Get relationship ID of first slide.
         var sldRelId = presentationPart.GetXDocument()
@@ -22,7 +22,7 @@ public static class SvgLinqToXmlSample
             .Elements(P.sldIdLst)
             .Elements(P.sldId)
             .Select(sldId => (string)sldId.Attribute(R.id)!)
-            .FirstOrDefault() ?? throw new InvalidOperationException(@"Presentation has no slides.");
+            .FirstOrDefault() ?? throw new InvalidOperationException("Presentation has no slides.");
 
         // Get first slide's part.
         var slidePart = (SlidePart)presentationPart.GetPartById(sldRelId);

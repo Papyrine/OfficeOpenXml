@@ -281,11 +281,11 @@ public class McValidationTest
     [Test]
     public async Task AcbContentValidationTest2007()
     {
-        var xml = "<w:p xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" mc:Ignorable=\"w14\" " +
-            "xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:v=\"urn:schemas-microsoft-com:vml\" " +
-        "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w:rsidR=\"00A35C47\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" >" +
+        var xml = """<w:p xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" mc:Ignorable="w14" """ +
+            """xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" """ +
+        """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:rsidR="00A35C47" w14:paraId="017B6C57" w14:editId="32F17AD3" >""" +
         "<w:r><mc:AlternateContent>" +
-        "<mc:Choice Requires=\"w14\"><w:drawing><v:rect/></w:drawing></mc:Choice>" +
+        """<mc:Choice Requires="w14"><w:drawing><v:rect/></w:drawing></mc:Choice>""" +
         "<mc:Fallback><w:pict><v:textbox/></w:pict></mc:Fallback>" +
         "</mc:AlternateContent></w:r>" +
         "</w:p>";
@@ -307,11 +307,11 @@ public class McValidationTest
     [Test]
     public async Task AcbContentValidationTest2010()
     {
-        var xml = "<w:p xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" mc:Ignorable=\"w14\" " +
-            "xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:v=\"urn:schemas-microsoft-com:vml\" " +
-        "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w:rsidR=\"00A35C47\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" >" +
+        var xml = """<w:p xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" mc:Ignorable="w14" """ +
+            """xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" """ +
+        """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:rsidR="00A35C47" w14:paraId="017B6C57" w14:editId="32F17AD3" >""" +
         "<w:r><mc:AlternateContent>" +
-        "<mc:Choice Requires=\"w14\"><w:drawing><v:rect/></w:drawing></mc:Choice>" +
+        """<mc:Choice Requires="w14"><w:drawing><v:rect/></w:drawing></mc:Choice>""" +
         "<mc:Fallback><w:pict><v:textbox/></w:pict></mc:Fallback>" +
         "</mc:AlternateContent></w:r>" +
         "</w:p>";

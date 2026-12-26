@@ -1,19 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-class OfficeVersionValidator : IValidator
+/// <param name="officeVersion">
+/// The Office version where this class or property is available.
+/// If there is more than one version, use bitwise OR to specify multiple versions.
+/// </param>
+class OfficeVersionValidator(FileFormatVersions officeVersion) : IValidator
 {
     /// <summary>
     /// Gets the Office version of the available property.
     /// </summary>
-    public FileFormatVersions OfficeVersion { get; }
-
-    /// <summary>
-    /// Initializes a new instance of the OfficeAvailabilityAttribute class.
-    /// </summary>
-    /// <param name="officeVersion">The Office version where this class or property is available.
-    /// If there is more than one version, use bitwise OR to specify multiple versions.</param>
-    public OfficeVersionValidator(FileFormatVersions officeVersion) => OfficeVersion = officeVersion;
+    public FileFormatVersions OfficeVersion { get; } = officeVersion;
 
     public void Validate(ValidationContext context)
     {

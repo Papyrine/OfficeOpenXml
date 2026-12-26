@@ -6,31 +6,17 @@ namespace OfficeOpenXml;
 /// <summary>
 /// Represents arguments for element events.
 /// </summary>
-public class ElementEventArgs : EventArgs
+/// <param name="element">The element that caused the event.</param>
+/// <param name="parentElement">The parent element of the element that caused the event.</param>
+public class ElementEventArgs(OpenXmlElement element, OpenXmlElement parentElement) : EventArgs
 {
-    /// <summary>
-    /// Initializes a new instance of the ElementEventArgs class using the
-    ///  supplied elements.
-    /// </summary>
-    /// <param name="element">
-    /// The element that caused the event.
-    /// </param>
-    /// <param name="parentElement">
-    /// The parent element of the element that caused the event.
-    /// </param>
-    public ElementEventArgs(OpenXmlElement element, OpenXmlElement parentElement)
-    {
-        Element = element;
-        ParentElement = parentElement;
-    }
-
     /// <summary>
     /// Gets the element that caused the event.
     /// </summary>
-    public OpenXmlElement Element { get; }
+    public OpenXmlElement Element { get; } = element;
 
     /// <summary>
     /// Gets the parent element of the element that caused the event.
     /// </summary>
-    public OpenXmlElement ParentElement { get; }
+    public OpenXmlElement ParentElement { get; } = parentElement;
 }

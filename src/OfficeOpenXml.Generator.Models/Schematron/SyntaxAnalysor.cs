@@ -199,7 +199,7 @@ public static class SyntaxAnalysor
                 continue;
             }
 
-            if (text[i] == '"' || text[i] == '\'')
+            if (text[i] is '"' or '\'')
             {
                 quotationStack.Push(text[i]);
                 currentNode.Text += text[i].ToString();

@@ -164,7 +164,7 @@ One, on the frameworks that are still supported: the constructor of `ValidationE
 
 Apart from that, the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net11.0 assembly is built from the same code as the net10.0 one. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
 
-Some parameters that already accepted null are now also marked as nullable, such as the attributes and namespace declarations of `OpenXmlWriter.WriteStartElement`, the namespace of `OpenXmlElement.GetAttribute`, and the part of `DeletePart`. What they do with null is the same. A class that overrides one of them, such as one that derives from `OpenXmlWriter`, gets a nullable warning until its parameters are marked as nullable too.
+Some parameters that already accepted null are now also marked as nullable, such as the attributes and namespace declarations of `OpenXmlWriter.WriteStartElement`, the namespace of `OpenXmlElement.GetAttribute`, and the part of `DeletePart`. What they do with null is the same. `RemoveChild` and `ReplaceChild` are marked as returning null only when the child to remove or replace is null, so the compiler no longer warns about using their result. Upstream's attributes name the wrong parameter, so with its packages `RemoveChild` always seems able to return null, and `ReplaceChild` on an `OpenXmlElement` never does. A class that overrides one of them, such as one that derives from `OpenXmlWriter`, gets a nullable warning until its parameters are marked as nullable too.
 
 ## Supported frameworks
 
@@ -187,18 +187,18 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **8,164** | **8,214** |
+| **This fork: OfficeOpenXml** | **8,181** | **8,232** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 10,739 KB on net472 and 10,790 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 8,995 KB on net472 and 9,047 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,983 KB on net472 and 8,911 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 9,009 KB on net472 and 8,928 KB on net10.0.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 185 KB on net472 and 27 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 168 KB on net472 and 9 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ## Source and build
 

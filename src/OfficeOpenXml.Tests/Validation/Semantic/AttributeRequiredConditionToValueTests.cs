@@ -20,12 +20,12 @@ public class AttributeRequiredConditionToValueTests
         var validator = new OpenXmlValidator();
         var element = new TestElement();
 
-        if (required is string)
+        if (required is not null)
         {
             element.Required = required;
         }
 
-        if (condition is string)
+        if (condition is not null)
         {
             element.Condition = condition;
         }

@@ -1,9 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
-
 #pragma warning disable CA1001 // Types that own disposable fields should be disposable
 
 class ValidationStack

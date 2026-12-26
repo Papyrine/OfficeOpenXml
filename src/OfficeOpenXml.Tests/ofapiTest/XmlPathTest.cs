@@ -13,7 +13,7 @@ public class XmlPathTest
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         _ = new Body(p);
 
-        return AssertNamespace(XmlPath.GetXPath(p), @"/w:body[1]/w:p[1]",
+        return AssertNamespace(XmlPath.GetXPath(p), "/w:body[1]/w:p[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
@@ -23,7 +23,7 @@ public class XmlPathTest
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         _ = new Body(p);
 
-        return AssertNamespace(XmlPath.GetXPath(p.FirstChild), @"/w:body[1]/w:p[1]/w:r[1]",
+        return AssertNamespace(XmlPath.GetXPath(p.FirstChild), "/w:body[1]/w:p[1]/w:r[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
@@ -34,7 +34,7 @@ public class XmlPathTest
         var body = new Body(p);
         body.PrependChild(new Paragraph());
 
-        return AssertNamespace(XmlPath.GetXPath(p.FirstChild!.NextSibling()), @"/w:body[1]/w:p[2]/w:bookmarkEnd[1]",
+        return AssertNamespace(XmlPath.GetXPath(p.FirstChild!.NextSibling()), "/w:body[1]/w:p[2]/w:bookmarkEnd[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
@@ -45,7 +45,7 @@ public class XmlPathTest
         var body = new Body(p);
         body.PrependChild(new Paragraph());
 
-        return AssertNamespace(XmlPath.GetXPath(p.LastChild), @"/w:body[1]/w:p[2]/w:r[2]",
+        return AssertNamespace(XmlPath.GetXPath(p.LastChild), "/w:body[1]/w:p[2]/w:r[2]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
@@ -57,7 +57,7 @@ public class XmlPathTest
         body.PrependChild(new Paragraph());
         var unknown1 = p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
 
-        return AssertNamespace(XmlPath.GetXPath(unknown1), @"/w:body[1]/w:p[2]/my:test[1]",
+        return AssertNamespace(XmlPath.GetXPath(unknown1), "/w:body[1]/w:p[2]/my:test[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"),
             new NS("my", "http://my"));
     }
@@ -71,7 +71,7 @@ public class XmlPathTest
         p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
         var unknown2 = p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
 
-        return AssertNamespace(XmlPath.GetXPath(unknown2), @"/w:body[1]/w:p[2]/my:test[2]",
+        return AssertNamespace(XmlPath.GetXPath(unknown2), "/w:body[1]/w:p[2]/my:test[2]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"),
             new NS("my", "http://my"));
     }
@@ -86,7 +86,7 @@ public class XmlPathTest
         p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
         var miscNode = p.AppendChild(new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comment -->"));
 
-        return AssertNamespace(XmlPath.GetXPath(miscNode), @"/w:body[1]/w:p[2]/<!-- comment -->",
+        return AssertNamespace(XmlPath.GetXPath(miscNode), "/w:body[1]/w:p[2]/<!-- comment -->",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
@@ -100,14 +100,14 @@ public class XmlPathTest
         p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
         p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
 
-        await AssertNamespace(XmlPath.GetXPath(r), @"/w:body[1]/w:p[2]/w:r[2]",
+        await AssertNamespace(XmlPath.GetXPath(r), "/w:body[1]/w:p[2]/w:r[2]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
 
         using var stream = new MemoryStream();
         using var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
         doc.AddMainDocumentPart();
         doc.MainDocumentPart!.Document = new(body);
-        await AssertNamespace(XmlPath.GetXPath(r), doc.MainDocumentPart.Uri, @"/w:document[1]/w:body[1]/w:p[2]/w:r[2]",
+        await AssertNamespace(XmlPath.GetXPath(r), doc.MainDocumentPart.Uri, "/w:document[1]/w:body[1]/w:p[2]/w:r[2]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 

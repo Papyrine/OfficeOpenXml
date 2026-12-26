@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
 {
     /// <summary>
@@ -231,9 +229,9 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
 
         if (obj is OpenXmlUnknownElement unknown)
         {
-            hc.Add(unknown.NamespaceUri, StringComparer.Ordinal);
-            hc.Add(unknown.LocalName, StringComparer.Ordinal);
-            hc.Add(unknown.Text, StringComparer.Ordinal);
+            hc.Add(unknown.NamespaceUri);
+            hc.Add(unknown.LocalName);
+            hc.Add(unknown.Text);
         }
 
         if (Options.IncludeExtendedAttributes)

@@ -3,7 +3,7 @@ public class SpreadsheetMiscElementTests
     [Test]
     public Task AbbrTag() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "The <abbr title=\"World Health Organization\">WHO</abbr> recommends it."))
+            """The <abbr title="World Health Organization">WHO</abbr> recommends it."""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -22,7 +22,7 @@ public class SpreadsheetMiscElementTests
     [Test]
     public Task AcronymTag() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "Use <acronym title=\"HyperText Markup Language\">HTML</acronym> for web pages."))
+            """Use <acronym title="HyperText Markup Language">HTML</acronym> for web pages."""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -41,7 +41,7 @@ public class SpreadsheetMiscElementTests
     [Test]
     public Task TimeTag() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "The meeting is at <time datetime=\"14:00\">2 PM</time>."))
+            """The meeting is at <time datetime="14:00">2 PM</time>."""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -70,7 +70,7 @@ public class SpreadsheetMiscElementTests
     [Test]
     public Task FigcaptionTag() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "<figure><img alt=\"Chart\"><figcaption>Figure 1: Sales data</figcaption></figure>"))
+            """<figure><img alt="Chart"><figcaption>Figure 1: Sales data</figcaption></figure>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -90,7 +90,7 @@ public class SpreadsheetMiscElementTests
     [Test]
     public Task SvgTag() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "before <svg width=\"100\" height=\"100\"><circle cx=\"50\" cy=\"50\" r=\"40\"/></svg> after"))
+            """before <svg width="100" height="100"><circle cx="50" cy="50" r="40"/></svg> after"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">

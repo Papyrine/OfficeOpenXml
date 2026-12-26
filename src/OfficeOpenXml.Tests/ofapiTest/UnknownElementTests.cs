@@ -16,17 +16,17 @@ public class UnknownElementTests
         var container = GetContainer();
 
         // Valid outer xml
-        var validOuterXml = "<myElement  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></myElement>";
+        var validOuterXml = """<myElement  xmlns="http://schemas.microsoft.com/office/2006/01/customui"></myElement>""";
         var unknown1 = container.CreateUnknownElement(validOuterXml);
         await Assert.That(unknown1.OuterXml).IsEqualTo(validOuterXml);
 
         // Valid outer xml but starting with whitespace.
-        var validOuterXmlWithWhitespaces = "   <myElement  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></myElement>";
+        var validOuterXmlWithWhitespaces = """   <myElement  xmlns="http://schemas.microsoft.com/office/2006/01/customui"></myElement>""";
         var unknown2 = container.CreateUnknownElement(validOuterXmlWithWhitespaces);
         await Assert.That(unknown2.OuterXml).IsEqualTo(validOuterXmlWithWhitespaces);
 
         // Check bug #484153.
-        var outerXmlWithXmlDecl = "<?xml version=\"1.0\" encoding=\"utf-8\"?><customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
+        var outerXmlWithXmlDecl = """<?xml version="1.0" encoding="utf-8"?><customUI  xmlns="http://schemas.microsoft.com/office/2006/01/customui"></customUI>""";
         var ex1 = Assert.ThrowsExactly<ArgumentException>(() => container.CreateUnknownElement(outerXmlWithXmlDecl));
         await Assert.That(ex1.Message).StartsWith(ExceptionMessages.InvalidOuterXml);
     }
@@ -34,8 +34,8 @@ public class UnknownElementTests
     [Test]
     public async Task Create2()
     {
-        var paragraphOuterXml = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
-        var paragraphInnerXml = "<w:r xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r>";
+        var paragraphOuterXml = """<w:p w:rsidP="001" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>""";
+        var paragraphInnerXml = """<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r>""";
 
         var unknownElement = GetContainer().CreateUnknownElement(paragraphOuterXml);
         await Assert.That(unknownElement.OuterXml).IsEqualTo(paragraphOuterXml);
@@ -64,7 +64,7 @@ public class UnknownElementTests
     [Test]
     public async Task CloneUnknownElementTest()
     {
-        var outerXml = "<a:txBody xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:p><a:r><a:t>Text in &lt;drawing&gt;.</a:t></a:r></a:p></a:txBody>";
+        var outerXml = """<a:txBody xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:p><a:r><a:t>Text in &lt;drawing&gt;.</a:t></a:r></a:p></a:txBody>""";
 
         var container = GetContainer();
 

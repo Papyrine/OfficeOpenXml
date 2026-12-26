@@ -43,7 +43,7 @@ public class TableRowTest
         {
             await Assert.That(cell).IsTypeOf<TableCell>();
             await Assert.That(cell).IsEqualTo(cells[i]);
-            await Assert.That(cell.InnerText).IsEqualTo("Text " + i.ToString());
+            await Assert.That(cell.InnerText).IsEqualTo($"Text {i}");
             i++;
         }
     }

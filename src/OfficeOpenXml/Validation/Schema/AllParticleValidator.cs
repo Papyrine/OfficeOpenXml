@@ -62,7 +62,7 @@ class AllParticleValidator : CompositeParticleValidator
     /// </remarks>
     public override void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
-        Debug.Assert(!(particleMatchInfo.StartElement is OpenXmlMiscNode));
+        Debug.Assert(particleMatchInfo.StartElement is not OpenXmlMiscNode);
 
         var next = particleMatchInfo.StartElement;
 

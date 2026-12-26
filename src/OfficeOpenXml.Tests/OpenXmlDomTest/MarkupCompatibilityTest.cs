@@ -580,10 +580,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d.FirstChild is not null && !(d.FirstChild is OpenXmlUnknownElement));
+                .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d.FirstChild is not null && !(d.FirstChild is OpenXmlUnknownElement));
+                .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
 
             var knownElement = target!.FirstChild;
             host.SetIgnorable(knownElement!.Prefix);
@@ -619,10 +619,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d.FirstChild is not null && !(d.FirstChild is OpenXmlUnknownElement));
+                .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d.FirstChild is not null && !(d.FirstChild is OpenXmlUnknownElement));
+                .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
 
             var knownElement = target!.FirstChild;
             host.SetIgnorable(knownElement!.Prefix);
@@ -654,10 +654,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var dom = part.RootElement();
         var host = dom!
             .Descendants()
-            .PickFirst(d => d.FirstChild is not null && !(d.FirstChild is OpenXmlUnknownElement));
+            .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
         var target = host!
             .Descendants()
-            .PickFirst(d => d.FirstChild is not null && !(d.FirstChild is OpenXmlUnknownElement));
+            .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
 
         host.SetIgnorable(target!.FirstChild!.Prefix);
 
@@ -1039,10 +1039,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !(d.FirstChild is OpenXmlUnknownElement));
+                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && d.FirstChild is not OpenXmlUnknownElement);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !(d.FirstChild is OpenXmlUnknownElement));
+                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && d.FirstChild is not OpenXmlUnknownElement);
 
             host.SetIgnorable(target!.FirstChild!.Prefix);
             host.SetProcessContent(target.FirstChild.GetFullName());
@@ -1079,10 +1079,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !(d.FirstChild is OpenXmlUnknownElement));
+                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && d.FirstChild is not OpenXmlUnknownElement);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !(d.FirstChild is OpenXmlUnknownElement));
+                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && d.FirstChild is not OpenXmlUnknownElement);
 
             var known = target!.FirstChild!.CloneNode(true);
             host.SetIgnorable(known.Prefix);
@@ -1115,10 +1115,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var dom = part.RootElement();
         var host = dom!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !(d.FirstChild is OpenXmlUnknownElement));
+            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && d.FirstChild is not OpenXmlUnknownElement);
         var target = host!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !(d.FirstChild is OpenXmlUnknownElement));
+            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && d.FirstChild is not OpenXmlUnknownElement);
 
         host.SetIgnorable(target!.FirstChild!.Prefix);
         host.SetProcessContent(target.FirstChild.GetFullName());
@@ -3629,7 +3629,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var acb = new AlternateContent();
         var choice = new AlternateContentChoice();
         var elements = e.ChildElements.Concat([e])
-            .Where(d => !(d is OpenXmlUnknownElement or OpenXmlMiscNode))
+            .Where(d => d is not (OpenXmlUnknownElement or OpenXmlMiscNode))
             .Select(d => d.Prefix)
             .Distinct();
 
@@ -3807,18 +3807,9 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         await Assert.That(host.ToXElement().Compare(expectedElement.ToXElement())).IsTrue();
     }
 
-    static void VerifyNoUnknownElement(OpenXmlElement host, OpenXmlElement expectedElement)
-    {
-        var unknown = (host is OpenXmlUnknownElement) && host.ToXElement().Compare(expectedElement.ToXElement());
-        if (unknown)
-        {
-            Assert.Fail($"Element {expectedElement.GetFullName()} from unknown ns is loaded as OpenXmlUnknownElement.");
-        }
-    }
-
     static void VerifyKnownElement(OpenXmlElement host, OpenXmlElement expectedElement)
     {
-        var known = !(host is OpenXmlUnknownElement) && host.ToXElement().Compare(expectedElement.ToXElement());
+        var known = host is not OpenXmlUnknownElement && host.ToXElement().Compare(expectedElement.ToXElement());
         if (!known)
         {
             Assert.Fail($"Element {expectedElement.GetFullName()} from known ns is NOT loaded as strongly typed.");
@@ -3829,7 +3820,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     {
         for (var i = 0; i < children.Count; i++)
         {
-            if (!(host.ChildElements[i] is OpenXmlUnknownElement) || !host.ChildElements[i].ToXElement().Compare(children[i].ToXElement()))
+            if (host.ChildElements[i] is not OpenXmlUnknownElement || !host.ChildElements[i].ToXElement().Compare(children[i].ToXElement()))
             {
                 Assert.Fail($"Element {host.ChildElements[i].GetFullName()} under unknown element is NOT loaded as OpenXmlUnknownElement.");
             }

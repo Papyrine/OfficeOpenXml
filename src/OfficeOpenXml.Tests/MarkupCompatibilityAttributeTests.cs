@@ -59,10 +59,10 @@ public class MarkupCompatibilityAttributeTests
     [Arguments("missing", FileFormatVersions.Office2010, typeof(InvalidMCContentException))]
     public async Task MustUnderstand(string prefixes, FileFormatVersions version, Type? expected)
     {
-        var paragraph = $"<w:p mc:MustUnderstand=\"{prefixes}\"/>";
+        var paragraph = $"""<w:p mc:MustUnderstand="{prefixes}"/>""";
 
         await Assert.That(Load(paragraph, version)?.GetType()).IsEqualTo(expected);
-        await Assert.That(Load($"<mc:AlternateContent><mc:Choice Requires=\"new\"/><mc:Fallback>{paragraph}</mc:Fallback></mc:AlternateContent>", version)?.GetType())
+        await Assert.That(Load($"""<mc:AlternateContent><mc:Choice Requires="new"/><mc:Fallback>{paragraph}</mc:Fallback></mc:AlternateContent>""", version)?.GetType())
             .IsEqualTo(expected);
 
         // Not checked unless asked for

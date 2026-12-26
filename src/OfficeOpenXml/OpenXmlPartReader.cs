@@ -1,9 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.ObjectModel;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
 
 namespace OfficeOpenXml;
 
@@ -517,10 +515,8 @@ public class OpenXmlPartReader : OpenXmlReader
         {
             return false;
         }
-        else
-        {
-            return true;
-        }
+
+        return true;
     }
 
     /// <summary>

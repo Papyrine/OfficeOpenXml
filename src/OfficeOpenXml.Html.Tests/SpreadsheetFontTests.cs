@@ -2,7 +2,7 @@ public class SpreadsheetFontTests
 {
     [Test]
     public Task FontFaceAttribute() =>
-        Verify(SpreadsheetHtmlConverter.ToInlineString("<font face=\"Arial\">arial text</font>"))
+        Verify(SpreadsheetHtmlConverter.ToInlineString("""<font face="Arial">arial text</font>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -17,7 +17,7 @@ public class SpreadsheetFontTests
 
     [Test]
     public Task FontSizeAttribute() =>
-        Verify(SpreadsheetHtmlConverter.ToInlineString("<font size=\"14\">large text</font>"))
+        Verify(SpreadsheetHtmlConverter.ToInlineString("""<font size="14">large text</font>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -33,7 +33,7 @@ public class SpreadsheetFontTests
     [Test]
     public Task FontAllAttributes() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "<font color=\"#0000FF\" size=\"16\" face=\"Verdana\">styled text</font>"))
+            """<font color="#0000FF" size="16" face="Verdana">styled text</font>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -51,7 +51,7 @@ public class SpreadsheetFontTests
     [Test]
     public Task InlineStyleFontFamily() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "<span style=\"font-family: 'Comic Sans MS'\">comic text</span>"))
+            """<span style="font-family: 'Comic Sans MS'">comic text</span>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -67,7 +67,7 @@ public class SpreadsheetFontTests
     [Test]
     public Task InlineStyleFontSizePt() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "<span style=\"font-size: 18pt\">large text</span>"))
+            """<span style="font-size: 18pt">large text</span>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -83,7 +83,7 @@ public class SpreadsheetFontTests
     [Test]
     public Task InlineStyleFontSizePx() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "<span style=\"font-size: 16px\">pixel sized text</span>"))
+            """<span style="font-size: 16px">pixel sized text</span>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -99,7 +99,7 @@ public class SpreadsheetFontTests
     [Test]
     public Task InlineStyleFontSizeEm() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "<span style=\"font-size: 1.5em\">em sized text</span>"))
+            """<span style="font-size: 1.5em">em sized text</span>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -115,7 +115,7 @@ public class SpreadsheetFontTests
     [Test]
     public Task InlineStyleFontSizeKeyword() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "<span style=\"font-size: x-large\">x-large text</span>"))
+            """<span style="font-size: x-large">x-large text</span>"""))
             .Snapshot(
                 """
                 <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">

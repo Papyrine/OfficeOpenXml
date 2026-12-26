@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 /// <summary>
 /// Group particle validator.
 /// </summary>
@@ -39,7 +37,7 @@ class GroupParticleValidator : CompositeParticleValidator
     /// <param name="validationContext">The context information for validation.</param>
     public override void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
-        Debug.Assert(!(particleMatchInfo.StartElement is OpenXmlMiscNode));
+        Debug.Assert(particleMatchInfo.StartElement is not OpenXmlMiscNode);
 
         // group only contains xsd:all, xsd:choice or xsd:sequence
         Debug.Assert(ParticleConstraint.ChildrenParticles.Length == 1);

@@ -121,7 +121,7 @@ public class DocxTests01
         doc.DeletePart(appPart);
         var cfpp = doc.AddCoreFilePropertiesPart();
 
-        var xml = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><coreProperties><title>hello</title></coreProperties>";
+        var xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?><coreProperties><title>hello</title></coreProperties>""";
         var corePropsByteArray = Encoding.UTF8.GetBytes(xml);
         using (var stream1 = new MemoryStream(corePropsByteArray))
         {
@@ -274,11 +274,11 @@ public class DocxTests01
 
         mdp!.AddExternalRelationship(
             ResourceRelationshipType,
-            new(@"c:/resources/image1.jpg", UriKind.Absolute),
+            new("c:/resources/image1.jpg", UriKind.Absolute),
             "rId12345");
         mdp.AddExternalRelationship(
             ResourceRelationshipType,
-            new(@"c:/resources/image1.jpg", UriKind.Absolute));
+            new("c:/resources/image1.jpg", UriKind.Absolute));
 
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
         var errs = v.Validate(doc);

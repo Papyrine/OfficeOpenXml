@@ -125,7 +125,7 @@ public static class VerifyElement
 
                     var sdtRepeatedSection = sdtBlock.SdtProperties!.Descendants<W15.SdtRepeatedSection>().First();
 
-                    await Assert.That(sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value).IsFalse().Because("Do not have the expected value element. Its values is \"0\" or \"false\".");
+                    await Assert.That(sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value).IsFalse().Because("""Do not have the expected value element. Its values is "0" or "false".""");
                     break;
 
                 // Tag is "Test1.4.4"

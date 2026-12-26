@@ -13,7 +13,7 @@ public class DocumentTests
     public async Task DocumentAttributeTranslationTest(string localName, string value, bool remove)
     {
         var doc = new Document();
-        var xml = $"<w:document xmlns:w=\"{doc.NamespaceUri}\" {localName}=\"{value}\" />";
+        var xml = $"""<w:document xmlns:w="{doc.NamespaceUri}" {localName}="{value}" />""";
 
         doc.OuterXml = xml;
 

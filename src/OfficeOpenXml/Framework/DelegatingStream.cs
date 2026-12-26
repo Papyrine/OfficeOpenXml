@@ -1,10 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-abstract class DelegatingStream : Stream
+abstract class DelegatingStream(Stream innerStream) : Stream
 {
-    readonly Stream innerStream;
-
     #region Properties
 
     public override bool CanRead => innerStream.CanRead;
@@ -36,8 +34,6 @@ abstract class DelegatingStream : Stream
     }
 
     #endregion Properties
-
-    protected DelegatingStream(Stream innerStream) => this.innerStream = innerStream;
 
     protected override void Dispose(bool disposing)
     {

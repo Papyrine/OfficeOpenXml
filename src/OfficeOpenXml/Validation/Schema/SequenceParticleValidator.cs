@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 /// <summary>
 /// Sequence particle validator.
 /// </summary>
@@ -22,7 +20,7 @@ class SequenceParticleValidator : CompositeParticleValidator
     /// <param name="validationContext">The context information for validation.</param>
     public override void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
-        Debug.Assert(!(particleMatchInfo.StartElement is OpenXmlMiscNode));
+        Debug.Assert(particleMatchInfo.StartElement is not OpenXmlMiscNode);
 
         var next = particleMatchInfo.StartElement;
 
@@ -73,19 +71,15 @@ class SequenceParticleValidator : CompositeParticleValidator
                             particleMatchInfo.LastMatchedElement = null;
                             return;
                         }
-                        else
-                        {
-                            // partial match, incomplete children.
-                            particleMatchInfo.Match = ParticleMatch.Partial;
-                            return;
-                        }
+
+                        // partial match, incomplete children.
+                        particleMatchInfo.Match = ParticleMatch.Partial;
+                        return;
                     }
-                    else
-                    {
-                        // continue trying match next child constraint.
-                        constraintIndex++;
-                        continue;
-                    }
+
+                    // continue trying match next child constraint.
+                    constraintIndex++;
+                    continue;
 
                 case ParticleMatch.Matched:
                     particleMatchInfo.LastMatchedElement = childMatchInfo.LastMatchedElement;
@@ -121,33 +115,31 @@ class SequenceParticleValidator : CompositeParticleValidator
 
             return;
         }
-        else
+
+        for (; constraintIndex < constraintTotal; constraintIndex++)
         {
-            for (; constraintIndex < constraintTotal; constraintIndex++)
+            var validator = ParticleConstraint.ChildrenParticles[constraintIndex].ParticleValidator;
+
+            if (validator is null)
             {
-                var validator = ParticleConstraint.ChildrenParticles[constraintIndex].ParticleValidator;
-
-                if (validator is null)
-                {
-                    continue;
-                }
-
-                if (validator.GetRequiredElements(null))
-                {
-                    if (validationContext.CollectExpectedChildren)
-                    {
-                        validator.GetRequiredElements(particleMatchInfo.ExpectedChildren);
-                    }
-
-                    particleMatchInfo.Match = ParticleMatch.Partial;
-                    return;
-                }
+                continue;
             }
 
-            // all other children constraint are optional.
-            particleMatchInfo.Match = ParticleMatch.Matched;
-            return;
+            if (validator.GetRequiredElements(null))
+            {
+                if (validationContext.CollectExpectedChildren)
+                {
+                    validator.GetRequiredElements(particleMatchInfo.ExpectedChildren);
+                }
+
+                particleMatchInfo.Match = ParticleMatch.Partial;
+                return;
+            }
         }
+
+        // all other children constraint are optional.
+        particleMatchInfo.Match = ParticleMatch.Matched;
+        return;
     }
 
     // TODO: do better job for simple sequence ( children are elements only ).
@@ -190,9 +182,7 @@ class SequenceParticleValidator : CompositeParticleValidator
 
             return true;
         }
-        else
-        {
-            return false;
-        }
+
+        return false;
     }
 }

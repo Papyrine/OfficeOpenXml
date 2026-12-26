@@ -4,23 +4,11 @@
 /// <summary>
 /// 3.2 Class for package-level constraint "indexed element must exist".
 /// </summary>
-class IndexReferenceConstraint : SemanticConstraint
+class IndexReferenceConstraint(OpenXmlQualifiedName attribute, string referencedPart, OpenXmlQualifiedName? referencedElementParent, OpenXmlQualifiedName referencedElement, int indexBase) : SemanticConstraint(SemanticValidationLevel.Package)
 {
-    readonly OpenXmlQualifiedName attribute;
-    readonly string refPartType;
-    readonly OpenXmlQualifiedName? refElementParent;
-    readonly OpenXmlQualifiedName refElement;
-    readonly int indexBase;
-
-    public IndexReferenceConstraint(OpenXmlQualifiedName attribute, string referencedPart, OpenXmlQualifiedName? referencedElementParent, OpenXmlQualifiedName referencedElement, int indexBase)
-        : base(SemanticValidationLevel.Package)
-    {
-        this.attribute = attribute;
-        refPartType = referencedPart;
-        refElement = referencedElement;
-        refElementParent = referencedElementParent;
-        this.indexBase = indexBase;
-    }
+    readonly OpenXmlQualifiedName attribute = attribute;
+    readonly OpenXmlQualifiedName? refElementParent = referencedElementParent;
+    readonly OpenXmlQualifiedName refElement = referencedElement;
 
     public override SemanticValidationLevel StateScope => SemanticValidationLevel.Part;
 
@@ -67,14 +55,14 @@ class IndexReferenceConstraint : SemanticConstraint
                 ValidationResources.Sem_MissingIndexedElement,
                 refElement, element.LocalName,
                 this.attribute,
-                result.Part is null ? refPartType : result.Part.PackagePart.Uri.ToString(),
+                result.Part is null ? referencedPart : result.Part.PackagePart.Uri.ToString(),
                 index),
         };
     }
 
     PartHolder<int> GetRefElementCount(ValidationContext context)
     {
-        var part = GetReferencedPart(context, refPartType);
+        var part = GetReferencedPart(context, referencedPart);
 
         if (part?.RootElement is null)
         {
