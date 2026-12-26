@@ -25,4 +25,33 @@ readonly struct PrefixName(string prefix, string name)
             return new(prefix, localName);
         }
     }
+
+    /// <summary>
+    /// Parses a name that has to have a prefix: exactly one colon, between the prefix and the name. Unlike
+    /// <see cref="Parse"/>, a name without a colon or with more than one isn't accepted. Either part can be empty, so
+    /// <c>:name</c> and <c>prefix:</c> are. This is what <c>Split(':')</c> with a check for two parts did, without
+    /// the array.
+    /// </summary>
+    public static bool TryParsePrefixed(string name, out PrefixName result)
+    {
+        var index = name.IndexOf(':', StringComparison.Ordinal);
+
+        if (index < 0)
+        {
+            result = default;
+            return false;
+        }
+
+        for (var i = index + 1; i < name.Length; i++)
+        {
+            if (name[i] == ':')
+            {
+                result = default;
+                return false;
+            }
+        }
+
+        result = new(name[..index], name[(index + 1)..]);
+        return true;
+    }
 }

@@ -41,6 +41,7 @@ class MCContext
     internal LookupNamespace? LookupNamespaceDelegate { get; set; }
 
     #region methods to maintain the MC Context
+
     internal void PushMCAttributes(MarkupCompatibilityAttributes attr)
     {
         pushedIgnor.Push(PushIgnorable(attr));
@@ -127,8 +128,7 @@ class MCContext
 
         foreach (var qname in qnames)
         {
-            var items = qname.Split(':');
-            if (items.Length != 2)
+            if (!PrefixName.TryParsePrefixed(qname, out var parsed))
             {
                 if (onInvalidQName(qnameList))
                 {
@@ -140,7 +140,7 @@ class MCContext
                 }
             }
 
-            var ns = LookupNamespaceDelegate?.Invoke(items[0]);
+            var ns = LookupNamespaceDelegate?.Invoke(parsed.Prefix);
             if (ns.IsNullOrEmpty())
             {
                 if (onInvalidQName(qnameList))
@@ -153,13 +153,14 @@ class MCContext
                 }
             }
 
-            yield return new(items[1], ns);
+            yield return new(parsed.Name, ns);
         }
     }
 
     #endregion
 
     #region Exposed functions
+
     internal bool HasIgnorable() => currentIgnorable.Count > 0;
 
     internal bool IsIgnorableNs(in OpenXmlNamespace ns)
@@ -258,9 +259,11 @@ class MCContext
 
         return ElementAction.Normal;
     }
+
     #endregion
 
     #region private methods
+
     static bool ContainsQName(in OpenXmlQualifiedName input, Stack<XmlQualifiedName> stack)
     {
         var qname = new XmlQualifiedName(input.Name, input.Namespace.Uri);
@@ -386,9 +389,11 @@ class MCContext
             currentProcessContent.Pop();
         }
     }
+
     #endregion
 
     #region Helper functions
+
     internal OpenXmlCompositeElement? GetContentFromACBlock(AlternateContent acblk, FileFormatVersions format)
     {
         Debug.Assert(format != FileFormatVersions.Office2007.AndLater());
@@ -454,5 +459,6 @@ class MCContext
 
         return null;
     }
+
     #endregion
 }
