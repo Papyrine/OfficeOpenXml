@@ -8,11 +8,9 @@ namespace OfficeOpenXml.Packaging;
 /// </summary>
 public static class OpenXmlSupportedRelationshipExtensions
 {
-    static TChild InitPart<TChild>(this OpenXmlPartContainer? parent, TChild childPart, PartTypeInfo partType, string? relId = null)
+    static TChild InitPart<TChild>(this OpenXmlPartContainer parent, TChild childPart, PartTypeInfo partType, string? relId = null)
         where TChild : OpenXmlPart
     {
-        ArgumentNullException.ThrowIfNull(parent);
-
         var contentType = partType.ContentType;
 
         var partExtension = partType.Extension;
@@ -43,7 +41,7 @@ public static class OpenXmlSupportedRelationshipExtensions
     /// <param name="id">The relationship id. Optional, default to null.</param>
     /// <return>The newly added part</return>
     public static AlternativeFormatImportPart AddAlternativeFormatImportPart<T>(this T parent, PartTypeInfo partType, string? id = null)
-        where T : OpenXmlPartContainer?, ISupportedRelationship<AlternativeFormatImportPart>?
+        where T : OpenXmlPartContainer, ISupportedRelationship<AlternativeFormatImportPart>
         => InitPart(parent, new AlternativeFormatImportPart(), partType, id);
 
     /// <summary>

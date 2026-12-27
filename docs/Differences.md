@@ -169,6 +169,8 @@ Apart from that, the namespaces and the added APIs, the net10.0 assembly has the
 
 Some parameters that already accepted null are now also marked as nullable, such as the attributes and namespace declarations of `OpenXmlWriter.WriteStartElement`, the namespace of `OpenXmlElement.GetAttribute`, and the part of `DeletePart`. What they do with null is the same. `RemoveChild` and `ReplaceChild` are marked as returning null only when the child to remove or replace is null, so the compiler only warns about using their result when that child can be null. Upstream's attributes name the wrong parameter, so with its packages `RemoveChild` always seems able to return null, and `ReplaceChild` on an `OpenXmlElement` never does. A class that overrides one of them, such as one that derives from `OpenXmlWriter`, gets a nullable warning until its parameters are marked as nullable too.
 
+The parent that `AddAlternativeFormatImportPart` takes is no longer marked as nullable. Upstream allows null in the overload with a `PartTypeInfo`, and then throws.
+
 A parameter that isn't marked as nullable is no longer checked for null, because the compiler already warns about passing null to it in a project that has nullable enabled. Upstream throws an `ArgumentNullException`, or an `InvalidOperationException` when a null simple type is converted to its value, as in `bool bold = value` for a `BooleanValue`. Here null usually causes a `NullReferenceException`, but it can also go unnoticed until later, or have no effect. What the compiler can't warn about is still checked: parameters and properties that are marked as nullable but can't be set to null, such as `MainDocumentPart.Document`, and names and paths that can't be empty.
 
 ## Supported frameworks

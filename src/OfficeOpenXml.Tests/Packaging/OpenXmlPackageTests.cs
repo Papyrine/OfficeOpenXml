@@ -89,7 +89,7 @@ public class OpenXmlPackageTests
     static AltChunk CreateWordprocessingMLAltChunk(WordprocessingDocument wordDocument)
     {
         var altChunkId = "BinaryAltChunkId-" + Guid.NewGuid();
-        var chunk = wordDocument.MainDocumentPart.AddAlternativeFormatImportPart(
+        var chunk = wordDocument.MainDocumentPart!.AddAlternativeFormatImportPart(
             AlternativeFormatImportPartType.WordprocessingML, altChunkId);
 
         using (var stream = chunk.GetStream(FileMode.Create))
@@ -114,7 +114,7 @@ public class OpenXmlPackageTests
         string xmlContent)
     {
         var altChunkId = "XmlAltChunkId-" + Guid.NewGuid();
-        var chunk = wordDocument.MainDocumentPart.AddAlternativeFormatImportPart(
+        var chunk = wordDocument.MainDocumentPart!.AddAlternativeFormatImportPart(
             partType, altChunkId);
 
         using (var stream = chunk.GetStream(FileMode.Create))

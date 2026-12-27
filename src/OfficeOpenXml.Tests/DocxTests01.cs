@@ -255,7 +255,7 @@ public class DocxTests01
     {
         using var stream = GetStream(TestFiles.Hyperlink, true);
         using var doc = WordprocessingDocument.Open(stream, true);
-        doc.MainDocumentPart.AddAlternativeFormatImportPart(AlternativeFormatImportPartType.Html);
+        doc.MainDocumentPart!.AddAlternativeFormatImportPart(AlternativeFormatImportPartType.Html);
 
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
         var errs = v.Validate(doc);
