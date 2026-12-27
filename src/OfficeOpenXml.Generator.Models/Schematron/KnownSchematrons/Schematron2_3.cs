@@ -16,7 +16,7 @@ record Schematron2_3(ElementReference Type, ElementReference? Parent, AttributeR
     // "count(distinct-values(ancestor::scope//element/@id) = count(ancestor::scope//element/@id)"
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
+        var paraNodes = tree.PreorderTraverse().Where(_ => !_.Children.Any()).ToArray();
         var contextElements = ParseContext.ParseContextElement(data.Context);
 
         foreach (var type in contextElements)
@@ -29,7 +29,7 @@ record Schematron2_3(ElementReference Type, ElementReference? Parent, AttributeR
                 (parent, _) = ParseContext.ParseElement(paraNodes[0].Text);
             }
 
-            var lowerCase = !tree.PreorderTraverse().Select(n => n.Text).Contains("fn:lower-case");
+            var lowerCase = !tree.PreorderTraverse().Select(_ => _.Text).Contains("fn:lower-case");
 
             yield return new Schematron2_3(type, parent, attribute, lowerCase);
         }

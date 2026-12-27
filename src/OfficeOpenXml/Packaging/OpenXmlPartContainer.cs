@@ -1406,7 +1406,7 @@ public abstract class OpenXmlPartContainer
     }
 
     internal OpenXmlPart? GetPart(string relationshipType)
-        => ChildrenRelationshipParts.Parts.FirstOrDefault(v => v.RelationshipType == relationshipType);
+        => ChildrenRelationshipParts.Parts.FirstOrDefault(_ => _.RelationshipType == relationshipType);
 
     internal bool IsChildPart(OpenXmlPart part)
     {

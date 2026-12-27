@@ -21,13 +21,13 @@ record Schematron1_19(ElementReference Type, AttributeReference Attribute1, Attr
         {
             Root = tree.Root.Children.First().Children.First(),
         };
-        var firstParaNodes = firstSubTree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
+        var firstParaNodes = firstSubTree.PreorderTraverse().Where(_ => !_.Children.Any()).ToArray();
 
         var secondSubTree = new SyntaxTree
         {
             Root = tree.Root.Children.Last(),
         };
-        var secondParaNodes = secondSubTree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
+        var secondParaNodes = secondSubTree.PreorderTraverse().Where(_ => !_.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context);
         foreach (var type in contextElements)

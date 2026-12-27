@@ -70,7 +70,7 @@ public class WordRemoteImageTests
     {
         var settings = new HtmlConvertSettings
         {
-            WebImages = ImagePolicy.Filter(src => src.Contains("allowed")),
+            WebImages = ImagePolicy.Filter(_ => _.Contains("allowed")),
             HttpClient = CreateFakeClient()
         };
 

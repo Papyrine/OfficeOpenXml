@@ -160,30 +160,30 @@ public class OpenXmlDomTestBase
 
     /// <summary>Gets any reflectable part in given package. </summary>
     internal static GetTargetPart GetAnyOpenXmlPart =>
-        p => p.DescendantParts()
-            .Where(pa => pa.IsReflectable() && pa.ContentType != "application/xml")
+        _ => _.DescendantParts()
+            .Where(_ => _.IsReflectable() && _.ContentType != "application/xml")
             .PickSecond();
 
     /// <summary>Gets main part of given package. </summary>
-    internal static GetTargetPart GetMainPart => p => p.MainPart();
+    internal static GetTargetPart GetMainPart => _ => _.MainPart();
 
     /// <summary>Gets non-main part of given Package. </summary>
     internal static GetTargetPart GetNonMainPart =>
-        p => p.NonMainParts()
-            .Where(pa => pa.IsReflectable() && pa.ContentType != "application/xml")
+        _ => _.NonMainParts()
+            .Where(_ => _.IsReflectable() && _.ContentType != "application/xml")
             .PickSecond();
 
     /// <summary>Gets the first slide part of given package. </summary>
     internal static GetTargetPart GetSlidePart =>
-        p => p.MainPart().GetPartsOfType<SlidePart>().FirstOrDefault();
+        _ => _.MainPart().GetPartsOfType<SlidePart>().FirstOrDefault();
 
     /// <summary>Gets the first worksheet part of given package. </summary>
     internal static GetTargetPart GetFirstSheetPart =>
-        p => p.MainPart().GetPartsOfType<WorksheetPart>().FirstOrDefault();
+        _ => _.MainPart().GetPartsOfType<WorksheetPart>().FirstOrDefault();
 
     /// <summary>Gets the last worksheet part of given package. </summary>
     internal static GetTargetPart GetLastSheetPart =>
-        p => p.MainPart().GetPartsOfType<WorksheetPart>().LastOrDefault();
+        _ => _.MainPart().GetPartsOfType<WorksheetPart>().LastOrDefault();
 
     #endregion Find Part
 
@@ -191,7 +191,7 @@ public class OpenXmlDomTestBase
 
     /// <summary>Gets body element of the document.</summary>
     internal static GetTargetElement GetBody =>
-         e => e.Descendants().OfType<Body>().FirstOrDefault();
+         _ => _.Descendants().OfType<Body>().FirstOrDefault();
 
     /// <summary>Gets part root of current element.</summary>
     internal static GetTargetElement GetPartRoot =>
@@ -199,19 +199,19 @@ public class OpenXmlDomTestBase
 
     /// <summary>Gets parent of current element.</summary>
     internal static GetTargetElement GetAnyAncestor =>
-        e => e.Ancestors().PickSecond();
+        _ => _.Ancestors().PickSecond();
 
     /// <summary>Gets root element of current one.</summary>
     internal static GetTargetElement GetRootElement =>
-        e => e.Parent is null ? e : e.Ancestors().LastOrDefault();
+        _ => _.Parent is null ? _ : _.Ancestors().LastOrDefault();
 
     /// <summary>Gets parent of current element.</summary>
     internal static GetTargetElement GetParent =>
-        e => e.Parent;
+        _ => _.Parent;
 
     /// <summary>Gets current element itself.</summary>
     internal static GetTargetElement GetSelf =>
-        e => e;
+        _ => _;
 
     /// <summary>Gets null as return vlaue. Useful for invalid cases.</summary>
     internal static GetTargetElement GetNull =>
@@ -219,60 +219,60 @@ public class OpenXmlDomTestBase
 
     /// <summary>Gets descendant of OpenXmlUnknownElement</summary>
     internal static GetTargetElement GetUnknownElement =>
-        e => e.Descendants<OpenXmlUnknownElement>().FirstOrDefault();
+        _ => _.Descendants<OpenXmlUnknownElement>().FirstOrDefault();
 
     /// <summary>Gets descendant of OpenXmlMiscNode</summary>
     internal static GetTargetElement GetMiscNode =>
-        e => e.Descendants<OpenXmlMiscNode>().FirstOrDefault();
+        _ => _.Descendants<OpenXmlMiscNode>().FirstOrDefault();
 
     /// <summary>Gets element with parent and sibling. </summary>
     internal static GetTargetElement GetElementWithParentAndSibling =>
-        e => e.Descendants().First(d => d.Parent is { ChildElements.Count: > 1 });
+        _ => _.Descendants().First(_ => _.Parent is { ChildElements.Count: > 1 });
 
     /// <summary>Gets element without children, preferring one that could have some</summary>
     internal static GetTargetElement GetElementWithoutChildren =>
-        e => e.Descendants<OpenXmlCompositeElement>().FirstOrDefault(d => d.ChildElements.Count == 0) ??
-             e.Descendants().FirstOrDefault(d => d.ChildElements.Count == 0);
+        _ => _.Descendants<OpenXmlCompositeElement>().FirstOrDefault(_ => _.ChildElements.Count == 0) ??
+             _.Descendants().FirstOrDefault(_ => _.ChildElements.Count == 0);
 
     /// <summary>Gets element with ONE child</summary>
     internal static GetTargetElement GetElementWithChild =>
-        e => e.Descendants().FirstOrDefault(d => d.ChildElements.Count == 1);
+        _ => _.Descendants().FirstOrDefault(_ => _.ChildElements.Count == 1);
 
     /// <summary>Gets element with children, preferring one with several</summary>
     internal static GetTargetElement GetElementWithChildren =>
-        e => e.Descendants().FirstOrDefault(d => d.ChildElements.Count > 1) ??
-             e.Descendants().FirstOrDefault(d => d.HasChildren);
+        _ => _.Descendants().FirstOrDefault(_ => _.ChildElements.Count > 1) ??
+             _.Descendants().FirstOrDefault(_ => _.HasChildren);
 
     /// <summary>Gets element with attributes but no children, preferring one that could have some</summary>
     internal static GetTargetElement GetElementWithAttributesOnly =>
-        e => e.Descendants<OpenXmlCompositeElement>().FirstOrDefault(d => d.GetAttributes().Count > 0 && d.ChildElements.Count == 0) ??
-             e.Descendants().FirstOrDefault(d => d.GetAttributes().Count > 0 && d.ChildElements.Count == 0);
+        _ => _.Descendants<OpenXmlCompositeElement>().FirstOrDefault(_ => _.GetAttributes().Count > 0 && _.ChildElements.Count == 0) ??
+             _.Descendants().FirstOrDefault(_ => _.GetAttributes().Count > 0 && _.ChildElements.Count == 0);
 
     /// <summary>Gets element with children</summary>
     internal static GetTargetElement GetElementWithAttributesAndChildren =>
-        e => e.Descendants().FirstOrDefault(d => d.GetAttributes().Count > 0 && d.ChildElements.Count > 0);
+        _ => _.Descendants().FirstOrDefault(_ => _.GetAttributes().Count > 0 && _.ChildElements.Count > 0);
 
     /// <summary>Gets any leaf element in descendants.</summary>
     internal static GetTargetElement GetAnyElement =>
-        e => e.Descendants<OpenXmlElement>().PickSecond();
+        _ => _.Descendants<OpenXmlElement>().PickSecond();
 
     /// <summary>Gets any leaf element in descendants.</summary>
     internal static GetTargetElement GetAnyLeaf =>
-        e => e.Descendants<OpenXmlLeafElement>().PickSecond();
+        _ => _.Descendants<OpenXmlLeafElement>().PickSecond();
 
     /// <summary>Gets any composite element in descendant.</summary>
     internal static GetTargetElement GetAnyComposite =>
-        e => e.Descendants<OpenXmlCompositeElement>().PickSecond();
+        _ => _.Descendants<OpenXmlCompositeElement>().PickSecond();
 
     /// <summary>Gets any paragraph.</summary>
     internal static GetTargetElement GetAnyParagraph =>
-        e => e.Descendants<Paragraph>().PickSecond();
+        _ => _.Descendants<Paragraph>().PickSecond();
 
     /// <summary>Gets paragraph with text run only.</summary>
     internal static GetTargetElement GetTextParagraph =>
-        e => e.Descendants<Paragraph>()
-            .Where(p => p.ChildElements.Count(c => c is not ParagraphProperties) == 1)
-            .Where(p => p.Descendants<Wordprocessing.Text>().Count() == 1)
+        _ => _.Descendants<Paragraph>()
+            .Where(_ => _.ChildElements.Count(_ => _ is not ParagraphProperties) == 1)
+            .Where(_ => _.Descendants<Wordprocessing.Text>().Count() == 1)
             .PickSecond();
 
     /// <summary>Gets descendant element of pass-in OpenXmlElement that has both leaf and composite child elements</summary>
@@ -280,8 +280,8 @@ public class OpenXmlDomTestBase
         e =>
         {
             return e.Descendants()
-                .Where(c => c.ChildElements.Any(d => d is OpenXmlLeafElement)
-                    && c.ChildElements.Any(d => d is OpenXmlCompositeElement))
+                .Where(_ => _.ChildElements.Any(_ => _ is OpenXmlLeafElement)
+                    && _.ChildElements.Any(_ => _ is OpenXmlCompositeElement))
                 .PickSecond();
         };
 
@@ -290,7 +290,7 @@ public class OpenXmlDomTestBase
         e =>
         {
             return e.Descendants()
-                .Where(c => c.ChildElements.Any(d => d is OpenXmlCompositeElement))
+                .Where(_ => _.ChildElements.Any(_ => _ is OpenXmlCompositeElement))
                 .PickSecond();
         };
 
@@ -299,70 +299,70 @@ public class OpenXmlDomTestBase
         e =>
         {
             return e.Descendants()
-                .Where(c => c.ChildElements.Any(d => d is OpenXmlLeafElement))
+                .Where(_ => _.ChildElements.Any(_ => _ is OpenXmlLeafElement))
                 .PickSecond();
         };
 
     /// <summary>Gets grand child of pass-in OpenXmlElement</summary>
     internal static GetTargetElement GetGrandChild =>
-        e => e.ChildElements
-            .Where(c => c.ChildElements.Count > 0)
-            .SelectMany(c => c.ChildElements)
+        _ => _.ChildElements
+            .Where(_ => _.ChildElements.Count > 0)
+            .SelectMany(_ => _.ChildElements)
             .PickSecond();
 
     /// <summary>Gets first child of pass-in OpenXmlElement</summary>
     internal static GetTargetElement GetFirstChild =>
-        e => e.ChildElements.FirstOrDefault();
+        _ => _.ChildElements.FirstOrDefault();
 
     /// <summary>Gets last child of pass-in OpenXmlElement</summary>
     internal static GetTargetElement GetLastChild =>
-        e => e.ChildElements.LastOrDefault();
+        _ => _.ChildElements.LastOrDefault();
 
     /// <summary>Gets first child of pass-in OpenXmlElement</summary>
     internal static GetTargetElement GetAnyChild =>
-        e => e.ChildElements.PickSecond();
+        _ => _.ChildElements.PickSecond();
 
     /// <summary>Gets any leaf element in child element.</summary>
     internal static GetTargetElement GetAnyLeafChild =>
-        e => e.ChildElements.OfType<OpenXmlLeafElement>().PickSecond();
+        _ => _.ChildElements.OfType<OpenXmlLeafElement>().PickSecond();
 
     /// <summary>Gets any composite element in child element.</summary>
     internal static GetTargetElement GetAnyCompositeChild =>
-        e => e.ChildElements.OfType<OpenXmlCompositeElement>().PickSecond();
+        _ => _.ChildElements.OfType<OpenXmlCompositeElement>().PickSecond();
 
     /// <summary>Gets first child element which contains OpenXmlLeafTextElement only.</summary>
     internal static GetTargetElement GetChildWithLeafTextOnly =>
-        e => e.ChildElements
-            .First(c => c.ChildElements.All(cc => cc is OpenXmlLeafTextElement));
+        _ => _.ChildElements
+            .First(_ => _.ChildElements.All(_ => _ is OpenXmlLeafTextElement));
 
     /// <summary>Gets first sibling of pass-in OpenXmlElement.</summary>
     internal static GetTargetElement GetFirstSibling =>
-        e => e.Parent is null ? null : e == e.Parent.First() ? e.NextSibling() : e.Parent.First();
+        _ => _.Parent is null ? null : _ == _.Parent.First() ? _.NextSibling() : _.Parent.First();
 
     /// <summary>Gets last sibling of pass-in OpenXmlElement.</summary>
     internal static GetTargetElement GetLastSibling =>
-        e => e.Parent is null ? null : e == e.Parent.Last() ? e.PreviousSibling() : e.Parent.Last();
+        _ => _.Parent is null ? null : _ == _.Parent.Last() ? _.PreviousSibling() : _.Parent.Last();
 
     /// <summary>Gets any sibling of pass-in OpenXmlElement.</summary>
     internal static GetTargetElement GetAnySibling =>
-        e => e.Parent?.ChildElements.Where(s => s != e).PickSecond();
+        e => e.Parent?.ChildElements.Where(_ => _ != e).PickSecond();
 
     /// <summary>Gets any TextBody of given slide.</summary>
     internal static GetTargetElement GetSlideTextBody =>
-        e => e.Descendants<Presentation.TextBody>().PickSecond();
+        _ => _.Descendants<Presentation.TextBody>().PickSecond();
 
     /// <summary>Gets any Paragraph of any TextBody.</summary>
     internal static GetTargetElement GetSlideTextParagraph =>
-        e => e.Descendants<Presentation.TextBody>().PickSecond()!
+        _ => _.Descendants<Presentation.TextBody>().PickSecond()!
         .Descendants<OfficeOpenXml.Drawing.Paragraph>().PickSecond();
 
     /// <summary>Gets any SheetData of given worksheet.</summary>
     internal static GetTargetElement GetSheetData =>
-        e => e.Descendants<SheetData>().PickSecond();
+        _ => _.Descendants<SheetData>().PickSecond();
 
     /// <summary>Gets any SheetData Row of first worksheet.</summary>
     internal static GetTargetElement GetSheetDataRow =>
-        e => e.Descendants<SheetData>().FirstOrDefault()!
+        _ => _.Descendants<SheetData>().FirstOrDefault()!
             .Descendants<Row>().PickSecond();
 
     #endregion Find Element
@@ -412,10 +412,10 @@ public class OpenXmlDomTestBase
                 switch (operationType)
                 {
                     case AppendCollectionType.Array:
-                        hostElement.Append(importHost.ChildElements.Select(c => c.CloneNode(true)).ToArray());
+                        hostElement.Append(importHost.ChildElements.Select(_ => _.CloneNode(true)).ToArray());
                         break;
                     case AppendCollectionType.IEnumerable:
-                        hostElement.Append(importHost.ChildElements.Select(c => c.CloneNode(true)).AsEnumerable());
+                        hostElement.Append(importHost.ChildElements.Select(_ => _.CloneNode(true)).AsEnumerable());
                         break;
                     default:
                         throw new InvalidOperationException("Invalid Operation Specified!");
@@ -875,21 +875,21 @@ public class OpenXmlDomTestBase
                     (t, rt) => t == rt || t.IsSubclassOf(rt);
 
                 var childrenOfType = hostElement.ChildElements
-                    .Where(c => isOfType(c.GetType(), deleteType)).ToArray();
-                var childrenPosition = childrenOfType.Select(c => c.Index()).ToArray();
+                    .Where(_ => isOfType(_.GetType(), deleteType)).ToArray();
+                var childrenPosition = childrenOfType.Select(_ => _.Index()).ToArray();
 
                 var xbefore = ConvertToXElement(hostPart, hostElement);
 
                 var flag = BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy;
                 var removeAll = typeof(OpenXmlElement).GetMethods(flag)
-                    .First(m => m.IsGenericMethod && m.Name.StartsWith("RemoveAllChildren"));
+                    .First(_ => _.IsGenericMethod && _.Name.StartsWith("RemoveAllChildren"));
                 removeAll = removeAll.MakeGenericMethod(deleteType);
                 removeAll.Invoke(hostElement, null);
 
                 main.Save();
 
                 var childrenOfTypeAfter = hostElement.ChildElements
-                    .Where(c => isOfType(c.GetType(), deleteType));
+                    .Where(_ => isOfType(_.GetType(), deleteType));
                 await Assert.That(!childrenOfTypeAfter.Any()).IsTrue().Because($"Children of specified {deleteType} still exists.");
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
@@ -1039,7 +1039,7 @@ public class OpenXmlDomTestBase
             {
                 var flag = BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy;
                 var replaceChild = hostElement.GetType().GetMethods(flag)
-                    .First(m => m.IsGenericMethod && m.Name.StartsWith("ReplaceChild"));
+                    .First(_ => _.IsGenericMethod && _.Name.StartsWith("ReplaceChild"));
                 await Assert.That(replaceChild).IsNotNull();
 
                 var xBefore = ConvertToXElement(hostPart, hostElement);
@@ -1071,72 +1071,72 @@ public class OpenXmlDomTestBase
     #region Find Element with condition on attributes
 
     internal static GetTargetElement GetElementWithMixedAttribute =>
-        e => e.Descendants()
-            .Where(d => d.ExtendedAttributes.Any())
-            .FirstOrDefault(d => d.GetAttributes().Count > d.ExtendedAttributes.Count());
+        _ => _.Descendants()
+            .Where(_ => _.ExtendedAttributes.Any())
+            .FirstOrDefault(_ => _.GetAttributes().Count > _.ExtendedAttributes.Count());
 
     internal static GetTargetElement GetElementWithFixedAttributeOnly =>
-        e => e.Descendants()
-            .FirstOrDefault(d => !d.ExtendedAttributes.Any() && d.GetAttributes().Count > 0);
+        _ => _.Descendants()
+            .FirstOrDefault(_ => !_.ExtendedAttributes.Any() && _.GetAttributes().Count > 0);
 
     internal static GetTargetElement GetElementWithExtendedAttributeOnly =>
-        e => e.Descendants()
-            .FirstOrDefault(d => d.ExtendedAttributes.Any() && d.GetAttributes().Count == d.ExtendedAttributes.Count());
+        _ => _.Descendants()
+            .FirstOrDefault(_ => _.ExtendedAttributes.Any() && _.GetAttributes().Count == _.ExtendedAttributes.Count());
 
     internal static GetTargetElement GetElementWithAttributes =>
-        e => e.Descendants()
-            .FirstOrDefault(d => d.GetAttributes().Count > 0);
+        _ => _.Descendants()
+            .FirstOrDefault(_ => _.GetAttributes().Count > 0);
 
     internal static GetTargetElement GetElementWithoutAttributes =>
-        e => e.Descendants()
-            .FirstOrDefault(d => d.GetAttributes().Count == 0);
+        _ => _.Descendants()
+            .FirstOrDefault(_ => _.GetAttributes().Count == 0);
 
     /// <summary>Gets element without all of the attributes in its schema.</summary>
     internal static GetTargetElement GetElementWithUnsetAttribute =>
-        e => e.Descendants()
-            .FirstOrDefault(d => GetNonExistingFixedAttribute(d) != default);
+        _ => _.Descendants()
+            .FirstOrDefault(_ => GetNonExistingFixedAttribute(_) != default);
 
     internal static GetTargetElement GetElementWithNamespaceDeclarations =>
-        e => e.Descendants().Union([e])
-            .FirstOrDefault(d => d.NamespaceDeclarations.Any());
+        _ => _.Descendants().Union([_])
+            .FirstOrDefault(_ => _.NamespaceDeclarations.Any());
 
     internal static GetTargetElement GetElementWithoutNamespaceDeclarations =>
-        e => e.Descendants()
-            .FirstOrDefault(d => !d.NamespaceDeclarations.Any());
+        _ => _.Descendants()
+            .FirstOrDefault(_ => !_.NamespaceDeclarations.Any());
     #endregion Find Element with condition on attributes
 
     #region Find Attribute
 
     internal static GetTargetAttribute GetFixedAttribute =>
-        e => e.GetFixedAttributes().PickSecond();
+        _ => _.GetFixedAttributes().PickSecond();
 
     internal static GetTargetAttribute GetNonExistingFixedAttribute =>
-        e => e.GetFixedAttributes()
-            .FirstOrDefault(fa => e.GetAttributes().All(ea => ea.NamespaceUri != fa.NamespaceUri || ea.LocalName != fa.LocalName));
+        _ => _.GetFixedAttributes()
+            .FirstOrDefault(fa => _.GetAttributes().All(_ => _.NamespaceUri != fa.NamespaceUri || _.LocalName != fa.LocalName));
 
     internal static GetTargetAttribute GetExistingAttribute =>
-        e => e.GetAttributes().PickSecond();
+        _ => _.GetAttributes().PickSecond();
 
     internal static GetTargetAttribute GetExistingExtendedAttribute =>
-        e => e.ExtendedAttributes.PickSecond();
+        _ => _.ExtendedAttributes.PickSecond();
 
     internal static GetTargetAttribute GetExistingFixedAttribute =>
         e =>
         {
             var attributes = e.GetAttributes()
                 .Where(a => e.ExtendedAttributes
-                    .All(ex => ex.NamespaceUri != a.NamespaceUri || ex.LocalName != a.LocalName));
+                    .All(_ => _.NamespaceUri != a.NamespaceUri || _.LocalName != a.LocalName));
             return attributes.PickSecond();
         };
 
     internal static GetTargetNamespaceDeclaration GetNonExistingNamespaceDeclaration =>
         e => e.Ancestors()
-            .SelectMany(a => a.NamespaceDeclarations)
+            .SelectMany(_ => _.NamespaceDeclarations)
             .Append(new("undeclared", "http://undeclared"))
-            .First(an => !e.NamespaceDeclarations.Select(en => en.Key).Contains(an.Key));
+            .First(_ => !e.NamespaceDeclarations.Select(_ => _.Key).Contains(_.Key));
 
     internal static GetTargetNamespaceDeclaration GetExistingNamespaceDeclaration =>
-        e => e.NamespaceDeclarations.PickSecond();
+        _ => _.NamespaceDeclarations.PickSecond();
 
     #endregion Find Attribute
 
@@ -1202,7 +1202,7 @@ public class OpenXmlDomTestBase
             var xBefore = ConvertToXElement(hostPart, hostElement);
             var attributes = hostElement.GetAttributes();
 
-            await Assert.That(attributes.Count).IsEqualTo(xBefore.Attributes().Count(xa => !xa.IsNamespaceDeclaration));
+            await Assert.That(attributes.Count).IsEqualTo(xBefore.Attributes().Count(_ => !_.IsNamespaceDeclaration));
 
             foreach (var a in attributes)
             {
@@ -1327,7 +1327,7 @@ public class OpenXmlDomTestBase
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
-                await Assert.That(xAfter.Attributes().Count(xa => !xa.IsNamespaceDeclaration)).IsEqualTo(hostElement.GetAttributes().Count);
+                await Assert.That(xAfter.Attributes().Count(_ => !_.IsNamespaceDeclaration)).IsEqualTo(hostElement.GetAttributes().Count);
 
                 foreach (var a in attributes)
                 {
@@ -1376,7 +1376,7 @@ public class OpenXmlDomTestBase
         {
             var xBefore = ConvertToXElement(hostPart, hostElement);
 
-            await Assert.That(xBefore.Attributes().Count(e => !e.IsNamespaceDeclaration)).IsEqualTo(hostElement.GetAttributes().Count);
+            await Assert.That(xBefore.Attributes().Count(_ => !_.IsNamespaceDeclaration)).IsEqualTo(hostElement.GetAttributes().Count);
 
             var remove = getRemoveAttribute(hostElement);
 
@@ -1387,7 +1387,7 @@ public class OpenXmlDomTestBase
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
-                await Assert.That(xAfter.Attributes().Count(xa => !xa.IsNamespaceDeclaration)).IsEqualTo(hostElement.GetAttributes().Count);
+                await Assert.That(xAfter.Attributes().Count(_ => !_.IsNamespaceDeclaration)).IsEqualTo(hostElement.GetAttributes().Count);
 
                 var a = xAfter.Attribute(remove.GetXName());
                 await Assert.That(a).IsNull();
@@ -1434,7 +1434,7 @@ public class OpenXmlDomTestBase
             main.Save();
 
             var xAfter = ConvertToXElement(hostPart, hostElement);
-            await Assert.That(xAfter.Attributes()).DoesNotContain(xa => !xa.IsNamespaceDeclaration);
+            await Assert.That(xAfter.Attributes()).DoesNotContain(_ => !_.IsNamespaceDeclaration);
 
             foreach (var a in attributes)
             {
@@ -1485,7 +1485,7 @@ public class OpenXmlDomTestBase
                     {
                         hostElement.AddNamespaceDeclaration(newNs.Key!, newNs.Value);
 
-                        await Assert.That(hostElement.NamespaceDeclarations).HasSingleItem(ns => ns.Key == newNs.Key);
+                        await Assert.That(hostElement.NamespaceDeclarations).HasSingleItem(_ => _.Key == newNs.Key);
                     }
 
                     main.Save();
@@ -1530,14 +1530,14 @@ public class OpenXmlDomTestBase
         if (hostElement is not null)
         {
             var xBefore = ConvertToXElement(hostPart, hostElement);
-            await Assert.That(xBefore.Attributes().Count(xa => xa.IsNamespaceDeclaration && xa.Name != "xmlns")).IsEqualTo(hostElement.NamespaceDeclarations.Count());
+            await Assert.That(xBefore.Attributes().Count(_ => _.IsNamespaceDeclaration && _.Name != "xmlns")).IsEqualTo(hostElement.NamespaceDeclarations.Count());
 
             var remove = getRemoveNS(hostElement);
             if (remove.Key is not null || remove.Value is not null)
             {
                 hostElement.RemoveNamespaceDeclaration(remove.Key!);
 
-                await Assert.That(!hostElement.NamespaceDeclarations.Any(ns => ns.Key == remove.Key)).IsTrue().Because($"NamespaceDeclaration {remove.Key} was NOT removed as expected.");
+                await Assert.That(!hostElement.NamespaceDeclarations.Any(_ => _.Key == remove.Key)).IsTrue().Because($"NamespaceDeclaration {remove.Key} was NOT removed as expected.");
 
                 main.Save();
             }
@@ -1577,7 +1577,7 @@ public class OpenXmlDomTestBase
         {
             var namespaceDeclarations = hostElement.NamespaceDeclarations.ToList();
             var xBefore = ConvertToXElement(hostPart, hostElement);
-            await Assert.That(namespaceDeclarations.Count).IsEqualTo(xBefore.Attributes().Count(a => a.IsNamespaceDeclaration && a.Name.LocalName != "xmlns"));
+            await Assert.That(namespaceDeclarations.Count).IsEqualTo(xBefore.Attributes().Count(_ => _.IsNamespaceDeclaration && _.Name.LocalName != "xmlns"));
 
             foreach (var ns in namespaceDeclarations)
             {
@@ -1705,7 +1705,7 @@ public class OpenXmlDomTestBase
             await Assert.That(clone.GetFullName()).IsEqualTo(hostElement.GetFullName());
             foreach (var ca in clone.GetAttributes())
             {
-                var result = attributes.Any(a => a.GetFullName() == ca.GetFullName() && a.Value == ca.Value);
+                var result = attributes.Any(_ => _.GetFullName() == ca.GetFullName() && _.Value == ca.Value);
                 if (!result)
                 {
                     Assert.Fail($"attribute {ca.GetFullName()} not found with expected value {ca.Value}");
@@ -1804,7 +1804,7 @@ public class OpenXmlDomTestBase
                 await Assert.That(hostElement.GetFullName()).IsEqualTo(fullName);
                 foreach (var ca in hostElement.GetAttributes())
                 {
-                    var result = attributes.Any(a => a.GetFullName() == ca.GetFullName() && a.Value == ca.Value);
+                    var result = attributes.Any(_ => _.GetFullName() == ca.GetFullName() && _.Value == ca.Value);
                     if (!result)
                     {
                         Assert.Fail($"attribute {ca.GetFullName()} not found with expected value {ca.Value}");
@@ -2244,7 +2244,7 @@ public class OpenXmlDomTestBase
                 continue;
             }
 
-            var expectPos = i - childrenPosition.Count(j => j < i);
+            var expectPos = i - childrenPosition.Count(_ => _ < i);
             await Assert.That(resultElement.Elements().ElementAt(expectPos).Compare(originalElement.Elements().ElementAt(i))).IsTrue().Because($"Child element at position ({i}:{expectPos}) is NOT same.");
         }
     }

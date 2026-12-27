@@ -144,8 +144,8 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
     {
         using var stream = GetStream(testfile, true);
         using var package = PresentationDocument.Open(stream, true);
-        var parts = package.DescendantParts().Where(p => p.IsReflectable())
-            .OrderBy(p => p.Uri.ToString())
+        var parts = package.DescendantParts().Where(_ => _.IsReflectable())
+            .OrderBy(_ => _.Uri.ToString())
             .ToList();
 
         foreach (var part in parts)

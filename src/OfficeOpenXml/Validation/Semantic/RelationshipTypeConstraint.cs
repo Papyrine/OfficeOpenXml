@@ -48,7 +48,7 @@ class RelationshipTypeConstraint : SemanticConstraint
             return null;
         }
 
-        var rels = current.Part.ExternalRelationships.Where(r => r.Id == attribute.Value.InnerText);
+        var rels = current.Part.ExternalRelationships.Where(_ => _.Id == attribute.Value.InnerText);
 
         if (rels.FirstOrDefault() is { } rel)
         {
@@ -57,7 +57,7 @@ class RelationshipTypeConstraint : SemanticConstraint
         else
         {
             var pair = current.Part.Parts
-                .SingleOrDefault(p => p.RelationshipId == attribute.Value.InnerText);
+                .SingleOrDefault(_ => _.RelationshipId == attribute.Value.InnerText);
 
             // The pair is a struct, so it has no part when nothing was found. RelationshipExistConstraint reports that.
             if (pair.OpenXmlPart is { } part)

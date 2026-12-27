@@ -78,8 +78,8 @@ public abstract class CustomXmlElement : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
 
         builder.AddElement<CustomXmlElement>()
-            .AddAttribute("uri", a => a.Uri)
-            .AddAttribute("w:element", a => a.Element, a =>
+            .AddAttribute("uri", _ => _.Uri)
+            .AddAttribute("w:element", _ => _.Element, a =>
             {
                 a.AddValidator(new StringValidator
                 {

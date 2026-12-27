@@ -149,8 +149,8 @@ public class ParticleTests
         };
 
         var elements = typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
-            .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).IsAssignableFrom(t))
-            .Where(t => !exclude.Contains(t))
+            .Where(_ => !_.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).IsAssignableFrom(_))
+            .Where(_ => !exclude.Contains(_))
             .ToList();
 
         var constraints = new Dictionary<Type, VersionCollection<ParticleConstraint>>();
@@ -207,7 +207,7 @@ public class ParticleTests
             },
         };
 
-        var orderedData = constraints.OrderBy(t => t.Key.FullName, StringComparer.Ordinal);
+        var orderedData = constraints.OrderBy(_ => _.Key.FullName, StringComparer.Ordinal);
 
         using var stream = new MemoryStream();
         using (var writer = new Utf8JsonWriter(
@@ -288,7 +288,7 @@ public class ParticleTests
             // Get all public properties from the type
             var type = value.GetType();
             var allProperties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
-                .Where(p => p.CanRead && p.GetIndexParameters().Length == 0);
+                .Where(_ => _.CanRead && _.GetIndexParameters().Length == 0);
 
             var propertiesToWrite = new List<(string Name, object? Value, bool ShouldWrite)>();
 
@@ -350,7 +350,7 @@ public class ParticleTests
             }
 
             // Sort properties alphabetically and write them
-            foreach (var (name, propValue, shouldWrite) in propertiesToWrite.OrderBy(p => p.Name))
+            foreach (var (name, propValue, shouldWrite) in propertiesToWrite.OrderBy(_ => _.Name))
             {
                 if (shouldWrite && propValue != null)
                 {

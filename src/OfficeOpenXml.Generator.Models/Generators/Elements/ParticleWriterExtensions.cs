@@ -47,7 +47,7 @@ static class ParticleWriterExtensions
     }
 
     static void WriteCompositeObject(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, string type, Particle p) =>
-        writer.WriteObject("CompositeParticle.Builder", p, w => w.Write($"ParticleType.{type}"), block: writer =>
+        writer.WriteObject("CompositeParticle.Builder", p, _ => _.Write($"ParticleType.{type}"), block: writer =>
         {
             using (writer.AddBlock(new()
                    {
@@ -128,7 +128,7 @@ static class ParticleWriterExtensions
             }
             else
             {
-                writer.WriteObject("AnyParticle", particle, arg: writer => WriteNamespace(writer, particle.Namespace));
+                writer.WriteObject("AnyParticle", particle, arg: _ => WriteNamespace(_, particle.Namespace));
             }
         }
         else if (particle.Kind == ParticleType.Choice)

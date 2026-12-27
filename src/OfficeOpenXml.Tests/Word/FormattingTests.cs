@@ -39,7 +39,7 @@ public class FormattingTests
     public async Task LanguageOnAStyleResolvesOntoARun()
     {
         using var document = WDocument.Create();
-        document.Styles.SetDefaults(font => font.Language = "en-AU");
+        document.Styles.SetDefaults(_ => _.Language = "en-AU");
         document.Body.AddParagraph("text");
 
         var bytes = DocumentAssert.IsValid(document);

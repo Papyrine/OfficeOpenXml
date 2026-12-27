@@ -21,7 +21,7 @@ record Schematron1_18(ElementReference Type, AttributeReference Attribute1, Attr
         {
             Root = tree.Root.Children.First(),
         };
-        var firstParaNodes = firstSubTree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
+        var firstParaNodes = firstSubTree.PreorderTraverse().Where(_ => !_.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context);
         foreach (var type in contextElements)

@@ -26,7 +26,7 @@ public class ElementLookupTests
         var feature = new CompositeRootElementFeature(word, excel, ppt);
         var allTypedParts = typeof(WordprocessingDocument).Assembly
             .GetTypes()
-            .Where(t => !t.IsAbstract && typeof(OpenXmlPartRootElement).IsAssignableFrom(t))
+            .Where(_ => !_.IsAbstract && typeof(OpenXmlPartRootElement).IsAssignableFrom(_))
             .ToList();
 
         await Assert.That(allTypedParts.Count).IsEqualTo(103);
@@ -137,13 +137,13 @@ public class ElementLookupTests
     ];
 
     static IEnumerable<LookupData> GetBuiltIn() =>
-        GetBuiltInTypes().Select(type => new LookupData(type));
+        GetBuiltInTypes().Select(_ => new LookupData(_));
 
     static IEnumerable<Type> GetBuiltInTypes() => typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
-        .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).GetTypeInfo().IsAssignableFrom(t))
+        .Where(_ => !_.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).GetTypeInfo().IsAssignableFrom(_))
         .Concat(typesFromFramework)
         .Distinct()
-        .OrderBy(type => type.FullName, StringComparer.Ordinal);
+        .OrderBy(_ => _.FullName, StringComparer.Ordinal);
 
     sealed class CompositeRootElementFeature(params OpenXmlPackage[] packages) : IRootElementFeature
     {
@@ -181,7 +181,7 @@ public class ElementLookupTests
                 return ElementFactoryCollection.Empty;
             }
 
-            Children = GetLookup().Elements.Select(t => new OpenXmlTypeProxy(t.Type));
+            Children = GetLookup().Elements.Select(_ => new OpenXmlTypeProxy(_.Type));
         }
 
         public string? Element { get; }

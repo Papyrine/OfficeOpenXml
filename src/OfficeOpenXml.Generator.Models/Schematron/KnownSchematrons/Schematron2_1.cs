@@ -13,7 +13,7 @@ record Schematron2_1(ElementReference Type, AttributeReference Attribute) : ISch
 {
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
+        var paraNodes = tree.PreorderTraverse().Where(_ => !_.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context);
 

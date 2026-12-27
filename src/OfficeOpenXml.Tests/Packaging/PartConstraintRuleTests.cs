@@ -40,7 +40,7 @@ public class PartConstraintRuleTests
                     Parts = t.Features.GetRequired<IPartConstraintFeature>().Rules,
                 };
             })
-            .OrderBy(d => d.Name, StringComparer.Ordinal);
+            .OrderBy(_ => _.Name, StringComparer.Ordinal);
 
         await Verify(TestUtility.Serialize(result), "json");
     }
@@ -49,9 +49,9 @@ public class PartConstraintRuleTests
         .GetTypeInfo()
         .Assembly
         .GetTypes()
-        .Where(t => !t.IsAbstract)
+        .Where(_ => !_.IsAbstract)
         .Where(typeof(OpenXmlPart).IsAssignableFrom)
-        .Where(a => !abstractOpenXmlParts.Contains(a));
+        .Where(_ => !abstractOpenXmlParts.Contains(_));
 
     static OpenXmlPart InitializePart(Type type)
     {

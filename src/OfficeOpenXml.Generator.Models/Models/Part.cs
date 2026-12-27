@@ -31,7 +31,7 @@ public class Part
 
     public IReadOnlyList<PartChild> Children { get; init; } = [];
 
-    public IEnumerable<PartChild> GetPartConstraints() => Children.Where(c => !c.IsDataPartReference);
+    public IEnumerable<PartChild> GetPartConstraints() => Children.Where(_ => !_.IsDataPartReference);
 
-    public IEnumerable<PartChild> GetDataPartConstraints() => Children.Where(c => c.IsDataPartReference);
+    public IEnumerable<PartChild> GetDataPartConstraints() => Children.Where(_ => _.IsDataPartReference);
 }

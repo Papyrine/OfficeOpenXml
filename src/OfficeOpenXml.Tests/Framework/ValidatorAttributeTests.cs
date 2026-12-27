@@ -52,7 +52,7 @@ public class ValidatorAttributeTests
         public StringValue? Val { get; set; }
 
         internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddElement<NoValidatorsElement>()
-            .AddAttribute("val", a => a.Val);
+            .AddAttribute("val", _ => _.Val);
     }
 
     class ContainsRequiredValidator : BaseElement
@@ -60,7 +60,7 @@ public class ValidatorAttributeTests
         public StringValue? Val { get; set; }
 
         internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddElement<NoValidatorsElement>()
-            .AddAttribute("val", a => a.Val, a =>
+            .AddAttribute("val", _ => _.Val, a =>
             {
                 a.AddValidator(new RequiredValidator());
             });
@@ -71,7 +71,7 @@ public class ValidatorAttributeTests
         public StringValue? Val { get; set; }
 
         internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddElement<NoValidatorsElement>()
-            .AddAttribute("val", a => a.Val, a =>
+            .AddAttribute("val", _ => _.Val, a =>
             {
                 a.AddUnion(aa =>
                 {

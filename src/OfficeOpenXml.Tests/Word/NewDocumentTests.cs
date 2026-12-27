@@ -269,7 +269,7 @@ public class NewDocumentTests
 
         using var document = WDocument.OpenForAppend(Template(null, docDefaults));
         document.Styles.SetDefaults(
-            font => font.Name = "Arial",
+            _ => _.Name = "Arial",
             paragraph =>
             {
                 paragraph.SpaceAfter = 0;

@@ -21,26 +21,26 @@ public class OpenXmlGeneratorServices
 
     public OpenXmlGeneratorServices(OpenXmlGeneratorDataSource context)
     {
-        prefixToApi = context.TypedNamespaces.ToDictionary(c => c.Prefix, c => c.Namespace);
-        namespacesByPrefix = context.KnownNamespaces.ToDictionary(i => i.Prefix);
-        namespacesByUri = context.KnownNamespaces.ToDictionary(i => i.Uri);
+        prefixToApi = context.TypedNamespaces.ToDictionary(_ => _.Prefix, _ => _.Namespace);
+        namespacesByPrefix = context.KnownNamespaces.ToDictionary(_ => _.Prefix);
+        namespacesByUri = context.KnownNamespaces.ToDictionary(_ => _.Uri);
         classNames = context.TypedClasses.ToDictionary(_ => _.Name, _ => (_.ClassName, GetFullName(_)));
         schematrons = context.Schematrons.ToLookup(_ => _.Context);
 
         types = context.Namespaces
-            .SelectMany(t => t.Types)
-            .Where(t => !t.IsAbstract)
-            .ToDictionary(t => t.Name);
+            .SelectMany(_ => _.Types)
+            .Where(_ => !_.IsAbstract)
+            .ToDictionary(_ => _.Name);
         partLookup = context.TypedClasses
-            .Where(n => n.PartClassName != null)
-            .ToLookup(n => (n.Name.Type, n.Name.QName.Name))
-            .Where(n => n.Count() == 1)
-            .ToDictionary(n => n.Key, n => n.First());
+            .Where(_ => _.PartClassName != null)
+            .ToLookup(_ => (_.Name.Type, _.Name.QName.Name))
+            .Where(_ => _.Count() == 1)
+            .ToDictionary(_ => _.Key, _ => _.First());
         enums = context.Namespaces
-            .SelectMany(d => d.Enums.Select(e => (e, GetNamespaceApi(d.TargetNamespace))))
-            .ToDictionary(e => e.e.Type);
+            .SelectMany(_ => _.Enums.Select(e => (e, GetNamespaceApi(_.TargetNamespace))))
+            .ToDictionary(_ => _.e.Type);
         parts = context.Parts
-            .ToDictionary(p => p.Name);
+            .ToDictionary(_ => _.Name);
 
         DataSource = context;
     }

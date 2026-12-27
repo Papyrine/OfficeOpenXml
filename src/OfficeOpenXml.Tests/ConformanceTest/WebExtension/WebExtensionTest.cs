@@ -23,7 +23,7 @@ public class WebExtensionTest
         await VerifyWriteRead<WebExtensionPart>(
             stream,
             _ => _.WebExtension!.WebExtensionStoreReference!.Id = fixedId,
-            async wep => await Assert.That(wep.WebExtension!.WebExtensionStoreReference!.Id!.Value).IsEqualTo(fixedId));
+            async _ => await Assert.That(_.WebExtension!.WebExtensionStoreReference!.Id!.Value).IsEqualTo(fixedId));
 
         // Verify that OOXML SDK can properly validate WebExtension Features
         await VerifyValidator(stream);

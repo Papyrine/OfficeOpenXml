@@ -3,8 +3,8 @@ public class WordListNumberingSessionTests
     static int BulletAbstractCount(MainDocumentPart main) =>
         main.NumberingDefinitionsPart?.Numbering?
             .Elements<AbstractNum>()
-            .Count(a =>
-                a.Elements<Level>().FirstOrDefault(_ => _.LevelIndex?.Value == 0) is { } l &&
+            .Count(_ =>
+                _.Elements<Level>().FirstOrDefault(_ => _.LevelIndex?.Value == 0) is { } l &&
                 l.NumberingFormat?.Val?.Value == NumberFormatValues.Bullet) ?? 0;
 
     static int NumberingInstanceCount(MainDocumentPart main) =>

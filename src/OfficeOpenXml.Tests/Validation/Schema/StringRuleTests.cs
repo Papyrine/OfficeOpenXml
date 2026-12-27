@@ -156,7 +156,7 @@ public class StringRuleTests
         {
             base.ConfigureMetadata(builder);
             builder.AddElement<ValueElement<T>>()
-                .AddAttribute("value", _ => _.Value, attribute => attribute.AddValidator(new T().Create()));
+                .AddAttribute("value", _ => _.Value, _ => _.AddValidator(new T().Create()));
         }
     }
 
@@ -173,7 +173,7 @@ public class StringRuleTests
         {
             base.ConfigureMetadata(builder);
             builder.AddElement<ListElement<T>>()
-                .AddAttribute("values", _ => _.Values, attribute => attribute.AddValidator(new T().Create()));
+                .AddAttribute("values", _ => _.Values, _ => _.AddValidator(new T().Create()));
         }
     }
 }

@@ -18,9 +18,9 @@ public class BuildTests
             .Paragraph("Plain text.")
             .AddParagraph(
                 _ => _
-                    .Append("Bold ", font => font.Bold = true)
-                    .Append("and italic ", font => font.Italic = true)
-                    .Append("and coloured.", font => font.Color = WColor.Parse("#C00000")));
+                    .Append("Bold ", _ => _.Bold = true)
+                    .Append("and italic ", _ => _.Italic = true)
+                    .Append("and coloured.", _ => _.Color = WColor.Parse("#C00000")));
 
         DocumentAssert.IsValid(document);
         using var read = DocumentAssert.Read(document);
@@ -115,7 +115,7 @@ public class BuildTests
             _ => _
                 .Width(WWidth.Percent(100))
                 .Row(
-                    row => row
+                    _ => _
                         .Cell(WWidth.Percent(22), "Source")
                         .Cell(WWidth.Percent(78), "Budget paper 2")));
 
@@ -148,7 +148,7 @@ public class BuildTests
         document.Body.AddTable(
             _ => _
                 .Row(
-                    row => row
+                    _ => _
                         .AddCell(_ => _.Background(WColor.Parse("#E0E8F2")).Paragraph("shaded"))
                         .AddCell(_ => _.ColumnSpan(2).Paragraph("wide"))));
 

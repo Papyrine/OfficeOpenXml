@@ -21,7 +21,7 @@ public static class SvgLinqToXmlSample
             .Elements(P.presentation)
             .Elements(P.sldIdLst)
             .Elements(P.sldId)
-            .Select(sldId => (string)sldId.Attribute(R.id)!)
+            .Select(_ => (string)_.Attribute(R.id)!)
             .FirstOrDefault() ?? throw new InvalidOperationException("Presentation has no slides.");
 
         // Get first slide's part.

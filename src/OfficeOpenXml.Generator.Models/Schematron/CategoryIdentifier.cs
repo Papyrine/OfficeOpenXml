@@ -132,7 +132,7 @@ public static class CategoryIdentifier
         {
             var nodes = cur
                 .Children
-                .Where(c => c.Text == keywords[i])
+                .Where(_ => _.Text == keywords[i])
                 .ToList();
 
             Debug.Assert(nodes.Count <= 1);

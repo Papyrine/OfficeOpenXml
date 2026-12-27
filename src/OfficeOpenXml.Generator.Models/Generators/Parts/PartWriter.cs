@@ -35,7 +35,7 @@ public static class PartWriter
             yield return "IFixedContentTypePart";
         }
 
-        foreach (var child in type.Children.Where(p => !p.HasFixedContent && !p.IsDataPartReference))
+        foreach (var child in type.Children.Where(_ => !_.HasFixedContent && !_.IsDataPartReference))
         {
             yield return $"ISupportedRelationship<{child.Name}>";
         }
@@ -228,10 +228,10 @@ public static class PartWriter
 
     static IEnumerable<Item> GetMembers(OpenXmlGeneratorServices services, Part type)
         => BuildMembers(services, type)
-            .SelectMany(i => i)
-            .Where(i => i != null)
-            .OrderBy(i => i!.Type)
-            .ThenBy(i => i!.Name, StringComparer.Ordinal)!;
+            .SelectMany(_ => _)
+            .Where(_ => _ != null)
+            .OrderBy(_ => _!.Type)
+            .ThenBy(_ => _!.Name, StringComparer.Ordinal)!;
 
     static IEnumerable<IEnumerable<Item?>> BuildMembers(OpenXmlGeneratorServices services, Part type)
     {
@@ -470,7 +470,7 @@ public static class PartWriter
     }
 
     static IEnumerable<Item> GetTypedPartProperties(Part type) => type.Children
-        .Where(i => !i.IsDataPartReference)
+        .Where(_ => !_.IsDataPartReference)
         .Select(p =>
         {
             var (returnType, expression) = p.MaxOccursGreatThanOne
@@ -509,13 +509,13 @@ public static class PartWriter
         {
             if (p.IsDataPartReference)
             {
-                yield return new(ItemType.Method, $"Add{p.Name}", writer => GenerateAddPartMethod(writer, type, p, AddPartParameter.MediaDataPart, false));
-                yield return new(ItemType.Method, $"Add{p.Name}", writer => GenerateAddPartMethod(writer, type, p, AddPartParameter.MediaDataPart, true));
+                yield return new(ItemType.Method, $"Add{p.Name}", _ => GenerateAddPartMethod(_, type, p, AddPartParameter.MediaDataPart, false));
+                yield return new(ItemType.Method, $"Add{p.Name}", _ => GenerateAddPartMethod(_, type, p, AddPartParameter.MediaDataPart, true));
             }
         }
 
         return type.Children
-            .Where(p => !p.HasFixedContent)
+            .Where(_ => !_.HasFixedContent)
             .SelectMany(CreatePartMethods);
     }
 

@@ -94,7 +94,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         // an empty "AlternateContent"
         var errors = validator.Validate(p).ToList(); // should no hang, no OOM
 
-        var items = errors.OrderBy(e => e.Id).ToList();
+        var items = errors.OrderBy(_ => _.Id).ToList();
         await Assert.That(items).Count().IsEqualTo(2);
         await Assert.That(items[0].Id).IsEqualTo("Sch_IncompleteContentExpectingComplex");
         await Assert.That(items[0].Node).IsSameReferenceAs(p.FirstChild);
@@ -133,7 +133,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
 
         var errors = validator.Validate(element);
 
-        var items = errors.OrderBy(t => t.Description).ToList();
+        var items = errors.OrderBy(_ => _.Description).ToList();
         await Assert.That(items).Count().IsEqualTo(1);
         await Assert.That(items[0].Description).IsEqualTo("The attribute 'saltData' has invalid value '8fkqu/A/6B1OQrRX1Vb3oQ'. The string '8fkqu/A/6B1OQrRX1Vb3oQ' is not a valid 'http://www.w3.org/2001/XMLSchema:base64Binary' value.");
         await Assert.That(items[0].Node).IsSameReferenceAs(element);
@@ -156,7 +156,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
 
         var errors = validator.Validate(element);
 
-        var items = errors.OrderBy(t => t.Description).ToList();
+        var items = errors.OrderBy(_ => _.Description).ToList();
         await Assert.That(items).Count().IsEqualTo(7);
         await Assert.That(items[0].Description).IsEqualTo("The attribute 'saltData' has invalid value '8fkqu/A/6B1OQrRX1Vb3oQ'. The string '8fkqu/A/6B1OQrRX1Vb3oQ' is not a valid 'http://www.w3.org/2001/XMLSchema:base64Binary' value.");
         await Assert.That(items[0].Node).IsSameReferenceAs(element);
@@ -445,7 +445,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         };
         var errors = validator.Validate(shape);
 
-        var items = errors.OrderBy(t => t.Id).ToList();
+        var items = errors.OrderBy(_ => _.Id).ToList();
         await Assert.That(items).Count().IsEqualTo(2);
         await Assert.That(items[0].Node).IsSameReferenceAs(shape.TextBody);
         await Assert.That(items[0].RelatedNode).IsNull();

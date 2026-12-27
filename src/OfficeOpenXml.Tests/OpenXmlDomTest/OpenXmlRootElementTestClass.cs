@@ -27,7 +27,7 @@ public class OpenXmlRootElementTestClass
         using var file = OpenFile(path, false);
         using var package = file.Open(false);
         var parts = package.DescendantParts()
-            .Where(p => p.IsReflectable());
+            .Where(_ => _.IsReflectable());
 
         foreach (var part in parts)
         {

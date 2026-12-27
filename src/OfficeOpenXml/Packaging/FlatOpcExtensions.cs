@@ -57,9 +57,9 @@ public static class FlatOpcExtensions
         // XML-related such as application/xhtml+xml.
         var altChunkPartUris = new HashSet<Uri>(
             package.GetParts()
-                .Where(part => part.ContentType != relationshipContentType)
-                .SelectMany(part => part.Relationships.Where(r => string.Equals(r.RelationshipType, altChunkRelationshipType, StringComparison.Ordinal)))
-                .Select(pr => PackUriHelper.ResolvePartUri(pr.SourceUri, pr.TargetUri)));
+                .Where(_ => _.ContentType != relationshipContentType)
+                .SelectMany(_ => _.Relationships.Where(_ => string.Equals(_.RelationshipType, altChunkRelationshipType, StringComparison.Ordinal)))
+                .Select(_ => PackUriHelper.ResolvePartUri(_.SourceUri, _.TargetUri)));
 
         // Create an XML document with a standalone declaration, processing
         // instruction (if not null), and a package root element with a
@@ -70,7 +70,7 @@ public static class FlatOpcExtensions
             new XElement(
                 pkg + "package",
                 new XAttribute(XNamespace.Xmlns + "pkg", pkg.ToString()),
-                package.GetParts().Select(part => GetContentsAsXml(part, altChunkPartUris))));
+                package.GetParts().Select(_ => GetContentsAsXml(_, altChunkPartUris))));
     }
 
     /// <summary>

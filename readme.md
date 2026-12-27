@@ -66,7 +66,7 @@ document.Body.AddTable(
         .Style("TableGrid")
         .Width(Width.Percent(100))
         .Row(
-            row => row
+            _ => _
                 .Cell(Width.Percent(22), _ => _.AddParagraph(_ => _.Bold("Source")))
                 .Cell(Width.Percent(78), "Budget paper 2")));
 

@@ -576,7 +576,7 @@ public class OpenXmlElementTest
         }
 
         // Deep clone the unknown element
-        var unknown = doc.MainDocumentPart.Document.Descendants<OpenXmlUnknownElement>().First(e => e.LocalName == "wsp");
+        var unknown = doc.MainDocumentPart.Document.Descendants<OpenXmlUnknownElement>().First(_ => _.LocalName == "wsp");
         var clonedUnknown = unknown.CloneNode(true);
         await Assert.That(clonedUnknown.OuterXml).IsEqualTo(unknown.OuterXml);
 

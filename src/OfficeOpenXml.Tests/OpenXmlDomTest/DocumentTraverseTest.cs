@@ -28,7 +28,7 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
 
         VerifyEqual(xroot.Ancestors(), root.Ancestors<OpenXmlElement>(), part);
 
-        VerifyEqual(xroot.Ancestors().Where(x => x.Name.LocalName == uTagName), root.Ancestors<T>(), part);
+        VerifyEqual(xroot.Ancestors().Where(_ => _.Name.LocalName == uTagName), root.Ancestors<T>(), part);
     }
 
     /// <summary>
@@ -61,15 +61,15 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
 
             VerifyEqual(xroot.Elements(), root.Elements<OpenXmlElement>(), part);
 
-            VerifyEqual(xroot.Elements().Where(x => x.Name.LocalName == uTagName), root.Elements<T>(), part);
+            VerifyEqual(xroot.Elements().Where(_ => _.Name.LocalName == uTagName), root.Elements<T>(), part);
 
             VerifyEqual(xroot.Descendants(), root.Descendants<OpenXmlElement>(), part);
 
-            VerifyEqual(xroot.Descendants().Where(x => x.Name.LocalName == uTagName), root.Descendants<T>(), part);
+            VerifyEqual(xroot.Descendants().Where(_ => _.Name.LocalName == uTagName), root.Descendants<T>(), part);
 
             await VerifyEqual(xroot.Elements().First(), ConvertToXElement(part, root.GetFirstChild<OpenXmlElement>()!), null);
 
-            await VerifyEqual(xroot.Elements().First(x => x.Name.LocalName == uTagName), ConvertToXElement(part, root.GetFirstChild<T>()!), null);
+            await VerifyEqual(xroot.Elements().First(_ => _.Name.LocalName == uTagName), ConvertToXElement(part, root.GetFirstChild<T>()!), null);
 
             VerifyEqual(xroot.Elements(), root, part);
 
@@ -189,17 +189,17 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
             Assert.Fail("PreviousSibling doesn't return correctly");
         }
 
-        while (xwalker.ElementsAfterSelf().Any(x => x.Name.LocalName == uTagName) && walker!.NextSibling<T>() is not null)
+        while (xwalker.ElementsAfterSelf().Any(_ => _.Name.LocalName == uTagName) && walker!.NextSibling<T>() is not null)
         {
-            xwalker = xwalker.ElementsAfterSelf().First(x => x.Name.LocalName == uTagName);
+            xwalker = xwalker.ElementsAfterSelf().First(_ => _.Name.LocalName == uTagName);
             walker = walker.NextSibling<T>();
 
             await VerifyEqual(xwalker, walker!, part);
         }
 
-        while (xwalker.ElementsBeforeSelf().Any(x => x.Name.LocalName == uTagName) && walker!.PreviousSibling<T>() is not null)
+        while (xwalker.ElementsBeforeSelf().Any(_ => _.Name.LocalName == uTagName) && walker!.PreviousSibling<T>() is not null)
         {
-            xwalker = xwalker.ElementsBeforeSelf().Last(x => x.Name.LocalName == uTagName);
+            xwalker = xwalker.ElementsBeforeSelf().Last(_ => _.Name.LocalName == uTagName);
             walker = walker.PreviousSibling<T>();
             await VerifyEqual(xwalker, walker!, part);
         }

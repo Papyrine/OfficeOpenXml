@@ -102,8 +102,8 @@ public static class GeneratorExtensions
             {
                 KnownNamespaces = arg.Left.Left.Left.Left.Left,
                 Namespaces = arg.Left.Left.Left.Left.Right,
-                Parts = arg.Left.Left.Left.Right.Where(t => !t.IsPackage).ToImmutableArray(),
-                Packages = arg.Left.Left.Left.Right.Where(t => t.IsPackage).ToImmutableArray(),
+                Parts = arg.Left.Left.Left.Right.Where(_ => !_.IsPackage).ToImmutableArray(),
+                Packages = arg.Left.Left.Left.Right.Where(_ => _.IsPackage).ToImmutableArray(),
                 Schematrons = arg.Left.Left.Right,
                 TypedClasses = arg.Left.Right,
                 TypedNamespaces = arg.Right,
@@ -125,7 +125,7 @@ public static class GeneratorExtensions
 
                 return default;
             })
-            .Where(args => args != default);
+            .Where(_ => _ != default);
 
     // Some parts serve in multiple places and end up getting pulled in here unintentionally
     static readonly Dictionary<string, HashSet<string>> invalidParts = new()
@@ -155,7 +155,7 @@ public static class GeneratorExtensions
 
     public static ImmutableArray<Part> GetParts(this OpenXmlGeneratorServices o, string package)
     {
-        var doc = o.DataSource.Packages.FirstOrDefault(p => p.Name == package);
+        var doc = o.DataSource.Packages.FirstOrDefault(_ => _.Name == package);
 
         if (doc is null)
         {
@@ -163,7 +163,7 @@ public static class GeneratorExtensions
         }
 
         var result = ImmutableArray.CreateBuilder<Part>();
-        var dict = o.DataSource.Parts.ToDictionary(p => p.Name);
+        var dict = o.DataSource.Parts.ToDictionary(_ => _.Name);
 
         var invalid = invalidParts[doc.Name];
         var seen = new HashSet<string>();
@@ -188,7 +188,7 @@ public static class GeneratorExtensions
     }
 
     static IncrementalValuesProvider<AdditionalText> IsOpenXmlType(this IncrementalOpenXmlTextValuesProvider types, string type)
-        => types.Where(t => string.Equals(t.Type, type, StringComparison.Ordinal)).Select((t, _) => t.Text);
+        => types.Where(_ => string.Equals(_.Type, type, StringComparison.Ordinal)).Select((t, _) => t.Text);
 
     static IncrementalValuesProvider<T> Deserialize<T>(this IncrementalValuesProvider<AdditionalText> texts)
         => texts.Select((file, token) => file.GetText(token) is { } text ? text.Deserialize<T>(file.Path) : default).Where(_ => _ is not null)!;

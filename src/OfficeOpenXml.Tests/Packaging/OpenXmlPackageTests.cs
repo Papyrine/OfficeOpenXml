@@ -159,15 +159,15 @@ public class OpenXmlPackageTests
             .ToList();
 
         await AssertXmlContentEquals(
-            altChunkParts.First(p => p.ContentType == xhtmlContentType),
+            altChunkParts.First(_ => _.ContentType == xhtmlContentType),
             xhtmlString);
 
         await AssertXmlContentEquals(
-            altChunkParts.First(p => p.ContentType == xmlContentType),
+            altChunkParts.First(_ => _.ContentType == xmlContentType),
             xmlString);
 
         await AssertBinaryContentEquals(
-            altChunkParts.First(p => p.ContentType == wordprocessingMlContentType),
+            altChunkParts.First(_ => _.ContentType == wordprocessingMlContentType),
             wordprocessingMlBytes);
     }
 
@@ -180,11 +180,11 @@ public class OpenXmlPackageTests
 
         var mainDocumentPart = flatOpcDocument
             .Descendants(pkg + "part")
-            .First(p => p.Attributes(pkg + "name").Any(a => a.Value == "/word/document.xml"));
+            .First(_ => _.Attributes(pkg + "name").Any(_ => _.Value == "/word/document.xml"));
 
         var altChunkParts = flatOpcDocument
             .Descendants(pkg + "part")
-            .Where(p => p.Attributes(pkg + "name").Any(a => a.Value.Contains("afchunk")))
+            .Where(_ => _.Attributes(pkg + "name").Any(_ => _.Value.Contains("afchunk")))
             .ToList();
 
         // We want our MainDocumentPart to contain XML data.
@@ -192,9 +192,9 @@ public class OpenXmlPackageTests
         await Assert.That(mainDocumentPart.Elements(pkg + "xmlData")).IsNotEmpty();
 
         // We want to see each one of our AlternativeFormatImportParts.
-        await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == xhtmlContentType);
-        await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == xmlContentType);
-        await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == wordprocessingMlContentType);
+        await Assert.That(altChunkParts).Contains(_ => (string?) _.Attribute(pkg + "contentType") == xhtmlContentType);
+        await Assert.That(altChunkParts).Contains(_ => (string?) _.Attribute(pkg + "contentType") == xmlContentType);
+        await Assert.That(altChunkParts).Contains(_ => (string?) _.Attribute(pkg + "contentType") == wordprocessingMlContentType);
 
         // We want all of our AlternativeFormatImportParts to contain binary data,
         // even though two of them have a content type ending with "+xml".

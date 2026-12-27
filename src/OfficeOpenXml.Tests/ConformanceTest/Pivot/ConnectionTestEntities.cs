@@ -72,7 +72,7 @@ public class ConnectionTestEntities
     {
         using var package = SpreadsheetDocument.Open(stream, false);
         var connectionsPart = package.WorkbookPart!.ConnectionsPart;
-        var connection = connectionsPart!.Connections!.Descendants<X15.Connection>().First(e => e.Descendants<X15.OleDbPrpoperties>().Any());
+        var connection = connectionsPart!.Connections!.Descendants<X15.Connection>().First(_ => _.Descendants<X15.OleDbPrpoperties>().Any());
 
         var oleDbPrpoperties = connection.OleDbPrpoperties;
         await Assert.That(oleDbPrpoperties is not null).IsTrue().Because("Unable to obtain the X15.OleDbPrpoperties");

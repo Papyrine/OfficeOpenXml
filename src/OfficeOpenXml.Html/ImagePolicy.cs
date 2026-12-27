@@ -50,7 +50,7 @@ public sealed class ImagePolicy
             try
             {
                 var fullPath = Path.GetFullPath(path);
-                return normalized.Any(dir => fullPath.StartsWith(dir, StringComparison.OrdinalIgnoreCase));
+                return normalized.Any(_ => fullPath.StartsWith(_, StringComparison.OrdinalIgnoreCase));
             }
             catch
             {
@@ -73,9 +73,9 @@ public sealed class ImagePolicy
             }
 
             var host = uri.Host;
-            return domainList.Any(d =>
-                string.Equals(host, d, StringComparison.OrdinalIgnoreCase) ||
-                host.EndsWith("." + d, StringComparison.OrdinalIgnoreCase));
+            return domainList.Any(_ =>
+                string.Equals(host, _, StringComparison.OrdinalIgnoreCase) ||
+                host.EndsWith("." + _, StringComparison.OrdinalIgnoreCase));
         });
     }
 

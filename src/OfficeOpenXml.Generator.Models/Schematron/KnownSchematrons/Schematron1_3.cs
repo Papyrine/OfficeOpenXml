@@ -17,7 +17,7 @@ record Schematron1_3(ElementReference Type, AttributeReference Attribute, double
     // @w:id >= 1 and @w:id <= 2
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
+        var paraNodes = tree.PreorderTraverse().Where(_ => !_.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context);
 
@@ -28,9 +28,9 @@ record Schematron1_3(ElementReference Type, AttributeReference Attribute, double
             if (tree.Root.Text.Equals(" and "))
             {
                 var minValue = ParseDouble(ParseContext.TrimQuotes(paraNodes[1].Text.AsSpan()));
-                var minExclusive = tree.PreorderTraverse().Select(n => n.Text).Contains(">=");
+                var minExclusive = tree.PreorderTraverse().Select(_ => _.Text).Contains(">=");
                 var maxValue = ParseDouble(ParseContext.TrimQuotes(paraNodes[3].Text.AsSpan()));
-                var maxExclusive = tree.PreorderTraverse().Select(n => n.Text).Contains("<=");
+                var maxExclusive = tree.PreorderTraverse().Select(_ => _.Text).Contains("<=");
 
                 yield return new Schematron1_3(type, attribute, minValue, minExclusive, maxValue, maxExclusive);
             }

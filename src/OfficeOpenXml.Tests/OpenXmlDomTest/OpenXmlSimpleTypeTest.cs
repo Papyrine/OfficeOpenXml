@@ -231,7 +231,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         ArgumentNullException.ThrowIfNull(items);
         ArgumentNullException.ThrowIfNull(listB);
 
-        return items.Select(i => i.ToString()).SequenceEqual(listB.Select(t => t.ToString()));
+        return items.Select(_ => _.ToString()).SequenceEqual(listB.Select(_ => _.ToString()));
     }
 
     #endregion ListValue

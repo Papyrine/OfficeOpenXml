@@ -22,7 +22,7 @@ public class FlatOpcAndCloningTests
         var flatOpcPackageParts = flatOpcDocument.GetPackage().GetParts().ToList();
 
         // Assert
-        await Assert.That(docxPackageParts.Select(p => p.Uri).SequenceEqual(flatOpcPackageParts.Select(p => p.Uri))).IsTrue();
+        await Assert.That(docxPackageParts.Select(_ => _.Uri).SequenceEqual(flatOpcPackageParts.Select(_ => _.Uri))).IsTrue();
     }
 
     [Test]

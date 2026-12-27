@@ -13,7 +13,7 @@ record Schematron3_3(ElementReference Type, AttributeReference Attribute, bool I
 {
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
+        var paraNodes = tree.PreorderTraverse().Where(_ => !_.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context);
 
@@ -22,7 +22,7 @@ record Schematron3_3(ElementReference Type, AttributeReference Attribute, bool I
             var para1 = ParseContext.ParseAttribute(paraNodes[2].Text);
 
             var caseInsensitive = !tree.PreorderTraverse()
-                .Select(n => n.Text)
+                .Select(_ => _.Text)
                 .Contains("fn:lower-case");
 
             yield return new Schematron3_3(type, para1, caseInsensitive);

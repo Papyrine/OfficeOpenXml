@@ -91,7 +91,7 @@ public class TestEntities
         var workbookProperties = workbookExtensionList.Descendants<X15.WorkbookProperties>().Single();
         workbookProperties.Remove();
 
-        var workbookExtension = workbookExtensionList.Descendants<WorkbookExtension>().Single(e => e.Uri == WorkbookPrExtUri);
+        var workbookExtension = workbookExtensionList.Descendants<WorkbookExtension>().Single(_ => _.Uri == WorkbookPrExtUri);
         workbookExtension.Remove();
 
         var absolutePath = package.WorkbookPart.Workbook.AbsolutePath;
@@ -109,7 +109,7 @@ public class TestEntities
         {
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
         });
-        var workbookExtensionNum = package.WorkbookPart!.Workbook!.Descendants<WorkbookExtension>().Count(e => e.Uri == WorkbookPrExtUri);
+        var workbookExtensionNum = package.WorkbookPart!.Workbook!.Descendants<WorkbookExtension>().Count(_ => _.Uri == WorkbookPrExtUri);
         await Assert.That(workbookExtensionNum).IsEqualTo(0);
 
         var workbookPrCount = package.WorkbookPart.Workbook.Descendants<X15.WorkbookProperties>().Count();

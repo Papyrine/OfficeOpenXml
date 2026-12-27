@@ -83,7 +83,7 @@ public class ImagePolicyTests
     [Test]
     public async Task Filter_CustomPredicate()
     {
-        var policy = ImagePolicy.Filter(src => src.Contains("allowed"));
+        var policy = ImagePolicy.Filter(_ => _.Contains("allowed"));
         await Assert.That(policy.IsAllowed("https://allowed.example.com/img.png")).IsTrue();
         await Assert.That(policy.IsAllowed("https://denied.example.com/img.png")).IsFalse();
     }

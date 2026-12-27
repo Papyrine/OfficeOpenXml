@@ -120,6 +120,6 @@ public class WordNumberingTests
     static IEnumerable<NumberFormatValues> Formats(Numbering numbering) =>
         numbering
             .Elements<AbstractNum>()
-            .Select(_ => _.Elements<Level>().First(level => level.LevelIndex?.Value == 0))
+            .Select(_ => _.Elements<Level>().First(_ => _.LevelIndex?.Value == 0))
             .Select(_ => _.NumberingFormat!.Val!.Value);
 }

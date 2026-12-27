@@ -62,9 +62,9 @@ public static class TestEntities
             Id = CommentIDs.CommentID4
         };
 
-        var paragraph1 = package.MainDocumentPart.Document!.Descendants<Paragraph>().First(e => e.InnerText == CommentBodyStrings.Comment2);
-        paragraph1.Descendants<Run>().First(e => e.InnerText == CommentBodyStrings.Comment2).InsertBeforeSelf(commentRangeStart1);
-        paragraph1.Descendants<Run>().First(e => e.InnerText == CommentBodyStrings.Comment2).InsertAfterSelf(commentRangeEnd1);
+        var paragraph1 = package.MainDocumentPart.Document!.Descendants<Paragraph>().First(_ => _.InnerText == CommentBodyStrings.Comment2);
+        paragraph1.Descendants<Run>().First(_ => _.InnerText == CommentBodyStrings.Comment2).InsertBeforeSelf(commentRangeStart1);
+        paragraph1.Descendants<Run>().First(_ => _.InnerText == CommentBodyStrings.Comment2).InsertAfterSelf(commentRangeEnd1);
 
         var commentReference1 = new CommentReference
         {
@@ -97,9 +97,9 @@ public static class TestEntities
             Id = CommentIDs.CommentID5
         };
 
-        var paragraph2 = package.MainDocumentPart.Document.Descendants<Paragraph>().First(e => e.InnerText == CommentBodyStrings.Comment2);
-        paragraph2.Descendants<Run>().First(e => e.InnerText == CommentBodyStrings.Comment2).InsertBeforeSelf(commentRangeStart2);
-        paragraph2.Descendants<Run>().First(e => e.InnerText == CommentBodyStrings.Comment2).InsertAfterSelf(commentRangeEnd2);
+        var paragraph2 = package.MainDocumentPart.Document.Descendants<Paragraph>().First(_ => _.InnerText == CommentBodyStrings.Comment2);
+        paragraph2.Descendants<Run>().First(_ => _.InnerText == CommentBodyStrings.Comment2).InsertBeforeSelf(commentRangeStart2);
+        paragraph2.Descendants<Run>().First(_ => _.InnerText == CommentBodyStrings.Comment2).InsertAfterSelf(commentRangeEnd2);
 
         var commentReference2 = new CommentReference
         {
@@ -231,7 +231,7 @@ public static class TestEntities
     /// <param name="commentsPart">Target comment include commentsPart</param>
     /// <param name="commentID">Comment ID</param>
     /// <returns>Comment Object</returns>
-    static Comment GetComment(WordprocessingCommentsPart commentsPart, string commentID) => commentsPart.Comments!.Descendants<Comment>().Single(e => e.Id == commentID);
+    static Comment GetComment(WordprocessingCommentsPart commentsPart, string commentID) => commentsPart.Comments!.Descendants<Comment>().Single(_ => _.Id == commentID);
 
     /// <summary>
     /// CommentEx object, Get support mothod.
@@ -244,7 +244,7 @@ public static class TestEntities
     {
         var comment = GetComment(commentsPart, commentID);
         var p = comment.Descendants<Paragraph>().First();
-        var commentEx = commentsExPart.CommentsEx!.Descendants<W15.CommentEx>().Single(e => e.ParaId!.Value == p.ParagraphId!.Value);
+        var commentEx = commentsExPart.CommentsEx!.Descendants<W15.CommentEx>().Single(_ => _.ParaId!.Value == p.ParagraphId!.Value);
 
         return commentEx;
     }

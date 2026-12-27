@@ -386,9 +386,9 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
 
     ConstrWriter wConstrWithPart = OpenXmlWriter.Create;
 
-    ConstrWriter wConstrWithPartEnc = x => OpenXmlWriter.Create(x, Encoding.UTF8);
+    ConstrWriter wConstrWithPartEnc = _ => OpenXmlWriter.Create(_, Encoding.UTF8);
 
-    ConstrWriter pWCosntrWithPart = x => new OpenXmlPartWriter(x);
+    ConstrWriter pWCosntrWithPart = _ => new OpenXmlPartWriter(_);
 
     #endregion
 

@@ -113,7 +113,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
         {
             ValidationErrorInfo? outside = null;
 
-            using (context.Stack.Push(info => outside = info))
+            using (context.Stack.Push(_ => outside = _))
             {
                 foreach (var s in list)
                 {

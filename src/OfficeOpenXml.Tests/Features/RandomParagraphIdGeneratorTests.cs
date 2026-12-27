@@ -161,7 +161,7 @@ public class RandomParagraphIdGeneratorTests
         await Assert.That(paraIdCollection.Count).IsEqualTo(count);
 
         // When checked independently, the number of w14:paraId values matches.
-        var newParaIds = new HashSet<string>(body.Elements<Paragraph>().Select(p => p.ParagraphId!.Value!));
+        var newParaIds = new HashSet<string>(body.Elements<Paragraph>().Select(_ => _.ParagraphId!.Value!));
         await Assert.That(newParaIds.Count).IsEqualTo(count);
 
         // The first 100 w:p elements did not have their w14:paraId value changed.

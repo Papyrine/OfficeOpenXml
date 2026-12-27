@@ -3,8 +3,8 @@ public class WordListBulletGlyphTests
     static AbstractNum GetBulletAbstractNum(MainDocumentPart main) =>
         main.NumberingDefinitionsPart!.Numbering!
             .Elements<AbstractNum>()
-            .Single(a =>
-                a.Elements<Level>().FirstOrDefault(_ => _.LevelIndex?.Value == 0) is { } l &&
+            .Single(_ =>
+                _.Elements<Level>().FirstOrDefault(_ => _.LevelIndex?.Value == 0) is { } l &&
                 l.NumberingFormat?.Val?.Value == NumberFormatValues.Bullet);
 
     static (string glyph, string font) ReadLevel(AbstractNum abs, int ilvl)
@@ -106,7 +106,7 @@ public class WordListBulletGlyphTests
 
         var listParagraphs = elements
             .OfType<Paragraph>()
-            .Where(p => p.ParagraphProperties?.GetFirstChild<NumberingProperties>() != null)
+            .Where(_ => _.ParagraphProperties?.GetFirstChild<NumberingProperties>() != null)
             .ToList();
 
         await Assert.That(listParagraphs).Count().IsEqualTo(2);

@@ -16,7 +16,7 @@ record Schematron1_16(ElementReference Type, IReadOnlyCollection<AttributeRefere
     // (@a and @b) or (@a and @c) or (@b and @c)
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
+        var paraNodes = tree.PreorderTraverse().Where(_ => !_.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context);
 

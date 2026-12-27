@@ -19,8 +19,8 @@ public static class LinqGeneratorExtensions
         var fieldInfos = visitor.Visit();
 
         var fieldInfoGroupings = fieldInfos.Values
-            .GroupBy(fi => fi.Prefix)
-            .OrderBy(g => g.Key, StringComparer.Ordinal)
+            .GroupBy(_ => _.Prefix)
+            .OrderBy(_ => _.Key, StringComparer.Ordinal)
             .ToList();
 
         foreach (var fieldInfoGrouping in fieldInfoGroupings)
@@ -64,7 +64,7 @@ public static class LinqGeneratorExtensions
         {
             var prefix = fieldInfoGrouping.Key;
             var namespaceName = fieldInfoGrouping.First().NamespaceName;
-            var classFieldInfos = fieldInfoGrouping.OrderBy(fi => fi.LocalName, StringComparer.OrdinalIgnoreCase);
+            var classFieldInfos = fieldInfoGrouping.OrderBy(_ => _.LocalName, StringComparer.OrdinalIgnoreCase);
 
             var className = GetClassName(prefix);
 

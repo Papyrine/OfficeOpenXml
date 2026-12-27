@@ -81,11 +81,11 @@ public class TextTests
         using var document = WDocument.Create();
         document.Body.AddTable(
             _ => _.AddRow(
-                row => row.AddCell(
+                _ => _.AddCell(
                     cell =>
                     {
                         cell.AddParagraph("outer");
-                        cell.AddTable(inner => inner.Row("inner"));
+                        cell.AddTable(_ => _.Row("inner"));
                     })));
 
         using var read = DocumentAssert.Read(document);

@@ -67,8 +67,8 @@ public class AttributeRequiredConditionToValueTests
         internal override void ConfigureMetadata(ElementMetadata.Builder builder)
         {
             builder.AddElement<TestElement>()
-                .AddAttribute(":required", t => t.Required)
-                .AddAttribute(":condition", t => t.Condition);
+                .AddAttribute(":required", _ => _.Required)
+                .AddAttribute(":condition", _ => _.Condition);
 
             builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName(":required"), builder.CreateQName(":condition"), expectedConditionValue));
         }

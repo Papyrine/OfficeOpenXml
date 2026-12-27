@@ -13,7 +13,7 @@ static class TemplateBuilderExtensions
     public static IPackageFactory<TPackage> WithTemplate<TPackage, TType>(this IPackageFactory<TPackage> packageFactory, string path, TType type)
         where TPackage : OpenXmlPackage
         where TType : struct
-        => packageFactory.WithTemplate(templateFactory => templateFactory.Open(path, PackageOpenMode.Read), type);
+        => packageFactory.WithTemplate(_ => _.Open(path, PackageOpenMode.Read), type);
 
     public static IPackageFactory<TPackage> WithTemplate<TPackage, TType>(this IPackageFactory<TPackage> factory, Func<IPackageFactory<TPackage>, TPackage> templateActivator, TType type)
         where TPackage : OpenXmlPackage

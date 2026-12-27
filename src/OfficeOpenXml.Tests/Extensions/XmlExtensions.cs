@@ -26,12 +26,12 @@ public static class XmlExtensions
         }
 
         // Verify attributes
-        if (right.Attributes().Count(x => !x.IsNamespaceDeclaration) != left.Attributes().Count(x => !x.IsNamespaceDeclaration))
+        if (right.Attributes().Count(_ => !_.IsNamespaceDeclaration) != left.Attributes().Count(_ => !_.IsNamespaceDeclaration))
         {
             return false;
         }
 
-        foreach (var attr in left.Attributes().Where(x => !x.IsNamespaceDeclaration))
+        foreach (var attr in left.Attributes().Where(_ => !_.IsNamespaceDeclaration))
         {
             if (right.Attribute(attr.Name) is not { } target || !SpecialAttrValueCompare(attr, target))
             {

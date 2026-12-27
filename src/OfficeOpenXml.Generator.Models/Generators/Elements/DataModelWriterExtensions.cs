@@ -453,9 +453,9 @@ public static class DataModelWriterExtensions
                                        IncludeTrailingNewline = false
                                    }))
                             {
-                                var union = attribute.Validators.GroupBy(v => v.UnionId);
+                                var union = attribute.Validators.GroupBy(_ => _.UnionId);
 
-                                foreach (var group in union.OrderBy(static u => u.Key))
+                                foreach (var group in union.OrderBy(static _ => _.Key))
                                 {
                                     if (group.Key is null)
                                     {
@@ -714,7 +714,7 @@ public static class DataModelWriterExtensions
             writer.WriteString(som.Facets[0].Value);
             writer.WriteLine(';');
 
-            if (som.Facets.Any(f => f.Version > som.Version))
+            if (som.Facets.Any(_ => _.Version > som.Version))
             {
                 writer.WriteLine("FileFormatVersions IEnumValue.Version => InternalValue switch");
                 using (writer.AddBlock(new()
@@ -980,9 +980,9 @@ public static class DataModelWriterExtensions
 
         var prefix = services.GetNamespaceInfoByUri(model.TargetNamespace).Prefix;
         var namespaces = model.Types
-            .SelectMany(t => t.Elements)
-            .Select(e => e.Name!.Type.Prefix)
-            .Where(p => p != prefix)
+            .SelectMany(_ => _.Elements)
+            .Select(_ => _.Name!.Type.Prefix)
+            .Where(_ => _ != prefix)
             .Distinct()
             .Select(services.GetNamespaceApiByPrefix);
 

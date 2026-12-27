@@ -118,7 +118,7 @@ abstract class SemanticConstraint(SemanticValidationLevel level) : IValidator
         {
             return current.Package
                 .GetAllParts()
-                .First(p => p.Parts.Any(r => r.OpenXmlPart.PackagePart.Uri == current.Part.PackagePart.Uri));
+                .First(_ => _.Parts.Any(_ => _.OpenXmlPart.PackagePart.Uri == current.Part.PackagePart.Uri));
         }
 
         return GetPartThroughPartPath(current.Part.Parts, parts); // relative path
@@ -229,8 +229,8 @@ abstract class SemanticConstraint(SemanticValidationLevel level) : IValidator
         foreach (var pathPart in path)
         {
             foundPart = parts
-                .Where(p => p.OpenXmlPart.GetType().Name == pathPart)
-                .Select(t => t.OpenXmlPart)
+                .Where(_ => _.OpenXmlPart.GetType().Name == pathPart)
+                .Select(_ => _.OpenXmlPart)
                 .SingleOrDefault();
 
             if (foundPart is not { })

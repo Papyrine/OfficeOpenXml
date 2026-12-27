@@ -56,8 +56,8 @@ public class WordprocessingDocumentTests : DocumentTests<WordprocessingDocument>
         var r = resultDoc.ToFlatOpcString();
         var xml = XDocument.Parse(r);
         var xmlData = xml.Descendants(ns + "part")
-            .Where(n => n.Attribute(ns + "name")!.Value == "/word/media/image2.svg")
-            .SelectMany(n => n.Descendants(ns + "xmlData"));
+            .Where(_ => _.Attribute(ns + "name")!.Value == "/word/media/image2.svg")
+            .SelectMany(_ => _.Descendants(ns + "xmlData"));
         var svg = await Assert.That((await Assert.That(xmlData).HasSingleItem()).FirstNode).IsTypeOf<XElement>();
 
         await Assert.That(svg!.Name).IsEqualTo(XName.Get("svg", "http://www.w3.org/2000/svg"));

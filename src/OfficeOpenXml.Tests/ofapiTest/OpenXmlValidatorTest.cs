@@ -1318,7 +1318,7 @@ public class OpenXmlValidatorTest
         element.Val = "invalid";
         var actual = log.Validate(O12Validator, element);
 
-        var items = actual.OrderBy(e => e.Description, StringComparer.Ordinal).ToList();
+        var items = actual.OrderBy(_ => _.Description, StringComparer.Ordinal).ToList();
         await Assert.That(items).Count().IsEqualTo(2);
         await Assert.That(items[0].Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'invalid'. The Pattern constraint failed. The expected pattern is [01]*.");
         await Assert.That(items[0].Path!.XPath).IsEqualTo("/w:cnfStyle[1]");

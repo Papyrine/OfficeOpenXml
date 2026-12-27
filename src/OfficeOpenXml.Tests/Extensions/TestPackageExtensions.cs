@@ -31,7 +31,7 @@ public static class TestPackageExtensions
     /// <param name="package">current package</param>
     /// <returns>Return non-main part of current package, null if not exist.</returns>
     public static IEnumerable<OpenXmlPart> NonMainParts(this OpenXmlPackage package) => package.DescendantParts()
-            .Where(p => p.IsReflectable() && !p.IsMainPart());
+            .Where(_ => _.IsReflectable() && !_.IsMainPart());
 
     /// <summary>
     /// Gets all parts contained in the <see cref="OpenXmlPackage" /> in a

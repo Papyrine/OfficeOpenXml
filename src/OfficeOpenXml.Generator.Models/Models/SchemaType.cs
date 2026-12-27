@@ -38,11 +38,11 @@ public class SchemaType
     public IReadOnlyList<TypedQName> KnownChildren => field ??=
     [
         .. Elements
-            .Select(e => e.Name!)
+            .Select(_ => _.Name!)
             .Concat(AdditionalElements)
             .Distinct()
-            .OrderBy(e => e.Type.Prefix, StringComparer.Ordinal)
-            .ThenBy(e => e.Type.Name, StringComparer.Ordinal)
+            .OrderBy(_ => _.Type.Prefix, StringComparer.Ordinal)
+            .ThenBy(_ => _.Type.Name, StringComparer.Ordinal)
     ];
 
     public IReadOnlyList<Particle> Elements

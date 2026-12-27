@@ -69,7 +69,7 @@ public class OpenXmlPackageTest
             firstText.Text = "Changed";
 
             var stylePart = document.MainDocumentPart.GetPartsOfType<StyleDefinitionsPart>().First();
-            var heading1Style = stylePart.Styles!.Descendants<Style>().Single(style => style.StyleId == "Heading1");
+            var heading1Style = stylePart.Styles!.Descendants<Style>().Single(_ => _.StyleId == "Heading1");
 
             // change color to be black
             heading1Style.Descendants<Color>().First().Val = "000000";
@@ -81,7 +81,7 @@ public class OpenXmlPackageTest
             var firstText = document.MainDocumentPart!.Document!.Descendants<Text>().First();
             await Assert.That(firstText.Text).IsEqualTo("Changed");
             var stylePart = document.MainDocumentPart.GetPartsOfType<StyleDefinitionsPart>().First();
-            var heading1Style = stylePart.Styles!.Descendants<Style>().Single(s => s.StyleId == "Heading1");
+            var heading1Style = stylePart.Styles!.Descendants<Style>().Single(_ => _.StyleId == "Heading1");
             await Assert.That(heading1Style.Descendants<Color>().First().Val!.Value).IsEqualTo("000000");
         }
 
@@ -264,7 +264,7 @@ public class OpenXmlPackageTest
             await Assert.That(slideMaster1.GetType()).IsEqualTo(typeof(SlideMasterPart));
 
             // Change a text "5/7/2009" to be "5/9/2009"
-            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/7/2009");
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(_ => _.Text == "5/7/2009");
             foreach (var text in texts)
             {
                 text.Text = "5/9/2009";
@@ -278,7 +278,7 @@ public class OpenXmlPackageTest
         using (var doc = PresentationDocument.Open(stream, false))
         {
             var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml in anther way
-            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/9/2009");
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(_ => _.Text == "5/9/2009");
             await Assert.That(texts.Count()).IsEqualTo(textCount);
         }
     }
@@ -359,7 +359,7 @@ public class OpenXmlPackageTest
         {
             // do something, and changes should not be saved.
             var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
-            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/7/2009");
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(_ => _.Text == "5/7/2009");
             foreach (var text in texts)
             {
                 text.Text = "5/9/2009";
@@ -374,11 +374,11 @@ public class OpenXmlPackageTest
             var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
 
             // check first.
-            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/9/2009");
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(_ => _.Text == "5/9/2009");
             await Assert.That(texts).IsEmpty();
 
             // change and save.
-            texts = slideMaster1.RootElement.Descendants<a.Text>().Where(t => t.Text == "5/7/2009");
+            texts = slideMaster1.RootElement.Descendants<a.Text>().Where(_ => _.Text == "5/7/2009");
             foreach (var text in texts)
             {
                 text.Text = "5/9/2009";
@@ -427,7 +427,7 @@ public class OpenXmlPackageTest
             var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
 
             // check first.
-            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/11/2009");
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(_ => _.Text == "5/11/2009");
             await Assert.That(texts).IsNotEmpty();
         }
     }
@@ -445,7 +445,7 @@ public class OpenXmlPackageTest
         {
             // do changes, and they should not be saved.
             var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
-            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "宋体");
+            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(_ => _.Val == "宋体");
             foreach (var font in fonts)
             {
                 font.Val = "微软雅黑";
@@ -459,11 +459,11 @@ public class OpenXmlPackageTest
         {
             // Check first
             var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
-            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "微软雅黑");
+            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(_ => _.Val == "微软雅黑");
             await Assert.That(fonts).IsEmpty();
 
             // do changes, and they should be saved.
-            fonts = sharedStringsPart.RootElement.Descendants<x.RunFont>().Where(e => e.Val == "宋体");
+            fonts = sharedStringsPart.RootElement.Descendants<x.RunFont>().Where(_ => _.Val == "宋体");
             foreach (var font in fonts)
             {
                 font.Val = "微软雅黑";
@@ -502,7 +502,7 @@ public class OpenXmlPackageTest
         using (var doc = SpreadsheetDocument.Open(stream, false))
         {
             var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
-            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "楷体");
+            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(_ => _.Val == "楷体");
             await Assert.That(fonts).IsNotEmpty();
         }
     }

@@ -14,7 +14,7 @@ public class PackageEventsTests
         using (var package = WordprocessingDocument.Create(ms, WordprocessingDocumentType.Document))
         {
             package.AddPackageEventsFeature();
-            package.Features.Get<IPackageEventsFeature>()!.Change += a => events.Add(a.Type);
+            package.Features.Get<IPackageEventsFeature>()!.Change += _ => events.Add(_.Type);
         }
 
         await Assert.That(events).Count().IsEqualTo(2);

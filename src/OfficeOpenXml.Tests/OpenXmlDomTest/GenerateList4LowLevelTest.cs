@@ -161,7 +161,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         using var stream = GetStream(TestDataStorage.V2FxTestFiles.ForTestCase.Bug571679_Brownbag, true);
         using var package = PresentationDocument.Open(stream, true);
 
-        foreach (var part in package.DescendantParts().Where(p => p.IsReflectable()))
+        foreach (var part in package.DescendantParts().Where(_ => _.IsReflectable()))
         {
             await Assert.That(part.RootElement).IsNotNull();
         }
@@ -192,7 +192,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     {
         using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
         using var package = WordprocessingDocument.Open(stream, true);
-        var container = package.DescendantParts().PickFirst(pc => pc.Parts.Count() > 1);
+        var container = package.DescendantParts().PickFirst(_ => _.Parts.Count() > 1);
         var target = container!.Parts.PickSecond();
         var part = target.OpenXmlPart;
 
@@ -217,7 +217,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         var oldId2 = container.GetIdOfPart(part);
         await Assert.That(oldId2).IsEqualTo(newId1);
 
-        var dupId = container.Parts.Where(p => p.RelationshipId != oldId2).Select(p => p.RelationshipId).FirstOrDefault();
+        var dupId = container.Parts.Where(_ => _.RelationshipId != oldId2).Select(_ => _.RelationshipId).FirstOrDefault();
         Assert.ThrowsExactly<ArgumentException>(() => container.ChangeIdOfPart(part, dupId!));
     }
 
@@ -226,7 +226,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     {
         using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
         using var package = WordprocessingDocument.Open(stream, true);
-        var part = package.DescendantParts().PickFirst(p => p.IsReflectable());
+        var part = package.DescendantParts().PickFirst(_ => _.IsReflectable());
 
         using var reader = OpenXmlReader.Create(part!);
         if (reader.Read())
@@ -273,7 +273,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         using var testfile = OpenFile(path, true);
         using (var package = testfile.Open(true))
         {
-            var part = package.DescendantParts().FirstOrDefault(p => p.IsReflectable());
+            var part = package.DescendantParts().FirstOrDefault(_ => _.IsReflectable());
             partUri = part!.Uri;
             var dom = part.RootElement;
             var host = dom!.Descendants<OpenXmlCompositeElement>().PickSecond()!;
@@ -281,7 +281,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
 
             var unknown = new OpenXmlUnknownElement(prefix, localname, namespaceUri);
             unknown = host.AppendChild(unknown);
-            var ns = unknown.NamespaceDeclarations.FirstOrDefault(kvp => kvp.Key == prefix && kvp.Value == namespaceUri);
+            var ns = unknown.NamespaceDeclarations.FirstOrDefault(_ => _.Key == prefix && _.Value == namespaceUri);
 
             if (ns.Key is null)
             {
@@ -294,9 +294,9 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
 
         using (var package = testfile.Open(false))
         {
-            var part = package.DescendantParts().FirstOrDefault(p => p.IsReflectable() && p.Uri == partUri);
+            var part = package.DescendantParts().FirstOrDefault(_ => _.IsReflectable() && _.Uri == partUri);
             var dom = part!.RootElement;
-            var host = dom!.Descendants<OpenXmlCompositeElement>().FirstOrDefault(d => d.Path() == hostPath);
+            var host = dom!.Descendants<OpenXmlCompositeElement>().FirstOrDefault(_ => _.Path() == hostPath);
 
             var unknown = host!.LastChild;
             var ns = unknown!.NamespaceDeclarations.FirstOrDefault(_ => _.Key == prefix && _.Value == namespaceUri);

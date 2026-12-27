@@ -29,7 +29,7 @@ public static class SvgStronglyTypedSample
             .Presentation
             .SlideIdList?
             .Elements<Presentation.SlideId>()
-            .Select(slideId => (string)slideId.RelationshipId!)
+            .Select(_ => (string)_.RelationshipId!)
             .FirstOrDefault() ?? throw new InvalidOperationException("Presentation has no slides.");
 
         // Get first slide's part.

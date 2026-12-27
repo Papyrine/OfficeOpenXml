@@ -27,7 +27,7 @@ public class OpenXmlPackageBuilderTests
 
         // Act
         var result = builder
-            .Use(package => Add(package, 1))
+            .Use(_ => Add(_, 1))
             .Build()
             .Open();
 
@@ -43,8 +43,8 @@ public class OpenXmlPackageBuilderTests
 
         // Act
         var result = builder
-            .Use(package => Add(package, 1))
-            .Use(package => Add(package, 2))
+            .Use(_ => Add(_, 1))
+            .Use(_ => Add(_, 2))
             .Build()
             .Open();
 

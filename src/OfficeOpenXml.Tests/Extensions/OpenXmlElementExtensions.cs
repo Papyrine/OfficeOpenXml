@@ -51,7 +51,7 @@ public static class OpenXmlElementExtensions
             return 0;
         }
 
-        return element.Parent.ChildElements.TakeWhile(c => element != c).Count();
+        return element.Parent.ChildElements.TakeWhile(_ => element != _).Count();
     }
 
     /// <summary>

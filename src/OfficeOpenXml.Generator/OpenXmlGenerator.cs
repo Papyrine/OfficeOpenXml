@@ -20,7 +20,7 @@ public class OpenXmlGenerator : IIncrementalGenerator
         var options = context.GetOpenXmlOptions();
 
         context.RegisterPackageGenerator(openXml)
-            .AddFeature("IPartFactoryFeature", context => context.Properties.ContainsKey("OpenXmlPackage"), (writer, context) =>
+            .AddFeature("IPartFactoryFeature", _ => _.Properties.ContainsKey("OpenXmlPackage"), (writer, context) =>
             {
                 writer.WriteLine("OpenXmlPart? IPartFactoryFeature.Create(string relationship) => relationship switch");
 
@@ -29,7 +29,7 @@ public class OpenXmlGenerator : IIncrementalGenerator
                            IncludeSemiColon = true
                        }))
                 {
-                    var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).OrderBy(p => p.Name, StringComparer.Ordinal);
+                    var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).OrderBy(_ => _.Name, StringComparer.Ordinal);
 
                     foreach (var part in parts)
                     {
@@ -42,13 +42,13 @@ public class OpenXmlGenerator : IIncrementalGenerator
                     writer.WriteLine("_ => default,");
                 }
             })
-            .AddFeature("ITypedPartFactoryFeature", context => context.Properties.ContainsKey("OpenXmlPackage"), (writer, context) =>
+            .AddFeature("ITypedPartFactoryFeature", _ => _.Properties.ContainsKey("OpenXmlPackage"), (writer, context) =>
             {
                 writer.WriteLine("T? ITypedPartFactoryFeature.Create<T>() where T : class");
 
                 using (writer.AddBlock())
                 {
-                    var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).OrderBy(p => p.Name, StringComparer.Ordinal);
+                    var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).OrderBy(_ => _.Name, StringComparer.Ordinal);
 
                     foreach (var part in parts)
                     {
@@ -69,7 +69,7 @@ public class OpenXmlGenerator : IIncrementalGenerator
                     writer.WriteLine("return default;");
                 }
             })
-            .AddFeature("IRootElementFeature", context => context.Properties.ContainsKey("OpenXmlPackage"), (writer, context) =>
+            .AddFeature("IRootElementFeature", _ => _.Properties.ContainsKey("OpenXmlPackage"), (writer, context) =>
             {
                 writer.WriteLine("private readonly Dictionary<OpenXmlQualifiedName, Func<OpenXmlElement>> _factory = new ()");
 
@@ -87,7 +87,7 @@ public class OpenXmlGenerator : IIncrementalGenerator
                     }
                 }
 
-                var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).Select(p => p.Name).ToImmutableHashSet();
+                var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).Select(_ => _.Name).ToImmutableHashSet();
 
                 using (writer.AddBlock(new()
                        {
@@ -96,7 +96,7 @@ public class OpenXmlGenerator : IIncrementalGenerator
                 {
                     var roots = GetRootElements();
 
-                    foreach (var type in roots.OrderBy(t => t.Part, StringComparer.Ordinal).ThenBy(t => t.Name))
+                    foreach (var type in roots.OrderBy(_ => _.Part, StringComparer.Ordinal).ThenBy(_ => _.Name))
                     {
                         // TODO: Do we want to include elements that don't have a registered type?
                         if (type.Part is null or "" || parts.Contains(type.Part))
@@ -140,23 +140,23 @@ public class OpenXmlGenerator : IIncrementalGenerator
             });
 
         context.RegisterSourceOutput(
-            data.Combine(options).Where(static data => data.Right.GenerateNamespaces)
+            data.Combine(options).Where(static _ => _.Right.GenerateNamespaces)
                 .Select((data, _) => data.Left)
                 .GetKnownNamespaces(),
             NamespaceGenerator.WriteNamespaces);
 
         context.RegisterSourceOutput(
-            openXml.When(options, static options => options.GenerateParts),
+            openXml.When(options, static _ => _.GenerateParts),
             PartGenerator.WritePartFiles);
 
         context.RegisterSourceOutput(
-            openXml.When(options, static options => options.GenerateSchema)
+            openXml.When(options, static _ => _.GenerateSchema)
                 .SelectMany((s, _) => s?.DataSource.Namespaces ?? [])
                 .Combine(openXml),
             (context, services) => SchemaGenerator.WriteSchemaFiles(context, services.Right, services.Left));
 
         context.RegisterSourceOutput(
-            openXml.When(options, static options => options.GenerateLinq),
+            openXml.When(options, static _ => _.GenerateLinq),
             (context, services) =>
             {
                 if (services is null)

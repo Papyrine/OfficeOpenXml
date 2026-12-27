@@ -391,8 +391,8 @@ public class WordEdgeCaseTests
     static string Flatten(IEnumerable<OpenXmlElement> paragraphs) =>
         string.Join(
             '|',
-            paragraphs.Select(paragraph => string.Concat(
-                paragraph.Descendants()
+            paragraphs.Select(_ => string.Concat(
+                _.Descendants()
                     .Select(_ =>
                     {
                         if (_ is OfficeOpenXml.Wordprocessing.Break)

@@ -16,7 +16,7 @@ record Schematron1_4(ElementReference Type, AttributeReference Attribute, IReadO
     // @attribute = value1 or @attribute or value2 and @attribute or value3 ...
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
+        var paraNodes = tree.PreorderTraverse().Where(_ => !_.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context);
         foreach (var type in contextElements)

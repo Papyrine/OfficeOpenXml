@@ -10,7 +10,7 @@ public class ReadTests
             written.Body.Paragraph("Heading", "Heading1");
             written.Body.AddParagraph(
                 _ => _
-                    .Append("bold ", font => font.Bold = true)
+                    .Append("bold ", _ => _.Bold = true)
                     .Append("normal"));
             written.Body.AddTable(
                 _ => _
@@ -63,7 +63,7 @@ public class ReadTests
         using var read = Read(
             document =>
             {
-                document.Styles.SetDefaults(font => font.Name = "Calibri");
+                document.Styles.SetDefaults(_ => _.Name = "Calibri");
                 document.Styles.Add(
                     WStyleKind.Paragraph,
                     "Base",
@@ -101,7 +101,7 @@ public class ReadTests
         using var read = Read(
             document =>
             {
-                document.Styles.Add(WStyleKind.Paragraph, "Loud", "Loud", style => style.Font.Bold = WToggle.On);
+                document.Styles.Add(WStyleKind.Paragraph, "Loud", "Loud", _ => _.Font.Bold = WToggle.On);
                 var paragraph = document.Body.AddParagraph();
                 paragraph.Style("Loud");
                 paragraph.AddRun("quiet").Font.Bold = WToggle.Off;
@@ -121,8 +121,8 @@ public class ReadTests
         using var read = Read(
             document =>
             {
-                document.Styles.Add(WStyleKind.Table, "Branded", "Branded", style => style.Font.Name = "Georgia");
-                document.Styles.Add(WStyleKind.Paragraph, "Normal", "Normal", style => style.Font.Name = "Calibri");
+                document.Styles.Add(WStyleKind.Table, "Branded", "Branded", _ => _.Font.Name = "Georgia");
+                document.Styles.Add(WStyleKind.Paragraph, "Normal", "Normal", _ => _.Font.Name = "Calibri");
                 document.Body.Paragraph("cell text", "Normal");
             });
 
@@ -168,8 +168,8 @@ public class ReadTests
         using var read = Read(
             document =>
             {
-                document.Styles.Add(WStyleKind.Paragraph, "A", "A", style => style.BasedOn = "B");
-                document.Styles.Add(WStyleKind.Paragraph, "B", "B", style => style.BasedOn = "A");
+                document.Styles.Add(WStyleKind.Paragraph, "A", "A", _ => _.BasedOn = "B");
+                document.Styles.Add(WStyleKind.Paragraph, "B", "B", _ => _.BasedOn = "A");
                 document.Body.Paragraph("text", "A");
             });
 
@@ -219,7 +219,7 @@ public class ReadTests
     [Test]
     public async Task StylesAreReadBackWithTheirInheritance()
     {
-        using var read = Read(document => document.Styles.EnsureBuiltIn(WBuiltInStyle.TableGrid));
+        using var read = Read(_ => _.Styles.EnsureBuiltIn(WBuiltInStyle.TableGrid));
 
         var grid = read.Styles[WBuiltInStyle.TableGrid];
 
@@ -232,8 +232,8 @@ public class ReadTests
     public async Task BookmarksAreReadBack()
     {
         using var read = Read(
-            document => document.Body.AddParagraph()
-                .AddBookmark(document, "du3", _ => _.Append("The third update")));
+            _ => _.Body.AddParagraph()
+                .AddBookmark(_, "du3", _ => _.Append("The third update")));
 
         await Assert.That(read.Body.Paragraphs.Single().BookmarkNames).IsEquivalentTo(["du3"], CollectionOrdering.Matching);
     }

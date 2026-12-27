@@ -12,7 +12,7 @@ class IdentificationTreeNode(string text)
     public IdentificationTreeNode? GetChildByText(string text)
     {
         var nodes = Children
-            .Where(c => c.Text == text.Trim())
+            .Where(_ => _.Text == text.Trim())
             .ToList();
 
         if (!nodes.Any())

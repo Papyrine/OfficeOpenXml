@@ -80,12 +80,12 @@ static class OpenXmlPackageBuilderExtensions
         ArgumentNullException.ThrowIfNull(builder);
         ArgumentNullException.ThrowIfNull(middleware);
 
-        return builder.Use(next => package => middleware(package, next));
+        return builder.Use(next => _ => middleware(_, next));
     }
 
     internal static IPackageBuilder<TPackage> UseSettings<TPackage>(this IPackageBuilder<TPackage> builder, OpenSettings settings)
        where TPackage : OpenXmlPackage
-       => builder.Use(package => package.OpenSettings = settings);
+       => builder.Use(_ => _.OpenSettings = settings);
 
     internal static IPackageBuilder<TPackage> UseDefaultBehaviorAndLockBuilder<TPackage>(this IPackageBuilder<TPackage> builder)
         where TPackage : OpenXmlPackage

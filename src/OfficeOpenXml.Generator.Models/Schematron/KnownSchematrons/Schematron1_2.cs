@@ -16,7 +16,7 @@ record Schematron1_2(ElementReference Type, AttributeReference Attribute, string
     // matches(@attribute, regex)
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
+        var paraNodes = tree.PreorderTraverse().Where(_ => !_.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context);
         foreach (var type in contextElements)

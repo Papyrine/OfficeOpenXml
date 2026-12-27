@@ -54,7 +54,7 @@ document.Body.AddTable(
         .Style("TableGrid")
         .Width(Width.Percent(100))
         .Row(
-            row => row
+            _ => _
                 .Cell(Width.Percent(22), _ => _.AddParagraph(_ => _.Bold("Source")))
                 .Cell(Width.Percent(78), "Budget paper 2")));
 
@@ -202,7 +202,7 @@ document.Body.AddTable(
     table =>
     {
         table.Style("Branded");
-        table.Formatting(format => format.Caption = "Commitment details");
+        table.Formatting(_ => _.Caption = "Commitment details");
         table.HeaderRow("Source", "Amount");
         table.Row("Grant", "1,200");
     });

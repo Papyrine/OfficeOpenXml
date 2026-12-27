@@ -58,7 +58,7 @@ public class DocxTests01
         await Assert.That(relationships[0].Id).IsEqualTo("rId1");
         await Assert.That(relationships[0].RelationshipType).IsEqualTo("http://schemas.openxmlformats.org/officeDocument/2006/relationships/package");
 
-        var relationships2 = package.GetRelationships().OrderBy(r => r.Id).ToList();
+        var relationships2 = package.GetRelationships().OrderBy(_ => _.Id).ToList();
         await Assert.That(relationships2).Count().IsEqualTo(3);
         await Assert.That(relationships2[0].Id).IsEqualTo("rId1");
         await Assert.That(relationships2[0].RelationshipType).IsEqualTo("http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument");

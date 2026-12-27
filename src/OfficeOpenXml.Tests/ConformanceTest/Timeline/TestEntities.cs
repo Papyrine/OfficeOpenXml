@@ -170,7 +170,7 @@ public class TestEntities
     {
         // Verify TimelineStyle Deleted
         using var package = SpreadsheetDocument.Open(stream, false);
-        var stylesheetExtensions = package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.Descendants<StylesheetExtension>().Where(e => e.Uri == stylesheetExtensionUri);
+        var stylesheetExtensions = package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.Descendants<StylesheetExtension>().Where(_ => _.Uri == stylesheetExtensionUri);
         await Assert.That(stylesheetExtensions).IsEmpty();
 
         var timelineStyles = package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.Descendants<TimelineStyles>();
@@ -202,7 +202,7 @@ public class TestEntities
     {
         // Verify TimelineStyle added
         using var package = SpreadsheetDocument.Open(stream, false);
-        var stylesheetExtensions = package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.Descendants<StylesheetExtension>().Where(e => e.Uri == stylesheetExtensionUri);
+        var stylesheetExtensions = package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.Descendants<StylesheetExtension>().Where(_ => _.Uri == stylesheetExtensionUri);
         await Assert.That(stylesheetExtensions).IsNotEmpty();
 
         var timelineStyles = package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.Descendants<TimelineStyles>().Single();

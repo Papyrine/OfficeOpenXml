@@ -10,7 +10,7 @@ sealed class FeatureCollectionDebugView(IFeatureCollection features)
     public int Revision => features.Revision;
 
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-    public FeatureItem[] Items => features.Select(pair => new FeatureItem(pair.Key, pair.Value)).ToArray();
+    public FeatureItem[] Items => features.Select(_ => new FeatureItem(_.Key, _.Value)).ToArray();
 
     [DebuggerTypeProxy(typeof(FeatureItemDebugView))]
     [DebuggerDisplay("{Value.ToString(),nq}", Name = "{Type.ToString(),nq}", Type = "{Value.GetType().ToString(),nq}")]

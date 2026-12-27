@@ -164,10 +164,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
 
             target!.AppendChild(unknownElement11);
 
@@ -206,10 +206,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
 
             target!.AppendChild(unknownElement11);
 
@@ -240,10 +240,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var host = part
             .RootElement()!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
         var target = host!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
         var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
@@ -378,7 +378,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d.HasAttributes && !d.ExtendedAttributes.Any());
+                .PickFirst(_ => _.HasAttributes && !_.ExtendedAttributes.Any());
 
             var knownAttribute = host!.GetAttributes().First();
 
@@ -414,7 +414,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d.HasAttributes && !d.ExtendedAttributes.Any());
+                .PickFirst(_ => _.HasAttributes && !_.ExtendedAttributes.Any());
 
             var knownAttribute = host!.GetAttributes().First();
             host.SetIgnorable(knownAttribute.Prefix);
@@ -446,7 +446,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var dom = part.RootElement();
         var host = dom!
             .Descendants()
-            .PickFirst(d => d.HasAttributes && !d.ExtendedAttributes.Any());
+            .PickFirst(_ => _.HasAttributes && !_.ExtendedAttributes.Any());
 
         var knownAttribute2 = host!.GetAttributes().First();
         host.SetIgnorable(knownAttribute2.Prefix);
@@ -471,10 +471,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
 
             target!.AppendChild(unknownElement11);
 
@@ -517,10 +517,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
 
             target!.AppendChild(unknownElement11);
 
@@ -554,10 +554,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var dom = part.RootElement();
         var host = dom!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement);
+            .PickFirst(_ => _ is OpenXmlCompositeElement);
         var target = host!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement);
+            .PickFirst(_ => _ is OpenXmlCompositeElement);
 
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
@@ -580,10 +580,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
+                .PickFirst(_ => _.FirstChild is not (null or OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
+                .PickFirst(_ => _.FirstChild is not (null or OpenXmlUnknownElement));
 
             var knownElement = target!.FirstChild;
             host.SetIgnorable(knownElement!.Prefix);
@@ -619,10 +619,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
+                .PickFirst(_ => _.FirstChild is not (null or OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
+                .PickFirst(_ => _.FirstChild is not (null or OpenXmlUnknownElement));
 
             var knownElement = target!.FirstChild;
             host.SetIgnorable(knownElement!.Prefix);
@@ -654,10 +654,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var dom = part.RootElement();
         var host = dom!
             .Descendants()
-            .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
+            .PickFirst(_ => _.FirstChild is not (null or OpenXmlUnknownElement));
         var target = host!
             .Descendants()
-            .PickFirst(d => d.FirstChild is not (null or OpenXmlUnknownElement));
+            .PickFirst(_ => _.FirstChild is not (null or OpenXmlUnknownElement));
 
         host.SetIgnorable(target!.FirstChild!.Prefix);
 
@@ -674,7 +674,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             using var package = WordprocessingDocument.Open(stream, true);
             var part = package.MainPart();
             var dom = part.RootElement();
-            var host = dom!.Descendants().PickFirst(d => d is OpenXmlCompositeElement)!;
+            var host = dom!.Descendants().PickFirst(_ => _ is OpenXmlCompositeElement)!;
 
             host.SetIgnorable("\x20\x9\xA\xD");
 
@@ -705,10 +705,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var dom = part.RootElement();
         var host = dom!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement);
+            .PickFirst(_ => _ is OpenXmlCompositeElement);
         var target = host!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement);
+            .PickFirst(_ => _ is OpenXmlCompositeElement);
 
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
@@ -742,10 +742,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement))!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement))!;
 
             var children = new List<OpenXmlElement>();
             WrapChildrenWithElement(target, unknownElement11, children);
@@ -792,10 +792,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement))!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement))!;
 
             var children = new List<OpenXmlElement>();
             WrapChildrenWithElement(target, unknownElement11, children);
@@ -832,10 +832,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var dom = part.RootElement();
         var host = dom!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
         var target = host!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
@@ -866,10 +866,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement))!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement))!;
 
             var children = new List<OpenXmlElement>();
             WrapChildrenWithElement(target, unknownElement11, children);
@@ -916,10 +916,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement))!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement))!;
 
             var children = new List<OpenXmlElement>();
             WrapChildrenWithElement(target, unknownElement11, children);
@@ -965,10 +965,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement)!;
 
             var children = new List<OpenXmlElement>();
             WrapChildrenWithElement(target, unknownElement11, children);
@@ -1007,10 +1007,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement);
+                .PickFirst(_ => _ is OpenXmlCompositeElement);
 
             var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
@@ -1144,10 +1144,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement))!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement))!;
 
             var children = new List<OpenXmlElement>();
             WrapChildrenWithElement(target, unknownElement11, children);
@@ -1197,10 +1197,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement))!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement))!;
 
             var children = new List<OpenXmlElement>();
             WrapChildrenWithElement(target, unknownElement11, children);
@@ -1242,10 +1242,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
             var xmlLang = new OpenXmlAttribute("xml", "lang", xmlNs, "en-US");
@@ -1287,10 +1287,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var children = new List<OpenXmlElement>();
 
@@ -1348,10 +1348,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var children = new List<OpenXmlElement>();
             foreach (var d in target!.ChildElements)
@@ -1404,10 +1404,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
             var unknownAttribute11 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
@@ -1443,10 +1443,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             // append unknown element(with unknown attributes) to first child
             var firstChild = target!.FirstChild;
@@ -1508,10 +1508,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var children = new List<OpenXmlElement>();
 
@@ -1574,10 +1574,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Elements()
-                .PickFirst(_ => _ is OpenXmlCompositeElement { HasChildren: true, FirstChild: OpenXmlCompositeElement } && !_.ChildElements.Any(child => child is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement { HasChildren: true, FirstChild: OpenXmlCompositeElement } && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(_ => _ is OpenXmlCompositeElement { HasChildren: true, FirstChild: OpenXmlCompositeElement } && !_.ChildElements.Any(child => child is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement { HasChildren: true, FirstChild: OpenXmlCompositeElement } && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             // append unknown element(with unknown attributes) to first child
             var firstChild = target!.FirstChild!;
@@ -1616,10 +1616,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var children = new List<OpenXmlElement>();
 
@@ -1677,10 +1677,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var children = new List<OpenXmlElement>();
 
@@ -1794,10 +1794,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var host = package.MainPart()
             .RootElement()!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
         var target = host!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
         var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
@@ -1831,10 +1831,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var children = new List<OpenXmlElement>();
 
@@ -1886,10 +1886,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
             var unknownAttribute1 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
@@ -1932,10 +1932,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var host = part
             .RootElement()!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
         var target = host!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
         var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
         var unknownAttribute1 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
@@ -1966,15 +1966,15 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var host = part
             .RootElement()!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
         var target = host!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
         host.SetPreserveAttributes(unknownAttribute.GetFullName());
         host.AddNamespaceDeclaration(unknownAttribute.Prefix, unknownAttribute.NamespaceUri);
 
-        var children = target!.ChildElements.Select(t => t.CloneNode(true)).ToList();
+        var children = target!.ChildElements.Select(_ => _.CloneNode(true)).ToList();
         target.AppendChild(unknownElement);
 
         unknownElement.SetAttribute(unknownAttribute);
@@ -2000,10 +2000,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var children = new List<OpenXmlElement>();
 
@@ -2052,10 +2052,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
             var unknownAttribute1 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
@@ -2089,10 +2089,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var children = new List<OpenXmlElement>();
 
@@ -2144,10 +2144,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
             var unknownAttribute1 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
@@ -2193,10 +2193,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var host = part
             .RootElement()!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
         var target = host!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
         var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
         var unknownAttribute1 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
@@ -2232,10 +2232,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
 
@@ -2280,10 +2280,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
 
@@ -2309,7 +2309,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         {
             var part = package
                 .DescendantParts()
-                .FirstOrDefault(p => p.Uri == partUri);
+                .FirstOrDefault(_ => _.Uri == partUri);
 
             await Assert.That(part).IsNotNull();
             Assert.ThrowsExactly<NamespaceNotUnderstandException>(() => part!.RootElement());
@@ -2328,10 +2328,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             host.SetIgnorable(unknownElement11.Prefix);
             host.AddNamespaceDeclaration(unknownElement11.Prefix, unknownElement11.NamespaceUri);
@@ -2365,10 +2365,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
 
@@ -2411,10 +2411,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
 
@@ -2438,7 +2438,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         {
             var part = package
                 .DescendantParts()
-                .FirstOrDefault(p => p.Uri == partUri);
+                .FirstOrDefault(_ => _.Uri == partUri);
 
             await Assert.That(part).IsNotNull();
             Assert.ThrowsExactly<NamespaceNotUnderstandException>(() => part!.RootElement());
@@ -2457,10 +2457,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
 
@@ -2495,7 +2495,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && !d.ChildElements.Any(c => c is OpenXmlUnknownElement))!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement))!;
 
             var children = new List<OpenXmlElement>();
             var alternativeContent = (AlternateContent) AppendEmptyChildACB(host, children).CloneNode(true);
@@ -2531,7 +2531,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && !d.ChildElements.Any(c => c is OpenXmlUnknownElement))!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement))!;
 
             var children = new List<OpenXmlElement>();
             var alternativeContent = (AlternateContent) AppendEmptyChildACB(host, children).CloneNode(true);
@@ -2564,7 +2564,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+                .PickFirst(_ => _ is OpenXmlCompositeElement && !_.ChildElements.Any(_ => _ is OpenXmlUnknownElement));
 
             var children = new List<OpenXmlElement>();
             AppendEmptyChildACB(host!, children);
@@ -2588,7 +2588,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
             var alternateContent = WrapWithChoice(host, children).CloneNode(true);
@@ -2624,7 +2624,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
             WrapWithChoice(host, children);
@@ -2657,7 +2657,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren);
 
             var children = new List<OpenXmlElement>();
             WrapWithChoice(host!, children);
@@ -2865,7 +2865,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
             var acb = WrapEachChildWithChoice_OneFallback(host, children).CloneNode(true);
@@ -2900,7 +2900,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
             WrapEachChildWithChoice_OneFallback(host, children);
@@ -2933,7 +2933,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren);
 
             var children = new List<OpenXmlElement>();
             WrapEachChildWithChoice_OneFallback(host!, children);
@@ -3106,7 +3106,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var host = package
             .MainPart()
             .RootElement()!
-            .Descendants().PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && d.ChildElements.Any());
+            .Descendants().PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && _.ChildElements.Any());
 
         WrapEachChildWithFallback_OneChoice(host!);
 
@@ -3134,7 +3134,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
             var children = new List<OpenXmlElement>();
             var acb = WrapEachChildWithChoice_NoFallback(host, children);
-            var firstChoice = acb.FirstOrDefault(c => c is AlternateContentChoice) as AlternateContentChoice;
+            var firstChoice = acb.FirstOrDefault(_ => _ is AlternateContentChoice) as AlternateContentChoice;
             firstChoice!.Requires = string.Empty;
             firstChoice.SetRequires(unknownElement11.Prefix);
             firstChoice.AddNamespaceDeclaration(unknownElement11.Prefix, unknownElement11.NamespaceUri);
@@ -3179,7 +3179,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
             var children = new List<OpenXmlElement>();
             var acb = WrapEachChildWithChoice_NoFallback(host, children);
-            var firstChoice = acb.FirstOrDefault(c => c is AlternateContentChoice) as AlternateContentChoice;
+            var firstChoice = acb.FirstOrDefault(_ => _ is AlternateContentChoice) as AlternateContentChoice;
             firstChoice!.Requires = string.Empty;
             firstChoice.SetRequires(unknownElement11.Prefix);
             firstChoice.AddNamespaceDeclaration(unknownElement11.Prefix, unknownElement11.NamespaceUri);
@@ -3221,7 +3221,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             hostPath = host.Path();
 
@@ -3260,7 +3260,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
             var acb = WrapEachChildWithChoice_OneFallback(host, children);
@@ -3305,7 +3305,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
             var acb = WrapEachChildWithChoice_OneFallback(host, children);
@@ -3343,7 +3343,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var dom = part.RootElement();
             var host = dom!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren);
 
             var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
             var unknownAttribute11 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
@@ -3379,7 +3379,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var unPrefixedIgnorable = new OpenXmlAttribute(string.Empty, "Ignorable", string.Empty, unknownElement11.Prefix);
 
@@ -3426,7 +3426,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var host = part
                 .RootElement()!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
+                .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren)!;
 
             var unPrefixedIgnorable = new OpenXmlAttribute(string.Empty, "Ignorable", string.Empty, unknownElement11.Prefix);
 
@@ -3469,7 +3469,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var dom = part.RootElement();
         var host = dom!
             .Descendants()
-            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+            .PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren);
 
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
         var unPrefixedIgnorable = new OpenXmlAttribute(string.Empty, "Ignorable", string.Empty, unknownElement11.Prefix);
@@ -3500,7 +3500,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     static AlternateContent WrapWithChoice(OpenXmlElement e, List<OpenXmlElement> children)
     {
         var choice = new AlternateContentChoice();
-        foreach (var prefix in e.ChildElements.Select(c => c.Prefix).Distinct())
+        foreach (var prefix in e.ChildElements.Select(_ => _.Prefix).Distinct())
         {
             choice.SetRequires(prefix);
         }
@@ -3629,8 +3629,8 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var acb = new AlternateContent();
         var choice = new AlternateContentChoice();
         var elements = e.ChildElements.Concat([e])
-            .Where(d => d is not (OpenXmlUnknownElement or OpenXmlMiscNode))
-            .Select(d => d.Prefix)
+            .Where(_ => _ is not (OpenXmlUnknownElement or OpenXmlMiscNode))
+            .Select(_ => _.Prefix)
             .Distinct();
 
         foreach (var prefix in elements)
@@ -3664,7 +3664,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     {
         var part = package
             .DescendantParts()
-            .FirstOrDefault(p => p.Uri == partUri);
+            .FirstOrDefault(_ => _.Uri == partUri);
 
         await Assert.That(part).IsNotNull();
 
@@ -3675,7 +3675,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var host = dom
             .Descendants()
             .Union([dom])
-            .FirstOrDefault(d => d.Path() == hostPath);
+            .FirstOrDefault(_ => _.Path() == hostPath);
 
         await Assert.That(host).IsNotNull();
 
@@ -3687,7 +3687,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var target = host
             .Descendants()
             .Union([host])
-            .FirstOrDefault(d => d.Path() == targetPath);
+            .FirstOrDefault(_ => _.Path() == targetPath);
 
         await Assert.That(target).IsNotNull();
 
@@ -3701,7 +3701,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             return target;
         }
 
-        return target.Ancestors().TakeWhile(a => a.Path().StartsWith(startPath)).Union([target]).PickSecond()!;
+        return target.Ancestors().TakeWhile(_ => _.Path().StartsWith(startPath)).Union([target]).PickSecond()!;
     }
 
     static void WrapChildrenWithElement(OpenXmlElement host, OpenXmlElement wrapper, List<OpenXmlElement> children)
@@ -3720,7 +3720,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(fileformat);
         var errors = validator.Validate(package)
-            .Where(e => e.ErrorType == ValidationErrorType.MarkupCompatibility)
+            .Where(_ => _.ErrorType == ValidationErrorType.MarkupCompatibility)
             .ToList();
 
         await Assert.That(errors.Count).IsEqualTo(expectedErrors);
@@ -3730,7 +3730,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(fileformat);
         var errors = validator.Validate(package)
-            .Where(e => e.ErrorType == ValidationErrorType.MarkupCompatibility || (e.ErrorType == ValidationErrorType.Schema && e.Node!.Path().StartsWith(path)));
+            .Where(_ => _.ErrorType == ValidationErrorType.MarkupCompatibility || (_.ErrorType == ValidationErrorType.Schema && _.Node!.Path().StartsWith(path)));
 
         await Assert.That(errors.Count()).IsEqualTo(expectedCount);
     }
@@ -3741,7 +3741,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     static void VerifyMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
     {
-        var hasAttribute = host.GetAttributes().FirstOrDefault(a => a.LocalName == mcName && a.Value == expectedValue) != default(OpenXmlAttribute);
+        var hasAttribute = host.GetAttributes().FirstOrDefault(_ => _.LocalName == mcName && _.Value == expectedValue) != default(OpenXmlAttribute);
         if (!hasAttribute)
         {
             Assert.Fail($"{mcName} does NOT exist or is set wrong value.");
@@ -3750,7 +3750,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     static void VerifyNoMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
     {
-        var hasAttribute = host.GetAttributes().FirstOrDefault(a => a.LocalName == mcName && a.Value == expectedValue) != default(OpenXmlAttribute);
+        var hasAttribute = host.GetAttributes().FirstOrDefault(_ => _.LocalName == mcName && _.Value == expectedValue) != default(OpenXmlAttribute);
         if (hasAttribute)
         {
             Assert.Fail($"{mcName} attribute still exist on host element:{host.Path()}");
@@ -3761,14 +3761,14 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     {
         var verified = host
             .GetAttributes()
-            .FirstOrDefault(a => a.Prefix == expectedAttribute.Prefix && a.LocalName == expectedAttribute.LocalName && a.Value == expectedAttribute.Value);
+            .FirstOrDefault(_ => _.Prefix == expectedAttribute.Prefix && _.LocalName == expectedAttribute.LocalName && _.Value == expectedAttribute.Value);
 
         await Assert.That(verified).IsNotEqualTo(default(OpenXmlAttribute));
     }
 
     static void VerifyNoAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
-        var exist = host.GetAttributes().Any(a => a == expectedAttribute);
+        var exist = host.GetAttributes().Any(_ => _ == expectedAttribute);
         if (exist)
         {
             Assert.Fail($"Verifyied attribute {expectedAttribute.GetFullName()} exist with value {expectedAttribute.Value}.");
@@ -3777,7 +3777,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     static void VerifyExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
-        if (!host.ExtendedAttributes.Any(ea => ea == expectedAttribute))
+        if (!host.ExtendedAttributes.Any(_ => _ == expectedAttribute))
         {
             Assert.Fail($"Attribute {expectedAttribute.GetFullName()} from unknown ns is NOT loaded as Extended attribute.");
         }
@@ -3785,7 +3785,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     static void VerifyNoExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
-        var verified = !host.ExtendedAttributes.Any(ea => ea == expectedAttribute);
+        var verified = !host.ExtendedAttributes.Any(_ => _ == expectedAttribute);
         if (!verified)
         {
             Assert.Fail($"Attribute {expectedAttribute.GetFullName()} from unknown ns is loaded as Extended attribute.");
