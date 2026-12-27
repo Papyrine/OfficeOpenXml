@@ -16,49 +16,31 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main;
 
 /// <summary>
-/// <para>Defines the PlaceholderTypeExtension Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p232:phTypeExt.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeACB" /> <c>&lt;p232:type></c></item>
 /// </list>
 /// </remarks>
 public partial class PlaceholderTypeExtension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "phTypeExt");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "CT_PlaceholderTypeExtension");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "phTypeExt"), new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "CT_PlaceholderTypeExtension"));
 
-    /// <summary>
-    /// Initializes a new instance of the PlaceholderTypeExtension class.
-    /// </summary>
     public PlaceholderTypeExtension()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlaceholderTypeExtension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PlaceholderTypeExtension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlaceholderTypeExtension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PlaceholderTypeExtension(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlaceholderTypeExtension class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PlaceholderTypeExtension(string outerXml) : base(outerXml)
     {
     }
@@ -68,24 +50,18 @@ public partial class PlaceholderTypeExtension : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeACB.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeACB());
+        builder.AddChild(PlaceholderTypeACB.ElementType, static () => new PlaceholderTypeACB());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeACB.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(PlaceholderTypeACB.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
-    /// <summary>
-    /// <para>PlaceholderTypeACB.</para>
-    /// <para>Represents the following element tag in the schema: p232:type.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p232 = http://schemas.microsoft.com/office/powerpoint/2023/02/main
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeACB? PlaceholderTypeACB
+    /// <summary>Represents p232:type. xmlns:p232 = http://schemas.microsoft.com/office/powerpoint/2023/02/main</summary>
+    public PlaceholderTypeACB? PlaceholderTypeACB
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeACB.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeACB;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeACB.ElementType);
+        get => GetElement(PlaceholderTypeACB.ElementType) as PlaceholderTypeACB;
+        set => SetElement(value, PlaceholderTypeACB.ElementType);
     }
 
     /// <inheritdoc/>
@@ -93,15 +69,12 @@ public partial class PlaceholderTypeExtension : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CameoEmpty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p232:cameo.</para>
 /// </summary>
 public partial class CameoEmpty : EmptyType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "cameo");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "cameo"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -115,15 +88,12 @@ public partial class CameoEmpty : EmptyType
 }
 
 /// <summary>
-/// <para>Defines the UnknownEmpty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p232:unknown.</para>
 /// </summary>
 public partial class UnknownEmpty : EmptyType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "unknown");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "unknown"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -136,16 +106,9 @@ public partial class UnknownEmpty : EmptyType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnknownEmpty>(deep);
 }
 
-/// <summary>
-/// <para>Defines the EmptyType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class EmptyType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -154,12 +117,11 @@ public abstract partial class EmptyType : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the PlaceholderTypeACB Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p232:type.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.CameoEmpty" /> <c>&lt;p232:cameo></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.UnknownEmpty" /> <c>&lt;p232:unknown></c></item>
@@ -167,37 +129,20 @@ public abstract partial class EmptyType : OpenXmlLeafElement
 /// </remarks>
 public partial class PlaceholderTypeACB : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "type");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "CT_PlaceholderTypeACB");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "type"), new("http://schemas.microsoft.com/office/powerpoint/2023/02/main", "CT_PlaceholderTypeACB"));
 
-    /// <summary>
-    /// Initializes a new instance of the PlaceholderTypeACB class.
-    /// </summary>
     public PlaceholderTypeACB()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlaceholderTypeACB class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PlaceholderTypeACB(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlaceholderTypeACB class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PlaceholderTypeACB(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlaceholderTypeACB class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PlaceholderTypeACB(string outerXml) : base(outerXml)
     {
     }
@@ -207,42 +152,30 @@ public partial class PlaceholderTypeACB : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.CameoEmpty.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.CameoEmpty());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.UnknownEmpty.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.UnknownEmpty());
+        builder.AddChild(CameoEmpty.ElementType, static () => new CameoEmpty());
+        builder.AddChild(UnknownEmpty.ElementType, static () => new UnknownEmpty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.CameoEmpty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-                new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.UnknownEmpty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
+                new ElementParticle(CameoEmpty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+                new ElementParticle(UnknownEmpty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
             }
         };
     }
 
-    /// <summary>
-    /// <para>CameoEmpty.</para>
-    /// <para>Represents the following element tag in the schema: p232:cameo.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p232 = http://schemas.microsoft.com/office/powerpoint/2023/02/main
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.CameoEmpty? CameoEmpty
+    /// <summary>Represents p232:cameo. xmlns:p232 = http://schemas.microsoft.com/office/powerpoint/2023/02/main</summary>
+    public CameoEmpty? CameoEmpty
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.CameoEmpty.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.CameoEmpty;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.CameoEmpty.ElementType);
+        get => GetElement(CameoEmpty.ElementType) as CameoEmpty;
+        set => SetElement(value, CameoEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>UnknownEmpty.</para>
-    /// <para>Represents the following element tag in the schema: p232:unknown.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p232 = http://schemas.microsoft.com/office/powerpoint/2023/02/main
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.UnknownEmpty? UnknownEmpty
+    /// <summary>Represents p232:unknown. xmlns:p232 = http://schemas.microsoft.com/office/powerpoint/2023/02/main</summary>
+    public UnknownEmpty? UnknownEmpty
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.UnknownEmpty.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.UnknownEmpty;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.UnknownEmpty.ElementType);
+        get => GetElement(UnknownEmpty.ElementType) as UnknownEmpty;
+        set => SetElement(value, UnknownEmpty.ElementType);
     }
 
     /// <inheritdoc/>

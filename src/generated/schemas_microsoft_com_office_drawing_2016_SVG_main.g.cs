@@ -15,36 +15,21 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2019.Drawing.SVG;
 
 /// <summary>
-/// <para>Defines the SVGBlip Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is asvg:svgBlip.</para>
 /// </summary>
 public partial class SVGBlip : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2016/SVG/main", "svgBlip");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2016/SVG/main", "CT_SVGBlip");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2016/SVG/main", "svgBlip"), new("http://schemas.microsoft.com/office/drawing/2016/SVG/main", "CT_SVGBlip"));
 
-    /// <summary>
-    /// <para>Embedded Picture Reference</para>
-    /// <para>Represents the following attribute in the schema: r:embed</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Embedded Picture Reference. Represents r:embed in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Embed
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Linked Picture Reference</para>
-    /// <para>Represents the following attribute in the schema: r:link</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Linked Picture Reference. Represents r:link in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Link
     {
         get => GetAttribute<StringValue>();
@@ -57,8 +42,8 @@ public partial class SVGBlip : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<SVGBlip>()
-            .AddAttribute("r:embed", a => a.Embed)
-            .AddAttribute("r:link", a => a.Link);
+            .AddAttribute("r:embed", _ => _.Embed)
+            .AddAttribute("r:link", _ => _.Link);
     }
 
     /// <inheritdoc/>

@@ -15,36 +15,21 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2016.Word.Symex;
 
 /// <summary>
-/// <para>Defines the SymEx Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is w16se:symEx.</para>
 /// </summary>
 public partial class SymEx : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2015/wordml/symex", "symEx");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2015/wordml/symex", "CT_SymEx");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2015/wordml/symex", "symEx"), new("http://schemas.microsoft.com/office/word/2015/wordml/symex", "CT_SymEx"));
 
-    /// <summary>
-    /// <para>font, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: w16se:font</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:w16se=http://schemas.microsoft.com/office/word/2015/wordml/symex
-    /// </remarks>
+    /// <summary>Only available in Office 2016 and later. Represents w16se:font in the schema: xmlns:w16se=http://schemas.microsoft.com/office/word/2015/wordml/symex</summary>
     public StringValue? Font
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>char, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: w16se:char</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:w16se=http://schemas.microsoft.com/office/word/2015/wordml/symex
-    /// </remarks>
+    /// <summary>Only available in Office 2016 and later. Represents w16se:char in the schema: xmlns:w16se=http://schemas.microsoft.com/office/word/2015/wordml/symex</summary>
     public HexBinaryValue? Char
     {
         get => GetAttribute<HexBinaryValue>();
@@ -57,14 +42,11 @@ public partial class SymEx : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<SymEx>()
-            .AddAttribute("w16se:font", a => a.Font, aBuilder =>
+            .AddAttribute("w16se:font", _ => _.Font, _ => _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016)))
+            .AddAttribute("w16se:char", _ => _.Char, _ =>
             {
-                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016));
-            })
-            .AddAttribute("w16se:char", a => a.Char, aBuilder =>
-            {
-                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016));
-                aBuilder.AddValidator(new StringValidator() { Length = (4L) });
+                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016));
+                _.AddValidator(new StringValidator() { Length = (4L) });
             });
     }
 

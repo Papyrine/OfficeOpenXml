@@ -15,20 +15,14 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2016.Presentation;
 
 /// <summary>
-/// <para>Defines the DesignElement Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p16:designElem.</para>
 /// </summary>
 public partial class DesignElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2015/main", "designElem");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2015/main", "CT_DesignElement");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2015/main", "designElem"), new("http://schemas.microsoft.com/office/powerpoint/2015/main", "CT_DesignElement"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Val
     {
         get => GetAttribute<BooleanValue>();
@@ -41,7 +35,7 @@ public partial class DesignElement : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<DesignElement>()
-            .AddAttribute("val", a => a.Val);
+            .AddAttribute("val", _ => _.Val);
     }
 
     /// <inheritdoc/>

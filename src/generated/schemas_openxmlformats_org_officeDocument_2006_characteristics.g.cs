@@ -16,48 +16,30 @@ namespace OfficeOpenXml.AdditionalCharacteristics;
 
 /// <summary>
 /// <para>Set of Additional Characteristics.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is ac:additionalCharacteristics.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.AdditionalCharacteristics.Characteristic" /> <c>&lt;ac:characteristic></c></item>
+///   <item><see cref="Characteristic" /> <c>&lt;ac:characteristic></c></item>
 /// </list>
 /// </remarks>
 public partial class AdditionalCharacteristicsInfo : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "additionalCharacteristics");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "CT_AdditionalCharacteristics");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "additionalCharacteristics"), new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "CT_AdditionalCharacteristics"));
 
-    /// <summary>
-    /// Initializes a new instance of the AdditionalCharacteristicsInfo class.
-    /// </summary>
     public AdditionalCharacteristicsInfo()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AdditionalCharacteristicsInfo class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AdditionalCharacteristicsInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AdditionalCharacteristicsInfo class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AdditionalCharacteristicsInfo(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AdditionalCharacteristicsInfo class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public AdditionalCharacteristicsInfo(string outerXml) : base(outerXml)
     {
     }
@@ -66,10 +48,10 @@ public partial class AdditionalCharacteristicsInfo : OpenXmlPartRootElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.AdditionalCharacteristics.Characteristic.ElementType, static () => new OfficeOpenXml.AdditionalCharacteristics.Characteristic());
+        builder.AddChild(Characteristic.ElementType, static () => new Characteristic());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.AdditionalCharacteristics.Characteristic.ElementType, 0, 0)
+            new ElementParticle(Characteristic.ElementType, 0, 0)
         };
     }
 
@@ -79,49 +61,34 @@ public partial class AdditionalCharacteristicsInfo : OpenXmlPartRootElement
 
 /// <summary>
 /// <para>Single Characteristic.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is ac:characteristic.</para>
 /// </summary>
 public partial class Characteristic : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "characteristic");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "CT_Characteristic");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "characteristic"), new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "CT_Characteristic"));
 
-    /// <summary>
-    /// <para>Name of Characteristic</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Name of Characteristic</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Relationship of Value to Name</para>
-    /// <para>Represents the following attribute in the schema: relation</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.AdditionalCharacteristics.RelationValues>? Relation
+    /// <summary>Relationship of Value to Name</summary>
+    public EnumValue<RelationValues>? Relation
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.AdditionalCharacteristics.RelationValues>>();
+        get => GetAttribute<EnumValue<RelationValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Characteristic Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Characteristic Value</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Characteristic Grammar</para>
-    /// <para>Represents the following attribute in the schema: vocabulary</para>
-    /// </summary>
+    /// <summary>Characteristic Grammar</summary>
     public StringValue? Vocabulary
     {
         get => GetAttribute<StringValue>();
@@ -133,37 +100,20 @@ public partial class Characteristic : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Characteristic>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("relation", a => a.Relation, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("vocabulary", a => a.Vocabulary, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("relation", _ => _.Relation, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("vocabulary", _ => _.Vocabulary, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Characteristic>(deep);
 }
 
-/// <summary>
-/// Characteristic Relationship Types
-/// </summary>
+/// <summary>Characteristic Relationship Types</summary>
 public readonly record struct RelationValues : IEnumValue, IEnumValueFactory<RelationValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new RelationValues enum instance
-    /// </summary>
     public RelationValues(string value) => _value = value;
     RelationValues IEnumValueFactory<RelationValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -178,30 +128,15 @@ public readonly record struct RelationValues : IEnumValue, IEnumValueFactory<Rel
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "ge";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Greater Than or Equal to.
-    /// <para>When the item is serialized out as xml, its value is "ge".</para>
-    /// </summary>
+    /// <summary>Represents "ge" in the schema</summary>
     public static RelationValues GreaterThanOrEqualTo => new("ge");
-    /// <summary>
-    /// Less Than or Equal To.
-    /// <para>When the item is serialized out as xml, its value is "le".</para>
-    /// </summary>
+    /// <summary>Represents "le" in the schema</summary>
     public static RelationValues LessThanOrEqualTo => new("le");
-    /// <summary>
-    /// Greater Than.
-    /// <para>When the item is serialized out as xml, its value is "gt".</para>
-    /// </summary>
+    /// <summary>Represents "gt" in the schema</summary>
     public static RelationValues GreaterThan => new("gt");
-    /// <summary>
-    /// Less Than.
-    /// <para>When the item is serialized out as xml, its value is "lt".</para>
-    /// </summary>
+    /// <summary>Represents "lt" in the schema</summary>
     public static RelationValues LessThan => new("lt");
-    /// <summary>
-    /// Equal To.
-    /// <para>When the item is serialized out as xml, its value is "eq".</para>
-    /// </summary>
+    /// <summary>Represents "eq" in the schema</summary>
     public static RelationValues EqualTo => new("eq");
 
 }

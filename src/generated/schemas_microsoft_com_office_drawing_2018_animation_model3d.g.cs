@@ -17,12 +17,11 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2019.Drawing.Animation.Model3D;
 
 /// <summary>
-/// <para>Defines the EmbeddedAnimation Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is a3danim:embedAnim.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Animation.Model3D.OfficeArtExtensionList" /> <c>&lt;a3danim:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties" /> <c>&lt;a3danim:animPr></c></item>
@@ -30,45 +29,25 @@ namespace OfficeOpenXml.Office2019.Drawing.Animation.Model3D;
 /// </remarks>
 public partial class EmbeddedAnimation : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "embedAnim");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "CT_EmbeddedAnimation");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "embedAnim"), new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "CT_EmbeddedAnimation"));
 
-    /// <summary>
-    /// Initializes a new instance of the EmbeddedAnimation class.
-    /// </summary>
     public EmbeddedAnimation()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EmbeddedAnimation class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EmbeddedAnimation(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EmbeddedAnimation class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EmbeddedAnimation(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EmbeddedAnimation class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public EmbeddedAnimation(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>animId, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: animId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? AnimId
     {
         get => GetAttribute<UInt32Value>();
@@ -80,44 +59,29 @@ public partial class EmbeddedAnimation : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Animation.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Animation.Model3D.OfficeArtExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
+        builder.AddChild(AnimationProperties.ElementType, static () => new AnimationProperties());
         builder.AddElement<EmbeddedAnimation>()
-            .AddAttribute("animId", a => a.AnimId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("animId", _ => _.AnimId, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Animation.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(AnimationProperties.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>AnimationProperties.</para>
-    /// <para>Represents the following element tag in the schema: a3danim:animPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a3danim = http://schemas.microsoft.com/office/drawing/2018/animation/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties? AnimationProperties
+    /// <summary>Represents a3danim:animPr. xmlns:a3danim = http://schemas.microsoft.com/office/drawing/2018/animation/model3d</summary>
+    public AnimationProperties? AnimationProperties
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties.ElementType) as OfficeOpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties.ElementType);
+        get => GetElement(AnimationProperties.ElementType) as AnimationProperties;
+        set => SetElement(value, AnimationProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: a3danim:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a3danim = http://schemas.microsoft.com/office/drawing/2018/animation/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Animation.Model3D.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents a3danim:extLst. xmlns:a3danim = http://schemas.microsoft.com/office/drawing/2018/animation/model3d</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Animation.Model3D.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Animation.Model3D.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Animation.Model3D.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -125,30 +89,21 @@ public partial class EmbeddedAnimation : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PosterFrame Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is a3danim:posterFrame.</para>
 /// </summary>
 public partial class PosterFrame : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "posterFrame");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "CT_PosterFrame");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "posterFrame"), new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "CT_PosterFrame"));
 
-    /// <summary>
-    /// <para>animId, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: animId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? AnimId
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>frame, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: frame</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public Int32Value? Frame
     {
         get => GetAttribute<Int32Value>();
@@ -161,14 +116,8 @@ public partial class PosterFrame : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<PosterFrame>()
-            .AddAttribute("animId", a => a.AnimId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("frame", a => a.Frame, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            });
+            .AddAttribute("animId", _ => _.AnimId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("frame", _ => _.Frame, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }));
     }
 
     /// <inheritdoc/>
@@ -176,117 +125,78 @@ public partial class PosterFrame : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the AnimationProperties Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is a3danim:animPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Animation.OfficeArtExtensionList" /> <c>&lt;aanim:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class AnimationProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "animPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2018/animation", "CT_AnimationProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "animPr"), new("http://schemas.microsoft.com/office/drawing/2018/animation", "CT_AnimationProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the AnimationProperties class.
-    /// </summary>
     public AnimationProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AnimationProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AnimationProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AnimationProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AnimationProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AnimationProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public AnimationProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>length, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: length</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Length
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Count
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>auto, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: auto</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Auto
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>offset, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: offset</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Offset
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>st, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: st</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? St
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>end, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: end</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? End
     {
         get => GetAttribute<StringValue>();
@@ -300,36 +210,27 @@ public partial class AnimationProperties : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(OfficeOpenXml.Office2019.Drawing.Animation.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Animation.OfficeArtExtensionList());
         builder.AddElement<AnimationProperties>()
-            .AddAttribute("name", a => a.Name)
-            .AddAttribute("length", a => a.Length, aBuilder =>
+            .AddAttribute("name", _ => _.Name)
+            .AddAttribute("length", _ => _.Length, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("count", _ => _.Count, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("count", a => a.Count, aBuilder =>
-            {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<UInt32Value>(NumberValidator.Instance);
                     union.AddValidator<EnumValue<OfficeOpenXml.Office2019.Drawing.Animation.Indefinite>>(EnumValidator.Instance);
                 });
             })
-            .AddAttribute("auto", a => a.Auto)
-            .AddAttribute("offset", a => a.Offset)
-            .AddAttribute("st", a => a.St)
-            .AddAttribute("end", a => a.End);
+            .AddAttribute("auto", _ => _.Auto)
+            .AddAttribute("offset", _ => _.Offset)
+            .AddAttribute("st", _ => _.St)
+            .AddAttribute("end", _ => _.End);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Office2019.Drawing.Animation.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: aanim:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:aanim = http://schemas.microsoft.com/office/drawing/2018/animation
-    /// </remarks>
+    /// <summary>Represents aanim:extLst. xmlns:aanim = http://schemas.microsoft.com/office/drawing/2018/animation</summary>
     public OfficeOpenXml.Office2019.Drawing.Animation.OfficeArtExtensionList? OfficeArtExtensionList
     {
         get => GetElement(OfficeOpenXml.Office2019.Drawing.Animation.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Animation.OfficeArtExtensionList;
@@ -341,49 +242,31 @@ public partial class AnimationProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the OfficeArtExtensionList Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is a3danim:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class.
-    /// </summary>
     public OfficeArtExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OfficeArtExtensionList(string outerXml) : base(outerXml)
     {
     }

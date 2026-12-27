@@ -16,27 +16,17 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2010.Word.Drawing;
 
 /// <summary>
-/// <para>Defines the PercentagePositionHeightOffset Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wp14:pctPosHOffset.</para>
 /// </summary>
 public partial class PercentagePositionHeightOffset : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "pctPosHOffset");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "ST_Percentage");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "pctPosHOffset"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "ST_Percentage"));
 
-    /// <summary>
-    /// Initializes a new instance of the PercentagePositionHeightOffset class.
-    /// </summary>
     public PercentagePositionHeightOffset()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PercentagePositionHeightOffset class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public PercentagePositionHeightOffset(string text) : base(text)
     {
     }
@@ -59,27 +49,17 @@ public partial class PercentagePositionHeightOffset : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the PercentagePositionVerticalOffset Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wp14:pctPosVOffset.</para>
 /// </summary>
 public partial class PercentagePositionVerticalOffset : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "pctPosVOffset");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "ST_Percentage");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "pctPosVOffset"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "ST_Percentage"));
 
-    /// <summary>
-    /// Initializes a new instance of the PercentagePositionVerticalOffset class.
-    /// </summary>
     public PercentagePositionVerticalOffset()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PercentagePositionVerticalOffset class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public PercentagePositionVerticalOffset(string text) : base(text)
     {
     }
@@ -102,60 +82,39 @@ public partial class PercentagePositionVerticalOffset : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the RelativeWidth Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wp14:sizeRelH.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Word.Drawing.PercentageWidth" /> <c>&lt;wp14:pctWidth></c></item>
 /// </list>
 /// </remarks>
 public partial class RelativeWidth : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "sizeRelH");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "CT_SizeRelH");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "sizeRelH"), new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "CT_SizeRelH"));
 
-    /// <summary>
-    /// Initializes a new instance of the RelativeWidth class.
-    /// </summary>
     public RelativeWidth()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelativeWidth class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RelativeWidth(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelativeWidth class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RelativeWidth(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelativeWidth class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RelativeWidth(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>relativeFrom, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: relativeFrom</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Word.Drawing.SizeRelativeHorizontallyValues>? ObjectId
+    /// <summary>Only available in Office 2010 and later. Represents relativeFrom in the schema</summary>
+    public EnumValue<SizeRelativeHorizontallyValues>? ObjectId
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.Drawing.SizeRelativeHorizontallyValues>>();
+        get => GetAttribute<EnumValue<SizeRelativeHorizontallyValues>>();
         set => SetAttribute(value);
     }
 
@@ -164,30 +123,24 @@ public partial class RelativeWidth : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Word.Drawing.PercentageWidth.ElementType, static () => new OfficeOpenXml.Office2010.Word.Drawing.PercentageWidth());
+        builder.AddChild(PercentageWidth.ElementType, static () => new PercentageWidth());
         builder.AddElement<RelativeWidth>()
-            .AddAttribute("relativeFrom", a => a.ObjectId, aBuilder =>
+            .AddAttribute("relativeFrom", _ => _.ObjectId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Word.Drawing.PercentageWidth.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(PercentageWidth.ElementType, 1, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>PercentageWidth.</para>
-    /// <para>Represents the following element tag in the schema: wp14:pctWidth.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:wp14 = http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Word.Drawing.PercentageWidth? PercentageWidth
+    /// <summary>Represents wp14:pctWidth. xmlns:wp14 = http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing</summary>
+    public PercentageWidth? PercentageWidth
     {
-        get => GetElement(OfficeOpenXml.Office2010.Word.Drawing.PercentageWidth.ElementType) as OfficeOpenXml.Office2010.Word.Drawing.PercentageWidth;
-        set => SetElement(value, OfficeOpenXml.Office2010.Word.Drawing.PercentageWidth.ElementType);
+        get => GetElement(PercentageWidth.ElementType) as PercentageWidth;
+        set => SetElement(value, PercentageWidth.ElementType);
     }
 
     /// <inheritdoc/>
@@ -195,60 +148,39 @@ public partial class RelativeWidth : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RelativeHeight Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wp14:sizeRelV.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Word.Drawing.PercentageHeight" /> <c>&lt;wp14:pctHeight></c></item>
 /// </list>
 /// </remarks>
 public partial class RelativeHeight : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "sizeRelV");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "CT_SizeRelV");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "sizeRelV"), new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "CT_SizeRelV"));
 
-    /// <summary>
-    /// Initializes a new instance of the RelativeHeight class.
-    /// </summary>
     public RelativeHeight()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelativeHeight class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RelativeHeight(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelativeHeight class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RelativeHeight(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelativeHeight class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RelativeHeight(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>relativeFrom, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: relativeFrom</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Word.Drawing.SizeRelativeVerticallyValues>? RelativeFrom
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<SizeRelativeVerticallyValues>? RelativeFrom
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.Drawing.SizeRelativeVerticallyValues>>();
+        get => GetAttribute<EnumValue<SizeRelativeVerticallyValues>>();
         set => SetAttribute(value);
     }
 
@@ -257,30 +189,24 @@ public partial class RelativeHeight : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Word.Drawing.PercentageHeight.ElementType, static () => new OfficeOpenXml.Office2010.Word.Drawing.PercentageHeight());
+        builder.AddChild(PercentageHeight.ElementType, static () => new PercentageHeight());
         builder.AddElement<RelativeHeight>()
-            .AddAttribute("relativeFrom", a => a.RelativeFrom, aBuilder =>
+            .AddAttribute("relativeFrom", _ => _.RelativeFrom, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Word.Drawing.PercentageHeight.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(PercentageHeight.ElementType, 1, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>PercentageHeight.</para>
-    /// <para>Represents the following element tag in the schema: wp14:pctHeight.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:wp14 = http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Word.Drawing.PercentageHeight? PercentageHeight
+    /// <summary>Represents wp14:pctHeight. xmlns:wp14 = http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing</summary>
+    public PercentageHeight? PercentageHeight
     {
-        get => GetElement(OfficeOpenXml.Office2010.Word.Drawing.PercentageHeight.ElementType) as OfficeOpenXml.Office2010.Word.Drawing.PercentageHeight;
-        set => SetElement(value, OfficeOpenXml.Office2010.Word.Drawing.PercentageHeight.ElementType);
+        get => GetElement(PercentageHeight.ElementType) as PercentageHeight;
+        set => SetElement(value, PercentageHeight.ElementType);
     }
 
     /// <inheritdoc/>
@@ -288,27 +214,17 @@ public partial class RelativeHeight : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PercentageWidth Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wp14:pctWidth.</para>
 /// </summary>
 public partial class PercentageWidth : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "pctWidth");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "ST_PositivePercentage");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "pctWidth"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "ST_PositivePercentage"));
 
-    /// <summary>
-    /// Initializes a new instance of the PercentageWidth class.
-    /// </summary>
     public PercentageWidth()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PercentageWidth class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public PercentageWidth(string text) : base(text)
     {
     }
@@ -331,27 +247,17 @@ public partial class PercentageWidth : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the PercentageHeight Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wp14:pctHeight.</para>
 /// </summary>
 public partial class PercentageHeight : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "pctHeight");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "ST_PositivePercentage");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing", "pctHeight"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "ST_PositivePercentage"));
 
-    /// <summary>
-    /// Initializes a new instance of the PercentageHeight class.
-    /// </summary>
     public PercentageHeight()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PercentageHeight class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public PercentageHeight(string text) : base(text)
     {
     }
@@ -373,15 +279,9 @@ public partial class PercentageHeight : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PercentageHeight>(deep);
 }
 
-/// <summary>
-/// Defines the SizeRelativeHorizontallyValues enumeration.
-/// </summary>
 public readonly record struct SizeRelativeHorizontallyValues : IEnumValue, IEnumValueFactory<SizeRelativeHorizontallyValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SizeRelativeHorizontallyValues enum instance
-    /// </summary>
     public SizeRelativeHorizontallyValues(string value) => _value = value;
     SizeRelativeHorizontallyValues IEnumValueFactory<SizeRelativeHorizontallyValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -397,48 +297,18 @@ public readonly record struct SizeRelativeHorizontallyValues : IEnumValue, IEnum
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "margin";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// margin.
-    /// <para>When the item is serialized out as xml, its value is "margin".</para>
-    /// </summary>
     public static SizeRelativeHorizontallyValues Margin => new("margin");
-    /// <summary>
-    /// page.
-    /// <para>When the item is serialized out as xml, its value is "page".</para>
-    /// </summary>
     public static SizeRelativeHorizontallyValues Page => new("page");
-    /// <summary>
-    /// leftMargin.
-    /// <para>When the item is serialized out as xml, its value is "leftMargin".</para>
-    /// </summary>
     public static SizeRelativeHorizontallyValues LeftMargin => new("leftMargin");
-    /// <summary>
-    /// rightMargin.
-    /// <para>When the item is serialized out as xml, its value is "rightMargin".</para>
-    /// </summary>
     public static SizeRelativeHorizontallyValues RightMargin => new("rightMargin");
-    /// <summary>
-    /// insideMargin.
-    /// <para>When the item is serialized out as xml, its value is "insideMargin".</para>
-    /// </summary>
     public static SizeRelativeHorizontallyValues InsideMargin => new("insideMargin");
-    /// <summary>
-    /// outsideMargin.
-    /// <para>When the item is serialized out as xml, its value is "outsideMargin".</para>
-    /// </summary>
     public static SizeRelativeHorizontallyValues OutsideMargin => new("outsideMargin");
 
 }
 
-/// <summary>
-/// Defines the SizeRelativeVerticallyValues enumeration.
-/// </summary>
 public readonly record struct SizeRelativeVerticallyValues : IEnumValue, IEnumValueFactory<SizeRelativeVerticallyValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SizeRelativeVerticallyValues enum instance
-    /// </summary>
     public SizeRelativeVerticallyValues(string value) => _value = value;
     SizeRelativeVerticallyValues IEnumValueFactory<SizeRelativeVerticallyValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -454,35 +324,11 @@ public readonly record struct SizeRelativeVerticallyValues : IEnumValue, IEnumVa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "margin";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// margin.
-    /// <para>When the item is serialized out as xml, its value is "margin".</para>
-    /// </summary>
     public static SizeRelativeVerticallyValues Margin => new("margin");
-    /// <summary>
-    /// page.
-    /// <para>When the item is serialized out as xml, its value is "page".</para>
-    /// </summary>
     public static SizeRelativeVerticallyValues Page => new("page");
-    /// <summary>
-    /// topMargin.
-    /// <para>When the item is serialized out as xml, its value is "topMargin".</para>
-    /// </summary>
     public static SizeRelativeVerticallyValues TopMargin => new("topMargin");
-    /// <summary>
-    /// bottomMargin.
-    /// <para>When the item is serialized out as xml, its value is "bottomMargin".</para>
-    /// </summary>
     public static SizeRelativeVerticallyValues BottomMargin => new("bottomMargin");
-    /// <summary>
-    /// insideMargin.
-    /// <para>When the item is serialized out as xml, its value is "insideMargin".</para>
-    /// </summary>
     public static SizeRelativeVerticallyValues InsideMargin => new("insideMargin");
-    /// <summary>
-    /// outsideMargin.
-    /// <para>When the item is serialized out as xml, its value is "outsideMargin".</para>
-    /// </summary>
     public static SizeRelativeVerticallyValues OutsideMargin => new("outsideMargin");
 
 }

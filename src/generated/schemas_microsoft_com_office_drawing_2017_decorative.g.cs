@@ -15,20 +15,14 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2019.Drawing;
 
 /// <summary>
-/// <para>Defines the Decorative Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is adec:decorative.</para>
 /// </summary>
 public partial class Decorative : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/decorative", "decorative");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/decorative", "CT_Decorative");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/decorative", "decorative"), new("http://schemas.microsoft.com/office/drawing/2017/decorative", "CT_Decorative"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Val
     {
         get => GetAttribute<BooleanValue>();
@@ -41,7 +35,7 @@ public partial class Decorative : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<Decorative>()
-            .AddAttribute("val", a => a.Val);
+            .AddAttribute("val", _ => _.Val);
     }
 
     /// <inheritdoc/>

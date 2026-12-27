@@ -15,27 +15,17 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2021.Excel.Pivot;
 
 /// <summary>
-/// <para>Defines the Xsdboolean Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xxpim:implicitMeasureSupport.</para>
 /// </summary>
 public partial class Xsdboolean : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "implicitMeasureSupport");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "boolean");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "implicitMeasureSupport"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
 
-    /// <summary>
-    /// Initializes a new instance of the Xsdboolean class.
-    /// </summary>
     public Xsdboolean()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Xsdboolean class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Xsdboolean(string text) : base(text)
     {
     }
@@ -58,20 +48,14 @@ public partial class Xsdboolean : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Ignorable Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xxpim:ignorableAfterVersion.</para>
 /// </summary>
 public partial class Ignorable : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "ignorableAfterVersion");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "CT_Ignorable");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "ignorableAfterVersion"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "CT_Ignorable"));
 
-    /// <summary>
-    /// <para>version, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: version</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public ByteValue? Version
     {
         get => GetAttribute<ByteValue>();
@@ -84,10 +68,7 @@ public partial class Ignorable : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<Ignorable>()
-            .AddAttribute("version", a => a.Version, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("version", _ => _.Version, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -95,30 +76,21 @@ public partial class Ignorable : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the DataFieldFutureData Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xxpim:dataFieldFutureData.</para>
 /// </summary>
 public partial class DataFieldFutureData : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "dataFieldFutureData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "CT_DataFieldFutureData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "dataFieldFutureData"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "CT_DataFieldFutureData"));
 
-    /// <summary>
-    /// <para>version, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: version</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public ByteValue? Version
     {
         get => GetAttribute<ByteValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sourceField, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: sourceField</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public UInt32Value? SourceField
     {
         get => GetAttribute<UInt32Value>();
@@ -131,14 +103,8 @@ public partial class DataFieldFutureData : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<DataFieldFutureData>()
-            .AddAttribute("version", a => a.Version, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("sourceField", a => a.SourceField, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("version", _ => _.Version, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("sourceField", _ => _.SourceField, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>

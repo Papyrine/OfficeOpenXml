@@ -17,49 +17,31 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2013.WebExtentionPane;
 
 /// <summary>
-/// <para>Defines the Taskpanes Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wetp:taskpanes.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionTaskpane" /> <c>&lt;wetp:taskpane></c></item>
+///   <item><see cref="WebExtensionTaskpane" /> <c>&lt;wetp:taskpane></c></item>
 /// </list>
 /// </remarks>
 public partial class Taskpanes : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "taskpanes");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "CT_OsfTaskpanes");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "taskpanes"), new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "CT_OsfTaskpanes"));
 
-    /// <summary>
-    /// Initializes a new instance of the Taskpanes class.
-    /// </summary>
     public Taskpanes()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Taskpanes class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Taskpanes(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Taskpanes class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Taskpanes(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Taskpanes class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Taskpanes(string outerXml) : base(outerXml)
     {
     }
@@ -69,10 +51,10 @@ public partial class Taskpanes : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionTaskpane.ElementType, static () => new OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionTaskpane());
+        builder.AddChild(WebExtensionTaskpane.ElementType, static () => new WebExtensionTaskpane());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionTaskpane.ElementType, 0, 0, version: FileFormatVersions.Office2013)
+            new ElementParticle(WebExtensionTaskpane.ElementType, 0, 0, version: FileFormatVersions.Office2013)
         };
     }
 
@@ -112,23 +94,14 @@ public partial class Taskpanes : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the WebExtensionPartReference Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wetp:webextensionref.</para>
 /// </summary>
 public partial class WebExtensionPartReference : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "webextensionref");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_WebExtensionPartRef");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "webextensionref"), new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_WebExtensionPartRef"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: r:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Only available in Office 2013 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -141,10 +114,7 @@ public partial class WebExtensionPartReference : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<WebExtensionPartReference>()
-            .AddAttribute("r:id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")) { Application = ApplicationType.Word | ApplicationType.Excel, Version = FileFormatVersions.Office2013 });
     }
 
@@ -153,49 +123,31 @@ public partial class WebExtensionPartReference : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the OfficeArtExtensionList Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wetp:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class.
-    /// </summary>
     public OfficeArtExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OfficeArtExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -223,12 +175,11 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the WebExtensionTaskpane Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wetp:taskpane.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2013.WebExtentionPane.OfficeArtExtensionList" /> <c>&lt;wetp:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionPartReference" /> <c>&lt;wetp:webextensionref></c></item>
@@ -236,85 +187,53 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class WebExtensionTaskpane : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "taskpane");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "CT_OsfTaskpane");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "taskpane"), new("http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11", "CT_OsfTaskpane"));
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionTaskpane class.
-    /// </summary>
     public WebExtensionTaskpane()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionTaskpane class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionTaskpane(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionTaskpane class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionTaskpane(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionTaskpane class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public WebExtensionTaskpane(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>dockstate, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: dockstate</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents dockstate in the schema</summary>
     public StringValue? DockState
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>visibility, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: visibility</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? Visibility
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>width, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: width</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public DoubleValue? Width
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>row, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: row</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public UInt32Value? Row
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>locked, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: locked</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? Locked
     {
         get => GetAttribute<BooleanValue>();
@@ -326,57 +245,33 @@ public partial class WebExtensionTaskpane : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtentionPane.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2013.WebExtentionPane.OfficeArtExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionPartReference.ElementType, static () => new OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionPartReference());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
+        builder.AddChild(WebExtensionPartReference.ElementType, static () => new WebExtensionPartReference());
         builder.AddElement<WebExtensionTaskpane>()
-            .AddAttribute("dockstate", a => a.DockState, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("visibility", a => a.Visibility, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("width", a => a.Width, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("row", a => a.Row, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("locked", a => a.Locked);
+            .AddAttribute("dockstate", _ => _.DockState, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("visibility", _ => _.Visibility, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("width", _ => _.Width, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("row", _ => _.Row, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("locked", _ => _.Locked);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionPartReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtentionPane.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
+            new ElementParticle(WebExtensionPartReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
         };
     }
 
-    /// <summary>
-    /// <para>WebExtensionPartReference.</para>
-    /// <para>Represents the following element tag in the schema: wetp:webextensionref.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:wetp = http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11
-    /// </remarks>
-    public OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionPartReference? WebExtensionPartReference
+    /// <summary>Represents wetp:webextensionref. xmlns:wetp = http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11</summary>
+    public WebExtensionPartReference? WebExtensionPartReference
     {
-        get => GetElement(OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionPartReference.ElementType) as OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionPartReference;
-        set => SetElement(value, OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionPartReference.ElementType);
+        get => GetElement(WebExtensionPartReference.ElementType) as WebExtensionPartReference;
+        set => SetElement(value, WebExtensionPartReference.ElementType);
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: wetp:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:wetp = http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11
-    /// </remarks>
-    public OfficeOpenXml.Office2013.WebExtentionPane.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents wetp:extLst. xmlns:wetp = http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2013.WebExtentionPane.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2013.WebExtentionPane.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2013.WebExtentionPane.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>

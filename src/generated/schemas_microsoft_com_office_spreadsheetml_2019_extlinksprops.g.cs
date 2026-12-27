@@ -15,20 +15,14 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2021.Excel.ExternalLinks;
 
 /// <summary>
-/// <para>Defines the ExternalLinksPr Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xxlnp:externalLinksPr.</para>
 /// </summary>
 public partial class ExternalLinksPr : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops", "externalLinksPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops", "CT_ExternalLinksPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops", "externalLinksPr"), new("http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops", "CT_ExternalLinksPr"));
 
-    /// <summary>
-    /// <para>autoRefresh, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: autoRefresh</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public BooleanValue? AutoRefresh
     {
         get => GetAttribute<BooleanValue>();
@@ -41,7 +35,7 @@ public partial class ExternalLinksPr : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<ExternalLinksPr>()
-            .AddAttribute("autoRefresh", a => a.AutoRefresh);
+            .AddAttribute("autoRefresh", _ => _.AutoRefresh);
     }
 
     /// <inheritdoc/>

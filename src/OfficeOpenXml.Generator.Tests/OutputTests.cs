@@ -34,7 +34,10 @@ public class OutputTests
 
         var schema = upstream["sample_org_main.g.cs"];
         await Assert.That(schema).Contains("namespace OfficeOpenXml.Main");
-        await Assert.That(schema).Contains("EnumValue<OfficeOpenXml.Main.AlignValues>");
+
+        // The enum is in the namespace of the class, so it is written without it. That needs the same name for both.
+        await Assert.That(schema).Contains("EnumValue<AlignValues>");
+        await Assert.That(schema).DoesNotContain("DocumentFormat");
         await Assert.That(upstream).IsEquivalentTo(Generate("OfficeOpenXml.Main"));
 
         static Dictionary<string, string> Generate(string name)

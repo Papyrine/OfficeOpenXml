@@ -17,12 +17,11 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2016.Drawing.ChartDrawing;
 
 /// <summary>
-/// <para>Defines the ChartSpace Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:chartSpace.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ColorMappingType" /> <c>&lt;cx:clrMapOvr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
@@ -36,65 +35,39 @@ namespace OfficeOpenXml.Office2016.Drawing.ChartDrawing;
 /// </remarks>
 public partial class ChartSpace : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "chartSpace");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ChartSpace");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "chartSpace"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ChartSpace"));
 
-    /// <summary>
-    /// Initializes a new instance of the ChartSpace class.
-    /// </summary>
     public ChartSpace()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChartSpace class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ChartSpace(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChartSpace class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ChartSpace(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChartSpace class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ChartSpace(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>version, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: version</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Version
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>featureList, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: featureList</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? FeatureList
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>fallbackImg, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: fallbackImg</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? FallbackImg
     {
         get => GetAttribute<StringValue>();
@@ -106,133 +79,85 @@ public partial class ChartSpace : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ColorMappingType.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ColorMappingType());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Chart.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Chart());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartData.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartData());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverrides.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverrides());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PrintSettings.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.PrintSettings());
+        builder.AddChild(ColorMappingType.ElementType, static () => new ColorMappingType());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(TxPrTextBody.ElementType, static () => new TxPrTextBody());
+        builder.AddChild(Chart.ElementType, static () => new Chart());
+        builder.AddChild(ChartData.ElementType, static () => new ChartData());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(FormatOverrides.ElementType, static () => new FormatOverrides());
+        builder.AddChild(PrintSettings.ElementType, static () => new PrintSettings());
         builder.AddElement<ChartSpace>()
-            .AddAttribute("version", a => a.Version)
-            .AddAttribute("featureList", a => a.FeatureList)
-            .AddAttribute("fallbackImg", a => a.FallbackImg);
+            .AddAttribute("version", _ => _.Version)
+            .AddAttribute("featureList", _ => _.FeatureList)
+            .AddAttribute("fallbackImg", _ => _.FallbackImg);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartData.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Chart.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ColorMappingType.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverrides.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PrintSettings.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ChartData.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Chart.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ColorMappingType.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(FormatOverrides.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(PrintSettings.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>ChartData.</para>
-    /// <para>Represents the following element tag in the schema: cx:chartData.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartData? ChartData
+    /// <summary>Represents cx:chartData. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ChartData? ChartData
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartData.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartData;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartData.ElementType);
+        get => GetElement(ChartData.ElementType) as ChartData;
+        set => SetElement(value, ChartData.ElementType);
     }
 
-    /// <summary>
-    /// <para>Chart.</para>
-    /// <para>Represents the following element tag in the schema: cx:chart.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Chart? Chart
+    /// <summary>Represents cx:chart. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Chart? Chart
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Chart.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Chart;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Chart.ElementType);
+        get => GetElement(Chart.ElementType) as Chart;
+        set => SetElement(value, Chart.ElementType);
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>TxPrTextBody.</para>
-    /// <para>Represents the following element tag in the schema: cx:txPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody? TxPrTextBody
+    /// <summary>Represents cx:txPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public TxPrTextBody? TxPrTextBody
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType);
+        get => GetElement(TxPrTextBody.ElementType) as TxPrTextBody;
+        set => SetElement(value, TxPrTextBody.ElementType);
     }
 
-    /// <summary>
-    /// <para>ColorMappingType.</para>
-    /// <para>Represents the following element tag in the schema: cx:clrMapOvr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ColorMappingType? ColorMappingType
+    /// <summary>Represents cx:clrMapOvr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ColorMappingType? ColorMappingType
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ColorMappingType.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ColorMappingType;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ColorMappingType.ElementType);
+        get => GetElement(ColorMappingType.ElementType) as ColorMappingType;
+        set => SetElement(value, ColorMappingType.ElementType);
     }
 
-    /// <summary>
-    /// <para>FormatOverrides.</para>
-    /// <para>Represents the following element tag in the schema: cx:fmtOvrs.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverrides? FormatOverrides
+    /// <summary>Represents cx:fmtOvrs. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public FormatOverrides? FormatOverrides
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverrides.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverrides;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverrides.ElementType);
+        get => GetElement(FormatOverrides.ElementType) as FormatOverrides;
+        set => SetElement(value, FormatOverrides.ElementType);
     }
 
-    /// <summary>
-    /// <para>PrintSettings.</para>
-    /// <para>Represents the following element tag in the schema: cx:printSettings.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.PrintSettings? PrintSettings
+    /// <summary>Represents cx:printSettings. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public PrintSettings? PrintSettings
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PrintSettings.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.PrintSettings;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.PrintSettings.ElementType);
+        get => GetElement(PrintSettings.ElementType) as PrintSettings;
+        set => SetElement(value, PrintSettings.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -271,23 +196,14 @@ public partial class ChartSpace : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the RelId Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:chart.</para>
 /// </summary>
 public partial class RelId : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "chart");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_RelId");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "chart"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_RelId"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: r:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Only available in Office 2016 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -300,10 +216,7 @@ public partial class RelId : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<RelId>()
-            .AddAttribute("r:id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -311,27 +224,17 @@ public partial class RelId : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the BinCountXsdunsignedInt Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:binCount.</para>
 /// </summary>
 public partial class BinCountXsdunsignedInt : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "binCount");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedInt");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "binCount"), new("http://www.w3.org/2001/XMLSchema", "unsignedInt"));
 
-    /// <summary>
-    /// Initializes a new instance of the BinCountXsdunsignedInt class.
-    /// </summary>
     public BinCountXsdunsignedInt()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BinCountXsdunsignedInt class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public BinCountXsdunsignedInt(string text) : base(text)
     {
     }
@@ -354,51 +257,30 @@ public partial class BinCountXsdunsignedInt : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Extension2 Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:ext.</para>
 /// </summary>
 public partial class Extension2 : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "ext");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Extension");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "ext"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Extension"));
 
-    /// <summary>
-    /// Initializes a new instance of the Extension2 class.
-    /// </summary>
     public Extension2()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Extension2 class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Extension2(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Extension2 class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Extension2(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Extension2 class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Extension2(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>uri, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: uri</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Uri
     {
         get => GetAttribute<StringValue>();
@@ -411,10 +293,7 @@ public partial class Extension2 : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<Extension2>()
-            .AddAttribute("uri", a => a.Uri, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("uri", _ => _.Uri, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new AnyParticle(1, 1)
@@ -426,12 +305,11 @@ public partial class Extension2 : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the MinColorSolidColorFillProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:minColor.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -443,37 +321,20 @@ public partial class Extension2 : OpenXmlCompositeElement
 /// </remarks>
 public partial class MinColorSolidColorFillProperties : OpenXmlSolidColorFillPropertiesElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "minColor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_SolidColorFillProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "minColor"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_SolidColorFillProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the MinColorSolidColorFillProperties class.
-    /// </summary>
     public MinColorSolidColorFillProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinColorSolidColorFillProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MinColorSolidColorFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinColorSolidColorFillProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MinColorSolidColorFillProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinColorSolidColorFillProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MinColorSolidColorFillProperties(string outerXml) : base(outerXml)
     {
     }
@@ -505,12 +366,11 @@ public partial class MinColorSolidColorFillProperties : OpenXmlSolidColorFillPro
 }
 
 /// <summary>
-/// <para>Defines the MidColorSolidColorFillProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:midColor.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -522,37 +382,20 @@ public partial class MinColorSolidColorFillProperties : OpenXmlSolidColorFillPro
 /// </remarks>
 public partial class MidColorSolidColorFillProperties : OpenXmlSolidColorFillPropertiesElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "midColor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_SolidColorFillProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "midColor"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_SolidColorFillProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the MidColorSolidColorFillProperties class.
-    /// </summary>
     public MidColorSolidColorFillProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MidColorSolidColorFillProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MidColorSolidColorFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MidColorSolidColorFillProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MidColorSolidColorFillProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MidColorSolidColorFillProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MidColorSolidColorFillProperties(string outerXml) : base(outerXml)
     {
     }
@@ -584,12 +427,11 @@ public partial class MidColorSolidColorFillProperties : OpenXmlSolidColorFillPro
 }
 
 /// <summary>
-/// <para>Defines the MaxColorSolidColorFillProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:maxColor.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -601,37 +443,20 @@ public partial class MidColorSolidColorFillProperties : OpenXmlSolidColorFillPro
 /// </remarks>
 public partial class MaxColorSolidColorFillProperties : OpenXmlSolidColorFillPropertiesElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "maxColor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_SolidColorFillProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "maxColor"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_SolidColorFillProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the MaxColorSolidColorFillProperties class.
-    /// </summary>
     public MaxColorSolidColorFillProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MaxColorSolidColorFillProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MaxColorSolidColorFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MaxColorSolidColorFillProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MaxColorSolidColorFillProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MaxColorSolidColorFillProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MaxColorSolidColorFillProperties(string outerXml) : base(outerXml)
     {
     }
@@ -662,13 +487,8 @@ public partial class MaxColorSolidColorFillProperties : OpenXmlSolidColorFillPro
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MaxColorSolidColorFillProperties>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlSolidColorFillPropertiesElement Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -680,37 +500,20 @@ public partial class MaxColorSolidColorFillProperties : OpenXmlSolidColorFillPro
 /// </remarks>
 public abstract partial class OpenXmlSolidColorFillPropertiesElement : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_SolidColorFillProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_SolidColorFillProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlSolidColorFillPropertiesElement class.
-    /// </summary>
     protected OpenXmlSolidColorFillPropertiesElement()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlSolidColorFillPropertiesElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlSolidColorFillPropertiesElement(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlSolidColorFillPropertiesElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlSolidColorFillPropertiesElement(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlSolidColorFillPropertiesElement class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected OpenXmlSolidColorFillPropertiesElement(string outerXml) : base(outerXml)
     {
     }
@@ -726,78 +529,42 @@ public abstract partial class OpenXmlSolidColorFillPropertiesElement : OpenXmlCo
         builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
     }
 
-    /// <summary>
-    /// <para>RGB Color Model - Percentage Variant.</para>
-    /// <para>Represents the following element tag in the schema: a:scrgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:scrgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.RgbColorModelPercentage? RgbColorModelPercentage
     {
         get => GetElement(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType) as OfficeOpenXml.Drawing.RgbColorModelPercentage;
         set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType);
     }
 
-    /// <summary>
-    /// <para>RGB Color Model - Hex Variant.</para>
-    /// <para>Represents the following element tag in the schema: a:srgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:srgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.RgbColorModelHex? RgbColorModelHex
     {
         get => GetElement(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType) as OfficeOpenXml.Drawing.RgbColorModelHex;
         set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelHex.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hue, Saturation, Luminance Color Model.</para>
-    /// <para>Represents the following element tag in the schema: a:hslClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:hslClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.HslColor? HslColor
     {
         get => GetElement(OfficeOpenXml.Drawing.HslColor.ElementType) as OfficeOpenXml.Drawing.HslColor;
         set => SetElement(value, OfficeOpenXml.Drawing.HslColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>System Color.</para>
-    /// <para>Represents the following element tag in the schema: a:sysClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:sysClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SystemColor? SystemColor
     {
         get => GetElement(OfficeOpenXml.Drawing.SystemColor.ElementType) as OfficeOpenXml.Drawing.SystemColor;
         set => SetElement(value, OfficeOpenXml.Drawing.SystemColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Scheme Color.</para>
-    /// <para>Represents the following element tag in the schema: a:schemeClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:schemeClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SchemeColor? SchemeColor
     {
         get => GetElement(OfficeOpenXml.Drawing.SchemeColor.ElementType) as OfficeOpenXml.Drawing.SchemeColor;
         set => SetElement(value, OfficeOpenXml.Drawing.SchemeColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Preset Color.</para>
-    /// <para>Represents the following element tag in the schema: a:prstClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:prstClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.PresetColor? PresetColor
     {
         get => GetElement(OfficeOpenXml.Drawing.PresetColor.ElementType) as OfficeOpenXml.Drawing.PresetColor;
@@ -806,27 +573,17 @@ public abstract partial class OpenXmlSolidColorFillPropertiesElement : OpenXmlCo
 }
 
 /// <summary>
-/// <para>Defines the ChartStringValue Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:pt.</para>
 /// </summary>
 public partial class ChartStringValue : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "pt");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_StringValue");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "pt"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_StringValue"));
 
-    /// <summary>
-    /// Initializes a new instance of the ChartStringValue class.
-    /// </summary>
     public ChartStringValue()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChartStringValue class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ChartStringValue(string text) : base(text)
     {
     }
@@ -836,10 +593,7 @@ public partial class ChartStringValue : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>idx, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later. Represents idx in the schema</summary>
     public UInt32Value? Index
     {
         get => GetAttribute<UInt32Value>();
@@ -852,10 +606,7 @@ public partial class ChartStringValue : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ChartStringValue>()
-            .AddAttribute("idx", a => a.Index, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("idx", _ => _.Index, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -863,27 +614,17 @@ public partial class ChartStringValue : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Formula Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:f.</para>
 /// </summary>
 public partial class Formula : OpenXmlFormulaElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "f");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Formula");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "f"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Formula"));
 
-    /// <summary>
-    /// Initializes a new instance of the Formula class.
-    /// </summary>
     public Formula()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Formula class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Formula(string text) : base(text)
     {
     }
@@ -905,27 +646,17 @@ public partial class Formula : OpenXmlFormulaElement
 }
 
 /// <summary>
-/// <para>Defines the NfFormula Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:nf.</para>
 /// </summary>
 public partial class NfFormula : OpenXmlFormulaElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "nf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Formula");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "nf"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Formula"));
 
-    /// <summary>
-    /// Initializes a new instance of the NfFormula class.
-    /// </summary>
     public NfFormula()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NfFormula class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public NfFormula(string text) : base(text)
     {
     }
@@ -946,28 +677,15 @@ public partial class NfFormula : OpenXmlFormulaElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NfFormula>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlFormulaElement Class.</para>
-/// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2016 and above.</summary>
 public abstract partial class OpenXmlFormulaElement : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Formula");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Formula"));
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlFormulaElement class.
-    /// </summary>
     protected OpenXmlFormulaElement()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlFormulaElement class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     protected OpenXmlFormulaElement(string text) : base(text)
     {
     }
@@ -977,13 +695,10 @@ public abstract partial class OpenXmlFormulaElement : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>dir, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: dir</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormulaDirection>? Dir
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<FormulaDirection>? Dir
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormulaDirection>>();
+        get => GetAttribute<EnumValue<FormulaDirection>>();
         set => SetAttribute(value);
     }
 
@@ -991,72 +706,48 @@ public abstract partial class OpenXmlFormulaElement : OpenXmlLeafTextElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<OpenXmlFormulaElement>()
-            .AddAttribute("dir", a => a.Dir);
+            .AddAttribute("dir", _ => _.Dir);
     }
 }
 
 /// <summary>
-/// <para>Defines the StringLevel Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:lvl.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartStringValue" /> <c>&lt;cx:pt></c></item>
+///   <item><see cref="ChartStringValue" /> <c>&lt;cx:pt></c></item>
 /// </list>
 /// </remarks>
 public partial class StringLevel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "lvl");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_StringLevel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "lvl"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_StringLevel"));
 
-    /// <summary>
-    /// Initializes a new instance of the StringLevel class.
-    /// </summary>
     public StringLevel()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StringLevel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StringLevel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StringLevel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StringLevel(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StringLevel class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public StringLevel(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>ptCount, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: ptCount</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? PtCount
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -1068,16 +759,13 @@ public partial class StringLevel : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartStringValue.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartStringValue());
+        builder.AddChild(ChartStringValue.ElementType, static () => new ChartStringValue());
         builder.AddElement<StringLevel>()
-            .AddAttribute("ptCount", a => a.PtCount, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("name", a => a.Name);
+            .AddAttribute("ptCount", _ => _.PtCount, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("name", _ => _.Name);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartStringValue.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(ChartStringValue.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -1086,27 +774,17 @@ public partial class StringLevel : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the NumericValue Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:pt.</para>
 /// </summary>
 public partial class NumericValue : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "pt");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_NumericValue");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "pt"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_NumericValue"));
 
-    /// <summary>
-    /// Initializes a new instance of the NumericValue class.
-    /// </summary>
     public NumericValue()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NumericValue class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public NumericValue(string text) : base(text)
     {
     }
@@ -1116,10 +794,7 @@ public partial class NumericValue : OpenXmlLeafTextElement
         return new DoubleValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>idx, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Idx
     {
         get => GetAttribute<UInt32Value>();
@@ -1132,10 +807,7 @@ public partial class NumericValue : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<NumericValue>()
-            .AddAttribute("idx", a => a.Idx, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("idx", _ => _.Idx, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1143,77 +815,50 @@ public partial class NumericValue : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the NumericLevel Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:lvl.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericValue" /> <c>&lt;cx:pt></c></item>
+///   <item><see cref="NumericValue" /> <c>&lt;cx:pt></c></item>
 /// </list>
 /// </remarks>
 public partial class NumericLevel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "lvl");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_NumericLevel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "lvl"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_NumericLevel"));
 
-    /// <summary>
-    /// Initializes a new instance of the NumericLevel class.
-    /// </summary>
     public NumericLevel()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NumericLevel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NumericLevel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NumericLevel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NumericLevel(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NumericLevel class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public NumericLevel(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>ptCount, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: ptCount</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? PtCount
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>formatCode, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: formatCode</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? FormatCode
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -1225,17 +870,14 @@ public partial class NumericLevel : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericValue.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericValue());
+        builder.AddChild(NumericValue.ElementType, static () => new NumericValue());
         builder.AddElement<NumericLevel>()
-            .AddAttribute("ptCount", a => a.PtCount, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("formatCode", a => a.FormatCode)
-            .AddAttribute("name", a => a.Name);
+            .AddAttribute("ptCount", _ => _.PtCount, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("formatCode", _ => _.FormatCode)
+            .AddAttribute("name", _ => _.Name);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericValue.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(NumericValue.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -1244,62 +886,41 @@ public partial class NumericLevel : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the NumericDimension Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:numDim.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula" /> <c>&lt;cx:f></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NfFormula" /> <c>&lt;cx:nf></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericLevel" /> <c>&lt;cx:lvl></c></item>
+///   <item><see cref="Formula" /> <c>&lt;cx:f></c></item>
+///   <item><see cref="NfFormula" /> <c>&lt;cx:nf></c></item>
+///   <item><see cref="NumericLevel" /> <c>&lt;cx:lvl></c></item>
 /// </list>
 /// </remarks>
 public partial class NumericDimension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "numDim");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_NumericDimension");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "numDim"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_NumericDimension"));
 
-    /// <summary>
-    /// Initializes a new instance of the NumericDimension class.
-    /// </summary>
     public NumericDimension()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NumericDimension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NumericDimension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NumericDimension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NumericDimension(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NumericDimension class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public NumericDimension(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>type, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericDimensionType>? Type
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<NumericDimensionType>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericDimensionType>>();
+        get => GetAttribute<EnumValue<NumericDimensionType>>();
         set => SetAttribute(value);
     }
 
@@ -1308,23 +929,20 @@ public partial class NumericDimension : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NfFormula.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.NfFormula());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericLevel.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericLevel());
+        builder.AddChild(Formula.ElementType, static () => new Formula());
+        builder.AddChild(NfFormula.ElementType, static () => new NfFormula());
+        builder.AddChild(NumericLevel.ElementType, static () => new NumericLevel());
         builder.AddElement<NumericDimension>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NfFormula.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericLevel.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+                new ElementParticle(Formula.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                new ElementParticle(NfFormula.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+                new ElementParticle(NumericLevel.ElementType, 0, 0, version: FileFormatVersions.Office2016)
             },
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericLevel.ElementType, 1, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(NumericLevel.ElementType, 1, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -1333,62 +951,41 @@ public partial class NumericDimension : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the StringDimension Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:strDim.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula" /> <c>&lt;cx:f></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NfFormula" /> <c>&lt;cx:nf></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringLevel" /> <c>&lt;cx:lvl></c></item>
+///   <item><see cref="Formula" /> <c>&lt;cx:f></c></item>
+///   <item><see cref="NfFormula" /> <c>&lt;cx:nf></c></item>
+///   <item><see cref="StringLevel" /> <c>&lt;cx:lvl></c></item>
 /// </list>
 /// </remarks>
 public partial class StringDimension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "strDim");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_StringDimension");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "strDim"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_StringDimension"));
 
-    /// <summary>
-    /// Initializes a new instance of the StringDimension class.
-    /// </summary>
     public StringDimension()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StringDimension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StringDimension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StringDimension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StringDimension(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StringDimension class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public StringDimension(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>type, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringDimensionType>? Type
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<StringDimensionType>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringDimensionType>>();
+        get => GetAttribute<EnumValue<StringDimensionType>>();
         set => SetAttribute(value);
     }
 
@@ -1397,23 +994,20 @@ public partial class StringDimension : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NfFormula.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.NfFormula());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringLevel.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringLevel());
+        builder.AddChild(Formula.ElementType, static () => new Formula());
+        builder.AddChild(NfFormula.ElementType, static () => new NfFormula());
+        builder.AddChild(StringLevel.ElementType, static () => new StringLevel());
         builder.AddElement<StringDimension>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NfFormula.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringLevel.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+                new ElementParticle(Formula.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                new ElementParticle(NfFormula.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+                new ElementParticle(StringLevel.ElementType, 0, 0, version: FileFormatVersions.Office2016)
             },
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringLevel.ElementType, 1, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(StringLevel.ElementType, 1, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -1422,49 +1016,31 @@ public partial class StringDimension : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ExtensionList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Extension2" /> <c>&lt;cx:ext></c></item>
+///   <item><see cref="Extension2" /> <c>&lt;cx:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "extLst"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -1474,10 +1050,10 @@ public partial class ExtensionList : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Extension2.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Extension2());
+        builder.AddChild(Extension2.ElementType, static () => new Extension2());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Extension2.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(Extension2.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -1486,36 +1062,21 @@ public partial class ExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ExternalData Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:externalData.</para>
 /// </summary>
 public partial class ExternalData : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "externalData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ExternalData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "externalData"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ExternalData"));
 
-    /// <summary>
-    /// <para>RelId of the relationship for the external data, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: r:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>RelId of the relationship for the external data. Only available in Office 2016 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>True if the external link should automatically update, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: cx:autoUpdate</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx=http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
+    /// <summary>True if the external link should automatically update. Only available in Office 2016 and later. Represents cx:autoUpdate in the schema: xmlns:cx=http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
     public BooleanValue? AutoUpdate
     {
         get => GetAttribute<BooleanValue>();
@@ -1528,14 +1089,8 @@ public partial class ExternalData : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ExternalData>()
-            .AddAttribute("r:id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("cx:autoUpdate", a => a.AutoUpdate, aBuilder =>
-            {
-                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016));
-            });
+            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("cx:autoUpdate", _ => _.AutoUpdate, _ => _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016)));
     }
 
     /// <inheritdoc/>
@@ -1543,59 +1098,38 @@ public partial class ExternalData : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the Data Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:data.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericDimension" /> <c>&lt;cx:numDim></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringDimension" /> <c>&lt;cx:strDim></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;cx:extLst></c></item>
+///   <item><see cref="NumericDimension" /> <c>&lt;cx:numDim></c></item>
+///   <item><see cref="StringDimension" /> <c>&lt;cx:strDim></c></item>
 /// </list>
 /// </remarks>
 public partial class Data : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "data");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Data");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "data"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Data"));
 
-    /// <summary>
-    /// Initializes a new instance of the Data class.
-    /// </summary>
     public Data()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Data class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Data(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Data class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Data(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Data class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Data(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
@@ -1607,22 +1141,19 @@ public partial class Data : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericDimension.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericDimension());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringDimension.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringDimension());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(NumericDimension.ElementType, static () => new NumericDimension());
+        builder.AddChild(StringDimension.ElementType, static () => new StringDimension());
         builder.AddElement<Data>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
             {
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericDimension.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringDimension.ElementType, 1, 1, version: FileFormatVersions.Office2016)
+                new ElementParticle(NumericDimension.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                new ElementParticle(StringDimension.ElementType, 1, 1, version: FileFormatVersions.Office2016)
             },
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -1631,27 +1162,17 @@ public partial class Data : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the VXsdstring Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:v.</para>
 /// </summary>
 public partial class VXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "v");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "v"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the VXsdstring class.
-    /// </summary>
     public VXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the VXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public VXsdstring(string text) : base(text)
     {
     }
@@ -1673,27 +1194,17 @@ public partial class VXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the CopyrightXsdstring Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:copyright.</para>
 /// </summary>
 public partial class CopyrightXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "copyright");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "copyright"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the CopyrightXsdstring class.
-    /// </summary>
     public CopyrightXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CopyrightXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public CopyrightXsdstring(string text) : base(text)
     {
     }
@@ -1715,27 +1226,17 @@ public partial class CopyrightXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the SeparatorXsdstring Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:separator.</para>
 /// </summary>
 public partial class SeparatorXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "separator");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "separator"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the SeparatorXsdstring class.
-    /// </summary>
     public SeparatorXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SeparatorXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public SeparatorXsdstring(string text) : base(text)
     {
     }
@@ -1757,27 +1258,17 @@ public partial class SeparatorXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the OddHeaderXsdstring Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:oddHeader.</para>
 /// </summary>
 public partial class OddHeaderXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "oddHeader");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "oddHeader"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the OddHeaderXsdstring class.
-    /// </summary>
     public OddHeaderXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OddHeaderXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public OddHeaderXsdstring(string text) : base(text)
     {
     }
@@ -1799,27 +1290,17 @@ public partial class OddHeaderXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the OddFooterXsdstring Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:oddFooter.</para>
 /// </summary>
 public partial class OddFooterXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "oddFooter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "oddFooter"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the OddFooterXsdstring class.
-    /// </summary>
     public OddFooterXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OddFooterXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public OddFooterXsdstring(string text) : base(text)
     {
     }
@@ -1841,27 +1322,17 @@ public partial class OddFooterXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the EvenHeaderXsdstring Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:evenHeader.</para>
 /// </summary>
 public partial class EvenHeaderXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "evenHeader");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "evenHeader"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the EvenHeaderXsdstring class.
-    /// </summary>
     public EvenHeaderXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EvenHeaderXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public EvenHeaderXsdstring(string text) : base(text)
     {
     }
@@ -1883,27 +1354,17 @@ public partial class EvenHeaderXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the EvenFooterXsdstring Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:evenFooter.</para>
 /// </summary>
 public partial class EvenFooterXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "evenFooter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "evenFooter"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the EvenFooterXsdstring class.
-    /// </summary>
     public EvenFooterXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EvenFooterXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public EvenFooterXsdstring(string text) : base(text)
     {
     }
@@ -1925,27 +1386,17 @@ public partial class EvenFooterXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the FirstHeaderXsdstring Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:firstHeader.</para>
 /// </summary>
 public partial class FirstHeaderXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "firstHeader");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "firstHeader"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the FirstHeaderXsdstring class.
-    /// </summary>
     public FirstHeaderXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FirstHeaderXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public FirstHeaderXsdstring(string text) : base(text)
     {
     }
@@ -1967,27 +1418,17 @@ public partial class FirstHeaderXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the FirstFooterXsdstring Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:firstFooter.</para>
 /// </summary>
 public partial class FirstFooterXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "firstFooter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "firstFooter"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the FirstFooterXsdstring class.
-    /// </summary>
     public FirstFooterXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FirstFooterXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public FirstFooterXsdstring(string text) : base(text)
     {
     }
@@ -2009,50 +1450,32 @@ public partial class FirstFooterXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the TextData Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:txData.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula" /> <c>&lt;cx:f></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.VXsdstring" /> <c>&lt;cx:v></c></item>
+///   <item><see cref="Formula" /> <c>&lt;cx:f></c></item>
+///   <item><see cref="VXsdstring" /> <c>&lt;cx:v></c></item>
 /// </list>
 /// </remarks>
 public partial class TextData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "txData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_TextData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "txData"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_TextData"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextData class.
-    /// </summary>
     public TextData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextData(string outerXml) : base(outerXml)
     {
     }
@@ -2062,16 +1485,16 @@ public partial class TextData : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.VXsdstring.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.VXsdstring());
+        builder.AddChild(Formula.ElementType, static () => new Formula());
+        builder.AddChild(VXsdstring.ElementType, static () => new VXsdstring());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.VXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+                new ElementParticle(Formula.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                new ElementParticle(VXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016)
             },
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.VXsdstring.ElementType, 1, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(VXsdstring.ElementType, 1, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -2080,12 +1503,11 @@ public partial class TextData : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichTextBody Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:rich.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BodyProperties" /> <c>&lt;a:bodyPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.ListStyle" /> <c>&lt;a:lstStyle></c></item>
@@ -2094,37 +1516,20 @@ public partial class TextData : OpenXmlCompositeElement
 /// </remarks>
 public partial class RichTextBody : TextBodyType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "rich");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "rich"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichTextBody class.
-    /// </summary>
     public RichTextBody()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichTextBody class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichTextBody(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichTextBody class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichTextBody(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichTextBody class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichTextBody(string outerXml) : base(outerXml)
     {
     }
@@ -2147,12 +1552,11 @@ public partial class RichTextBody : TextBodyType
 }
 
 /// <summary>
-/// <para>Defines the TxPrTextBody Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:txPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BodyProperties" /> <c>&lt;a:bodyPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.ListStyle" /> <c>&lt;a:lstStyle></c></item>
@@ -2161,37 +1565,20 @@ public partial class RichTextBody : TextBodyType
 /// </remarks>
 public partial class TxPrTextBody : TextBodyType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "txPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "txPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody"));
 
-    /// <summary>
-    /// Initializes a new instance of the TxPrTextBody class.
-    /// </summary>
     public TxPrTextBody()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TxPrTextBody class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TxPrTextBody(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TxPrTextBody class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TxPrTextBody(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TxPrTextBody class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TxPrTextBody(string outerXml) : base(outerXml)
     {
     }
@@ -2213,13 +1600,8 @@ public partial class TxPrTextBody : TextBodyType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TxPrTextBody>(deep);
 }
 
-/// <summary>
-/// <para>Defines the TextBodyType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BodyProperties" /> <c>&lt;a:bodyPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.ListStyle" /> <c>&lt;a:lstStyle></c></item>
@@ -2228,37 +1610,20 @@ public partial class TxPrTextBody : TextBodyType
 /// </remarks>
 public abstract partial class TextBodyType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyType class.
-    /// </summary>
     protected TextBodyType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected TextBodyType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected TextBodyType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected TextBodyType(string outerXml) : base(outerXml)
     {
     }
@@ -2271,26 +1636,14 @@ public abstract partial class TextBodyType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Paragraph.ElementType, static () => new OfficeOpenXml.Drawing.Paragraph());
     }
 
-    /// <summary>
-    /// <para>Body Properties.</para>
-    /// <para>Represents the following element tag in the schema: a:bodyPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:bodyPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.BodyProperties? BodyProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.BodyProperties.ElementType) as OfficeOpenXml.Drawing.BodyProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.BodyProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Text List Styles.</para>
-    /// <para>Represents the following element tag in the schema: a:lstStyle.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Text List Styles. Represents a:lstStyle. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.ListStyle? ListStyle
     {
         get => GetElement(OfficeOpenXml.Drawing.ListStyle.ElementType) as OfficeOpenXml.Drawing.ListStyle;
@@ -2299,12 +1652,11 @@ public abstract partial class TextBodyType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Text Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:tx.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.RichTextBody" /> <c>&lt;cx:rich></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TextData" /> <c>&lt;cx:txData></c></item>
@@ -2312,37 +1664,20 @@ public abstract partial class TextBodyType : OpenXmlCompositeElement
 /// </remarks>
 public partial class Text : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "tx");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Text");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "tx"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Text"));
 
-    /// <summary>
-    /// Initializes a new instance of the Text class.
-    /// </summary>
     public Text()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Text class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Text(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Text class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Text(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Text class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Text(string outerXml) : base(outerXml)
     {
     }
@@ -2352,42 +1687,30 @@ public partial class Text : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.RichTextBody.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.RichTextBody());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TextData.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.TextData());
+        builder.AddChild(RichTextBody.ElementType, static () => new RichTextBody());
+        builder.AddChild(TextData.ElementType, static () => new TextData());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TextData.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.RichTextBody.ElementType, 1, 1, version: FileFormatVersions.Office2016)
+                new ElementParticle(TextData.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                new ElementParticle(RichTextBody.ElementType, 1, 1, version: FileFormatVersions.Office2016)
             }
         };
     }
 
-    /// <summary>
-    /// <para>TextData.</para>
-    /// <para>Represents the following element tag in the schema: cx:txData.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.TextData? TextData
+    /// <summary>Represents cx:txData. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public TextData? TextData
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TextData.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.TextData;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.TextData.ElementType);
+        get => GetElement(TextData.ElementType) as TextData;
+        set => SetElement(value, TextData.ElementType);
     }
 
-    /// <summary>
-    /// <para>RichTextBody.</para>
-    /// <para>Represents the following element tag in the schema: cx:rich.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.RichTextBody? RichTextBody
+    /// <summary>Represents cx:rich. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public RichTextBody? RichTextBody
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.RichTextBody.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.RichTextBody;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.RichTextBody.ElementType);
+        get => GetElement(RichTextBody.ElementType) as RichTextBody;
+        set => SetElement(value, RichTextBody.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2395,12 +1718,11 @@ public partial class Text : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ShapeProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:spPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.CustomGeometry" /> <c>&lt;a:custGeom></c></item>
@@ -2421,45 +1743,25 @@ public partial class Text : OpenXmlCompositeElement
 /// </remarks>
 public partial class ShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "spPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "spPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class.
-    /// </summary>
     public ShapeProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ShapeProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Black and White Mode</para>
-    /// <para>Represents the following attribute in the schema: bwMode</para>
-    /// </summary>
+    /// <summary>Represents bwMode in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
@@ -2487,10 +1789,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
         builder.AddElement<ShapeProperties>()
-            .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
@@ -2529,13 +1828,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>2D Transform for Individual Objects.</para>
-    /// <para>Represents the following element tag in the schema: a:xfrm.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>2D Transform for Individual Objects. Represents a:xfrm. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Transform2D? Transform2D
     {
         get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
@@ -2547,30 +1840,21 @@ public partial class ShapeProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Offset Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:offset.</para>
 /// </summary>
 public partial class Offset : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "offset");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Offset");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "offset"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Offset"));
 
-    /// <summary>
-    /// <para>top, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: top</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? Top
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>left, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: left</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? Left
     {
         get => GetAttribute<DoubleValue>();
@@ -2583,14 +1867,8 @@ public partial class Offset : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<Offset>()
-            .AddAttribute("top", a => a.Top, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("left", a => a.Left, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("top", _ => _.Top, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("left", _ => _.Left, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -2598,12 +1876,11 @@ public partial class Offset : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the AxisUnitsLabel Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:unitsLabel.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody" /> <c>&lt;cx:txPr></c></item>
@@ -2613,37 +1890,20 @@ public partial class Offset : OpenXmlLeafElement
 /// </remarks>
 public partial class AxisUnitsLabel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "unitsLabel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_AxisUnitsLabel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "unitsLabel"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_AxisUnitsLabel"));
 
-    /// <summary>
-    /// Initializes a new instance of the AxisUnitsLabel class.
-    /// </summary>
     public AxisUnitsLabel()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AxisUnitsLabel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AxisUnitsLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AxisUnitsLabel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AxisUnitsLabel(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AxisUnitsLabel class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public AxisUnitsLabel(string outerXml) : base(outerXml)
     {
     }
@@ -2653,69 +1913,45 @@ public partial class AxisUnitsLabel : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(TxPrTextBody.ElementType, static () => new TxPrTextBody());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Text.ElementType, static () => new Text());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(Text.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>Text.</para>
-    /// <para>Represents the following element tag in the schema: cx:tx.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text? Text
+    /// <summary>Represents cx:tx. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Text? Text
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType);
+        get => GetElement(Text.ElementType) as Text;
+        set => SetElement(value, Text.ElementType);
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>TxPrTextBody.</para>
-    /// <para>Represents the following element tag in the schema: cx:txPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody? TxPrTextBody
+    /// <summary>Represents cx:txPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public TxPrTextBody? TxPrTextBody
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType);
+        get => GetElement(TxPrTextBody.ElementType) as TxPrTextBody;
+        set => SetElement(value, TxPrTextBody.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2723,20 +1959,14 @@ public partial class AxisUnitsLabel : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CategoryAxisScaling Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:catScaling.</para>
 /// </summary>
 public partial class CategoryAxisScaling : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "catScaling");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_CategoryAxisScaling");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "catScaling"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_CategoryAxisScaling"));
 
-    /// <summary>
-    /// <para>gapWidth, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: gapWidth</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? GapWidth
     {
         get => GetAttribute<StringValue>();
@@ -2749,9 +1979,9 @@ public partial class CategoryAxisScaling : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<CategoryAxisScaling>()
-            .AddAttribute("gapWidth", a => a.GapWidth, aBuilder =>
+            .AddAttribute("gapWidth", _ => _.GapWidth, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<DoubleValue>(new NumberValidator() { MinInclusive = (0L) });
                     union.AddValidator(StringValidator.Instance);
@@ -2764,50 +1994,35 @@ public partial class CategoryAxisScaling : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ValueAxisScaling Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:valScaling.</para>
 /// </summary>
 public partial class ValueAxisScaling : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "valScaling");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueAxisScaling");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "valScaling"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueAxisScaling"));
 
-    /// <summary>
-    /// <para>max, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: max</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Max
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>min, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: min</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Min
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>majorUnit, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: majorUnit</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? MajorUnit
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>minorUnit, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: minorUnit</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? MinorUnit
     {
         get => GetAttribute<StringValue>();
@@ -2820,33 +2035,33 @@ public partial class ValueAxisScaling : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ValueAxisScaling>()
-            .AddAttribute("max", a => a.Max, aBuilder =>
+            .AddAttribute("max", _ => _.Max, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<DoubleValue>(NumberValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             })
-            .AddAttribute("min", a => a.Min, aBuilder =>
+            .AddAttribute("min", _ => _.Min, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<DoubleValue>(NumberValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             })
-            .AddAttribute("majorUnit", a => a.MajorUnit, aBuilder =>
+            .AddAttribute("majorUnit", _ => _.MajorUnit, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<DoubleValue>(new NumberValidator() { MinExclusive = (0L) });
                     union.AddValidator(StringValidator.Instance);
                 });
             })
-            .AddAttribute("minorUnit", a => a.MinorUnit, aBuilder =>
+            .AddAttribute("minorUnit", _ => _.MinorUnit, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<DoubleValue>(new NumberValidator() { MinExclusive = (0L) });
                     union.AddValidator(StringValidator.Instance);
@@ -2859,12 +2074,11 @@ public partial class ValueAxisScaling : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the AxisTitle Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:title.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody" /> <c>&lt;cx:txPr></c></item>
@@ -2875,37 +2089,20 @@ public partial class ValueAxisScaling : OpenXmlLeafElement
 /// </remarks>
 public partial class AxisTitle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "title");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_AxisTitle");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "title"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_AxisTitle"));
 
-    /// <summary>
-    /// Initializes a new instance of the AxisTitle class.
-    /// </summary>
     public AxisTitle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AxisTitle class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AxisTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AxisTitle class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AxisTitle(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AxisTitle class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public AxisTitle(string outerXml) : base(outerXml)
     {
     }
@@ -2915,84 +2112,54 @@ public partial class AxisTitle : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(TxPrTextBody.ElementType, static () => new TxPrTextBody());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Offset.ElementType, static () => new Offset());
+        builder.AddChild(Text.ElementType, static () => new Text());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(Text.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Offset.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>Text.</para>
-    /// <para>Represents the following element tag in the schema: cx:tx.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text? Text
+    /// <summary>Represents cx:tx. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Text? Text
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType);
+        get => GetElement(Text.ElementType) as Text;
+        set => SetElement(value, Text.ElementType);
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>TxPrTextBody.</para>
-    /// <para>Represents the following element tag in the schema: cx:txPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody? TxPrTextBody
+    /// <summary>Represents cx:txPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public TxPrTextBody? TxPrTextBody
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType);
+        get => GetElement(TxPrTextBody.ElementType) as TxPrTextBody;
+        set => SetElement(value, TxPrTextBody.ElementType);
     }
 
-    /// <summary>
-    /// <para>Offset.</para>
-    /// <para>Represents the following element tag in the schema: cx:offset.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset? Offset
+    /// <summary>Represents cx:offset. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Offset? Offset
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType);
+        get => GetElement(Offset.ElementType) as Offset;
+        set => SetElement(value, Offset.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -3000,12 +2167,11 @@ public partial class AxisTitle : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the AxisUnits Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:units.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnitsLabel" /> <c>&lt;cx:unitsLabel></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
@@ -3013,48 +2179,28 @@ public partial class AxisTitle : OpenXmlCompositeElement
 /// </remarks>
 public partial class AxisUnits : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "units");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_AxisUnits");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "units"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_AxisUnits"));
 
-    /// <summary>
-    /// Initializes a new instance of the AxisUnits class.
-    /// </summary>
     public AxisUnits()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AxisUnits class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AxisUnits(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AxisUnits class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AxisUnits(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AxisUnits class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public AxisUnits(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>unit, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: unit</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnit>? Unit
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<AxisUnit>? Unit
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnit>>();
+        get => GetAttribute<EnumValue<AxisUnit>>();
         set => SetAttribute(value);
     }
 
@@ -3063,41 +2209,29 @@ public partial class AxisUnits : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnitsLabel.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnitsLabel());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
+        builder.AddChild(AxisUnitsLabel.ElementType, static () => new AxisUnitsLabel());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<AxisUnits>()
-            .AddAttribute("unit", a => a.Unit);
+            .AddAttribute("unit", _ => _.Unit);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnitsLabel.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(AxisUnitsLabel.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>AxisUnitsLabel.</para>
-    /// <para>Represents the following element tag in the schema: cx:unitsLabel.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnitsLabel? AxisUnitsLabel
+    /// <summary>Represents cx:unitsLabel. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public AxisUnitsLabel? AxisUnitsLabel
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnitsLabel.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnitsLabel;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnitsLabel.ElementType);
+        get => GetElement(AxisUnitsLabel.ElementType) as AxisUnitsLabel;
+        set => SetElement(value, AxisUnitsLabel.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -3105,12 +2239,11 @@ public partial class AxisUnits : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the MajorGridlinesGridlines Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:majorGridlines.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
@@ -3118,37 +2251,20 @@ public partial class AxisUnits : OpenXmlCompositeElement
 /// </remarks>
 public partial class MajorGridlinesGridlines : OpenXmlGridlinesElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "majorGridlines");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Gridlines");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "majorGridlines"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Gridlines"));
 
-    /// <summary>
-    /// Initializes a new instance of the MajorGridlinesGridlines class.
-    /// </summary>
     public MajorGridlinesGridlines()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MajorGridlinesGridlines class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MajorGridlinesGridlines(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MajorGridlinesGridlines class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MajorGridlinesGridlines(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MajorGridlinesGridlines class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MajorGridlinesGridlines(string outerXml) : base(outerXml)
     {
     }
@@ -3160,8 +2276,8 @@ public partial class MajorGridlinesGridlines : OpenXmlGridlinesElement
         builder.Availability = FileFormatVersions.Office2016;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -3170,12 +2286,11 @@ public partial class MajorGridlinesGridlines : OpenXmlGridlinesElement
 }
 
 /// <summary>
-/// <para>Defines the MinorGridlinesGridlines Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:minorGridlines.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
@@ -3183,37 +2298,20 @@ public partial class MajorGridlinesGridlines : OpenXmlGridlinesElement
 /// </remarks>
 public partial class MinorGridlinesGridlines : OpenXmlGridlinesElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "minorGridlines");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Gridlines");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "minorGridlines"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Gridlines"));
 
-    /// <summary>
-    /// Initializes a new instance of the MinorGridlinesGridlines class.
-    /// </summary>
     public MinorGridlinesGridlines()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinorGridlinesGridlines class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MinorGridlinesGridlines(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinorGridlinesGridlines class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MinorGridlinesGridlines(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinorGridlinesGridlines class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MinorGridlinesGridlines(string outerXml) : base(outerXml)
     {
     }
@@ -3225,8 +2323,8 @@ public partial class MinorGridlinesGridlines : OpenXmlGridlinesElement
         builder.Availability = FileFormatVersions.Office2016;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -3234,13 +2332,9 @@ public partial class MinorGridlinesGridlines : OpenXmlGridlinesElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MinorGridlinesGridlines>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlGridlinesElement Class.</para>
-/// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2016 and above.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
@@ -3248,37 +2342,20 @@ public partial class MinorGridlinesGridlines : OpenXmlGridlinesElement
 /// </remarks>
 public abstract partial class OpenXmlGridlinesElement : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Gridlines");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Gridlines"));
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlGridlinesElement class.
-    /// </summary>
     protected OpenXmlGridlinesElement()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlGridlinesElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlGridlinesElement(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlGridlinesElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlGridlinesElement(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlGridlinesElement class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected OpenXmlGridlinesElement(string outerXml) : base(outerXml)
     {
     }
@@ -3286,81 +2363,51 @@ public abstract partial class OpenXmlGridlinesElement : OpenXmlCompositeElement
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 }
 
 /// <summary>
-/// <para>Defines the MajorTickMarksTickMarks Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:majorTickMarks.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class MajorTickMarksTickMarks : OpenXmlTickMarksElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "majorTickMarks");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_TickMarks");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "majorTickMarks"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_TickMarks"));
 
-    /// <summary>
-    /// Initializes a new instance of the MajorTickMarksTickMarks class.
-    /// </summary>
     public MajorTickMarksTickMarks()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MajorTickMarksTickMarks class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MajorTickMarksTickMarks(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MajorTickMarksTickMarks class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MajorTickMarksTickMarks(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MajorTickMarksTickMarks class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MajorTickMarksTickMarks(string outerXml) : base(outerXml)
     {
     }
@@ -3372,7 +2419,7 @@ public partial class MajorTickMarksTickMarks : OpenXmlTickMarksElement
         builder.Availability = FileFormatVersions.Office2016;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -3381,49 +2428,31 @@ public partial class MajorTickMarksTickMarks : OpenXmlTickMarksElement
 }
 
 /// <summary>
-/// <para>Defines the MinorTickMarksTickMarks Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:minorTickMarks.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class MinorTickMarksTickMarks : OpenXmlTickMarksElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "minorTickMarks");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_TickMarks");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "minorTickMarks"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_TickMarks"));
 
-    /// <summary>
-    /// Initializes a new instance of the MinorTickMarksTickMarks class.
-    /// </summary>
     public MinorTickMarksTickMarks()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinorTickMarksTickMarks class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MinorTickMarksTickMarks(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinorTickMarksTickMarks class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MinorTickMarksTickMarks(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinorTickMarksTickMarks class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MinorTickMarksTickMarks(string outerXml) : base(outerXml)
     {
     }
@@ -3435,7 +2464,7 @@ public partial class MinorTickMarksTickMarks : OpenXmlTickMarksElement
         builder.Availability = FileFormatVersions.Office2016;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -3443,130 +2472,82 @@ public partial class MinorTickMarksTickMarks : OpenXmlTickMarksElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MinorTickMarksTickMarks>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlTickMarksElement Class.</para>
-/// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2016 and above.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class OpenXmlTickMarksElement : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_TickMarks");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_TickMarks"));
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlTickMarksElement class.
-    /// </summary>
     protected OpenXmlTickMarksElement()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlTickMarksElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlTickMarksElement(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlTickMarksElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlTickMarksElement(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlTickMarksElement class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected OpenXmlTickMarksElement(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>type, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.TickMarksType>? Type
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<TickMarksType>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.TickMarksType>>();
+        get => GetAttribute<EnumValue<TickMarksType>>();
         set => SetAttribute(value);
     }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<OpenXmlTickMarksElement>()
-            .AddAttribute("type", a => a.Type);
+            .AddAttribute("type", _ => _.Type);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 }
 
 /// <summary>
-/// <para>Defines the TickLabels Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:tickLabels.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class TickLabels : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "tickLabels");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_TickLabels");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "tickLabels"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_TickLabels"));
 
-    /// <summary>
-    /// Initializes a new instance of the TickLabels class.
-    /// </summary>
     public TickLabels()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TickLabels class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TickLabels(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TickLabels class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TickLabels(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TickLabels class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TickLabels(string outerXml) : base(outerXml)
     {
     }
@@ -3576,24 +2557,18 @@ public partial class TickLabels : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -3601,30 +2576,21 @@ public partial class TickLabels : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the NumberFormat Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:numFmt.</para>
 /// </summary>
 public partial class NumberFormat : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "numFmt");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_NumberFormat");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "numFmt"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_NumberFormat"));
 
-    /// <summary>
-    /// <para>formatCode, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: formatCode</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? FormatCode
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sourceLinked, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: sourceLinked</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? SourceLinked
     {
         get => GetAttribute<BooleanValue>();
@@ -3637,11 +2603,8 @@ public partial class NumberFormat : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<NumberFormat>()
-            .AddAttribute("formatCode", a => a.FormatCode, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("sourceLinked", a => a.SourceLinked);
+            .AddAttribute("formatCode", _ => _.FormatCode, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("sourceLinked", _ => _.SourceLinked);
     }
 
     /// <inheritdoc/>
@@ -3649,27 +2612,17 @@ public partial class NumberFormat : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the Xsddouble Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:binSize.</para>
 /// </summary>
 public partial class Xsddouble : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "binSize");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "double");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "binSize"), new("http://www.w3.org/2001/XMLSchema", "double"));
 
-    /// <summary>
-    /// Initializes a new instance of the Xsddouble class.
-    /// </summary>
     public Xsddouble()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Xsddouble class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Xsddouble(string text) : base(text)
     {
     }
@@ -3692,80 +2645,56 @@ public partial class Xsddouble : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Address Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:address.</para>
 /// </summary>
 public partial class Address : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "address");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Address");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "address"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Address"));
 
-    /// <summary>
-    /// <para>address1, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: address1</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Address1
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>countryRegion, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: countryRegion</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? CountryRegion
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>adminDistrict1, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: adminDistrict1</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? AdminDistrict1
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>adminDistrict2, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: adminDistrict2</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? AdminDistrict2
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>postalCode, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: postalCode</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? PostalCode
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>locality, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: locality</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Locality
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>isoCountryCode, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: isoCountryCode</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? IsoCountryCode
     {
         get => GetAttribute<StringValue>();
@@ -3778,13 +2707,13 @@ public partial class Address : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<Address>()
-            .AddAttribute("address1", a => a.Address1)
-            .AddAttribute("countryRegion", a => a.CountryRegion)
-            .AddAttribute("adminDistrict1", a => a.AdminDistrict1)
-            .AddAttribute("adminDistrict2", a => a.AdminDistrict2)
-            .AddAttribute("postalCode", a => a.PostalCode)
-            .AddAttribute("locality", a => a.Locality)
-            .AddAttribute("isoCountryCode", a => a.IsoCountryCode);
+            .AddAttribute("address1", _ => _.Address1)
+            .AddAttribute("countryRegion", _ => _.CountryRegion)
+            .AddAttribute("adminDistrict1", _ => _.AdminDistrict1)
+            .AddAttribute("adminDistrict2", _ => _.AdminDistrict2)
+            .AddAttribute("postalCode", _ => _.PostalCode)
+            .AddAttribute("locality", _ => _.Locality)
+            .AddAttribute("isoCountryCode", _ => _.IsoCountryCode);
     }
 
     /// <inheritdoc/>
@@ -3792,90 +2721,60 @@ public partial class Address : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GeoLocation Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoLocation.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Address" /> <c>&lt;cx:address></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoLocation : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoLocation");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoLocation");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoLocation"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoLocation"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocation class.
-    /// </summary>
     public GeoLocation()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocation class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoLocation(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocation class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoLocation(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocation class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoLocation(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>latitude, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: latitude</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? Latitude
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>longitude, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: longitude</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? Longitude
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>entityName, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>entityType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>? EntityType
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<EntityTypeEnum>? EntityType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>>();
+        get => GetAttribute<EnumValue<EntityTypeEnum>>();
         set => SetAttribute(value);
     }
 
@@ -3884,35 +2783,23 @@ public partial class GeoLocation : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Address.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Address());
+        builder.AddChild(Address.ElementType, static () => new Address());
         builder.AddElement<GeoLocation>()
-            .AddAttribute("latitude", a => a.Latitude)
-            .AddAttribute("longitude", a => a.Longitude)
-            .AddAttribute("entityName", a => a.EntityName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("entityType", a => a.EntityType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("latitude", _ => _.Latitude)
+            .AddAttribute("longitude", _ => _.Longitude)
+            .AddAttribute("entityName", _ => _.EntityName, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("entityType", _ => _.EntityType, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Address.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(Address.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>Address.</para>
-    /// <para>Represents the following element tag in the schema: cx:address.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Address? Address
+    /// <summary>Represents cx:address. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Address? Address
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Address.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Address;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Address.ElementType);
+        get => GetElement(Address.ElementType) as Address;
+        set => SetElement(value, Address.ElementType);
     }
 
     /// <inheritdoc/>
@@ -3920,63 +2807,45 @@ public partial class GeoLocation : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoLocationQuery Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoLocationQuery.</para>
 /// </summary>
 public partial class GeoLocationQuery : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoLocationQuery");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoLocationQuery");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoLocationQuery"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoLocationQuery"));
 
-    /// <summary>
-    /// <para>countryRegion, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: countryRegion</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? CountryRegion
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>adminDistrict1, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: adminDistrict1</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? AdminDistrict1
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>adminDistrict2, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: adminDistrict2</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? AdminDistrict2
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>postalCode, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: postalCode</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? PostalCode
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>entityType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>? EntityType
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<EntityTypeEnum>? EntityType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>>();
+        get => GetAttribute<EnumValue<EntityTypeEnum>>();
         set => SetAttribute(value);
     }
 
@@ -3986,14 +2855,11 @@ public partial class GeoLocationQuery : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GeoLocationQuery>()
-            .AddAttribute("countryRegion", a => a.CountryRegion)
-            .AddAttribute("adminDistrict1", a => a.AdminDistrict1)
-            .AddAttribute("adminDistrict2", a => a.AdminDistrict2)
-            .AddAttribute("postalCode", a => a.PostalCode)
-            .AddAttribute("entityType", a => a.EntityType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("countryRegion", _ => _.CountryRegion)
+            .AddAttribute("adminDistrict1", _ => _.AdminDistrict1)
+            .AddAttribute("adminDistrict2", _ => _.AdminDistrict2)
+            .AddAttribute("postalCode", _ => _.PostalCode)
+            .AddAttribute("entityType", _ => _.EntityType, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -4001,49 +2867,31 @@ public partial class GeoLocationQuery : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GeoLocations Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoLocations.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocation" /> <c>&lt;cx:geoLocation></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoLocations : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoLocations");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoLocations");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoLocations"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoLocations"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocations class.
-    /// </summary>
     public GeoLocations()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocations class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoLocations(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocations class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoLocations(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocations class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoLocations(string outerXml) : base(outerXml)
     {
     }
@@ -4053,24 +2901,18 @@ public partial class GeoLocations : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocation.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocation());
+        builder.AddChild(GeoLocation.ElementType, static () => new GeoLocation());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocation.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoLocation.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>GeoLocation.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoLocation.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocation? GeoLocation
+    /// <summary>Represents cx:geoLocation. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoLocation? GeoLocation
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocation.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocation;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocation.ElementType);
+        get => GetElement(GeoLocation.ElementType) as GeoLocation;
+        set => SetElement(value, GeoLocation.ElementType);
     }
 
     /// <inheritdoc/>
@@ -4078,12 +2920,11 @@ public partial class GeoLocations : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoLocationQueryResult Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoLocationQueryResult.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQuery" /> <c>&lt;cx:geoLocationQuery></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocations" /> <c>&lt;cx:geoLocations></c></item>
@@ -4091,37 +2932,20 @@ public partial class GeoLocations : OpenXmlCompositeElement
 /// </remarks>
 public partial class GeoLocationQueryResult : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoLocationQueryResult");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoLocationQueryResult");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoLocationQueryResult"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoLocationQueryResult"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocationQueryResult class.
-    /// </summary>
     public GeoLocationQueryResult()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocationQueryResult class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoLocationQueryResult(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocationQueryResult class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoLocationQueryResult(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocationQueryResult class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoLocationQueryResult(string outerXml) : base(outerXml)
     {
     }
@@ -4131,39 +2955,27 @@ public partial class GeoLocationQueryResult : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQuery.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQuery());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocations.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocations());
+        builder.AddChild(GeoLocationQuery.ElementType, static () => new GeoLocationQuery());
+        builder.AddChild(GeoLocations.ElementType, static () => new GeoLocations());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQuery.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocations.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoLocationQuery.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeoLocations.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>GeoLocationQuery.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoLocationQuery.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQuery? GeoLocationQuery
+    /// <summary>Represents cx:geoLocationQuery. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoLocationQuery? GeoLocationQuery
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQuery.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQuery;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQuery.ElementType);
+        get => GetElement(GeoLocationQuery.ElementType) as GeoLocationQuery;
+        set => SetElement(value, GeoLocationQuery.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeoLocations.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoLocations.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocations? GeoLocations
+    /// <summary>Represents cx:geoLocations. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoLocations? GeoLocations
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocations.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocations;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocations.ElementType);
+        get => GetElement(GeoLocations.ElementType) as GeoLocations;
+        set => SetElement(value, GeoLocations.ElementType);
     }
 
     /// <inheritdoc/>
@@ -4171,40 +2983,28 @@ public partial class GeoLocationQueryResult : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoPolygon Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoPolygon.</para>
 /// </summary>
 public partial class GeoPolygon : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoPolygon");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoPolygon");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoPolygon"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoPolygon"));
 
-    /// <summary>
-    /// <para>polygonId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: polygonId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? PolygonId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>numPoints, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: numPoints</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public IntegerValue? NumPoints
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>pcaRings, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: pcaRings</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? PcaRings
     {
         get => GetAttribute<StringValue>();
@@ -4217,18 +3017,9 @@ public partial class GeoPolygon : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GeoPolygon>()
-            .AddAttribute("polygonId", a => a.PolygonId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("numPoints", a => a.NumPoints, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("pcaRings", a => a.PcaRings, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("polygonId", _ => _.PolygonId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("numPoints", _ => _.NumPoints, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("pcaRings", _ => _.PcaRings, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -4236,49 +3027,31 @@ public partial class GeoPolygon : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GeoPolygons Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoPolygons.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygon" /> <c>&lt;cx:geoPolygon></c></item>
+///   <item><see cref="GeoPolygon" /> <c>&lt;cx:geoPolygon></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoPolygons : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoPolygons");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoPolygons");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoPolygons"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoPolygons"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoPolygons class.
-    /// </summary>
     public GeoPolygons()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoPolygons class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoPolygons(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoPolygons class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoPolygons(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoPolygons class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoPolygons(string outerXml) : base(outerXml)
     {
     }
@@ -4288,10 +3061,10 @@ public partial class GeoPolygons : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygon.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygon());
+        builder.AddChild(GeoPolygon.ElementType, static () => new GeoPolygon());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygon.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoPolygon.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -4300,49 +3073,31 @@ public partial class GeoPolygons : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Copyrights Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:copyrights.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.CopyrightXsdstring" /> <c>&lt;cx:copyright></c></item>
+///   <item><see cref="CopyrightXsdstring" /> <c>&lt;cx:copyright></c></item>
 /// </list>
 /// </remarks>
 public partial class Copyrights : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "copyrights");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Copyrights");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "copyrights"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Copyrights"));
 
-    /// <summary>
-    /// Initializes a new instance of the Copyrights class.
-    /// </summary>
     public Copyrights()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Copyrights class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Copyrights(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Copyrights class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Copyrights(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Copyrights class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Copyrights(string outerXml) : base(outerXml)
     {
     }
@@ -4352,10 +3107,10 @@ public partial class Copyrights : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.CopyrightXsdstring.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.CopyrightXsdstring());
+        builder.AddChild(CopyrightXsdstring.ElementType, static () => new CopyrightXsdstring());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.CopyrightXsdstring.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(CopyrightXsdstring.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -4364,30 +3119,21 @@ public partial class Copyrights : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoDataEntityQuery Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoDataEntityQuery.</para>
 /// </summary>
 public partial class GeoDataEntityQuery : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataEntityQuery");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataEntityQuery");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataEntityQuery"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataEntityQuery"));
 
-    /// <summary>
-    /// <para>entityType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>? EntityType
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<EntityTypeEnum>? EntityType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>>();
+        get => GetAttribute<EnumValue<EntityTypeEnum>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>entityId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityId
     {
         get => GetAttribute<StringValue>();
@@ -4400,14 +3146,8 @@ public partial class GeoDataEntityQuery : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GeoDataEntityQuery>()
-            .AddAttribute("entityType", a => a.EntityType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("entityId", a => a.EntityId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("entityType", _ => _.EntityType, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("entityId", _ => _.EntityId, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -4415,12 +3155,11 @@ public partial class GeoDataEntityQuery : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GeoData Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoData.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Copyrights" /> <c>&lt;cx:copyrights></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygons" /> <c>&lt;cx:geoPolygons></c></item>
@@ -4428,95 +3167,60 @@ public partial class GeoDataEntityQuery : OpenXmlLeafElement
 /// </remarks>
 public partial class GeoData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoData"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoData"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoData class.
-    /// </summary>
     public GeoData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoData(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>entityName, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>entityId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>east, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: east</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? East
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>west, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: west</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? West
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>north, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: north</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? North
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>south, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: south</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? South
     {
         get => GetAttribute<DoubleValue>();
@@ -4528,64 +3232,34 @@ public partial class GeoData : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Copyrights.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Copyrights());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygons.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygons());
+        builder.AddChild(Copyrights.ElementType, static () => new Copyrights());
+        builder.AddChild(GeoPolygons.ElementType, static () => new GeoPolygons());
         builder.AddElement<GeoData>()
-            .AddAttribute("entityName", a => a.EntityName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("entityId", a => a.EntityId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("east", a => a.East, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("west", a => a.West, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("north", a => a.North, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("south", a => a.South, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("entityName", _ => _.EntityName, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("entityId", _ => _.EntityId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("east", _ => _.East, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("west", _ => _.West, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("north", _ => _.North, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("south", _ => _.South, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygons.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Copyrights.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoPolygons.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Copyrights.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>GeoPolygons.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoPolygons.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygons? GeoPolygons
+    /// <summary>Represents cx:geoPolygons. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoPolygons? GeoPolygons
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygons.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygons;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygons.ElementType);
+        get => GetElement(GeoPolygons.ElementType) as GeoPolygons;
+        set => SetElement(value, GeoPolygons.ElementType);
     }
 
-    /// <summary>
-    /// <para>Copyrights.</para>
-    /// <para>Represents the following element tag in the schema: cx:copyrights.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Copyrights? Copyrights
+    /// <summary>Represents cx:copyrights. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Copyrights? Copyrights
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Copyrights.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Copyrights;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Copyrights.ElementType);
+        get => GetElement(Copyrights.ElementType) as Copyrights;
+        set => SetElement(value, Copyrights.ElementType);
     }
 
     /// <inheritdoc/>
@@ -4593,12 +3267,11 @@ public partial class GeoData : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoDataEntityQueryResult Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoDataEntityQueryResult.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoData" /> <c>&lt;cx:geoData></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQuery" /> <c>&lt;cx:geoDataEntityQuery></c></item>
@@ -4606,37 +3279,20 @@ public partial class GeoData : OpenXmlCompositeElement
 /// </remarks>
 public partial class GeoDataEntityQueryResult : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataEntityQueryResult");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataEntityQueryResult");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataEntityQueryResult"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataEntityQueryResult"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataEntityQueryResult class.
-    /// </summary>
     public GeoDataEntityQueryResult()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataEntityQueryResult class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoDataEntityQueryResult(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataEntityQueryResult class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoDataEntityQueryResult(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataEntityQueryResult class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoDataEntityQueryResult(string outerXml) : base(outerXml)
     {
     }
@@ -4646,39 +3302,27 @@ public partial class GeoDataEntityQueryResult : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoData.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoData());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQuery.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQuery());
+        builder.AddChild(GeoData.ElementType, static () => new GeoData());
+        builder.AddChild(GeoDataEntityQuery.ElementType, static () => new GeoDataEntityQuery());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQuery.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoData.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoDataEntityQuery.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeoData.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>GeoDataEntityQuery.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoDataEntityQuery.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQuery? GeoDataEntityQuery
+    /// <summary>Represents cx:geoDataEntityQuery. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoDataEntityQuery? GeoDataEntityQuery
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQuery.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQuery;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQuery.ElementType);
+        get => GetElement(GeoDataEntityQuery.ElementType) as GeoDataEntityQuery;
+        set => SetElement(value, GeoDataEntityQuery.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeoData.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoData.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoData? GeoData
+    /// <summary>Represents cx:geoData. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoData? GeoData
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoData.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoData;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoData.ElementType);
+        get => GetElement(GeoData.ElementType) as GeoData;
+        set => SetElement(value, GeoData.ElementType);
     }
 
     /// <inheritdoc/>
@@ -4686,40 +3330,28 @@ public partial class GeoDataEntityQueryResult : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoDataPointQuery Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoDataPointQuery.</para>
 /// </summary>
 public partial class GeoDataPointQuery : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataPointQuery");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataPointQuery");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataPointQuery"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataPointQuery"));
 
-    /// <summary>
-    /// <para>entityType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>? EntityType
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<EntityTypeEnum>? EntityType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>>();
+        get => GetAttribute<EnumValue<EntityTypeEnum>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>latitude, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: latitude</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? Latitude
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>longitude, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: longitude</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? Longitude
     {
         get => GetAttribute<DoubleValue>();
@@ -4732,18 +3364,9 @@ public partial class GeoDataPointQuery : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GeoDataPointQuery>()
-            .AddAttribute("entityType", a => a.EntityType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("latitude", a => a.Latitude, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("longitude", a => a.Longitude, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("entityType", _ => _.EntityType, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("latitude", _ => _.Latitude, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("longitude", _ => _.Longitude, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -4751,30 +3374,21 @@ public partial class GeoDataPointQuery : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GeoDataPointToEntityQuery Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoDataPointToEntityQuery.</para>
 /// </summary>
 public partial class GeoDataPointToEntityQuery : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataPointToEntityQuery");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataPointToEntityQuery");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataPointToEntityQuery"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataPointToEntityQuery"));
 
-    /// <summary>
-    /// <para>entityType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>? EntityType
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<EntityTypeEnum>? EntityType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>>();
+        get => GetAttribute<EnumValue<EntityTypeEnum>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>entityId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityId
     {
         get => GetAttribute<StringValue>();
@@ -4787,14 +3401,8 @@ public partial class GeoDataPointToEntityQuery : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GeoDataPointToEntityQuery>()
-            .AddAttribute("entityType", a => a.EntityType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("entityId", a => a.EntityId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("entityType", _ => _.EntityType, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("entityId", _ => _.EntityId, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -4802,12 +3410,11 @@ public partial class GeoDataPointToEntityQuery : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GeoDataPointToEntityQueryResult Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoDataPointToEntityQueryResult.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointQuery" /> <c>&lt;cx:geoDataPointQuery></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQuery" /> <c>&lt;cx:geoDataPointToEntityQuery></c></item>
@@ -4815,37 +3422,20 @@ public partial class GeoDataPointToEntityQuery : OpenXmlLeafElement
 /// </remarks>
 public partial class GeoDataPointToEntityQueryResult : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataPointToEntityQueryResult");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataPointToEntityQueryResult");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataPointToEntityQueryResult"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataPointToEntityQueryResult"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataPointToEntityQueryResult class.
-    /// </summary>
     public GeoDataPointToEntityQueryResult()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataPointToEntityQueryResult class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoDataPointToEntityQueryResult(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataPointToEntityQueryResult class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoDataPointToEntityQueryResult(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataPointToEntityQueryResult class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoDataPointToEntityQueryResult(string outerXml) : base(outerXml)
     {
     }
@@ -4855,39 +3445,27 @@ public partial class GeoDataPointToEntityQueryResult : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointQuery.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointQuery());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQuery.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQuery());
+        builder.AddChild(GeoDataPointQuery.ElementType, static () => new GeoDataPointQuery());
+        builder.AddChild(GeoDataPointToEntityQuery.ElementType, static () => new GeoDataPointToEntityQuery());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointQuery.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQuery.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoDataPointQuery.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeoDataPointToEntityQuery.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>GeoDataPointQuery.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoDataPointQuery.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointQuery? GeoDataPointQuery
+    /// <summary>Represents cx:geoDataPointQuery. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoDataPointQuery? GeoDataPointQuery
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointQuery.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointQuery;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointQuery.ElementType);
+        get => GetElement(GeoDataPointQuery.ElementType) as GeoDataPointQuery;
+        set => SetElement(value, GeoDataPointQuery.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeoDataPointToEntityQuery.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoDataPointToEntityQuery.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQuery? GeoDataPointToEntityQuery
+    /// <summary>Represents cx:geoDataPointToEntityQuery. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoDataPointToEntityQuery? GeoDataPointToEntityQuery
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQuery.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQuery;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQuery.ElementType);
+        get => GetElement(GeoDataPointToEntityQuery.ElementType) as GeoDataPointToEntityQuery;
+        set => SetElement(value, GeoDataPointToEntityQuery.ElementType);
     }
 
     /// <inheritdoc/>
@@ -4895,40 +3473,30 @@ public partial class GeoDataPointToEntityQueryResult : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the EntityType Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:entityType.</para>
 /// </summary>
 public partial class EntityType : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "entityType");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "ST_EntityType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "entityType"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "ST_EntityType"));
 
-    /// <summary>
-    /// Initializes a new instance of the EntityType class.
-    /// </summary>
     public EntityType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EntityType class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public EntityType(string text) : base(text)
     {
     }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
-        return new EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum> { InnerText = text };
+        return new EnumValue<EntityTypeEnum> { InnerText = text };
     }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddValidator<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>>(EnumValidator.Instance);
+        builder.AddValidator<EnumValue<EntityTypeEnum>>(EnumValidator.Instance);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
     }
@@ -4938,49 +3506,31 @@ public partial class EntityType : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the GeoChildTypes Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoChildTypes.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityType" /> <c>&lt;cx:entityType></c></item>
+///   <item><see cref="EntityType" /> <c>&lt;cx:entityType></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoChildTypes : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoChildTypes");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoChildTypes");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoChildTypes"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoChildTypes"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildTypes class.
-    /// </summary>
     public GeoChildTypes()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildTypes class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoChildTypes(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildTypes class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoChildTypes(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildTypes class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoChildTypes(string outerXml) : base(outerXml)
     {
     }
@@ -4990,10 +3540,10 @@ public partial class GeoChildTypes : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityType.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityType());
+        builder.AddChild(EntityType.ElementType, static () => new EntityType());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityType.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(EntityType.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -5002,43 +3552,31 @@ public partial class GeoChildTypes : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoHierarchyEntity Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoHierarchyEntity.</para>
 /// </summary>
 public partial class GeoHierarchyEntity : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoHierarchyEntity");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoHierarchyEntity");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoHierarchyEntity"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoHierarchyEntity"));
 
-    /// <summary>
-    /// <para>entityName, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>entityId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>entityType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>? EntityType
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<EntityTypeEnum>? EntityType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>>();
+        get => GetAttribute<EnumValue<EntityTypeEnum>>();
         set => SetAttribute(value);
     }
 
@@ -5048,18 +3586,9 @@ public partial class GeoHierarchyEntity : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GeoHierarchyEntity>()
-            .AddAttribute("entityName", a => a.EntityName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("entityId", a => a.EntityId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("entityType", a => a.EntityType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("entityName", _ => _.EntityName, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("entityId", _ => _.EntityId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("entityType", _ => _.EntityType, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -5067,57 +3596,36 @@ public partial class GeoHierarchyEntity : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GeoChildEntitiesQuery Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoChildEntitiesQuery.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildTypes" /> <c>&lt;cx:geoChildTypes></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoChildEntitiesQuery : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoChildEntitiesQuery");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoChildEntitiesQuery");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoChildEntitiesQuery"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoChildEntitiesQuery"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQuery class.
-    /// </summary>
     public GeoChildEntitiesQuery()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQuery class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoChildEntitiesQuery(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQuery class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoChildEntitiesQuery(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQuery class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoChildEntitiesQuery(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>entityId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityId
     {
         get => GetAttribute<StringValue>();
@@ -5129,29 +3637,20 @@ public partial class GeoChildEntitiesQuery : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildTypes.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildTypes());
+        builder.AddChild(GeoChildTypes.ElementType, static () => new GeoChildTypes());
         builder.AddElement<GeoChildEntitiesQuery>()
-            .AddAttribute("entityId", a => a.EntityId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("entityId", _ => _.EntityId, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildTypes.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoChildTypes.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>GeoChildTypes.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoChildTypes.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildTypes? GeoChildTypes
+    /// <summary>Represents cx:geoChildTypes. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoChildTypes? GeoChildTypes
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildTypes.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildTypes;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildTypes.ElementType);
+        get => GetElement(GeoChildTypes.ElementType) as GeoChildTypes;
+        set => SetElement(value, GeoChildTypes.ElementType);
     }
 
     /// <inheritdoc/>
@@ -5159,49 +3658,31 @@ public partial class GeoChildEntitiesQuery : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoChildEntities Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoChildEntities.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoHierarchyEntity" /> <c>&lt;cx:geoHierarchyEntity></c></item>
+///   <item><see cref="GeoHierarchyEntity" /> <c>&lt;cx:geoHierarchyEntity></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoChildEntities : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoChildEntities");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoChildEntities");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoChildEntities"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoChildEntities"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntities class.
-    /// </summary>
     public GeoChildEntities()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntities class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoChildEntities(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntities class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoChildEntities(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntities class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoChildEntities(string outerXml) : base(outerXml)
     {
     }
@@ -5211,10 +3692,10 @@ public partial class GeoChildEntities : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoHierarchyEntity.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoHierarchyEntity());
+        builder.AddChild(GeoHierarchyEntity.ElementType, static () => new GeoHierarchyEntity());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoHierarchyEntity.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoHierarchyEntity.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -5223,12 +3704,11 @@ public partial class GeoChildEntities : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoChildEntitiesQueryResult Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoChildEntitiesQueryResult.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntities" /> <c>&lt;cx:geoChildEntities></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQuery" /> <c>&lt;cx:geoChildEntitiesQuery></c></item>
@@ -5236,37 +3716,20 @@ public partial class GeoChildEntities : OpenXmlCompositeElement
 /// </remarks>
 public partial class GeoChildEntitiesQueryResult : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoChildEntitiesQueryResult");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoChildEntitiesQueryResult");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoChildEntitiesQueryResult"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoChildEntitiesQueryResult"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQueryResult class.
-    /// </summary>
     public GeoChildEntitiesQueryResult()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQueryResult class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoChildEntitiesQueryResult(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQueryResult class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoChildEntitiesQueryResult(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQueryResult class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoChildEntitiesQueryResult(string outerXml) : base(outerXml)
     {
     }
@@ -5276,39 +3739,27 @@ public partial class GeoChildEntitiesQueryResult : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntities.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntities());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQuery.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQuery());
+        builder.AddChild(GeoChildEntities.ElementType, static () => new GeoChildEntities());
+        builder.AddChild(GeoChildEntitiesQuery.ElementType, static () => new GeoChildEntitiesQuery());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQuery.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntities.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoChildEntitiesQuery.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeoChildEntities.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>GeoChildEntitiesQuery.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoChildEntitiesQuery.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQuery? GeoChildEntitiesQuery
+    /// <summary>Represents cx:geoChildEntitiesQuery. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoChildEntitiesQuery? GeoChildEntitiesQuery
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQuery.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQuery;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQuery.ElementType);
+        get => GetElement(GeoChildEntitiesQuery.ElementType) as GeoChildEntitiesQuery;
+        set => SetElement(value, GeoChildEntitiesQuery.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeoChildEntities.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoChildEntities.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntities? GeoChildEntities
+    /// <summary>Represents cx:geoChildEntities. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoChildEntities? GeoChildEntities
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntities.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntities;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntities.ElementType);
+        get => GetElement(GeoChildEntities.ElementType) as GeoChildEntities;
+        set => SetElement(value, GeoChildEntities.ElementType);
     }
 
     /// <inheritdoc/>
@@ -5316,20 +3767,14 @@ public partial class GeoChildEntitiesQueryResult : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoParentEntitiesQuery Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoParentEntitiesQuery.</para>
 /// </summary>
 public partial class GeoParentEntitiesQuery : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoParentEntitiesQuery");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoParentEntitiesQuery");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoParentEntitiesQuery"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoParentEntitiesQuery"));
 
-    /// <summary>
-    /// <para>entityId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityId
     {
         get => GetAttribute<StringValue>();
@@ -5342,10 +3787,7 @@ public partial class GeoParentEntitiesQuery : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GeoParentEntitiesQuery>()
-            .AddAttribute("entityId", a => a.EntityId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("entityId", _ => _.EntityId, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -5353,33 +3795,24 @@ public partial class GeoParentEntitiesQuery : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GeoEntity Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoEntity.</para>
 /// </summary>
 public partial class GeoEntity : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoEntity");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoEntity");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoEntity"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoEntity"));
 
-    /// <summary>
-    /// <para>entityName, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>entityType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>? EntityType
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<EntityTypeEnum>? EntityType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityTypeEnum>>();
+        get => GetAttribute<EnumValue<EntityTypeEnum>>();
         set => SetAttribute(value);
     }
 
@@ -5389,14 +3822,8 @@ public partial class GeoEntity : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GeoEntity>()
-            .AddAttribute("entityName", a => a.EntityName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("entityType", a => a.EntityType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("entityName", _ => _.EntityName, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("entityType", _ => _.EntityType, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -5404,20 +3831,14 @@ public partial class GeoEntity : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GeoParentEntity Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoParentEntity.</para>
 /// </summary>
 public partial class GeoParentEntity : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoParentEntity");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoParentEntity");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoParentEntity"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoParentEntity"));
 
-    /// <summary>
-    /// <para>entityId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: entityId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? EntityId
     {
         get => GetAttribute<StringValue>();
@@ -5430,10 +3851,7 @@ public partial class GeoParentEntity : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GeoParentEntity>()
-            .AddAttribute("entityId", a => a.EntityId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("entityId", _ => _.EntityId, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -5441,12 +3859,11 @@ public partial class GeoParentEntity : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GeoParentEntitiesQueryResult Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoParentEntitiesQueryResult.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoEntity" /> <c>&lt;cx:geoEntity></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQuery" /> <c>&lt;cx:geoParentEntitiesQuery></c></item>
@@ -5455,37 +3872,20 @@ public partial class GeoParentEntity : OpenXmlLeafElement
 /// </remarks>
 public partial class GeoParentEntitiesQueryResult : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoParentEntitiesQueryResult");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoParentEntitiesQueryResult");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoParentEntitiesQueryResult"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoParentEntitiesQueryResult"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoParentEntitiesQueryResult class.
-    /// </summary>
     public GeoParentEntitiesQueryResult()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoParentEntitiesQueryResult class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoParentEntitiesQueryResult(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoParentEntitiesQueryResult class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoParentEntitiesQueryResult(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoParentEntitiesQueryResult class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoParentEntitiesQueryResult(string outerXml) : base(outerXml)
     {
     }
@@ -5495,54 +3895,36 @@ public partial class GeoParentEntitiesQueryResult : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoEntity.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoEntity());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQuery.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQuery());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntity.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntity());
+        builder.AddChild(GeoEntity.ElementType, static () => new GeoEntity());
+        builder.AddChild(GeoParentEntitiesQuery.ElementType, static () => new GeoParentEntitiesQuery());
+        builder.AddChild(GeoParentEntity.ElementType, static () => new GeoParentEntity());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQuery.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoEntity.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntity.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoParentEntitiesQuery.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeoEntity.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeoParentEntity.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>GeoParentEntitiesQuery.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoParentEntitiesQuery.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQuery? GeoParentEntitiesQuery
+    /// <summary>Represents cx:geoParentEntitiesQuery. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoParentEntitiesQuery? GeoParentEntitiesQuery
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQuery.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQuery;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQuery.ElementType);
+        get => GetElement(GeoParentEntitiesQuery.ElementType) as GeoParentEntitiesQuery;
+        set => SetElement(value, GeoParentEntitiesQuery.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeoEntity.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoEntity.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoEntity? GeoEntity
+    /// <summary>Represents cx:geoEntity. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoEntity? GeoEntity
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoEntity.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoEntity;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoEntity.ElementType);
+        get => GetElement(GeoEntity.ElementType) as GeoEntity;
+        set => SetElement(value, GeoEntity.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeoParentEntity.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoParentEntity.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntity? GeoParentEntity
+    /// <summary>Represents cx:geoParentEntity. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoParentEntity? GeoParentEntity
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntity.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntity;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntity.ElementType);
+        get => GetElement(GeoParentEntity.ElementType) as GeoParentEntity;
+        set => SetElement(value, GeoParentEntity.ElementType);
     }
 
     /// <inheritdoc/>
@@ -5550,49 +3932,31 @@ public partial class GeoParentEntitiesQueryResult : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoLocationQueryResults Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoLocationQueryResults.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResult" /> <c>&lt;cx:geoLocationQueryResult></c></item>
+///   <item><see cref="GeoLocationQueryResult" /> <c>&lt;cx:geoLocationQueryResult></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoLocationQueryResults : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoLocationQueryResults");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoLocationQueryResults");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoLocationQueryResults"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoLocationQueryResults"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocationQueryResults class.
-    /// </summary>
     public GeoLocationQueryResults()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocationQueryResults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoLocationQueryResults(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocationQueryResults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoLocationQueryResults(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoLocationQueryResults class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoLocationQueryResults(string outerXml) : base(outerXml)
     {
     }
@@ -5602,10 +3966,10 @@ public partial class GeoLocationQueryResults : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResult.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResult());
+        builder.AddChild(GeoLocationQueryResult.ElementType, static () => new GeoLocationQueryResult());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResult.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoLocationQueryResult.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -5614,49 +3978,31 @@ public partial class GeoLocationQueryResults : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoDataEntityQueryResults Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoDataEntityQueryResults.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResult" /> <c>&lt;cx:geoDataEntityQueryResult></c></item>
+///   <item><see cref="GeoDataEntityQueryResult" /> <c>&lt;cx:geoDataEntityQueryResult></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoDataEntityQueryResults : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataEntityQueryResults");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataEntityQueryResults");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataEntityQueryResults"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataEntityQueryResults"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataEntityQueryResults class.
-    /// </summary>
     public GeoDataEntityQueryResults()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataEntityQueryResults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoDataEntityQueryResults(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataEntityQueryResults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoDataEntityQueryResults(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataEntityQueryResults class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoDataEntityQueryResults(string outerXml) : base(outerXml)
     {
     }
@@ -5666,10 +4012,10 @@ public partial class GeoDataEntityQueryResults : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResult.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResult());
+        builder.AddChild(GeoDataEntityQueryResult.ElementType, static () => new GeoDataEntityQueryResult());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResult.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoDataEntityQueryResult.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -5678,49 +4024,31 @@ public partial class GeoDataEntityQueryResults : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoDataPointToEntityQueryResults Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoDataPointToEntityQueryResults.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResult" /> <c>&lt;cx:geoDataPointToEntityQueryResult></c></item>
+///   <item><see cref="GeoDataPointToEntityQueryResult" /> <c>&lt;cx:geoDataPointToEntityQueryResult></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoDataPointToEntityQueryResults : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataPointToEntityQueryResults");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataPointToEntityQueryResults");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoDataPointToEntityQueryResults"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoDataPointToEntityQueryResults"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataPointToEntityQueryResults class.
-    /// </summary>
     public GeoDataPointToEntityQueryResults()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataPointToEntityQueryResults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoDataPointToEntityQueryResults(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataPointToEntityQueryResults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoDataPointToEntityQueryResults(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoDataPointToEntityQueryResults class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoDataPointToEntityQueryResults(string outerXml) : base(outerXml)
     {
     }
@@ -5730,10 +4058,10 @@ public partial class GeoDataPointToEntityQueryResults : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResult.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResult());
+        builder.AddChild(GeoDataPointToEntityQueryResult.ElementType, static () => new GeoDataPointToEntityQueryResult());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResult.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoDataPointToEntityQueryResult.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -5742,49 +4070,31 @@ public partial class GeoDataPointToEntityQueryResults : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoChildEntitiesQueryResults Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoChildEntitiesQueryResults.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResult" /> <c>&lt;cx:geoChildEntitiesQueryResult></c></item>
+///   <item><see cref="GeoChildEntitiesQueryResult" /> <c>&lt;cx:geoChildEntitiesQueryResult></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoChildEntitiesQueryResults : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoChildEntitiesQueryResults");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoChildEntitiesQueryResults");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoChildEntitiesQueryResults"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoChildEntitiesQueryResults"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQueryResults class.
-    /// </summary>
     public GeoChildEntitiesQueryResults()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQueryResults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoChildEntitiesQueryResults(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQueryResults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoChildEntitiesQueryResults(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoChildEntitiesQueryResults class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoChildEntitiesQueryResults(string outerXml) : base(outerXml)
     {
     }
@@ -5794,10 +4104,10 @@ public partial class GeoChildEntitiesQueryResults : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResult.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResult());
+        builder.AddChild(GeoChildEntitiesQueryResult.ElementType, static () => new GeoChildEntitiesQueryResult());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResult.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoChildEntitiesQueryResult.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -5806,49 +4116,31 @@ public partial class GeoChildEntitiesQueryResults : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoParentEntitiesQueryResults Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoParentEntitiesQueryResults.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResult" /> <c>&lt;cx:geoParentEntitiesQueryResult></c></item>
+///   <item><see cref="GeoParentEntitiesQueryResult" /> <c>&lt;cx:geoParentEntitiesQueryResult></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoParentEntitiesQueryResults : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoParentEntitiesQueryResults");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoParentEntitiesQueryResults");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoParentEntitiesQueryResults"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoParentEntitiesQueryResults"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoParentEntitiesQueryResults class.
-    /// </summary>
     public GeoParentEntitiesQueryResults()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoParentEntitiesQueryResults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoParentEntitiesQueryResults(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoParentEntitiesQueryResults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoParentEntitiesQueryResults(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoParentEntitiesQueryResults class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoParentEntitiesQueryResults(string outerXml) : base(outerXml)
     {
     }
@@ -5858,10 +4150,10 @@ public partial class GeoParentEntitiesQueryResults : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResult.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResult());
+        builder.AddChild(GeoParentEntitiesQueryResult.ElementType, static () => new GeoParentEntitiesQueryResult());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResult.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoParentEntitiesQueryResult.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -5870,27 +4162,17 @@ public partial class GeoParentEntitiesQueryResults : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Xsdbase64Binary Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:binary.</para>
 /// </summary>
 public partial class Xsdbase64Binary : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "binary");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "binary"), new("http://www.w3.org/2001/XMLSchema", "base64Binary"));
 
-    /// <summary>
-    /// Initializes a new instance of the Xsdbase64Binary class.
-    /// </summary>
     public Xsdbase64Binary()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Xsdbase64Binary class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Xsdbase64Binary(string text) : base(text)
     {
     }
@@ -5913,12 +4195,11 @@ public partial class Xsdbase64Binary : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Clear Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:clear.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResults" /> <c>&lt;cx:geoChildEntitiesQueryResults></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResults" /> <c>&lt;cx:geoDataEntityQueryResults></c></item>
@@ -5929,37 +4210,20 @@ public partial class Xsdbase64Binary : OpenXmlLeafTextElement
 /// </remarks>
 public partial class Clear : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "clear");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Clear");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "clear"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Clear"));
 
-    /// <summary>
-    /// Initializes a new instance of the Clear class.
-    /// </summary>
     public Clear()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Clear class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Clear(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Clear class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Clear(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Clear class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Clear(string outerXml) : base(outerXml)
     {
     }
@@ -5969,84 +4233,54 @@ public partial class Clear : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResults.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResults());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResults.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResults());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResults.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResults());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResults.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResults());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResults.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResults());
+        builder.AddChild(GeoChildEntitiesQueryResults.ElementType, static () => new GeoChildEntitiesQueryResults());
+        builder.AddChild(GeoDataEntityQueryResults.ElementType, static () => new GeoDataEntityQueryResults());
+        builder.AddChild(GeoDataPointToEntityQueryResults.ElementType, static () => new GeoDataPointToEntityQueryResults());
+        builder.AddChild(GeoLocationQueryResults.ElementType, static () => new GeoLocationQueryResults());
+        builder.AddChild(GeoParentEntitiesQueryResults.ElementType, static () => new GeoParentEntitiesQueryResults());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResults.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResults.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResults.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResults.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResults.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoLocationQueryResults.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeoDataEntityQueryResults.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeoDataPointToEntityQueryResults.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeoChildEntitiesQueryResults.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeoParentEntitiesQueryResults.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>GeoLocationQueryResults.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoLocationQueryResults.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResults? GeoLocationQueryResults
+    /// <summary>Represents cx:geoLocationQueryResults. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoLocationQueryResults? GeoLocationQueryResults
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResults.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResults;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResults.ElementType);
+        get => GetElement(GeoLocationQueryResults.ElementType) as GeoLocationQueryResults;
+        set => SetElement(value, GeoLocationQueryResults.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeoDataEntityQueryResults.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoDataEntityQueryResults.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResults? GeoDataEntityQueryResults
+    /// <summary>Represents cx:geoDataEntityQueryResults. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoDataEntityQueryResults? GeoDataEntityQueryResults
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResults.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResults;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResults.ElementType);
+        get => GetElement(GeoDataEntityQueryResults.ElementType) as GeoDataEntityQueryResults;
+        set => SetElement(value, GeoDataEntityQueryResults.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeoDataPointToEntityQueryResults.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoDataPointToEntityQueryResults.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResults? GeoDataPointToEntityQueryResults
+    /// <summary>Represents cx:geoDataPointToEntityQueryResults. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoDataPointToEntityQueryResults? GeoDataPointToEntityQueryResults
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResults.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResults;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResults.ElementType);
+        get => GetElement(GeoDataPointToEntityQueryResults.ElementType) as GeoDataPointToEntityQueryResults;
+        set => SetElement(value, GeoDataPointToEntityQueryResults.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeoChildEntitiesQueryResults.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoChildEntitiesQueryResults.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResults? GeoChildEntitiesQueryResults
+    /// <summary>Represents cx:geoChildEntitiesQueryResults. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoChildEntitiesQueryResults? GeoChildEntitiesQueryResults
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResults.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResults;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResults.ElementType);
+        get => GetElement(GeoChildEntitiesQueryResults.ElementType) as GeoChildEntitiesQueryResults;
+        set => SetElement(value, GeoChildEntitiesQueryResults.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeoParentEntitiesQueryResults.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoParentEntitiesQueryResults.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResults? GeoParentEntitiesQueryResults
+    /// <summary>Represents cx:geoParentEntitiesQueryResults. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoParentEntitiesQueryResults? GeoParentEntitiesQueryResults
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResults.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResults;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResults.ElementType);
+        get => GetElement(GeoParentEntitiesQueryResults.ElementType) as GeoParentEntitiesQueryResults;
+        set => SetElement(value, GeoParentEntitiesQueryResults.ElementType);
     }
 
     /// <inheritdoc/>
@@ -6054,58 +4288,37 @@ public partial class Clear : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GeoCache Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geoCache.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Clear" /> <c>&lt;cx:clear></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsdbase64Binary" /> <c>&lt;cx:binary></c></item>
+///   <item><see cref="Clear" /> <c>&lt;cx:clear></c></item>
+///   <item><see cref="Xsdbase64Binary" /> <c>&lt;cx:binary></c></item>
 /// </list>
 /// </remarks>
 public partial class GeoCache : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoCache");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoCache");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geoCache"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_GeoCache"));
 
-    /// <summary>
-    /// Initializes a new instance of the GeoCache class.
-    /// </summary>
     public GeoCache()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoCache class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoCache(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoCache class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GeoCache(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GeoCache class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GeoCache(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>provider, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: provider</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Provider
     {
         get => GetAttribute<StringValue>();
@@ -6117,17 +4330,14 @@ public partial class GeoCache : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Clear.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Clear());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsdbase64Binary.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsdbase64Binary());
+        builder.AddChild(Clear.ElementType, static () => new Clear());
+        builder.AddChild(Xsdbase64Binary.ElementType, static () => new Xsdbase64Binary());
         builder.AddElement<GeoCache>()
-            .AddAttribute("provider", a => a.Provider, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("provider", _ => _.Provider, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsdbase64Binary.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Clear.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(Xsdbase64Binary.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Clear.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -6136,20 +4346,14 @@ public partial class GeoCache : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ParentLabelLayout Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:parentLabelLayout.</para>
 /// </summary>
 public partial class ParentLabelLayout : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "parentLabelLayout");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ParentLabelLayout");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "parentLabelLayout"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ParentLabelLayout"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later. Represents val in the schema</summary>
     public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayoutVal>? ParentLabelLayoutVal
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayoutVal>>();
@@ -6162,10 +4366,7 @@ public partial class ParentLabelLayout : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ParentLabelLayout>()
-            .AddAttribute("val", a => a.ParentLabelLayoutVal, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.ParentLabelLayoutVal, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -6173,23 +4374,17 @@ public partial class ParentLabelLayout : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the RegionLabelLayout Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:regionLabelLayout.</para>
 /// </summary>
 public partial class RegionLabelLayout : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "regionLabelLayout");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_RegionLabelLayout");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "regionLabelLayout"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_RegionLabelLayout"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayoutEnum>? Val
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<RegionLabelLayoutEnum>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayoutEnum>>();
+        get => GetAttribute<EnumValue<RegionLabelLayoutEnum>>();
         set => SetAttribute(value);
     }
 
@@ -6199,10 +4394,7 @@ public partial class RegionLabelLayout : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<RegionLabelLayout>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -6210,60 +4402,42 @@ public partial class RegionLabelLayout : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SeriesElementVisibilities Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:visibility.</para>
 /// </summary>
 public partial class SeriesElementVisibilities : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "visibility");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_SeriesElementVisibilities");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "visibility"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_SeriesElementVisibilities"));
 
-    /// <summary>
-    /// <para>connectorLines, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: connectorLines</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? ConnectorLines
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>meanLine, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: meanLine</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? MeanLine
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>meanMarker, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: meanMarker</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? MeanMarker
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>nonoutliers, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: nonoutliers</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Nonoutliers
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>outliers, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: outliers</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Outliers
     {
         get => GetAttribute<BooleanValue>();
@@ -6276,11 +4450,11 @@ public partial class SeriesElementVisibilities : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<SeriesElementVisibilities>()
-            .AddAttribute("connectorLines", a => a.ConnectorLines)
-            .AddAttribute("meanLine", a => a.MeanLine)
-            .AddAttribute("meanMarker", a => a.MeanMarker)
-            .AddAttribute("nonoutliers", a => a.Nonoutliers)
-            .AddAttribute("outliers", a => a.Outliers);
+            .AddAttribute("connectorLines", _ => _.ConnectorLines)
+            .AddAttribute("meanLine", _ => _.MeanLine)
+            .AddAttribute("meanMarker", _ => _.MeanMarker)
+            .AddAttribute("nonoutliers", _ => _.Nonoutliers)
+            .AddAttribute("outliers", _ => _.Outliers);
     }
 
     /// <inheritdoc/>
@@ -6288,15 +4462,12 @@ public partial class SeriesElementVisibilities : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the Aggregation Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:aggregation.</para>
 /// </summary>
 public partial class Aggregation : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "aggregation");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Aggregation");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "aggregation"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Aggregation"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6310,12 +4481,11 @@ public partial class Aggregation : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the Binning Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:binning.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsddouble" /> <c>&lt;cx:binSize></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.BinCountXsdunsignedInt" /> <c>&lt;cx:binCount></c></item>
@@ -6323,65 +4493,39 @@ public partial class Aggregation : OpenXmlLeafElement
 /// </remarks>
 public partial class Binning : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "binning");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Binning");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "binning"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Binning"));
 
-    /// <summary>
-    /// Initializes a new instance of the Binning class.
-    /// </summary>
     public Binning()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Binning class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Binning(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Binning class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Binning(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Binning class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Binning(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>intervalClosed, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: intervalClosed</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.IntervalClosedSide>? IntervalClosed
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<IntervalClosedSide>? IntervalClosed
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.IntervalClosedSide>>();
+        get => GetAttribute<EnumValue<IntervalClosedSide>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>underflow, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: underflow</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Underflow
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>overflow, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: overflow</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Overflow
     {
         get => GetAttribute<StringValue>();
@@ -6393,21 +4537,21 @@ public partial class Binning : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsddouble.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsddouble());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.BinCountXsdunsignedInt.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.BinCountXsdunsignedInt());
+        builder.AddChild(Xsddouble.ElementType, static () => new Xsddouble());
+        builder.AddChild(BinCountXsdunsignedInt.ElementType, static () => new BinCountXsdunsignedInt());
         builder.AddElement<Binning>()
-            .AddAttribute("intervalClosed", a => a.IntervalClosed)
-            .AddAttribute("underflow", a => a.Underflow, aBuilder =>
+            .AddAttribute("intervalClosed", _ => _.IntervalClosed)
+            .AddAttribute("underflow", _ => _.Underflow, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<DoubleValue>(NumberValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             })
-            .AddAttribute("overflow", a => a.Overflow, aBuilder =>
+            .AddAttribute("overflow", _ => _.Overflow, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<DoubleValue>(NumberValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
@@ -6415,35 +4559,23 @@ public partial class Binning : OpenXmlCompositeElement
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsddouble.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.BinCountXsdunsignedInt.ElementType, 1, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(Xsddouble.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(BinCountXsdunsignedInt.ElementType, 1, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>Xsddouble.</para>
-    /// <para>Represents the following element tag in the schema: cx:binSize.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsddouble? Xsddouble
+    /// <summary>Represents cx:binSize. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Xsddouble? Xsddouble
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsddouble.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsddouble;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsddouble.ElementType);
+        get => GetElement(Xsddouble.ElementType) as Xsddouble;
+        set => SetElement(value, Xsddouble.ElementType);
     }
 
-    /// <summary>
-    /// <para>BinCountXsdunsignedInt.</para>
-    /// <para>Represents the following element tag in the schema: cx:binCount.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.BinCountXsdunsignedInt? BinCountXsdunsignedInt
+    /// <summary>Represents cx:binCount. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public BinCountXsdunsignedInt? BinCountXsdunsignedInt
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.BinCountXsdunsignedInt.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.BinCountXsdunsignedInt;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.BinCountXsdunsignedInt.ElementType);
+        get => GetElement(BinCountXsdunsignedInt.ElementType) as BinCountXsdunsignedInt;
+        set => SetElement(value, BinCountXsdunsignedInt.ElementType);
     }
 
     /// <inheritdoc/>
@@ -6451,97 +4583,64 @@ public partial class Binning : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Geography Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:geography.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoCache" /> <c>&lt;cx:geoCache></c></item>
 /// </list>
 /// </remarks>
 public partial class Geography : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geography");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Geography");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "geography"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Geography"));
 
-    /// <summary>
-    /// Initializes a new instance of the Geography class.
-    /// </summary>
     public Geography()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Geography class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Geography(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Geography class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Geography(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Geography class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Geography(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>projectionType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: projectionType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoProjectionType>? ProjectionType
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<GeoProjectionType>? ProjectionType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoProjectionType>>();
+        get => GetAttribute<EnumValue<GeoProjectionType>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>viewedRegionType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: viewedRegionType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoMappingLevel>? ViewedRegionType
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<GeoMappingLevel>? ViewedRegionType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoMappingLevel>>();
+        get => GetAttribute<EnumValue<GeoMappingLevel>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cultureLanguage, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: cultureLanguage</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? CultureLanguage
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cultureRegion, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: cultureRegion</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? CultureRegion
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>attribution, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: attribution</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Attribution
     {
         get => GetAttribute<StringValue>();
@@ -6553,40 +4652,28 @@ public partial class Geography : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoCache.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoCache());
+        builder.AddChild(GeoCache.ElementType, static () => new GeoCache());
         builder.AddElement<Geography>()
-            .AddAttribute("projectionType", a => a.ProjectionType)
-            .AddAttribute("viewedRegionType", a => a.ViewedRegionType)
-            .AddAttribute("cultureLanguage", a => a.CultureLanguage, aBuilder =>
+            .AddAttribute("projectionType", _ => _.ProjectionType)
+            .AddAttribute("viewedRegionType", _ => _.ViewedRegionType)
+            .AddAttribute("cultureLanguage", _ => _.CultureLanguage, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("cultureRegion", a => a.CultureRegion, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("attribution", a => a.Attribution, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("cultureRegion", _ => _.CultureRegion, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("attribution", _ => _.Attribution, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoCache.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GeoCache.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>GeoCache.</para>
-    /// <para>Represents the following element tag in the schema: cx:geoCache.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoCache? GeoCache
+    /// <summary>Represents cx:geoCache. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public GeoCache? GeoCache
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoCache.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoCache;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoCache.ElementType);
+        get => GetElement(GeoCache.ElementType) as GeoCache;
+        set => SetElement(value, GeoCache.ElementType);
     }
 
     /// <inheritdoc/>
@@ -6594,20 +4681,14 @@ public partial class Geography : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Statistics Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:statistics.</para>
 /// </summary>
 public partial class Statistics : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "statistics");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Statistics");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "statistics"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Statistics"));
 
-    /// <summary>
-    /// <para>quartileMethod, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: quartileMethod</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.QuartileMethod>? QuartileMethod
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.QuartileMethod>>();
@@ -6620,7 +4701,7 @@ public partial class Statistics : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<Statistics>()
-            .AddAttribute("quartileMethod", a => a.QuartileMethod);
+            .AddAttribute("quartileMethod", _ => _.QuartileMethod);
     }
 
     /// <inheritdoc/>
@@ -6628,49 +4709,31 @@ public partial class Statistics : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the Subtotals Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:subtotals.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.UnsignedIntegerType" /> <c>&lt;cx:idx></c></item>
+///   <item><see cref="UnsignedIntegerType" /> <c>&lt;cx:idx></c></item>
 /// </list>
 /// </remarks>
 public partial class Subtotals : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "subtotals");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Subtotals");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "subtotals"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Subtotals"));
 
-    /// <summary>
-    /// Initializes a new instance of the Subtotals class.
-    /// </summary>
     public Subtotals()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Subtotals class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Subtotals(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Subtotals class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Subtotals(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Subtotals class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Subtotals(string outerXml) : base(outerXml)
     {
     }
@@ -6680,10 +4743,10 @@ public partial class Subtotals : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.UnsignedIntegerType.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.UnsignedIntegerType());
+        builder.AddChild(UnsignedIntegerType.ElementType, static () => new UnsignedIntegerType());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.UnsignedIntegerType.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(UnsignedIntegerType.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -6692,15 +4755,12 @@ public partial class Subtotals : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ExtremeValueColorPosition Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:extremeValue.</para>
 /// </summary>
 public partial class ExtremeValueColorPosition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "extremeValue");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ExtremeValueColorPosition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "extremeValue"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ExtremeValueColorPosition"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6714,20 +4774,14 @@ public partial class ExtremeValueColorPosition : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the NumberColorPosition Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:number.</para>
 /// </summary>
 public partial class NumberColorPosition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "number");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_NumberColorPosition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "number"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_NumberColorPosition"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? Val
     {
         get => GetAttribute<DoubleValue>();
@@ -6740,10 +4794,7 @@ public partial class NumberColorPosition : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<NumberColorPosition>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -6751,20 +4802,14 @@ public partial class NumberColorPosition : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the PercentageColorPosition Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:percent.</para>
 /// </summary>
 public partial class PercentageColorPosition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "percent");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PercentageColorPosition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "percent"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PercentageColorPosition"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? Val
     {
         get => GetAttribute<DoubleValue>();
@@ -6777,10 +4822,7 @@ public partial class PercentageColorPosition : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<PercentageColorPosition>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -6788,12 +4830,11 @@ public partial class PercentageColorPosition : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the MinValueColorEndPosition Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:min.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition" /> <c>&lt;cx:extremeValue></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition" /> <c>&lt;cx:number></c></item>
@@ -6802,37 +4843,20 @@ public partial class PercentageColorPosition : OpenXmlLeafElement
 /// </remarks>
 public partial class MinValueColorEndPosition : OpenXmlValueColorEndPositionElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "min");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColorEndPosition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "min"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColorEndPosition"));
 
-    /// <summary>
-    /// Initializes a new instance of the MinValueColorEndPosition class.
-    /// </summary>
     public MinValueColorEndPosition()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinValueColorEndPosition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MinValueColorEndPosition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinValueColorEndPosition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MinValueColorEndPosition(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MinValueColorEndPosition class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MinValueColorEndPosition(string outerXml) : base(outerXml)
     {
     }
@@ -6844,9 +4868,9 @@ public partial class MinValueColorEndPosition : OpenXmlValueColorEndPositionElem
         builder.Availability = FileFormatVersions.Office2016;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ExtremeValueColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NumberColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(PercentageColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -6855,12 +4879,11 @@ public partial class MinValueColorEndPosition : OpenXmlValueColorEndPositionElem
 }
 
 /// <summary>
-/// <para>Defines the MaxValueColorEndPosition Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:max.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition" /> <c>&lt;cx:extremeValue></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition" /> <c>&lt;cx:number></c></item>
@@ -6869,37 +4892,20 @@ public partial class MinValueColorEndPosition : OpenXmlValueColorEndPositionElem
 /// </remarks>
 public partial class MaxValueColorEndPosition : OpenXmlValueColorEndPositionElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "max");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColorEndPosition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "max"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColorEndPosition"));
 
-    /// <summary>
-    /// Initializes a new instance of the MaxValueColorEndPosition class.
-    /// </summary>
     public MaxValueColorEndPosition()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MaxValueColorEndPosition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MaxValueColorEndPosition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MaxValueColorEndPosition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MaxValueColorEndPosition(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MaxValueColorEndPosition class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MaxValueColorEndPosition(string outerXml) : base(outerXml)
     {
     }
@@ -6911,9 +4917,9 @@ public partial class MaxValueColorEndPosition : OpenXmlValueColorEndPositionElem
         builder.Availability = FileFormatVersions.Office2016;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ExtremeValueColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NumberColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(PercentageColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -6921,13 +4927,9 @@ public partial class MaxValueColorEndPosition : OpenXmlValueColorEndPositionElem
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MaxValueColorEndPosition>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlValueColorEndPositionElement Class.</para>
-/// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2016 and above.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition" /> <c>&lt;cx:extremeValue></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition" /> <c>&lt;cx:number></c></item>
@@ -6936,37 +4938,20 @@ public partial class MaxValueColorEndPosition : OpenXmlValueColorEndPositionElem
 /// </remarks>
 public abstract partial class OpenXmlValueColorEndPositionElement : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColorEndPosition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColorEndPosition"));
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlValueColorEndPositionElement class.
-    /// </summary>
     protected OpenXmlValueColorEndPositionElement()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlValueColorEndPositionElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlValueColorEndPositionElement(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlValueColorEndPositionElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlValueColorEndPositionElement(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlValueColorEndPositionElement class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected OpenXmlValueColorEndPositionElement(string outerXml) : base(outerXml)
     {
     }
@@ -6974,58 +4959,39 @@ public abstract partial class OpenXmlValueColorEndPositionElement : OpenXmlCompo
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition());
+        builder.AddChild(ExtremeValueColorPosition.ElementType, static () => new ExtremeValueColorPosition());
+        builder.AddChild(NumberColorPosition.ElementType, static () => new NumberColorPosition());
+        builder.AddChild(PercentageColorPosition.ElementType, static () => new PercentageColorPosition());
     }
 
-    /// <summary>
-    /// <para>ExtremeValueColorPosition.</para>
-    /// <para>Represents the following element tag in the schema: cx:extremeValue.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition? ExtremeValueColorPosition
+    /// <summary>Represents cx:extremeValue. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtremeValueColorPosition? ExtremeValueColorPosition
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition.ElementType);
+        get => GetElement(ExtremeValueColorPosition.ElementType) as ExtremeValueColorPosition;
+        set => SetElement(value, ExtremeValueColorPosition.ElementType);
     }
 
-    /// <summary>
-    /// <para>NumberColorPosition.</para>
-    /// <para>Represents the following element tag in the schema: cx:number.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition? NumberColorPosition
+    /// <summary>Represents cx:number. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public NumberColorPosition? NumberColorPosition
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition.ElementType);
+        get => GetElement(NumberColorPosition.ElementType) as NumberColorPosition;
+        set => SetElement(value, NumberColorPosition.ElementType);
     }
 
-    /// <summary>
-    /// <para>PercentageColorPosition.</para>
-    /// <para>Represents the following element tag in the schema: cx:percent.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition? PercentageColorPosition
+    /// <summary>Represents cx:percent. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public PercentageColorPosition? PercentageColorPosition
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition.ElementType);
+        get => GetElement(PercentageColorPosition.ElementType) as PercentageColorPosition;
+        set => SetElement(value, PercentageColorPosition.ElementType);
     }
 }
 
 /// <summary>
-/// <para>Defines the ValueColorMiddlePosition Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:mid.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition" /> <c>&lt;cx:number></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition" /> <c>&lt;cx:percent></c></item>
@@ -7033,37 +4999,20 @@ public abstract partial class OpenXmlValueColorEndPositionElement : OpenXmlCompo
 /// </remarks>
 public partial class ValueColorMiddlePosition : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "mid");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColorMiddlePosition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "mid"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColorMiddlePosition"));
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColorMiddlePosition class.
-    /// </summary>
     public ValueColorMiddlePosition()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColorMiddlePosition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ValueColorMiddlePosition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColorMiddlePosition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ValueColorMiddlePosition(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColorMiddlePosition class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ValueColorMiddlePosition(string outerXml) : base(outerXml)
     {
     }
@@ -7073,39 +5022,27 @@ public partial class ValueColorMiddlePosition : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition());
+        builder.AddChild(NumberColorPosition.ElementType, static () => new NumberColorPosition());
+        builder.AddChild(PercentageColorPosition.ElementType, static () => new PercentageColorPosition());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(NumberColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(PercentageColorPosition.ElementType, 1, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>NumberColorPosition.</para>
-    /// <para>Represents the following element tag in the schema: cx:number.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition? NumberColorPosition
+    /// <summary>Represents cx:number. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public NumberColorPosition? NumberColorPosition
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition.ElementType);
+        get => GetElement(NumberColorPosition.ElementType) as NumberColorPosition;
+        set => SetElement(value, NumberColorPosition.ElementType);
     }
 
-    /// <summary>
-    /// <para>PercentageColorPosition.</para>
-    /// <para>Represents the following element tag in the schema: cx:percent.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition? PercentageColorPosition
+    /// <summary>Represents cx:percent. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public PercentageColorPosition? PercentageColorPosition
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition.ElementType);
+        get => GetElement(PercentageColorPosition.ElementType) as PercentageColorPosition;
+        set => SetElement(value, PercentageColorPosition.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7113,40 +5050,28 @@ public partial class ValueColorMiddlePosition : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DataLabelVisibilities Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:visibility.</para>
 /// </summary>
 public partial class DataLabelVisibilities : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "visibility");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataLabelVisibilities");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "visibility"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataLabelVisibilities"));
 
-    /// <summary>
-    /// <para>seriesName, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: seriesName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? SeriesName
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>categoryName, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: categoryName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? CategoryName
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>value, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: value</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Value
     {
         get => GetAttribute<BooleanValue>();
@@ -7159,9 +5084,9 @@ public partial class DataLabelVisibilities : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<DataLabelVisibilities>()
-            .AddAttribute("seriesName", a => a.SeriesName)
-            .AddAttribute("categoryName", a => a.CategoryName)
-            .AddAttribute("value", a => a.Value);
+            .AddAttribute("seriesName", _ => _.SeriesName)
+            .AddAttribute("categoryName", _ => _.CategoryName)
+            .AddAttribute("value", _ => _.Value);
     }
 
     /// <inheritdoc/>
@@ -7169,12 +5094,11 @@ public partial class DataLabelVisibilities : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the DataLabel Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:dataLabel.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody" /> <c>&lt;cx:txPr></c></item>
@@ -7186,58 +5110,35 @@ public partial class DataLabelVisibilities : OpenXmlLeafElement
 /// </remarks>
 public partial class DataLabel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "dataLabel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataLabel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "dataLabel"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataLabel"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataLabel class.
-    /// </summary>
     public DataLabel()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataLabel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataLabel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataLabel(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataLabel class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataLabel(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>idx, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Idx
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>pos, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: pos</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelPos>? Pos
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<DataLabelPos>? Pos
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelPos>>();
+        get => GetAttribute<EnumValue<DataLabelPos>>();
         set => SetAttribute(value);
     }
 
@@ -7246,105 +5147,66 @@ public partial class DataLabel : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(TxPrTextBody.ElementType, static () => new TxPrTextBody());
+        builder.AddChild(DataLabelVisibilities.ElementType, static () => new DataLabelVisibilities());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(NumberFormat.ElementType, static () => new NumberFormat());
+        builder.AddChild(SeparatorXsdstring.ElementType, static () => new SeparatorXsdstring());
         builder.AddElement<DataLabel>()
-            .AddAttribute("idx", a => a.Idx, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("pos", a => a.Pos);
+            .AddAttribute("idx", _ => _.Idx, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("pos", _ => _.Pos);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(NumberFormat.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(DataLabelVisibilities.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(SeparatorXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>NumberFormat.</para>
-    /// <para>Represents the following element tag in the schema: cx:numFmt.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat? NumberFormat
+    /// <summary>Represents cx:numFmt. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public NumberFormat? NumberFormat
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat.ElementType);
+        get => GetElement(NumberFormat.ElementType) as NumberFormat;
+        set => SetElement(value, NumberFormat.ElementType);
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>TxPrTextBody.</para>
-    /// <para>Represents the following element tag in the schema: cx:txPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody? TxPrTextBody
+    /// <summary>Represents cx:txPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public TxPrTextBody? TxPrTextBody
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType);
+        get => GetElement(TxPrTextBody.ElementType) as TxPrTextBody;
+        set => SetElement(value, TxPrTextBody.ElementType);
     }
 
-    /// <summary>
-    /// <para>DataLabelVisibilities.</para>
-    /// <para>Represents the following element tag in the schema: cx:visibility.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities? DataLabelVisibilities
+    /// <summary>Represents cx:visibility. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public DataLabelVisibilities? DataLabelVisibilities
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities.ElementType);
+        get => GetElement(DataLabelVisibilities.ElementType) as DataLabelVisibilities;
+        set => SetElement(value, DataLabelVisibilities.ElementType);
     }
 
-    /// <summary>
-    /// <para>SeparatorXsdstring.</para>
-    /// <para>Represents the following element tag in the schema: cx:separator.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring? SeparatorXsdstring
+    /// <summary>Represents cx:separator. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public SeparatorXsdstring? SeparatorXsdstring
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring.ElementType);
+        get => GetElement(SeparatorXsdstring.ElementType) as SeparatorXsdstring;
+        set => SetElement(value, SeparatorXsdstring.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7352,20 +5214,14 @@ public partial class DataLabel : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DataLabelHidden Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:dataLabelHidden.</para>
 /// </summary>
 public partial class DataLabelHidden : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "dataLabelHidden");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataLabelHidden");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "dataLabelHidden"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataLabelHidden"));
 
-    /// <summary>
-    /// <para>idx, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Idx
     {
         get => GetAttribute<UInt32Value>();
@@ -7378,10 +5234,7 @@ public partial class DataLabelHidden : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<DataLabelHidden>()
-            .AddAttribute("idx", a => a.Idx, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("idx", _ => _.Idx, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -7389,12 +5242,11 @@ public partial class DataLabelHidden : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ValueColors Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:valueColors.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinColorSolidColorFillProperties" /> <c>&lt;cx:minColor></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MidColorSolidColorFillProperties" /> <c>&lt;cx:midColor></c></item>
@@ -7403,37 +5255,20 @@ public partial class DataLabelHidden : OpenXmlLeafElement
 /// </remarks>
 public partial class ValueColors : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "valueColors");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColors");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "valueColors"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColors"));
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColors class.
-    /// </summary>
     public ValueColors()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColors class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ValueColors(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColors class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ValueColors(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColors class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ValueColors(string outerXml) : base(outerXml)
     {
     }
@@ -7443,54 +5278,36 @@ public partial class ValueColors : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinColorSolidColorFillProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinColorSolidColorFillProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MidColorSolidColorFillProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.MidColorSolidColorFillProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxColorSolidColorFillProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxColorSolidColorFillProperties());
+        builder.AddChild(MinColorSolidColorFillProperties.ElementType, static () => new MinColorSolidColorFillProperties());
+        builder.AddChild(MidColorSolidColorFillProperties.ElementType, static () => new MidColorSolidColorFillProperties());
+        builder.AddChild(MaxColorSolidColorFillProperties.ElementType, static () => new MaxColorSolidColorFillProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinColorSolidColorFillProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MidColorSolidColorFillProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxColorSolidColorFillProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(MinColorSolidColorFillProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(MidColorSolidColorFillProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(MaxColorSolidColorFillProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>MinColorSolidColorFillProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:minColor.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinColorSolidColorFillProperties? MinColorSolidColorFillProperties
+    /// <summary>Represents cx:minColor. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public MinColorSolidColorFillProperties? MinColorSolidColorFillProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinColorSolidColorFillProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinColorSolidColorFillProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinColorSolidColorFillProperties.ElementType);
+        get => GetElement(MinColorSolidColorFillProperties.ElementType) as MinColorSolidColorFillProperties;
+        set => SetElement(value, MinColorSolidColorFillProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>MidColorSolidColorFillProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:midColor.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.MidColorSolidColorFillProperties? MidColorSolidColorFillProperties
+    /// <summary>Represents cx:midColor. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public MidColorSolidColorFillProperties? MidColorSolidColorFillProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MidColorSolidColorFillProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.MidColorSolidColorFillProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.MidColorSolidColorFillProperties.ElementType);
+        get => GetElement(MidColorSolidColorFillProperties.ElementType) as MidColorSolidColorFillProperties;
+        set => SetElement(value, MidColorSolidColorFillProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>MaxColorSolidColorFillProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:maxColor.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxColorSolidColorFillProperties? MaxColorSolidColorFillProperties
+    /// <summary>Represents cx:maxColor. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public MaxColorSolidColorFillProperties? MaxColorSolidColorFillProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxColorSolidColorFillProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxColorSolidColorFillProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxColorSolidColorFillProperties.ElementType);
+        get => GetElement(MaxColorSolidColorFillProperties.ElementType) as MaxColorSolidColorFillProperties;
+        set => SetElement(value, MaxColorSolidColorFillProperties.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7498,12 +5315,11 @@ public partial class ValueColors : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ValueColorPositions Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:valueColorPositions.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinValueColorEndPosition" /> <c>&lt;cx:min></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxValueColorEndPosition" /> <c>&lt;cx:max></c></item>
@@ -7512,45 +5328,25 @@ public partial class ValueColors : OpenXmlCompositeElement
 /// </remarks>
 public partial class ValueColorPositions : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "valueColorPositions");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColorPositions");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "valueColorPositions"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ValueColorPositions"));
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColorPositions class.
-    /// </summary>
     public ValueColorPositions()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColorPositions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ValueColorPositions(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColorPositions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ValueColorPositions(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ValueColorPositions class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ValueColorPositions(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int32Value? Count
     {
         get => GetAttribute<Int32Value>();
@@ -7562,59 +5358,38 @@ public partial class ValueColorPositions : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinValueColorEndPosition.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinValueColorEndPosition());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxValueColorEndPosition.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxValueColorEndPosition());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorMiddlePosition.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorMiddlePosition());
+        builder.AddChild(MinValueColorEndPosition.ElementType, static () => new MinValueColorEndPosition());
+        builder.AddChild(MaxValueColorEndPosition.ElementType, static () => new MaxValueColorEndPosition());
+        builder.AddChild(ValueColorMiddlePosition.ElementType, static () => new ValueColorMiddlePosition());
         builder.AddElement<ValueColorPositions>()
-            .AddAttribute("count", a => a.Count, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (2L), MaxInclusive = (3L) });
-            });
+            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(new NumberValidator() { MinInclusive = (2L), MaxInclusive = (3L) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinValueColorEndPosition.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorMiddlePosition.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxValueColorEndPosition.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(MinValueColorEndPosition.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ValueColorMiddlePosition.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(MaxValueColorEndPosition.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>MinValueColorEndPosition.</para>
-    /// <para>Represents the following element tag in the schema: cx:min.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinValueColorEndPosition? MinValueColorEndPosition
+    /// <summary>Represents cx:min. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public MinValueColorEndPosition? MinValueColorEndPosition
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinValueColorEndPosition.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinValueColorEndPosition;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinValueColorEndPosition.ElementType);
+        get => GetElement(MinValueColorEndPosition.ElementType) as MinValueColorEndPosition;
+        set => SetElement(value, MinValueColorEndPosition.ElementType);
     }
 
-    /// <summary>
-    /// <para>ValueColorMiddlePosition.</para>
-    /// <para>Represents the following element tag in the schema: cx:mid.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorMiddlePosition? ValueColorMiddlePosition
+    /// <summary>Represents cx:mid. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ValueColorMiddlePosition? ValueColorMiddlePosition
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorMiddlePosition.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorMiddlePosition;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorMiddlePosition.ElementType);
+        get => GetElement(ValueColorMiddlePosition.ElementType) as ValueColorMiddlePosition;
+        set => SetElement(value, ValueColorMiddlePosition.ElementType);
     }
 
-    /// <summary>
-    /// <para>MaxValueColorEndPosition.</para>
-    /// <para>Represents the following element tag in the schema: cx:max.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxValueColorEndPosition? MaxValueColorEndPosition
+    /// <summary>Represents cx:max. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public MaxValueColorEndPosition? MaxValueColorEndPosition
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxValueColorEndPosition.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxValueColorEndPosition;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxValueColorEndPosition.ElementType);
+        get => GetElement(MaxValueColorEndPosition.ElementType) as MaxValueColorEndPosition;
+        set => SetElement(value, MaxValueColorEndPosition.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7622,12 +5397,11 @@ public partial class ValueColorPositions : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DataPoint Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:dataPt.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
@@ -7635,45 +5409,25 @@ public partial class ValueColorPositions : OpenXmlCompositeElement
 /// </remarks>
 public partial class DataPoint : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "dataPt");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataPoint");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "dataPt"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataPoint"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataPoint class.
-    /// </summary>
     public DataPoint()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataPoint class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataPoint(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataPoint class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataPoint(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataPoint class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataPoint(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>idx, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Idx
     {
         get => GetAttribute<UInt32Value>();
@@ -7685,44 +5439,29 @@ public partial class DataPoint : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<DataPoint>()
-            .AddAttribute("idx", a => a.Idx, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("idx", _ => _.Idx, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7730,67 +5469,46 @@ public partial class DataPoint : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DataLabels Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:dataLabels.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody" /> <c>&lt;cx:txPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabel" /> <c>&lt;cx:dataLabel></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelHidden" /> <c>&lt;cx:dataLabelHidden></c></item>
+///   <item><see cref="DataLabel" /> <c>&lt;cx:dataLabel></c></item>
+///   <item><see cref="DataLabelHidden" /> <c>&lt;cx:dataLabelHidden></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities" /> <c>&lt;cx:visibility></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;cx:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat" /> <c>&lt;cx:numFmt></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring" /> <c>&lt;cx:separator></c></item>
 /// </list>
 /// </remarks>
 public partial class DataLabels : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "dataLabels");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataLabels");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "dataLabels"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataLabels"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataLabels class.
-    /// </summary>
     public DataLabels()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataLabels class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataLabels(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataLabels class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataLabels(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataLabels class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataLabels(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>pos, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: pos</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelPos>? Pos
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<DataLabelPos>? Pos
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelPos>>();
+        get => GetAttribute<EnumValue<DataLabelPos>>();
         set => SetAttribute(value);
     }
 
@@ -7799,92 +5517,62 @@ public partial class DataLabels : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabel.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabel());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelHidden.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelHidden());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(TxPrTextBody.ElementType, static () => new TxPrTextBody());
+        builder.AddChild(DataLabel.ElementType, static () => new DataLabel());
+        builder.AddChild(DataLabelHidden.ElementType, static () => new DataLabelHidden());
+        builder.AddChild(DataLabelVisibilities.ElementType, static () => new DataLabelVisibilities());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(NumberFormat.ElementType, static () => new NumberFormat());
+        builder.AddChild(SeparatorXsdstring.ElementType, static () => new SeparatorXsdstring());
         builder.AddElement<DataLabels>()
-            .AddAttribute("pos", a => a.Pos);
+            .AddAttribute("pos", _ => _.Pos);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabel.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelHidden.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(NumberFormat.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(DataLabelVisibilities.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(SeparatorXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(DataLabel.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            new ElementParticle(DataLabelHidden.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>NumberFormat.</para>
-    /// <para>Represents the following element tag in the schema: cx:numFmt.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat? NumberFormat
+    /// <summary>Represents cx:numFmt. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public NumberFormat? NumberFormat
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat.ElementType);
+        get => GetElement(NumberFormat.ElementType) as NumberFormat;
+        set => SetElement(value, NumberFormat.ElementType);
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>TxPrTextBody.</para>
-    /// <para>Represents the following element tag in the schema: cx:txPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody? TxPrTextBody
+    /// <summary>Represents cx:txPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public TxPrTextBody? TxPrTextBody
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType);
+        get => GetElement(TxPrTextBody.ElementType) as TxPrTextBody;
+        set => SetElement(value, TxPrTextBody.ElementType);
     }
 
-    /// <summary>
-    /// <para>DataLabelVisibilities.</para>
-    /// <para>Represents the following element tag in the schema: cx:visibility.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities? DataLabelVisibilities
+    /// <summary>Represents cx:visibility. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public DataLabelVisibilities? DataLabelVisibilities
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities.ElementType);
+        get => GetElement(DataLabelVisibilities.ElementType) as DataLabelVisibilities;
+        set => SetElement(value, DataLabelVisibilities.ElementType);
     }
 
-    /// <summary>
-    /// <para>SeparatorXsdstring.</para>
-    /// <para>Represents the following element tag in the schema: cx:separator.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring? SeparatorXsdstring
+    /// <summary>Represents cx:separator. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public SeparatorXsdstring? SeparatorXsdstring
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring.ElementType);
+        get => GetElement(SeparatorXsdstring.ElementType) as SeparatorXsdstring;
+        set => SetElement(value, SeparatorXsdstring.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7892,20 +5580,14 @@ public partial class DataLabels : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DataId Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:dataId.</para>
 /// </summary>
 public partial class DataId : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "dataId");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataId");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "dataId"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_DataId"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Val
     {
         get => GetAttribute<UInt32Value>();
@@ -7918,10 +5600,7 @@ public partial class DataId : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<DataId>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -7929,57 +5608,39 @@ public partial class DataId : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SeriesLayoutProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:layoutPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Aggregation" /> <c>&lt;cx:aggregation></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Binning" /> <c>&lt;cx:binning></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Geography" /> <c>&lt;cx:geography></c></item>
+///   <item><see cref="Aggregation" /> <c>&lt;cx:aggregation></c></item>
+///   <item><see cref="Binning" /> <c>&lt;cx:binning></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;cx:extLst></c></item>
+///   <item><see cref="Geography" /> <c>&lt;cx:geography></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayout" /> <c>&lt;cx:parentLabelLayout></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayout" /> <c>&lt;cx:regionLabelLayout></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesElementVisibilities" /> <c>&lt;cx:visibility></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Statistics" /> <c>&lt;cx:statistics></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Subtotals" /> <c>&lt;cx:subtotals></c></item>
+///   <item><see cref="Statistics" /> <c>&lt;cx:statistics></c></item>
+///   <item><see cref="Subtotals" /> <c>&lt;cx:subtotals></c></item>
 /// </list>
 /// </remarks>
 public partial class SeriesLayoutProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "layoutPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_SeriesLayoutProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "layoutPr"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_SeriesLayoutProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the SeriesLayoutProperties class.
-    /// </summary>
     public SeriesLayoutProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SeriesLayoutProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SeriesLayoutProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SeriesLayoutProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SeriesLayoutProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SeriesLayoutProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SeriesLayoutProperties(string outerXml) : base(outerXml)
     {
     }
@@ -7989,69 +5650,51 @@ public partial class SeriesLayoutProperties : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Aggregation.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Aggregation());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Binning.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Binning());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Geography.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Geography());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayout.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayout());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayout.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayout());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesElementVisibilities.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesElementVisibilities());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Statistics.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Statistics());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Subtotals.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Subtotals());
+        builder.AddChild(Aggregation.ElementType, static () => new Aggregation());
+        builder.AddChild(Binning.ElementType, static () => new Binning());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Geography.ElementType, static () => new Geography());
+        builder.AddChild(ParentLabelLayout.ElementType, static () => new ParentLabelLayout());
+        builder.AddChild(RegionLabelLayout.ElementType, static () => new RegionLabelLayout());
+        builder.AddChild(SeriesElementVisibilities.ElementType, static () => new SeriesElementVisibilities());
+        builder.AddChild(Statistics.ElementType, static () => new Statistics());
+        builder.AddChild(Subtotals.ElementType, static () => new Subtotals());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayout.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayout.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesElementVisibilities.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ParentLabelLayout.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(RegionLabelLayout.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(SeriesElementVisibilities.ElementType, 0, 1, version: FileFormatVersions.Office2016),
             new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Aggregation.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Binning.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+                new ElementParticle(Aggregation.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+                new ElementParticle(Binning.ElementType, 0, 1, version: FileFormatVersions.Office2016)
             },
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Geography.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Statistics.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Subtotals.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(Geography.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Statistics.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Subtotals.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>ParentLabelLayout.</para>
-    /// <para>Represents the following element tag in the schema: cx:parentLabelLayout.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayout? ParentLabelLayout
+    /// <summary>Represents cx:parentLabelLayout. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ParentLabelLayout? ParentLabelLayout
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayout.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayout;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayout.ElementType);
+        get => GetElement(ParentLabelLayout.ElementType) as ParentLabelLayout;
+        set => SetElement(value, ParentLabelLayout.ElementType);
     }
 
-    /// <summary>
-    /// <para>RegionLabelLayout.</para>
-    /// <para>Represents the following element tag in the schema: cx:regionLabelLayout.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayout? RegionLabelLayout
+    /// <summary>Represents cx:regionLabelLayout. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public RegionLabelLayout? RegionLabelLayout
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayout.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayout;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayout.ElementType);
+        get => GetElement(RegionLabelLayout.ElementType) as RegionLabelLayout;
+        set => SetElement(value, RegionLabelLayout.ElementType);
     }
 
-    /// <summary>
-    /// <para>SeriesElementVisibilities.</para>
-    /// <para>Represents the following element tag in the schema: cx:visibility.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesElementVisibilities? SeriesElementVisibilities
+    /// <summary>Represents cx:visibility. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public SeriesElementVisibilities? SeriesElementVisibilities
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesElementVisibilities.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesElementVisibilities;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesElementVisibilities.ElementType);
+        get => GetElement(SeriesElementVisibilities.ElementType) as SeriesElementVisibilities;
+        set => SetElement(value, SeriesElementVisibilities.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8059,27 +5702,17 @@ public partial class SeriesLayoutProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the AxisId Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:axisId.</para>
 /// </summary>
 public partial class AxisId : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "axisId");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "ST_AxisId");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "axisId"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "ST_AxisId"));
 
-    /// <summary>
-    /// Initializes a new instance of the AxisId class.
-    /// </summary>
     public AxisId()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AxisId class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public AxisId(string text) : base(text)
     {
     }
@@ -8102,12 +5735,11 @@ public partial class AxisId : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the PlotSurface Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:plotSurface.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
@@ -8115,37 +5747,20 @@ public partial class AxisId : OpenXmlLeafTextElement
 /// </remarks>
 public partial class PlotSurface : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "plotSurface");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PlotSurface");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "plotSurface"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PlotSurface"));
 
-    /// <summary>
-    /// Initializes a new instance of the PlotSurface class.
-    /// </summary>
     public PlotSurface()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlotSurface class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PlotSurface(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlotSurface class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PlotSurface(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlotSurface class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PlotSurface(string outerXml) : base(outerXml)
     {
     }
@@ -8155,39 +5770,27 @@ public partial class PlotSurface : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8195,106 +5798,73 @@ public partial class PlotSurface : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Series Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:series.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataId" /> <c>&lt;cx:dataId></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabels" /> <c>&lt;cx:dataLabels></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataPoint" /> <c>&lt;cx:dataPt></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesLayoutProperties" /> <c>&lt;cx:layoutPr></c></item>
+///   <item><see cref="DataId" /> <c>&lt;cx:dataId></c></item>
+///   <item><see cref="DataLabels" /> <c>&lt;cx:dataLabels></c></item>
+///   <item><see cref="DataPoint" /> <c>&lt;cx:dataPt></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;cx:extLst></c></item>
+///   <item><see cref="SeriesLayoutProperties" /> <c>&lt;cx:layoutPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text" /> <c>&lt;cx:tx></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorPositions" /> <c>&lt;cx:valueColorPositions></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColors" /> <c>&lt;cx:valueColors></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisId" /> <c>&lt;cx:axisId></c></item>
+///   <item><see cref="AxisId" /> <c>&lt;cx:axisId></c></item>
 /// </list>
 /// </remarks>
 public partial class Series : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "series");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Series");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "series"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Series"));
 
-    /// <summary>
-    /// Initializes a new instance of the Series class.
-    /// </summary>
     public Series()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Series class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Series(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Series class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Series(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Series class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Series(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>layoutId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: layoutId</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesLayout>? LayoutId
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<SeriesLayout>? LayoutId
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesLayout>>();
+        get => GetAttribute<EnumValue<SeriesLayout>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>hidden, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: hidden</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Hidden
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>ownerIdx, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: ownerIdx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? OwnerIdx
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>uniqueId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: uniqueId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? UniqueId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>formatIdx, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: formatIdx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? FormatIdx
     {
         get => GetAttribute<UInt32Value>();
@@ -8306,90 +5876,63 @@ public partial class Series : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataId.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataId());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabels.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabels());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataPoint.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataPoint());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesLayoutProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesLayoutProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorPositions.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorPositions());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColors.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColors());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisId.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisId());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(DataId.ElementType, static () => new DataId());
+        builder.AddChild(DataLabels.ElementType, static () => new DataLabels());
+        builder.AddChild(DataPoint.ElementType, static () => new DataPoint());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(SeriesLayoutProperties.ElementType, static () => new SeriesLayoutProperties());
+        builder.AddChild(Text.ElementType, static () => new Text());
+        builder.AddChild(ValueColorPositions.ElementType, static () => new ValueColorPositions());
+        builder.AddChild(ValueColors.ElementType, static () => new ValueColors());
+        builder.AddChild(AxisId.ElementType, static () => new AxisId());
         builder.AddElement<Series>()
-            .AddAttribute("layoutId", a => a.LayoutId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("hidden", a => a.Hidden)
-            .AddAttribute("ownerIdx", a => a.OwnerIdx)
-            .AddAttribute("uniqueId", a => a.UniqueId)
-            .AddAttribute("formatIdx", a => a.FormatIdx);
+            .AddAttribute("layoutId", _ => _.LayoutId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("hidden", _ => _.Hidden)
+            .AddAttribute("ownerIdx", _ => _.OwnerIdx)
+            .AddAttribute("uniqueId", _ => _.UniqueId)
+            .AddAttribute("formatIdx", _ => _.FormatIdx);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColors.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorPositions.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataPoint.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabels.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataId.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesLayoutProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisId.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(Text.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ValueColors.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ValueColorPositions.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(DataPoint.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            new ElementParticle(DataLabels.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(DataId.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(SeriesLayoutProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(AxisId.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>Text.</para>
-    /// <para>Represents the following element tag in the schema: cx:tx.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text? Text
+    /// <summary>Represents cx:tx. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Text? Text
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType);
+        get => GetElement(Text.ElementType) as Text;
+        set => SetElement(value, Text.ElementType);
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>ValueColors.</para>
-    /// <para>Represents the following element tag in the schema: cx:valueColors.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColors? ValueColors
+    /// <summary>Represents cx:valueColors. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ValueColors? ValueColors
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColors.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColors;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColors.ElementType);
+        get => GetElement(ValueColors.ElementType) as ValueColors;
+        set => SetElement(value, ValueColors.ElementType);
     }
 
-    /// <summary>
-    /// <para>ValueColorPositions.</para>
-    /// <para>Represents the following element tag in the schema: cx:valueColorPositions.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorPositions? ValueColorPositions
+    /// <summary>Represents cx:valueColorPositions. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ValueColorPositions? ValueColorPositions
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorPositions.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorPositions;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorPositions.ElementType);
+        get => GetElement(ValueColorPositions.ElementType) as ValueColorPositions;
+        set => SetElement(value, ValueColorPositions.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8397,51 +5940,33 @@ public partial class Series : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PlotAreaRegion Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:plotAreaRegion.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;cx:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotSurface" /> <c>&lt;cx:plotSurface></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Series" /> <c>&lt;cx:series></c></item>
+///   <item><see cref="Series" /> <c>&lt;cx:series></c></item>
 /// </list>
 /// </remarks>
 public partial class PlotAreaRegion : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "plotAreaRegion");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PlotAreaRegion");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "plotAreaRegion"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PlotAreaRegion"));
 
-    /// <summary>
-    /// Initializes a new instance of the PlotAreaRegion class.
-    /// </summary>
     public PlotAreaRegion()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlotAreaRegion class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PlotAreaRegion(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlotAreaRegion class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PlotAreaRegion(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlotAreaRegion class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PlotAreaRegion(string outerXml) : base(outerXml)
     {
     }
@@ -8451,28 +5976,22 @@ public partial class PlotAreaRegion : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotSurface.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotSurface());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Series.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Series());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(PlotSurface.ElementType, static () => new PlotSurface());
+        builder.AddChild(Series.ElementType, static () => new Series());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotSurface.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Series.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(PlotSurface.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Series.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>PlotSurface.</para>
-    /// <para>Represents the following element tag in the schema: cx:plotSurface.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotSurface? PlotSurface
+    /// <summary>Represents cx:plotSurface. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public PlotSurface? PlotSurface
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotSurface.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotSurface;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotSurface.ElementType);
+        get => GetElement(PlotSurface.ElementType) as PlotSurface;
+        set => SetElement(value, PlotSurface.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8480,79 +5999,55 @@ public partial class PlotAreaRegion : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Axis Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:axis.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody" /> <c>&lt;cx:txPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisTitle" /> <c>&lt;cx:title></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnits" /> <c>&lt;cx:units></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.CategoryAxisScaling" /> <c>&lt;cx:catScaling></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MajorGridlinesGridlines" /> <c>&lt;cx:majorGridlines></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinorGridlinesGridlines" /> <c>&lt;cx:minorGridlines></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat" /> <c>&lt;cx:numFmt></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TickLabels" /> <c>&lt;cx:tickLabels></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MajorTickMarksTickMarks" /> <c>&lt;cx:majorTickMarks></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinorTickMarksTickMarks" /> <c>&lt;cx:minorTickMarks></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueAxisScaling" /> <c>&lt;cx:valScaling></c></item>
+///   <item><see cref="ShapeProperties" /> <c>&lt;cx:spPr></c></item>
+///   <item><see cref="TxPrTextBody" /> <c>&lt;cx:txPr></c></item>
+///   <item><see cref="AxisTitle" /> <c>&lt;cx:title></c></item>
+///   <item><see cref="AxisUnits" /> <c>&lt;cx:units></c></item>
+///   <item><see cref="CategoryAxisScaling" /> <c>&lt;cx:catScaling></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;cx:extLst></c></item>
+///   <item><see cref="MajorGridlinesGridlines" /> <c>&lt;cx:majorGridlines></c></item>
+///   <item><see cref="MinorGridlinesGridlines" /> <c>&lt;cx:minorGridlines></c></item>
+///   <item><see cref="NumberFormat" /> <c>&lt;cx:numFmt></c></item>
+///   <item><see cref="TickLabels" /> <c>&lt;cx:tickLabels></c></item>
+///   <item><see cref="MajorTickMarksTickMarks" /> <c>&lt;cx:majorTickMarks></c></item>
+///   <item><see cref="MinorTickMarksTickMarks" /> <c>&lt;cx:minorTickMarks></c></item>
+///   <item><see cref="ValueAxisScaling" /> <c>&lt;cx:valScaling></c></item>
 /// </list>
 /// </remarks>
 public partial class Axis : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "axis");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Axis");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "axis"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Axis"));
 
-    /// <summary>
-    /// Initializes a new instance of the Axis class.
-    /// </summary>
     public Axis()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Axis class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Axis(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Axis class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Axis(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Axis class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Axis(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>hidden, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: hidden</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Hidden
     {
         get => GetAttribute<BooleanValue>();
@@ -8564,43 +6059,40 @@ public partial class Axis : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisTitle.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisTitle());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnits.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnits());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.CategoryAxisScaling.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.CategoryAxisScaling());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MajorGridlinesGridlines.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.MajorGridlinesGridlines());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinorGridlinesGridlines.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinorGridlinesGridlines());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TickLabels.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.TickLabels());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MajorTickMarksTickMarks.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.MajorTickMarksTickMarks());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinorTickMarksTickMarks.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinorTickMarksTickMarks());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueAxisScaling.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueAxisScaling());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(TxPrTextBody.ElementType, static () => new TxPrTextBody());
+        builder.AddChild(AxisTitle.ElementType, static () => new AxisTitle());
+        builder.AddChild(AxisUnits.ElementType, static () => new AxisUnits());
+        builder.AddChild(CategoryAxisScaling.ElementType, static () => new CategoryAxisScaling());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(MajorGridlinesGridlines.ElementType, static () => new MajorGridlinesGridlines());
+        builder.AddChild(MinorGridlinesGridlines.ElementType, static () => new MinorGridlinesGridlines());
+        builder.AddChild(NumberFormat.ElementType, static () => new NumberFormat());
+        builder.AddChild(TickLabels.ElementType, static () => new TickLabels());
+        builder.AddChild(MajorTickMarksTickMarks.ElementType, static () => new MajorTickMarksTickMarks());
+        builder.AddChild(MinorTickMarksTickMarks.ElementType, static () => new MinorTickMarksTickMarks());
+        builder.AddChild(ValueAxisScaling.ElementType, static () => new ValueAxisScaling());
         builder.AddElement<Axis>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("hidden", a => a.Hidden);
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("hidden", _ => _.Hidden);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.CategoryAxisScaling.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueAxisScaling.ElementType, 1, 1, version: FileFormatVersions.Office2016)
+                new ElementParticle(CategoryAxisScaling.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                new ElementParticle(ValueAxisScaling.ElementType, 1, 1, version: FileFormatVersions.Office2016)
             },
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisTitle.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnits.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MajorGridlinesGridlines.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinorGridlinesGridlines.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MajorTickMarksTickMarks.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinorTickMarksTickMarks.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TickLabels.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(AxisTitle.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(AxisUnits.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(MajorGridlinesGridlines.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(MinorGridlinesGridlines.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(MajorTickMarksTickMarks.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(MinorTickMarksTickMarks.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(TickLabels.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NumberFormat.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -8609,12 +6101,11 @@ public partial class Axis : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ChartTitle Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:title.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody" /> <c>&lt;cx:txPr></c></item>
@@ -8625,65 +6116,39 @@ public partial class Axis : OpenXmlCompositeElement
 /// </remarks>
 public partial class ChartTitle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "title");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ChartTitle");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "title"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ChartTitle"));
 
-    /// <summary>
-    /// Initializes a new instance of the ChartTitle class.
-    /// </summary>
     public ChartTitle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChartTitle class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ChartTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChartTitle class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ChartTitle(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChartTitle class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ChartTitle(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>pos, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: pos</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.SidePos>? Pos
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<SidePos>? Pos
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.SidePos>>();
+        get => GetAttribute<EnumValue<SidePos>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>align, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: align</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.PosAlign>? Align
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<PosAlign>? Align
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.PosAlign>>();
+        get => GetAttribute<EnumValue<PosAlign>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>overlay, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: overlay</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Overlay
     {
         get => GetAttribute<BooleanValue>();
@@ -8695,88 +6160,58 @@ public partial class ChartTitle : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(TxPrTextBody.ElementType, static () => new TxPrTextBody());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Offset.ElementType, static () => new Offset());
+        builder.AddChild(Text.ElementType, static () => new Text());
         builder.AddElement<ChartTitle>()
-            .AddAttribute("pos", a => a.Pos)
-            .AddAttribute("align", a => a.Align)
-            .AddAttribute("overlay", a => a.Overlay);
+            .AddAttribute("pos", _ => _.Pos)
+            .AddAttribute("align", _ => _.Align)
+            .AddAttribute("overlay", _ => _.Overlay);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(Text.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Offset.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>Text.</para>
-    /// <para>Represents the following element tag in the schema: cx:tx.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text? Text
+    /// <summary>Represents cx:tx. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Text? Text
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text.ElementType);
+        get => GetElement(Text.ElementType) as Text;
+        set => SetElement(value, Text.ElementType);
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>TxPrTextBody.</para>
-    /// <para>Represents the following element tag in the schema: cx:txPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody? TxPrTextBody
+    /// <summary>Represents cx:txPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public TxPrTextBody? TxPrTextBody
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType);
+        get => GetElement(TxPrTextBody.ElementType) as TxPrTextBody;
+        set => SetElement(value, TxPrTextBody.ElementType);
     }
 
-    /// <summary>
-    /// <para>Offset.</para>
-    /// <para>Represents the following element tag in the schema: cx:offset.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset? Offset
+    /// <summary>Represents cx:offset. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Offset? Offset
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType);
+        get => GetElement(Offset.ElementType) as Offset;
+        set => SetElement(value, Offset.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8784,52 +6219,34 @@ public partial class ChartTitle : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PlotArea Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:plotArea.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Axis" /> <c>&lt;cx:axis></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
+///   <item><see cref="ShapeProperties" /> <c>&lt;cx:spPr></c></item>
+///   <item><see cref="Axis" /> <c>&lt;cx:axis></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;cx:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotAreaRegion" /> <c>&lt;cx:plotAreaRegion></c></item>
 /// </list>
 /// </remarks>
 public partial class PlotArea : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "plotArea");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PlotArea");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "plotArea"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PlotArea"));
 
-    /// <summary>
-    /// Initializes a new instance of the PlotArea class.
-    /// </summary>
     public PlotArea()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlotArea class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PlotArea(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlotArea class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PlotArea(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PlotArea class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PlotArea(string outerXml) : base(outerXml)
     {
     }
@@ -8839,30 +6256,24 @@ public partial class PlotArea : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Axis.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Axis());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotAreaRegion.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotAreaRegion());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(Axis.ElementType, static () => new Axis());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(PlotAreaRegion.ElementType, static () => new PlotAreaRegion());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotAreaRegion.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Axis.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(PlotAreaRegion.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Axis.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>PlotAreaRegion.</para>
-    /// <para>Represents the following element tag in the schema: cx:plotAreaRegion.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotAreaRegion? PlotAreaRegion
+    /// <summary>Represents cx:plotAreaRegion. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public PlotAreaRegion? PlotAreaRegion
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotAreaRegion.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotAreaRegion;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotAreaRegion.ElementType);
+        get => GetElement(PlotAreaRegion.ElementType) as PlotAreaRegion;
+        set => SetElement(value, PlotAreaRegion.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8870,12 +6281,11 @@ public partial class PlotArea : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Legend Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:legend.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody" /> <c>&lt;cx:txPr></c></item>
@@ -8885,65 +6295,39 @@ public partial class PlotArea : OpenXmlCompositeElement
 /// </remarks>
 public partial class Legend : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "legend");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Legend");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "legend"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Legend"));
 
-    /// <summary>
-    /// Initializes a new instance of the Legend class.
-    /// </summary>
     public Legend()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Legend class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Legend(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Legend class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Legend(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Legend class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Legend(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>pos, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: pos</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.SidePos>? Pos
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<SidePos>? Pos
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.SidePos>>();
+        get => GetAttribute<EnumValue<SidePos>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>align, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: align</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.PosAlign>? Align
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<PosAlign>? Align
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.PosAlign>>();
+        get => GetAttribute<EnumValue<PosAlign>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>overlay, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: overlay</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Overlay
     {
         get => GetAttribute<BooleanValue>();
@@ -8955,73 +6339,49 @@ public partial class Legend : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(TxPrTextBody.ElementType, static () => new TxPrTextBody());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Offset.ElementType, static () => new Offset());
         builder.AddElement<Legend>()
-            .AddAttribute("pos", a => a.Pos)
-            .AddAttribute("align", a => a.Align)
-            .AddAttribute("overlay", a => a.Overlay);
+            .AddAttribute("pos", _ => _.Pos)
+            .AddAttribute("align", _ => _.Align)
+            .AddAttribute("overlay", _ => _.Overlay);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(TxPrTextBody.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Offset.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>TxPrTextBody.</para>
-    /// <para>Represents the following element tag in the schema: cx:txPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody? TxPrTextBody
+    /// <summary>Represents cx:txPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public TxPrTextBody? TxPrTextBody
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody.ElementType);
+        get => GetElement(TxPrTextBody.ElementType) as TxPrTextBody;
+        set => SetElement(value, TxPrTextBody.ElementType);
     }
 
-    /// <summary>
-    /// <para>Offset.</para>
-    /// <para>Represents the following element tag in the schema: cx:offset.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset? Offset
+    /// <summary>Represents cx:offset. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Offset? Offset
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset.ElementType);
+        get => GetElement(Offset.ElementType) as Offset;
+        set => SetElement(value, Offset.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -9029,12 +6389,11 @@ public partial class Legend : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the FormatOverride Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:fmtOvr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" /> <c>&lt;cx:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
@@ -9042,45 +6401,25 @@ public partial class Legend : OpenXmlCompositeElement
 /// </remarks>
 public partial class FormatOverride : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "fmtOvr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_FormatOverride");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "fmtOvr"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_FormatOverride"));
 
-    /// <summary>
-    /// Initializes a new instance of the FormatOverride class.
-    /// </summary>
     public FormatOverride()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FormatOverride class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FormatOverride(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FormatOverride class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FormatOverride(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FormatOverride class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FormatOverride(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>idx, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Idx
     {
         get => GetAttribute<UInt32Value>();
@@ -9092,44 +6431,29 @@ public partial class FormatOverride : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<FormatOverride>()
-            .AddAttribute("idx", a => a.Idx, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("idx", _ => _.Idx, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: cx:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties? ShapeProperties
+    /// <summary>Represents cx:spPr. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -9137,12 +6461,11 @@ public partial class FormatOverride : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the HeaderFooter Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:headerFooter.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddHeaderXsdstring" /> <c>&lt;cx:oddHeader></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddFooterXsdstring" /> <c>&lt;cx:oddFooter></c></item>
@@ -9154,65 +6477,39 @@ public partial class FormatOverride : OpenXmlCompositeElement
 /// </remarks>
 public partial class HeaderFooter : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "headerFooter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_HeaderFooter");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "headerFooter"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_HeaderFooter"));
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderFooter class.
-    /// </summary>
     public HeaderFooter()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderFooter class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HeaderFooter(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderFooter class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HeaderFooter(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderFooter class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public HeaderFooter(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>alignWithMargins, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: alignWithMargins</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? AlignWithMargins
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>differentOddEven, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: differentOddEven</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? DifferentOddEven
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>differentFirst, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: differentFirst</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? DifferentFirst
     {
         get => GetAttribute<BooleanValue>();
@@ -9224,103 +6521,67 @@ public partial class HeaderFooter : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddHeaderXsdstring.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddHeaderXsdstring());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddFooterXsdstring.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddFooterXsdstring());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenHeaderXsdstring.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenHeaderXsdstring());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenFooterXsdstring.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenFooterXsdstring());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstHeaderXsdstring.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstHeaderXsdstring());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstFooterXsdstring.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstFooterXsdstring());
+        builder.AddChild(OddHeaderXsdstring.ElementType, static () => new OddHeaderXsdstring());
+        builder.AddChild(OddFooterXsdstring.ElementType, static () => new OddFooterXsdstring());
+        builder.AddChild(EvenHeaderXsdstring.ElementType, static () => new EvenHeaderXsdstring());
+        builder.AddChild(EvenFooterXsdstring.ElementType, static () => new EvenFooterXsdstring());
+        builder.AddChild(FirstHeaderXsdstring.ElementType, static () => new FirstHeaderXsdstring());
+        builder.AddChild(FirstFooterXsdstring.ElementType, static () => new FirstFooterXsdstring());
         builder.AddElement<HeaderFooter>()
-            .AddAttribute("alignWithMargins", a => a.AlignWithMargins)
-            .AddAttribute("differentOddEven", a => a.DifferentOddEven)
-            .AddAttribute("differentFirst", a => a.DifferentFirst);
+            .AddAttribute("alignWithMargins", _ => _.AlignWithMargins)
+            .AddAttribute("differentOddEven", _ => _.DifferentOddEven)
+            .AddAttribute("differentFirst", _ => _.DifferentFirst);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddHeaderXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddFooterXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenHeaderXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenFooterXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstHeaderXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstFooterXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(OddHeaderXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(OddFooterXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(EvenHeaderXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(EvenFooterXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(FirstHeaderXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(FirstFooterXsdstring.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>OddHeaderXsdstring.</para>
-    /// <para>Represents the following element tag in the schema: cx:oddHeader.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddHeaderXsdstring? OddHeaderXsdstring
+    /// <summary>Represents cx:oddHeader. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public OddHeaderXsdstring? OddHeaderXsdstring
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddHeaderXsdstring.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddHeaderXsdstring;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddHeaderXsdstring.ElementType);
+        get => GetElement(OddHeaderXsdstring.ElementType) as OddHeaderXsdstring;
+        set => SetElement(value, OddHeaderXsdstring.ElementType);
     }
 
-    /// <summary>
-    /// <para>OddFooterXsdstring.</para>
-    /// <para>Represents the following element tag in the schema: cx:oddFooter.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddFooterXsdstring? OddFooterXsdstring
+    /// <summary>Represents cx:oddFooter. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public OddFooterXsdstring? OddFooterXsdstring
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddFooterXsdstring.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddFooterXsdstring;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddFooterXsdstring.ElementType);
+        get => GetElement(OddFooterXsdstring.ElementType) as OddFooterXsdstring;
+        set => SetElement(value, OddFooterXsdstring.ElementType);
     }
 
-    /// <summary>
-    /// <para>EvenHeaderXsdstring.</para>
-    /// <para>Represents the following element tag in the schema: cx:evenHeader.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenHeaderXsdstring? EvenHeaderXsdstring
+    /// <summary>Represents cx:evenHeader. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public EvenHeaderXsdstring? EvenHeaderXsdstring
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenHeaderXsdstring.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenHeaderXsdstring;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenHeaderXsdstring.ElementType);
+        get => GetElement(EvenHeaderXsdstring.ElementType) as EvenHeaderXsdstring;
+        set => SetElement(value, EvenHeaderXsdstring.ElementType);
     }
 
-    /// <summary>
-    /// <para>EvenFooterXsdstring.</para>
-    /// <para>Represents the following element tag in the schema: cx:evenFooter.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenFooterXsdstring? EvenFooterXsdstring
+    /// <summary>Represents cx:evenFooter. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public EvenFooterXsdstring? EvenFooterXsdstring
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenFooterXsdstring.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenFooterXsdstring;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenFooterXsdstring.ElementType);
+        get => GetElement(EvenFooterXsdstring.ElementType) as EvenFooterXsdstring;
+        set => SetElement(value, EvenFooterXsdstring.ElementType);
     }
 
-    /// <summary>
-    /// <para>FirstHeaderXsdstring.</para>
-    /// <para>Represents the following element tag in the schema: cx:firstHeader.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstHeaderXsdstring? FirstHeaderXsdstring
+    /// <summary>Represents cx:firstHeader. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public FirstHeaderXsdstring? FirstHeaderXsdstring
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstHeaderXsdstring.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstHeaderXsdstring;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstHeaderXsdstring.ElementType);
+        get => GetElement(FirstHeaderXsdstring.ElementType) as FirstHeaderXsdstring;
+        set => SetElement(value, FirstHeaderXsdstring.ElementType);
     }
 
-    /// <summary>
-    /// <para>FirstFooterXsdstring.</para>
-    /// <para>Represents the following element tag in the schema: cx:firstFooter.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstFooterXsdstring? FirstFooterXsdstring
+    /// <summary>Represents cx:firstFooter. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public FirstFooterXsdstring? FirstFooterXsdstring
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstFooterXsdstring.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstFooterXsdstring;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstFooterXsdstring.ElementType);
+        get => GetElement(FirstFooterXsdstring.ElementType) as FirstFooterXsdstring;
+        set => SetElement(value, FirstFooterXsdstring.ElementType);
     }
 
     /// <inheritdoc/>
@@ -9328,70 +6589,49 @@ public partial class HeaderFooter : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PageMargins Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:pageMargins.</para>
 /// </summary>
 public partial class PageMargins : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "pageMargins");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PageMargins");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "pageMargins"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PageMargins"));
 
-    /// <summary>
-    /// <para>l, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: l</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? L
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>r, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: r</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? R
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>t, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: t</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? T
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>b, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: b</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? B
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>header, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: header</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? Header
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>footer, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: footer</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public DoubleValue? Footer
     {
         get => GetAttribute<DoubleValue>();
@@ -9404,30 +6644,12 @@ public partial class PageMargins : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<PageMargins>()
-            .AddAttribute("l", a => a.L, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("r", a => a.R, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("t", a => a.T, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("b", a => a.B, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("header", a => a.Header, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("footer", a => a.Footer, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("l", _ => _.L, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("r", _ => _.R, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("t", _ => _.T, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("b", _ => _.B, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("header", _ => _.Header, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("footer", _ => _.Footer, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -9435,100 +6657,70 @@ public partial class PageMargins : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the PageSetup Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:pageSetup.</para>
 /// </summary>
 public partial class PageSetup : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "pageSetup");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PageSetup");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "pageSetup"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PageSetup"));
 
-    /// <summary>
-    /// <para>paperSize, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: paperSize</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? PaperSize
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>firstPageNumber, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: firstPageNumber</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? FirstPageNumber
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>orientation, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: orientation</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageOrientation>? Orientation
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<PageOrientation>? Orientation
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageOrientation>>();
+        get => GetAttribute<EnumValue<PageOrientation>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>blackAndWhite, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: blackAndWhite</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? BlackAndWhite
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>draft, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: draft</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Draft
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>useFirstPageNumber, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: useFirstPageNumber</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? UseFirstPageNumber
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>horizontalDpi, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: horizontalDpi</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int32Value? HorizontalDpi
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>verticalDpi, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: verticalDpi</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int32Value? VerticalDpi
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>copies, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: copies</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Copies
     {
         get => GetAttribute<UInt32Value>();
@@ -9541,15 +6733,15 @@ public partial class PageSetup : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<PageSetup>()
-            .AddAttribute("paperSize", a => a.PaperSize)
-            .AddAttribute("firstPageNumber", a => a.FirstPageNumber)
-            .AddAttribute("orientation", a => a.Orientation)
-            .AddAttribute("blackAndWhite", a => a.BlackAndWhite)
-            .AddAttribute("draft", a => a.Draft)
-            .AddAttribute("useFirstPageNumber", a => a.UseFirstPageNumber)
-            .AddAttribute("horizontalDpi", a => a.HorizontalDpi)
-            .AddAttribute("verticalDpi", a => a.VerticalDpi)
-            .AddAttribute("copies", a => a.Copies);
+            .AddAttribute("paperSize", _ => _.PaperSize)
+            .AddAttribute("firstPageNumber", _ => _.FirstPageNumber)
+            .AddAttribute("orientation", _ => _.Orientation)
+            .AddAttribute("blackAndWhite", _ => _.BlackAndWhite)
+            .AddAttribute("draft", _ => _.Draft)
+            .AddAttribute("useFirstPageNumber", _ => _.UseFirstPageNumber)
+            .AddAttribute("horizontalDpi", _ => _.HorizontalDpi)
+            .AddAttribute("verticalDpi", _ => _.VerticalDpi)
+            .AddAttribute("copies", _ => _.Copies);
     }
 
     /// <inheritdoc/>
@@ -9557,51 +6749,33 @@ public partial class PageSetup : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ChartData Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:chartData.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Data" /> <c>&lt;cx:data></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
+///   <item><see cref="Data" /> <c>&lt;cx:data></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;cx:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExternalData" /> <c>&lt;cx:externalData></c></item>
 /// </list>
 /// </remarks>
 public partial class ChartData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "chartData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ChartData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "chartData"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_ChartData"));
 
-    /// <summary>
-    /// Initializes a new instance of the ChartData class.
-    /// </summary>
     public ChartData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChartData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ChartData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChartData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ChartData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChartData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ChartData(string outerXml) : base(outerXml)
     {
     }
@@ -9611,28 +6785,22 @@ public partial class ChartData : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Data.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Data());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExternalData.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExternalData());
+        builder.AddChild(Data.ElementType, static () => new Data());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(ExternalData.ElementType, static () => new ExternalData());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExternalData.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Data.ElementType, 1, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ExternalData.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Data.ElementType, 1, 0, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>ExternalData.</para>
-    /// <para>Represents the following element tag in the schema: cx:externalData.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExternalData? ExternalData
+    /// <summary>Represents cx:externalData. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExternalData? ExternalData
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExternalData.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExternalData;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExternalData.ElementType);
+        get => GetElement(ExternalData.ElementType) as ExternalData;
+        set => SetElement(value, ExternalData.ElementType);
     }
 
     /// <inheritdoc/>
@@ -9640,12 +6808,11 @@ public partial class ChartData : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Chart Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:chart.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartTitle" /> <c>&lt;cx:title></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" /> <c>&lt;cx:extLst></c></item>
@@ -9655,37 +6822,20 @@ public partial class ChartData : OpenXmlCompositeElement
 /// </remarks>
 public partial class Chart : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "chart");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Chart");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "chart"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_Chart"));
 
-    /// <summary>
-    /// Initializes a new instance of the Chart class.
-    /// </summary>
     public Chart()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Chart class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Chart(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Chart class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Chart(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Chart class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Chart(string outerXml) : base(outerXml)
     {
     }
@@ -9695,69 +6845,45 @@ public partial class Chart : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartTitle.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartTitle());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Legend.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.Legend());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotArea.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotArea());
+        builder.AddChild(ChartTitle.ElementType, static () => new ChartTitle());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Legend.ElementType, static () => new Legend());
+        builder.AddChild(PlotArea.ElementType, static () => new PlotArea());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartTitle.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotArea.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Legend.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(ChartTitle.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(PlotArea.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Legend.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>ChartTitle.</para>
-    /// <para>Represents the following element tag in the schema: cx:title.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartTitle? ChartTitle
+    /// <summary>Represents cx:title. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ChartTitle? ChartTitle
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartTitle.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartTitle;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartTitle.ElementType);
+        get => GetElement(ChartTitle.ElementType) as ChartTitle;
+        set => SetElement(value, ChartTitle.ElementType);
     }
 
-    /// <summary>
-    /// <para>PlotArea.</para>
-    /// <para>Represents the following element tag in the schema: cx:plotArea.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotArea? PlotArea
+    /// <summary>Represents cx:plotArea. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public PlotArea? PlotArea
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotArea.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotArea;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotArea.ElementType);
+        get => GetElement(PlotArea.ElementType) as PlotArea;
+        set => SetElement(value, PlotArea.ElementType);
     }
 
-    /// <summary>
-    /// <para>Legend.</para>
-    /// <para>Represents the following element tag in the schema: cx:legend.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.Legend? Legend
+    /// <summary>Represents cx:legend. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public Legend? Legend
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.Legend.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.Legend;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.Legend.ElementType);
+        get => GetElement(Legend.ElementType) as Legend;
+        set => SetElement(value, Legend.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: cx:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList? ExtensionList
+    /// <summary>Represents cx:extLst. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -9765,167 +6891,113 @@ public partial class Chart : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ColorMappingType Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:clrMapOvr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class ColorMappingType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "clrMapOvr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ColorMapping");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "clrMapOvr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ColorMapping"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorMappingType class.
-    /// </summary>
     public ColorMappingType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorMappingType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorMappingType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorMappingType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorMappingType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorMappingType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColorMappingType(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Background 1</para>
-    /// <para>Represents the following attribute in the schema: bg1</para>
-    /// </summary>
+    /// <summary>Background 1. Represents bg1 in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Background1
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Text 1</para>
-    /// <para>Represents the following attribute in the schema: tx1</para>
-    /// </summary>
+    /// <summary>Text 1. Represents tx1 in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Text1
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Background 2</para>
-    /// <para>Represents the following attribute in the schema: bg2</para>
-    /// </summary>
+    /// <summary>Background 2. Represents bg2 in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Background2
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Text 2</para>
-    /// <para>Represents the following attribute in the schema: tx2</para>
-    /// </summary>
+    /// <summary>Text 2. Represents tx2 in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Text2
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Accent 1</para>
-    /// <para>Represents the following attribute in the schema: accent1</para>
-    /// </summary>
+    /// <summary>Accent 1</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Accent1
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Accent 2</para>
-    /// <para>Represents the following attribute in the schema: accent2</para>
-    /// </summary>
+    /// <summary>Accent 2</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Accent2
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Accent 3</para>
-    /// <para>Represents the following attribute in the schema: accent3</para>
-    /// </summary>
+    /// <summary>Accent 3</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Accent3
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Accent 4</para>
-    /// <para>Represents the following attribute in the schema: accent4</para>
-    /// </summary>
+    /// <summary>Accent 4</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Accent4
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Accent 5</para>
-    /// <para>Represents the following attribute in the schema: accent5</para>
-    /// </summary>
+    /// <summary>Accent 5</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Accent5
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Accent 6</para>
-    /// <para>Represents the following attribute in the schema: accent6</para>
-    /// </summary>
+    /// <summary>Accent 6</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Accent6
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Hyperlink</para>
-    /// <para>Represents the following attribute in the schema: hlink</para>
-    /// </summary>
+    /// <summary>Represents hlink in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? Hyperlink
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Followed Hyperlink</para>
-    /// <para>Represents the following attribute in the schema: folHlink</para>
-    /// </summary>
+    /// <summary>Represents folHlink in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>? FollowedHyperlink
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.ColorSchemeIndexValues>>();
@@ -9939,65 +7011,65 @@ public partial class ColorMappingType : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
         builder.AddElement<ColorMappingType>()
-            .AddAttribute("bg1", a => a.Background1, aBuilder =>
+            .AddAttribute("bg1", _ => _.Background1, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("tx1", a => a.Text1, aBuilder =>
+            .AddAttribute("tx1", _ => _.Text1, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("bg2", a => a.Background2, aBuilder =>
+            .AddAttribute("bg2", _ => _.Background2, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("tx2", a => a.Text2, aBuilder =>
+            .AddAttribute("tx2", _ => _.Text2, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("accent1", a => a.Accent1, aBuilder =>
+            .AddAttribute("accent1", _ => _.Accent1, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("accent2", a => a.Accent2, aBuilder =>
+            .AddAttribute("accent2", _ => _.Accent2, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("accent3", a => a.Accent3, aBuilder =>
+            .AddAttribute("accent3", _ => _.Accent3, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("accent4", a => a.Accent4, aBuilder =>
+            .AddAttribute("accent4", _ => _.Accent4, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("accent5", a => a.Accent5, aBuilder =>
+            .AddAttribute("accent5", _ => _.Accent5, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("accent6", a => a.Accent6, aBuilder =>
+            .AddAttribute("accent6", _ => _.Accent6, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("hlink", a => a.Hyperlink, aBuilder =>
+            .AddAttribute("hlink", _ => _.Hyperlink, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("folHlink", a => a.FollowedHyperlink, aBuilder =>
+            .AddAttribute("folHlink", _ => _.FollowedHyperlink, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
@@ -10005,13 +7077,7 @@ public partial class ColorMappingType : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: a:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
     {
         get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
@@ -10023,49 +7089,31 @@ public partial class ColorMappingType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the FormatOverrides Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:fmtOvrs.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverride" /> <c>&lt;cx:fmtOvr></c></item>
+///   <item><see cref="FormatOverride" /> <c>&lt;cx:fmtOvr></c></item>
 /// </list>
 /// </remarks>
 public partial class FormatOverrides : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "fmtOvrs");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_FormatOverrides");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "fmtOvrs"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_FormatOverrides"));
 
-    /// <summary>
-    /// Initializes a new instance of the FormatOverrides class.
-    /// </summary>
     public FormatOverrides()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FormatOverrides class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FormatOverrides(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FormatOverrides class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FormatOverrides(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FormatOverrides class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FormatOverrides(string outerXml) : base(outerXml)
     {
     }
@@ -10075,10 +7123,10 @@ public partial class FormatOverrides : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverride.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverride());
+        builder.AddChild(FormatOverride.ElementType, static () => new FormatOverride());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverride.ElementType, 0, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(FormatOverride.ElementType, 0, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -10087,12 +7135,11 @@ public partial class FormatOverrides : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PrintSettings Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is cx:printSettings.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.HeaderFooter" /> <c>&lt;cx:headerFooter></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageMargins" /> <c>&lt;cx:pageMargins></c></item>
@@ -10101,37 +7148,20 @@ public partial class FormatOverrides : OpenXmlCompositeElement
 /// </remarks>
 public partial class PrintSettings : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "printSettings");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PrintSettings");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "printSettings"), new("http://schemas.microsoft.com/office/drawing/2014/chartex", "CT_PrintSettings"));
 
-    /// <summary>
-    /// Initializes a new instance of the PrintSettings class.
-    /// </summary>
     public PrintSettings()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PrintSettings class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PrintSettings(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PrintSettings class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PrintSettings(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PrintSettings class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PrintSettings(string outerXml) : base(outerXml)
     {
     }
@@ -10141,54 +7171,36 @@ public partial class PrintSettings : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.HeaderFooter.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.HeaderFooter());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageMargins.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageMargins());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageSetup.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageSetup());
+        builder.AddChild(HeaderFooter.ElementType, static () => new HeaderFooter());
+        builder.AddChild(PageMargins.ElementType, static () => new PageMargins());
+        builder.AddChild(PageSetup.ElementType, static () => new PageSetup());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.HeaderFooter.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageMargins.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageSetup.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(HeaderFooter.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(PageMargins.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(PageSetup.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>HeaderFooter.</para>
-    /// <para>Represents the following element tag in the schema: cx:headerFooter.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.HeaderFooter? HeaderFooter
+    /// <summary>Represents cx:headerFooter. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public HeaderFooter? HeaderFooter
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.HeaderFooter.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.HeaderFooter;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.HeaderFooter.ElementType);
+        get => GetElement(HeaderFooter.ElementType) as HeaderFooter;
+        set => SetElement(value, HeaderFooter.ElementType);
     }
 
-    /// <summary>
-    /// <para>PageMargins.</para>
-    /// <para>Represents the following element tag in the schema: cx:pageMargins.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageMargins? PageMargins
+    /// <summary>Represents cx:pageMargins. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public PageMargins? PageMargins
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageMargins.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageMargins;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageMargins.ElementType);
+        get => GetElement(PageMargins.ElementType) as PageMargins;
+        set => SetElement(value, PageMargins.ElementType);
     }
 
-    /// <summary>
-    /// <para>PageSetup.</para>
-    /// <para>Represents the following element tag in the schema: cx:pageSetup.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageSetup? PageSetup
+    /// <summary>Represents cx:pageSetup. xmlns:cx = http://schemas.microsoft.com/office/drawing/2014/chartex</summary>
+    public PageSetup? PageSetup
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageSetup.ElementType) as OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageSetup;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageSetup.ElementType);
+        get => GetElement(PageSetup.ElementType) as PageSetup;
+        set => SetElement(value, PageSetup.ElementType);
     }
 
     /// <inheritdoc/>
@@ -10202,14 +7214,9 @@ public partial class PrintSettings : OpenXmlCompositeElement
 /// </summary>
 public partial class UnsignedIntegerType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chartex", "idx");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/chart", "CT_UnsignedInt");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/chartex", "idx"), new("http://schemas.openxmlformats.org/drawingml/2006/chart", "CT_UnsignedInt"));
 
-    /// <summary>
-    /// <para>Integer Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Integer Value</summary>
     public UInt32Value? Val
     {
         get => GetAttribute<UInt32Value>();
@@ -10222,25 +7229,16 @@ public partial class UnsignedIntegerType : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<UnsignedIntegerType>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnsignedIntegerType>(deep);
 }
 
-/// <summary>
-/// Defines the ExtensionDropMode enumeration.
-/// </summary>
 public readonly record struct ExtensionDropMode : IEnumValue, IEnumValueFactory<ExtensionDropMode>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ExtensionDropMode enum instance
-    /// </summary>
     public ExtensionDropMode(string value) => _value = value;
     ExtensionDropMode IEnumValueFactory<ExtensionDropMode>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10254,38 +7252,16 @@ public readonly record struct ExtensionDropMode : IEnumValue, IEnumValueFactory<
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "never";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// never.
-    /// <para>When the item is serialized out as xml, its value is "never".</para>
-    /// </summary>
     public static ExtensionDropMode Never => new("never");
-    /// <summary>
-    /// onModelChange.
-    /// <para>When the item is serialized out as xml, its value is "onModelChange".</para>
-    /// </summary>
     public static ExtensionDropMode OnModelChange => new("onModelChange");
-    /// <summary>
-    /// onDataChange.
-    /// <para>When the item is serialized out as xml, its value is "onDataChange".</para>
-    /// </summary>
     public static ExtensionDropMode OnDataChange => new("onDataChange");
-    /// <summary>
-    /// always.
-    /// <para>When the item is serialized out as xml, its value is "always".</para>
-    /// </summary>
     public static ExtensionDropMode Always => new("always");
 
 }
 
-/// <summary>
-/// Defines the FormulaDirection enumeration.
-/// </summary>
 public readonly record struct FormulaDirection : IEnumValue, IEnumValueFactory<FormulaDirection>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new FormulaDirection enum instance
-    /// </summary>
     public FormulaDirection(string value) => _value = value;
     FormulaDirection IEnumValueFactory<FormulaDirection>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10297,28 +7273,14 @@ public readonly record struct FormulaDirection : IEnumValue, IEnumValueFactory<F
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "col";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// col.
-    /// <para>When the item is serialized out as xml, its value is "col".</para>
-    /// </summary>
     public static FormulaDirection Col => new("col");
-    /// <summary>
-    /// row.
-    /// <para>When the item is serialized out as xml, its value is "row".</para>
-    /// </summary>
     public static FormulaDirection Row => new("row");
 
 }
 
-/// <summary>
-/// Defines the StringDimensionType enumeration.
-/// </summary>
 public readonly record struct StringDimensionType : IEnumValue, IEnumValueFactory<StringDimensionType>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StringDimensionType enum instance
-    /// </summary>
     public StringDimensionType(string value) => _value = value;
     StringDimensionType IEnumValueFactory<StringDimensionType>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10331,33 +7293,15 @@ public readonly record struct StringDimensionType : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "cat";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// cat.
-    /// <para>When the item is serialized out as xml, its value is "cat".</para>
-    /// </summary>
     public static StringDimensionType Cat => new("cat");
-    /// <summary>
-    /// colorStr.
-    /// <para>When the item is serialized out as xml, its value is "colorStr".</para>
-    /// </summary>
     public static StringDimensionType ColorStr => new("colorStr");
-    /// <summary>
-    /// entityId.
-    /// <para>When the item is serialized out as xml, its value is "entityId".</para>
-    /// </summary>
     public static StringDimensionType EntityId => new("entityId");
 
 }
 
-/// <summary>
-/// Defines the NumericDimensionType enumeration.
-/// </summary>
 public readonly record struct NumericDimensionType : IEnumValue, IEnumValueFactory<NumericDimensionType>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new NumericDimensionType enum instance
-    /// </summary>
     public NumericDimensionType(string value) => _value = value;
     NumericDimensionType IEnumValueFactory<NumericDimensionType>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10372,43 +7316,17 @@ public readonly record struct NumericDimensionType : IEnumValue, IEnumValueFacto
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "val";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// val.
-    /// <para>When the item is serialized out as xml, its value is "val".</para>
-    /// </summary>
     public static NumericDimensionType Val => new("val");
-    /// <summary>
-    /// x.
-    /// <para>When the item is serialized out as xml, its value is "x".</para>
-    /// </summary>
     public static NumericDimensionType X => new("x");
-    /// <summary>
-    /// y.
-    /// <para>When the item is serialized out as xml, its value is "y".</para>
-    /// </summary>
     public static NumericDimensionType Y => new("y");
-    /// <summary>
-    /// size.
-    /// <para>When the item is serialized out as xml, its value is "size".</para>
-    /// </summary>
     public static NumericDimensionType Size => new("size");
-    /// <summary>
-    /// colorVal.
-    /// <para>When the item is serialized out as xml, its value is "colorVal".</para>
-    /// </summary>
     public static NumericDimensionType ColorVal => new("colorVal");
 
 }
 
-/// <summary>
-/// Defines the SidePos enumeration.
-/// </summary>
 public readonly record struct SidePos : IEnumValue, IEnumValueFactory<SidePos>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SidePos enum instance
-    /// </summary>
     public SidePos(string value) => _value = value;
     SidePos IEnumValueFactory<SidePos>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10422,38 +7340,16 @@ public readonly record struct SidePos : IEnumValue, IEnumValueFactory<SidePos>
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// l.
-    /// <para>When the item is serialized out as xml, its value is "l".</para>
-    /// </summary>
     public static SidePos L => new("l");
-    /// <summary>
-    /// t.
-    /// <para>When the item is serialized out as xml, its value is "t".</para>
-    /// </summary>
     public static SidePos T => new("t");
-    /// <summary>
-    /// r.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
     public static SidePos R => new("r");
-    /// <summary>
-    /// b.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
     public static SidePos B => new("b");
 
 }
 
-/// <summary>
-/// Defines the PosAlign enumeration.
-/// </summary>
 public readonly record struct PosAlign : IEnumValue, IEnumValueFactory<PosAlign>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new PosAlign enum instance
-    /// </summary>
     public PosAlign(string value) => _value = value;
     PosAlign IEnumValueFactory<PosAlign>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10466,33 +7362,15 @@ public readonly record struct PosAlign : IEnumValue, IEnumValueFactory<PosAlign>
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "min";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// min.
-    /// <para>When the item is serialized out as xml, its value is "min".</para>
-    /// </summary>
     public static PosAlign Min => new("min");
-    /// <summary>
-    /// ctr.
-    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-    /// </summary>
     public static PosAlign Ctr => new("ctr");
-    /// <summary>
-    /// max.
-    /// <para>When the item is serialized out as xml, its value is "max".</para>
-    /// </summary>
     public static PosAlign Max => new("max");
 
 }
 
-/// <summary>
-/// Defines the AxisUnit enumeration.
-/// </summary>
 public readonly record struct AxisUnit : IEnumValue, IEnumValueFactory<AxisUnit>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AxisUnit enum instance
-    /// </summary>
     public AxisUnit(string value) => _value = value;
     AxisUnit IEnumValueFactory<AxisUnit>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10512,68 +7390,22 @@ public readonly record struct AxisUnit : IEnumValue, IEnumValueFactory<AxisUnit>
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "hundreds";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// hundreds.
-    /// <para>When the item is serialized out as xml, its value is "hundreds".</para>
-    /// </summary>
     public static AxisUnit Hundreds => new("hundreds");
-    /// <summary>
-    /// thousands.
-    /// <para>When the item is serialized out as xml, its value is "thousands".</para>
-    /// </summary>
     public static AxisUnit Thousands => new("thousands");
-    /// <summary>
-    /// tenThousands.
-    /// <para>When the item is serialized out as xml, its value is "tenThousands".</para>
-    /// </summary>
     public static AxisUnit TenThousands => new("tenThousands");
-    /// <summary>
-    /// hundredThousands.
-    /// <para>When the item is serialized out as xml, its value is "hundredThousands".</para>
-    /// </summary>
     public static AxisUnit HundredThousands => new("hundredThousands");
-    /// <summary>
-    /// millions.
-    /// <para>When the item is serialized out as xml, its value is "millions".</para>
-    /// </summary>
     public static AxisUnit Millions => new("millions");
-    /// <summary>
-    /// tenMillions.
-    /// <para>When the item is serialized out as xml, its value is "tenMillions".</para>
-    /// </summary>
     public static AxisUnit TenMillions => new("tenMillions");
-    /// <summary>
-    /// hundredMillions.
-    /// <para>When the item is serialized out as xml, its value is "hundredMillions".</para>
-    /// </summary>
     public static AxisUnit HundredMillions => new("hundredMillions");
-    /// <summary>
-    /// billions.
-    /// <para>When the item is serialized out as xml, its value is "billions".</para>
-    /// </summary>
     public static AxisUnit Billions => new("billions");
-    /// <summary>
-    /// trillions.
-    /// <para>When the item is serialized out as xml, its value is "trillions".</para>
-    /// </summary>
     public static AxisUnit Trillions => new("trillions");
-    /// <summary>
-    /// percentage.
-    /// <para>When the item is serialized out as xml, its value is "percentage".</para>
-    /// </summary>
     public static AxisUnit Percentage => new("percentage");
 
 }
 
-/// <summary>
-/// Defines the TickMarksType enumeration.
-/// </summary>
 public readonly record struct TickMarksType : IEnumValue, IEnumValueFactory<TickMarksType>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TickMarksType enum instance
-    /// </summary>
     public TickMarksType(string value) => _value = value;
     TickMarksType IEnumValueFactory<TickMarksType>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10587,38 +7419,16 @@ public readonly record struct TickMarksType : IEnumValue, IEnumValueFactory<Tick
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "in";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// in.
-    /// <para>When the item is serialized out as xml, its value is "in".</para>
-    /// </summary>
     public static TickMarksType In => new("in");
-    /// <summary>
-    /// out.
-    /// <para>When the item is serialized out as xml, its value is "out".</para>
-    /// </summary>
     public static TickMarksType Out => new("out");
-    /// <summary>
-    /// cross.
-    /// <para>When the item is serialized out as xml, its value is "cross".</para>
-    /// </summary>
     public static TickMarksType Cross => new("cross");
-    /// <summary>
-    /// none.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static TickMarksType None => new("none");
 
 }
 
-/// <summary>
-/// Defines the SeriesLayout enumeration.
-/// </summary>
 public readonly record struct SeriesLayout : IEnumValue, IEnumValueFactory<SeriesLayout>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SeriesLayout enum instance
-    /// </summary>
     public SeriesLayout(string value) => _value = value;
     SeriesLayout IEnumValueFactory<SeriesLayout>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10636,58 +7446,20 @@ public readonly record struct SeriesLayout : IEnumValue, IEnumValueFactory<Serie
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "boxWhisker";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// boxWhisker.
-    /// <para>When the item is serialized out as xml, its value is "boxWhisker".</para>
-    /// </summary>
     public static SeriesLayout BoxWhisker => new("boxWhisker");
-    /// <summary>
-    /// clusteredColumn.
-    /// <para>When the item is serialized out as xml, its value is "clusteredColumn".</para>
-    /// </summary>
     public static SeriesLayout ClusteredColumn => new("clusteredColumn");
-    /// <summary>
-    /// funnel.
-    /// <para>When the item is serialized out as xml, its value is "funnel".</para>
-    /// </summary>
     public static SeriesLayout Funnel => new("funnel");
-    /// <summary>
-    /// paretoLine.
-    /// <para>When the item is serialized out as xml, its value is "paretoLine".</para>
-    /// </summary>
     public static SeriesLayout ParetoLine => new("paretoLine");
-    /// <summary>
-    /// regionMap.
-    /// <para>When the item is serialized out as xml, its value is "regionMap".</para>
-    /// </summary>
     public static SeriesLayout RegionMap => new("regionMap");
-    /// <summary>
-    /// sunburst.
-    /// <para>When the item is serialized out as xml, its value is "sunburst".</para>
-    /// </summary>
     public static SeriesLayout Sunburst => new("sunburst");
-    /// <summary>
-    /// treemap.
-    /// <para>When the item is serialized out as xml, its value is "treemap".</para>
-    /// </summary>
     public static SeriesLayout Treemap => new("treemap");
-    /// <summary>
-    /// waterfall.
-    /// <para>When the item is serialized out as xml, its value is "waterfall".</para>
-    /// </summary>
     public static SeriesLayout Waterfall => new("waterfall");
 
 }
 
-/// <summary>
-/// Defines the ParentLabelLayoutVal enumeration.
-/// </summary>
 public readonly record struct ParentLabelLayoutVal : IEnumValue, IEnumValueFactory<ParentLabelLayoutVal>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ParentLabelLayoutVal enum instance
-    /// </summary>
     public ParentLabelLayoutVal(string value) => _value = value;
     ParentLabelLayoutVal IEnumValueFactory<ParentLabelLayoutVal>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10700,33 +7472,15 @@ public readonly record struct ParentLabelLayoutVal : IEnumValue, IEnumValueFacto
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// none.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static ParentLabelLayoutVal None => new("none");
-    /// <summary>
-    /// banner.
-    /// <para>When the item is serialized out as xml, its value is "banner".</para>
-    /// </summary>
     public static ParentLabelLayoutVal Banner => new("banner");
-    /// <summary>
-    /// overlapping.
-    /// <para>When the item is serialized out as xml, its value is "overlapping".</para>
-    /// </summary>
     public static ParentLabelLayoutVal Overlapping => new("overlapping");
 
 }
 
-/// <summary>
-/// Defines the RegionLabelLayoutEnum enumeration.
-/// </summary>
 public readonly record struct RegionLabelLayoutEnum : IEnumValue, IEnumValueFactory<RegionLabelLayoutEnum>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new RegionLabelLayoutEnum enum instance
-    /// </summary>
     public RegionLabelLayoutEnum(string value) => _value = value;
     RegionLabelLayoutEnum IEnumValueFactory<RegionLabelLayoutEnum>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10739,33 +7493,15 @@ public readonly record struct RegionLabelLayoutEnum : IEnumValue, IEnumValueFact
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// none.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static RegionLabelLayoutEnum None => new("none");
-    /// <summary>
-    /// bestFitOnly.
-    /// <para>When the item is serialized out as xml, its value is "bestFitOnly".</para>
-    /// </summary>
     public static RegionLabelLayoutEnum BestFitOnly => new("bestFitOnly");
-    /// <summary>
-    /// showAll.
-    /// <para>When the item is serialized out as xml, its value is "showAll".</para>
-    /// </summary>
     public static RegionLabelLayoutEnum ShowAll => new("showAll");
 
 }
 
-/// <summary>
-/// Defines the IntervalClosedSide enumeration.
-/// </summary>
 public readonly record struct IntervalClosedSide : IEnumValue, IEnumValueFactory<IntervalClosedSide>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new IntervalClosedSide enum instance
-    /// </summary>
     public IntervalClosedSide(string value) => _value = value;
     IntervalClosedSide IEnumValueFactory<IntervalClosedSide>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10777,28 +7513,14 @@ public readonly record struct IntervalClosedSide : IEnumValue, IEnumValueFactory
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// l.
-    /// <para>When the item is serialized out as xml, its value is "l".</para>
-    /// </summary>
     public static IntervalClosedSide L => new("l");
-    /// <summary>
-    /// r.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
     public static IntervalClosedSide R => new("r");
 
 }
 
-/// <summary>
-/// Defines the EntityTypeEnum enumeration.
-/// </summary>
 public readonly record struct EntityTypeEnum : IEnumValue, IEnumValueFactory<EntityTypeEnum>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new EntityTypeEnum enum instance
-    /// </summary>
     public EntityTypeEnum(string value) => _value = value;
     EntityTypeEnum IEnumValueFactory<EntityTypeEnum>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10820,78 +7542,24 @@ public readonly record struct EntityTypeEnum : IEnumValue, IEnumValueFactory<Ent
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "Address";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// Address.
-    /// <para>When the item is serialized out as xml, its value is "Address".</para>
-    /// </summary>
     public static EntityTypeEnum Address => new("Address");
-    /// <summary>
-    /// AdminDistrict.
-    /// <para>When the item is serialized out as xml, its value is "AdminDistrict".</para>
-    /// </summary>
     public static EntityTypeEnum AdminDistrict => new("AdminDistrict");
-    /// <summary>
-    /// AdminDistrict2.
-    /// <para>When the item is serialized out as xml, its value is "AdminDistrict2".</para>
-    /// </summary>
     public static EntityTypeEnum AdminDistrict2 => new("AdminDistrict2");
-    /// <summary>
-    /// AdminDistrict3.
-    /// <para>When the item is serialized out as xml, its value is "AdminDistrict3".</para>
-    /// </summary>
     public static EntityTypeEnum AdminDistrict3 => new("AdminDistrict3");
-    /// <summary>
-    /// Continent.
-    /// <para>When the item is serialized out as xml, its value is "Continent".</para>
-    /// </summary>
     public static EntityTypeEnum Continent => new("Continent");
-    /// <summary>
-    /// CountryRegion.
-    /// <para>When the item is serialized out as xml, its value is "CountryRegion".</para>
-    /// </summary>
     public static EntityTypeEnum CountryRegion => new("CountryRegion");
-    /// <summary>
-    /// Locality.
-    /// <para>When the item is serialized out as xml, its value is "Locality".</para>
-    /// </summary>
     public static EntityTypeEnum Locality => new("Locality");
-    /// <summary>
-    /// Ocean.
-    /// <para>When the item is serialized out as xml, its value is "Ocean".</para>
-    /// </summary>
     public static EntityTypeEnum Ocean => new("Ocean");
-    /// <summary>
-    /// Planet.
-    /// <para>When the item is serialized out as xml, its value is "Planet".</para>
-    /// </summary>
     public static EntityTypeEnum Planet => new("Planet");
-    /// <summary>
-    /// PostalCode.
-    /// <para>When the item is serialized out as xml, its value is "PostalCode".</para>
-    /// </summary>
     public static EntityTypeEnum PostalCode => new("PostalCode");
-    /// <summary>
-    /// Region.
-    /// <para>When the item is serialized out as xml, its value is "Region".</para>
-    /// </summary>
     public static EntityTypeEnum Region => new("Region");
-    /// <summary>
-    /// Unsupported.
-    /// <para>When the item is serialized out as xml, its value is "Unsupported".</para>
-    /// </summary>
     public static EntityTypeEnum Unsupported => new("Unsupported");
 
 }
 
-/// <summary>
-/// Defines the GeoProjectionType enumeration.
-/// </summary>
 public readonly record struct GeoProjectionType : IEnumValue, IEnumValueFactory<GeoProjectionType>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new GeoProjectionType enum instance
-    /// </summary>
     public GeoProjectionType(string value) => _value = value;
     GeoProjectionType IEnumValueFactory<GeoProjectionType>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10905,38 +7573,16 @@ public readonly record struct GeoProjectionType : IEnumValue, IEnumValueFactory<
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "mercator";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// mercator.
-    /// <para>When the item is serialized out as xml, its value is "mercator".</para>
-    /// </summary>
     public static GeoProjectionType Mercator => new("mercator");
-    /// <summary>
-    /// miller.
-    /// <para>When the item is serialized out as xml, its value is "miller".</para>
-    /// </summary>
     public static GeoProjectionType Miller => new("miller");
-    /// <summary>
-    /// robinson.
-    /// <para>When the item is serialized out as xml, its value is "robinson".</para>
-    /// </summary>
     public static GeoProjectionType Robinson => new("robinson");
-    /// <summary>
-    /// albers.
-    /// <para>When the item is serialized out as xml, its value is "albers".</para>
-    /// </summary>
     public static GeoProjectionType Albers => new("albers");
 
 }
 
-/// <summary>
-/// Defines the GeoMappingLevel enumeration.
-/// </summary>
 public readonly record struct GeoMappingLevel : IEnumValue, IEnumValueFactory<GeoMappingLevel>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new GeoMappingLevel enum instance
-    /// </summary>
     public GeoMappingLevel(string value) => _value = value;
     GeoMappingLevel IEnumValueFactory<GeoMappingLevel>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10953,53 +7599,19 @@ public readonly record struct GeoMappingLevel : IEnumValue, IEnumValueFactory<Ge
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "dataOnly";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// dataOnly.
-    /// <para>When the item is serialized out as xml, its value is "dataOnly".</para>
-    /// </summary>
     public static GeoMappingLevel DataOnly => new("dataOnly");
-    /// <summary>
-    /// postalCode.
-    /// <para>When the item is serialized out as xml, its value is "postalCode".</para>
-    /// </summary>
     public static GeoMappingLevel PostalCode => new("postalCode");
-    /// <summary>
-    /// county.
-    /// <para>When the item is serialized out as xml, its value is "county".</para>
-    /// </summary>
     public static GeoMappingLevel County => new("county");
-    /// <summary>
-    /// state.
-    /// <para>When the item is serialized out as xml, its value is "state".</para>
-    /// </summary>
     public static GeoMappingLevel State => new("state");
-    /// <summary>
-    /// countryRegion.
-    /// <para>When the item is serialized out as xml, its value is "countryRegion".</para>
-    /// </summary>
     public static GeoMappingLevel CountryRegion => new("countryRegion");
-    /// <summary>
-    /// countryRegionList.
-    /// <para>When the item is serialized out as xml, its value is "countryRegionList".</para>
-    /// </summary>
     public static GeoMappingLevel CountryRegionList => new("countryRegionList");
-    /// <summary>
-    /// world.
-    /// <para>When the item is serialized out as xml, its value is "world".</para>
-    /// </summary>
     public static GeoMappingLevel World => new("world");
 
 }
 
-/// <summary>
-/// Defines the QuartileMethod enumeration.
-/// </summary>
 public readonly record struct QuartileMethod : IEnumValue, IEnumValueFactory<QuartileMethod>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new QuartileMethod enum instance
-    /// </summary>
     public QuartileMethod(string value) => _value = value;
     QuartileMethod IEnumValueFactory<QuartileMethod>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -11011,28 +7623,14 @@ public readonly record struct QuartileMethod : IEnumValue, IEnumValueFactory<Qua
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "inclusive";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// inclusive.
-    /// <para>When the item is serialized out as xml, its value is "inclusive".</para>
-    /// </summary>
     public static QuartileMethod Inclusive => new("inclusive");
-    /// <summary>
-    /// exclusive.
-    /// <para>When the item is serialized out as xml, its value is "exclusive".</para>
-    /// </summary>
     public static QuartileMethod Exclusive => new("exclusive");
 
 }
 
-/// <summary>
-/// Defines the DataLabelPos enumeration.
-/// </summary>
 public readonly record struct DataLabelPos : IEnumValue, IEnumValueFactory<DataLabelPos>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new DataLabelPos enum instance
-    /// </summary>
     public DataLabelPos(string value) => _value = value;
     DataLabelPos IEnumValueFactory<DataLabelPos>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -11051,63 +7649,21 @@ public readonly record struct DataLabelPos : IEnumValue, IEnumValueFactory<DataL
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "bestFit";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// bestFit.
-    /// <para>When the item is serialized out as xml, its value is "bestFit".</para>
-    /// </summary>
     public static DataLabelPos BestFit => new("bestFit");
-    /// <summary>
-    /// b.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
     public static DataLabelPos B => new("b");
-    /// <summary>
-    /// ctr.
-    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-    /// </summary>
     public static DataLabelPos Ctr => new("ctr");
-    /// <summary>
-    /// inBase.
-    /// <para>When the item is serialized out as xml, its value is "inBase".</para>
-    /// </summary>
     public static DataLabelPos InBase => new("inBase");
-    /// <summary>
-    /// inEnd.
-    /// <para>When the item is serialized out as xml, its value is "inEnd".</para>
-    /// </summary>
     public static DataLabelPos InEnd => new("inEnd");
-    /// <summary>
-    /// l.
-    /// <para>When the item is serialized out as xml, its value is "l".</para>
-    /// </summary>
     public static DataLabelPos L => new("l");
-    /// <summary>
-    /// outEnd.
-    /// <para>When the item is serialized out as xml, its value is "outEnd".</para>
-    /// </summary>
     public static DataLabelPos OutEnd => new("outEnd");
-    /// <summary>
-    /// r.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
     public static DataLabelPos R => new("r");
-    /// <summary>
-    /// t.
-    /// <para>When the item is serialized out as xml, its value is "t".</para>
-    /// </summary>
     public static DataLabelPos T => new("t");
 
 }
 
-/// <summary>
-/// Defines the PageOrientation enumeration.
-/// </summary>
 public readonly record struct PageOrientation : IEnumValue, IEnumValueFactory<PageOrientation>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new PageOrientation enum instance
-    /// </summary>
     public PageOrientation(string value) => _value = value;
     PageOrientation IEnumValueFactory<PageOrientation>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -11120,20 +7676,8 @@ public readonly record struct PageOrientation : IEnumValue, IEnumValueFactory<Pa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "default";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// default.
-    /// <para>When the item is serialized out as xml, its value is "default".</para>
-    /// </summary>
     public static PageOrientation Default => new("default");
-    /// <summary>
-    /// portrait.
-    /// <para>When the item is serialized out as xml, its value is "portrait".</para>
-    /// </summary>
     public static PageOrientation Portrait => new("portrait");
-    /// <summary>
-    /// landscape.
-    /// <para>When the item is serialized out as xml, its value is "landscape".</para>
-    /// </summary>
     public static PageOrientation Landscape => new("landscape");
 
 }

@@ -15,49 +15,31 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2019.Excel.CalcFeatures;
 
 /// <summary>
-/// <para>Defines the CalcFeatures Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xcalcf:calcFeatures.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.CalcFeatures.CalcFeature" /> <c>&lt;xcalcf:feature></c></item>
+///   <item><see cref="CalcFeature" /> <c>&lt;xcalcf:feature></c></item>
 /// </list>
 /// </remarks>
 public partial class CalcFeatures : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "calcFeatures");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "CT_CalcFeatures");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "calcFeatures"), new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "CT_CalcFeatures"));
 
-    /// <summary>
-    /// Initializes a new instance of the CalcFeatures class.
-    /// </summary>
     public CalcFeatures()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CalcFeatures class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CalcFeatures(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CalcFeatures class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CalcFeatures(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CalcFeatures class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CalcFeatures(string outerXml) : base(outerXml)
     {
     }
@@ -67,10 +49,10 @@ public partial class CalcFeatures : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.CalcFeatures.CalcFeature.ElementType, static () => new OfficeOpenXml.Office2019.Excel.CalcFeatures.CalcFeature());
+        builder.AddChild(CalcFeature.ElementType, static () => new CalcFeature());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.CalcFeatures.CalcFeature.ElementType, 1, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(CalcFeature.ElementType, 1, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -79,20 +61,14 @@ public partial class CalcFeatures : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CalcFeature Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xcalcf:feature.</para>
 /// </summary>
 public partial class CalcFeature : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "feature");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "CT_CalcFeature");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "feature"), new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "CT_CalcFeature"));
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -105,10 +81,7 @@ public partial class CalcFeature : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<CalcFeature>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>

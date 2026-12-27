@@ -15,54 +15,30 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2021.Word.ExtensionList;
 
 /// <summary>
-/// <para>Defines the Extension Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is w16cur:ext.</para>
 /// </summary>
 public partial class Extension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2018/wordml", "ext");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2018/wordml", "CT_Extension");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2018/wordml", "ext"), new("http://schemas.microsoft.com/office/word/2018/wordml", "CT_Extension"));
 
-    /// <summary>
-    /// Initializes a new instance of the Extension class.
-    /// </summary>
     public Extension()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Extension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Extension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Extension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Extension(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Extension class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Extension(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>uri, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: w16cur:uri</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:w16cur=http://schemas.microsoft.com/office/word/2018/wordml
-    /// </remarks>
+    /// <summary>Only available in Office 2021 and later. Represents w16cur:uri in the schema: xmlns:w16cur=http://schemas.microsoft.com/office/word/2018/wordml</summary>
     public StringValue? Uri
     {
         get => GetAttribute<StringValue>();
@@ -75,10 +51,10 @@ public partial class Extension : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<Extension>()
-            .AddAttribute("w16cur:uri", a => a.Uri, aBuilder =>
+            .AddAttribute("w16cur:uri", _ => _.Uri, _ =>
             {
-                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2021));
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2021));
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {

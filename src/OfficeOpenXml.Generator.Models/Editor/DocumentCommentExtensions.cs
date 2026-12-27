@@ -6,6 +6,13 @@ static class DocumentCommentExtensions
     public static void WriteInheritDoc(this TextWriter writer)
         => writer.WriteLine("/// <inheritdoc/>");
 
+    public static void WriteSummaryLine(this TextWriter writer, string summary)
+    {
+        writer.Write("/// <summary>");
+        writer.Write(summary);
+        writer.WriteLine("</summary>");
+    }
+
     public static void WriteDocumentationComment(this TextWriter writer, string summary)
         => writer.WriteDocumentationComment(new DocumentCommentOptions
         {
@@ -14,7 +21,15 @@ static class DocumentCommentExtensions
 
     public static void WriteDocumentationComment(this TextWriter writer, DocumentCommentOptions option)
     {
-        AddParagraphs("summary", writer, option.Summary);
+        if (option.SummaryOnOneLine && option.Summary is {Count: 1} single && single.First() is string summary)
+        {
+            writer.WriteSummaryLine(summary);
+        }
+        else
+        {
+            AddParagraphs("summary", writer, option.Summary);
+        }
+
         AddParagraphs("remarks", writer, option.Remarks);
 
         foreach (var parameter in option.Parameters)
@@ -45,19 +60,10 @@ static class DocumentCommentExtensions
         writer.Write(prefix);
         writer.WriteLine('>');
 
-        var count = 0;
+        var includePara = paragraphs.Count > 1;
 
         foreach (var summary in paragraphs)
         {
-            var includePara = paragraphs.Count > 1;
-
-            if (count == 0 && !paragraphs.WriteParaTagOnFirstItem)
-            {
-                includePara = false;
-            }
-
-            count++;
-
             writer.Write("/// ");
 
             if (summary is string str)

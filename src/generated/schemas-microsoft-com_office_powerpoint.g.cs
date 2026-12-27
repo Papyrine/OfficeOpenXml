@@ -14,16 +14,10 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Vml.Presentation;
 
-/// <summary>
-/// <para>Ink Annotation Flag.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pvml:iscomment.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is pvml:iscomment.</summary>
 public partial class InkAnnotationFlag : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:powerpoint", "iscomment");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:powerpoint", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:powerpoint", "iscomment"), new("urn:schemas-microsoft-com:office:powerpoint", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -37,19 +31,13 @@ public partial class InkAnnotationFlag : OpenXmlLeafElement
 
 /// <summary>
 /// <para>VML Diagram Text.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is pvml:textdata.</para>
 /// </summary>
 public partial class TextData : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:powerpoint", "textdata");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:powerpoint", "CT_Rel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:powerpoint", "textdata"), new("urn:schemas-microsoft-com:office:powerpoint", "CT_Rel"));
 
-    /// <summary>
-    /// <para>Text Reference</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Text Reference</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -61,7 +49,7 @@ public partial class TextData : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<TextData>()
-            .AddAttribute("id", a => a.Id);
+            .AddAttribute("id", _ => _.Id);
     }
 
     /// <inheritdoc/>

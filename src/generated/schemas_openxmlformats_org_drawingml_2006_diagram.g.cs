@@ -18,70 +18,45 @@ namespace OfficeOpenXml.Drawing.Diagrams;
 
 /// <summary>
 /// <para>Color Transform Definitions.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:colorsDef.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ColorTransformCategories" /> <c>&lt;dgm:catLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ColorTransformDescription" /> <c>&lt;dgm:desc></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ColorDefinitionTitle" /> <c>&lt;dgm:title></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ColorTransformStyleLabel" /> <c>&lt;dgm:styleLbl></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="ColorTransformCategories" /> <c>&lt;dgm:catLst></c></item>
+///   <item><see cref="ColorTransformDescription" /> <c>&lt;dgm:desc></c></item>
+///   <item><see cref="ColorDefinitionTitle" /> <c>&lt;dgm:title></c></item>
+///   <item><see cref="ColorTransformStyleLabel" /> <c>&lt;dgm:styleLbl></c></item>
 /// </list>
 /// </remarks>
 public partial class ColorsDefinition : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "colorsDef");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ColorTransform");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "colorsDef"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ColorTransform"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinition class.
-    /// </summary>
     public ColorsDefinition()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorsDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorsDefinition(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinition class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColorsDefinition(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Unique ID</para>
-    /// <para>Represents the following attribute in the schema: uniqueId</para>
-    /// </summary>
     public StringValue? UniqueId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Minimum Version</para>
-    /// <para>Represents the following attribute in the schema: minVer</para>
-    /// </summary>
+    /// <summary>Minimum Version. Represents minVer in the schema</summary>
     public StringValue? MinVersion
     {
         get => GetAttribute<StringValue>();
@@ -92,21 +67,21 @@ public partial class ColorsDefinition : OpenXmlPartRootElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorTransformCategories.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorTransformCategories());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorTransformDescription.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorTransformDescription());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorDefinitionTitle.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorDefinitionTitle());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorTransformStyleLabel.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorTransformStyleLabel());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(ColorTransformCategories.ElementType, static () => new ColorTransformCategories());
+        builder.AddChild(ColorTransformDescription.ElementType, static () => new ColorTransformDescription());
+        builder.AddChild(ColorDefinitionTitle.ElementType, static () => new ColorDefinitionTitle());
+        builder.AddChild(ColorTransformStyleLabel.ElementType, static () => new ColorTransformStyleLabel());
         builder.AddElement<ColorsDefinition>()
-            .AddAttribute("uniqueId", a => a.UniqueId)
-            .AddAttribute("minVer", a => a.MinVersion);
+            .AddAttribute("uniqueId", _ => _.UniqueId)
+            .AddAttribute("minVer", _ => _.MinVersion);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ColorDefinitionTitle.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ColorTransformDescription.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ColorTransformCategories.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ColorTransformStyleLabel.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(ColorDefinitionTitle.ElementType, 0, 0),
+            new ElementParticle(ColorTransformDescription.ElementType, 0, 0),
+            new ElementParticle(ColorTransformCategories.ElementType, 0, 1),
+            new ElementParticle(ColorTransformStyleLabel.ElementType, 0, 0),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("dgm:minVer"), true, new string[] { "12.0" }));
     }
@@ -148,79 +123,51 @@ public partial class ColorsDefinition : OpenXmlPartRootElement
 
 /// <summary>
 /// <para>Color Transform Header.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:colorsDefHdr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ColorTransformCategories" /> <c>&lt;dgm:catLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ColorTransformDescription" /> <c>&lt;dgm:desc></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ColorDefinitionTitle" /> <c>&lt;dgm:title></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="ColorTransformCategories" /> <c>&lt;dgm:catLst></c></item>
+///   <item><see cref="ColorTransformDescription" /> <c>&lt;dgm:desc></c></item>
+///   <item><see cref="ColorDefinitionTitle" /> <c>&lt;dgm:title></c></item>
 /// </list>
 /// </remarks>
 public partial class ColorsDefinitionHeader : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "colorsDefHdr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ColorTransformHeader");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "colorsDefHdr"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ColorTransformHeader"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinitionHeader class.
-    /// </summary>
     public ColorsDefinitionHeader()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinitionHeader class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorsDefinitionHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinitionHeader class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorsDefinitionHeader(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinitionHeader class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColorsDefinitionHeader(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Unique ID</para>
-    /// <para>Represents the following attribute in the schema: uniqueId</para>
-    /// </summary>
     public StringValue? UniqueId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Minimum Version</para>
-    /// <para>Represents the following attribute in the schema: minVer</para>
-    /// </summary>
+    /// <summary>Minimum Version. Represents minVer in the schema</summary>
     public StringValue? MinVersion
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Resource ID</para>
-    /// <para>Represents the following attribute in the schema: resId</para>
-    /// </summary>
+    /// <summary>Represents resId in the schema</summary>
     public Int32Value? ResourceId
     {
         get => GetAttribute<Int32Value>();
@@ -231,23 +178,20 @@ public partial class ColorsDefinitionHeader : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorTransformCategories.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorTransformCategories());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorTransformDescription.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorTransformDescription());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorDefinitionTitle.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorDefinitionTitle());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(ColorTransformCategories.ElementType, static () => new ColorTransformCategories());
+        builder.AddChild(ColorTransformDescription.ElementType, static () => new ColorTransformDescription());
+        builder.AddChild(ColorDefinitionTitle.ElementType, static () => new ColorDefinitionTitle());
         builder.AddElement<ColorsDefinitionHeader>()
-            .AddAttribute("uniqueId", a => a.UniqueId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("minVer", a => a.MinVersion)
-            .AddAttribute("resId", a => a.ResourceId);
+            .AddAttribute("uniqueId", _ => _.UniqueId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("minVer", _ => _.MinVersion)
+            .AddAttribute("resId", _ => _.ResourceId);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ColorDefinitionTitle.ElementType, 1, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ColorTransformDescription.ElementType, 1, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ColorTransformCategories.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(ColorDefinitionTitle.ElementType, 1, 0),
+            new ElementParticle(ColorTransformDescription.ElementType, 1, 0),
+            new ElementParticle(ColorTransformCategories.ElementType, 0, 1),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
     }
 
@@ -257,48 +201,30 @@ public partial class ColorsDefinitionHeader : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Color Transform Header List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:colorsDefHdrLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ColorsDefinitionHeader" /> <c>&lt;dgm:colorsDefHdr></c></item>
+///   <item><see cref="ColorsDefinitionHeader" /> <c>&lt;dgm:colorsDefHdr></c></item>
 /// </list>
 /// </remarks>
 public partial class ColorsDefinitionHeaderList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "colorsDefHdrLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ColorTransformHeaderLst");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "colorsDefHdrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ColorTransformHeaderLst"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinitionHeaderList class.
-    /// </summary>
     public ColorsDefinitionHeaderList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinitionHeaderList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorsDefinitionHeaderList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinitionHeaderList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorsDefinitionHeaderList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsDefinitionHeaderList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColorsDefinitionHeaderList(string outerXml) : base(outerXml)
     {
     }
@@ -307,10 +233,10 @@ public partial class ColorsDefinitionHeaderList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorsDefinitionHeader.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorsDefinitionHeader());
+        builder.AddChild(ColorsDefinitionHeader.ElementType, static () => new ColorsDefinitionHeader());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ColorsDefinitionHeader.ElementType, 0, 0)
+            new ElementParticle(ColorsDefinitionHeader.ElementType, 0, 0)
         };
     }
 
@@ -320,11 +246,10 @@ public partial class ColorsDefinitionHeaderList : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Data Model.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:dataModel.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Background" /> <c>&lt;dgm:bg></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList" /> <c>&lt;dgm:extLst></c></item>
@@ -335,37 +260,20 @@ public partial class ColorsDefinitionHeaderList : OpenXmlCompositeElement
 /// </remarks>
 public partial class DataModelRoot : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "dataModel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DataModelRoot");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "dataModel"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DataModelRoot"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataModelRoot class.
-    /// </summary>
     public DataModelRoot()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataModelRoot class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataModelRoot(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataModelRoot class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataModelRoot(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataModelRoot class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataModelRoot(string outerXml) : base(outerXml)
     {
     }
@@ -374,84 +282,54 @@ public partial class DataModelRoot : OpenXmlPartRootElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Background.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Background());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Whole.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Whole());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ConnectionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ConnectionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.PointList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.PointList());
+        builder.AddChild(Background.ElementType, static () => new Background());
+        builder.AddChild(DataModelExtensionList.ElementType, static () => new DataModelExtensionList());
+        builder.AddChild(Whole.ElementType, static () => new Whole());
+        builder.AddChild(ConnectionList.ElementType, static () => new ConnectionList());
+        builder.AddChild(PointList.ElementType, static () => new PointList());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PointList.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ConnectionList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Background.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Whole.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList.ElementType, 0, 1)
+            new ElementParticle(PointList.ElementType, 1, 1),
+            new ElementParticle(ConnectionList.ElementType, 0, 1),
+            new ElementParticle(Background.ElementType, 0, 1),
+            new ElementParticle(Whole.ElementType, 0, 1),
+            new ElementParticle(DataModelExtensionList.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Point List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:ptLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.PointList? PointList
+    /// <summary>Represents dgm:ptLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public PointList? PointList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.PointList.ElementType) as OfficeOpenXml.Drawing.Diagrams.PointList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.PointList.ElementType);
+        get => GetElement(PointList.ElementType) as PointList;
+        set => SetElement(value, PointList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Connection List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:cxnLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ConnectionList? ConnectionList
+    /// <summary>Represents dgm:cxnLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ConnectionList? ConnectionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ConnectionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.ConnectionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ConnectionList.ElementType);
+        get => GetElement(ConnectionList.ElementType) as ConnectionList;
+        set => SetElement(value, ConnectionList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Background Formatting.</para>
-    /// <para>Represents the following element tag in the schema: dgm:bg.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.Background? Background
+    /// <summary>Represents dgm:bg. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public Background? Background
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.Background.ElementType) as OfficeOpenXml.Drawing.Diagrams.Background;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.Background.ElementType);
+        get => GetElement(Background.ElementType) as Background;
+        set => SetElement(value, Background.ElementType);
     }
 
-    /// <summary>
-    /// <para>Whole E2O Formatting.</para>
-    /// <para>Represents the following element tag in the schema: dgm:whole.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.Whole? Whole
+    /// <summary>Represents dgm:whole. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public Whole? Whole
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.Whole.ElementType) as OfficeOpenXml.Drawing.Diagrams.Whole;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.Whole.ElementType);
+        get => GetElement(Whole.ElementType) as Whole;
+        set => SetElement(value, Whole.ElementType);
     }
 
-    /// <summary>
-    /// <para>DataModelExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: dgm:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList? DataModelExtensionList
+    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public DataModelExtensionList? DataModelExtensionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList.ElementType);
+        get => GetElement(DataModelExtensionList.ElementType) as DataModelExtensionList;
+        set => SetElement(value, DataModelExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -489,85 +367,54 @@ public partial class DataModelRoot : OpenXmlPartRootElement
     }
 }
 
-/// <summary>
-/// <para>Layout Definition.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:layoutDef.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:layoutDef.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.CategoryList" /> <c>&lt;dgm:catLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Description" /> <c>&lt;dgm:desc></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.LayoutNode" /> <c>&lt;dgm:layoutNode></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Title" /> <c>&lt;dgm:title></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.SampleData" /> <c>&lt;dgm:sampData></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.StyleData" /> <c>&lt;dgm:styleData></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ColorData" /> <c>&lt;dgm:clrData></c></item>
+///   <item><see cref="CategoryList" /> <c>&lt;dgm:catLst></c></item>
+///   <item><see cref="Description" /> <c>&lt;dgm:desc></c></item>
+///   <item><see cref="DiagramDefinitionExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="LayoutNode" /> <c>&lt;dgm:layoutNode></c></item>
+///   <item><see cref="Title" /> <c>&lt;dgm:title></c></item>
+///   <item><see cref="SampleData" /> <c>&lt;dgm:sampData></c></item>
+///   <item><see cref="StyleData" /> <c>&lt;dgm:styleData></c></item>
+///   <item><see cref="ColorData" /> <c>&lt;dgm:clrData></c></item>
 /// </list>
 /// </remarks>
 public partial class LayoutDefinition : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutDef");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutDef"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinition"));
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinition class.
-    /// </summary>
     public LayoutDefinition()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LayoutDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LayoutDefinition(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinition class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LayoutDefinition(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>uniqueId</para>
-    /// <para>Represents the following attribute in the schema: uniqueId</para>
-    /// </summary>
     public StringValue? UniqueId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>minVer</para>
-    /// <para>Represents the following attribute in the schema: minVer</para>
-    /// </summary>
+    /// <summary>Represents minVer in the schema</summary>
     public StringValue? MinVersion
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>defStyle</para>
-    /// <para>Represents the following attribute in the schema: defStyle</para>
-    /// </summary>
+    /// <summary>Represents defStyle in the schema</summary>
     public StringValue? DefaultStyle
     {
         get => GetAttribute<StringValue>();
@@ -578,28 +425,28 @@ public partial class LayoutDefinition : OpenXmlPartRootElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.CategoryList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.CategoryList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Description.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Description());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.LayoutNode.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.LayoutNode());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Title.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Title());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.SampleData.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.SampleData());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.StyleData.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.StyleData());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorData.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorData());
+        builder.AddChild(CategoryList.ElementType, static () => new CategoryList());
+        builder.AddChild(Description.ElementType, static () => new Description());
+        builder.AddChild(DiagramDefinitionExtensionList.ElementType, static () => new DiagramDefinitionExtensionList());
+        builder.AddChild(LayoutNode.ElementType, static () => new LayoutNode());
+        builder.AddChild(Title.ElementType, static () => new Title());
+        builder.AddChild(SampleData.ElementType, static () => new SampleData());
+        builder.AddChild(StyleData.ElementType, static () => new StyleData());
+        builder.AddChild(ColorData.ElementType, static () => new ColorData());
         builder.AddElement<LayoutDefinition>()
-            .AddAttribute("uniqueId", a => a.UniqueId)
-            .AddAttribute("minVer", a => a.MinVersion)
-            .AddAttribute("defStyle", a => a.DefaultStyle);
+            .AddAttribute("uniqueId", _ => _.UniqueId)
+            .AddAttribute("minVer", _ => _.MinVersion)
+            .AddAttribute("defStyle", _ => _.DefaultStyle);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Title.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Description.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.CategoryList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.SampleData.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.StyleData.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ColorData.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.LayoutNode.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtensionList.ElementType, 0, 1)
+            new ElementParticle(Title.ElementType, 0, 0),
+            new ElementParticle(Description.ElementType, 0, 0),
+            new ElementParticle(CategoryList.ElementType, 0, 1),
+            new ElementParticle(SampleData.ElementType, 0, 1),
+            new ElementParticle(StyleData.ElementType, 0, 1),
+            new ElementParticle(ColorData.ElementType, 0, 1),
+            new ElementParticle(LayoutNode.ElementType, 1, 1),
+            new ElementParticle(DiagramDefinitionExtensionList.ElementType, 0, 1)
         };
     }
 
@@ -638,91 +485,58 @@ public partial class LayoutDefinition : OpenXmlPartRootElement
     }
 }
 
-/// <summary>
-/// <para>Layout Definition Header.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:layoutDefHdr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:layoutDefHdr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.CategoryList" /> <c>&lt;dgm:catLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Description" /> <c>&lt;dgm:desc></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Title" /> <c>&lt;dgm:title></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="CategoryList" /> <c>&lt;dgm:catLst></c></item>
+///   <item><see cref="Description" /> <c>&lt;dgm:desc></c></item>
+///   <item><see cref="Title" /> <c>&lt;dgm:title></c></item>
 /// </list>
 /// </remarks>
 public partial class LayoutDefinitionHeader : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutDefHdr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionHeader");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutDefHdr"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionHeader"));
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinitionHeader class.
-    /// </summary>
     public LayoutDefinitionHeader()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinitionHeader class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LayoutDefinitionHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinitionHeader class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LayoutDefinitionHeader(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinitionHeader class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LayoutDefinitionHeader(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Unique Identifier</para>
-    /// <para>Represents the following attribute in the schema: uniqueId</para>
-    /// </summary>
+    /// <summary>Unique Identifier</summary>
     public StringValue? UniqueId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Minimum Version</para>
-    /// <para>Represents the following attribute in the schema: minVer</para>
-    /// </summary>
+    /// <summary>Minimum Version. Represents minVer in the schema</summary>
     public StringValue? MinVersion
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Default Style</para>
-    /// <para>Represents the following attribute in the schema: defStyle</para>
-    /// </summary>
+    /// <summary>Represents defStyle in the schema</summary>
     public StringValue? DefaultStyle
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Resource Identifier</para>
-    /// <para>Represents the following attribute in the schema: resId</para>
-    /// </summary>
+    /// <summary>Resource Identifier. Represents resId in the schema</summary>
     public Int32Value? ResourceId
     {
         get => GetAttribute<Int32Value>();
@@ -733,24 +547,21 @@ public partial class LayoutDefinitionHeader : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.CategoryList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.CategoryList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Description.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Description());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Title.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Title());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(CategoryList.ElementType, static () => new CategoryList());
+        builder.AddChild(Description.ElementType, static () => new Description());
+        builder.AddChild(Title.ElementType, static () => new Title());
         builder.AddElement<LayoutDefinitionHeader>()
-            .AddAttribute("uniqueId", a => a.UniqueId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("minVer", a => a.MinVersion)
-            .AddAttribute("defStyle", a => a.DefaultStyle)
-            .AddAttribute("resId", a => a.ResourceId);
+            .AddAttribute("uniqueId", _ => _.UniqueId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("minVer", _ => _.MinVersion)
+            .AddAttribute("defStyle", _ => _.DefaultStyle)
+            .AddAttribute("resId", _ => _.ResourceId);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Title.ElementType, 1, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Description.ElementType, 1, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.CategoryList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(Title.ElementType, 1, 0),
+            new ElementParticle(Description.ElementType, 1, 0),
+            new ElementParticle(CategoryList.ElementType, 0, 1),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
     }
 
@@ -760,48 +571,30 @@ public partial class LayoutDefinitionHeader : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Diagram Layout Header List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:layoutDefHdrLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.LayoutDefinitionHeader" /> <c>&lt;dgm:layoutDefHdr></c></item>
+///   <item><see cref="LayoutDefinitionHeader" /> <c>&lt;dgm:layoutDefHdr></c></item>
 /// </list>
 /// </remarks>
 public partial class LayoutDefinitionHeaderList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutDefHdrLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionHeaderLst");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutDefHdrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionHeaderLst"));
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinitionHeaderList class.
-    /// </summary>
     public LayoutDefinitionHeaderList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinitionHeaderList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LayoutDefinitionHeaderList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinitionHeaderList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LayoutDefinitionHeaderList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutDefinitionHeaderList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LayoutDefinitionHeaderList(string outerXml) : base(outerXml)
     {
     }
@@ -810,10 +603,10 @@ public partial class LayoutDefinitionHeaderList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.LayoutDefinitionHeader.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.LayoutDefinitionHeader());
+        builder.AddChild(LayoutDefinitionHeader.ElementType, static () => new LayoutDefinitionHeader());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.LayoutDefinitionHeader.ElementType, 0, 0)
+            new ElementParticle(LayoutDefinitionHeader.ElementType, 0, 0)
         };
     }
 
@@ -823,61 +616,34 @@ public partial class LayoutDefinitionHeaderList : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Explicit Relationships to Diagram Parts.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:relIds.</para>
 /// </summary>
 public partial class RelationshipIds : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "relIds");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_RelIds");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "relIds"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_RelIds"));
 
-    /// <summary>
-    /// <para>Explicit Relationship to Diagram Data Part</para>
-    /// <para>Represents the following attribute in the schema: r:dm</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Explicit Relationship to Diagram Data Part. Represents r:dm in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? DataPart
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Explicit Relationship to Diagram Layout Definition Part</para>
-    /// <para>Represents the following attribute in the schema: r:lo</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Explicit Relationship to Diagram Layout Definition Part. Represents r:lo in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? LayoutPart
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Explicit Relationship to Style Definition Part</para>
-    /// <para>Represents the following attribute in the schema: r:qs</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Explicit Relationship to Style Definition Part. Represents r:qs in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? StylePart
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Explicit Relationship to Diagram Colors Part</para>
-    /// <para>Represents the following attribute in the schema: r:cs</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Explicit Relationship to Diagram Colors Part. Represents r:cs in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? ColorPart
     {
         get => GetAttribute<StringValue>();
@@ -889,22 +655,10 @@ public partial class RelationshipIds : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<RelationshipIds>()
-            .AddAttribute("r:dm", a => a.DataPart, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("r:lo", a => a.LayoutPart, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("r:qs", a => a.StylePart, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("r:cs", a => a.ColorPart, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("r:dm", _ => _.DataPart, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("r:lo", _ => _.LayoutPart, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("r:qs", _ => _.StylePart, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("r:cs", _ => _.ColorPart, _ => _.AddValidator(RequiredValidator.Instance));
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("dgm:cs"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramColors"));
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("dgm:dm"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramData"));
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("dgm:lo"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramLayout"));
@@ -916,73 +670,46 @@ public partial class RelationshipIds : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RelationshipIds>(deep);
 }
 
-/// <summary>
-/// <para>Style Definition.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:styleDef.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:styleDef.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Scene3D" /> <c>&lt;dgm:scene3d></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategories" /> <c>&lt;dgm:catLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.StyleLabelDescription" /> <c>&lt;dgm:desc></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.StyleDefinitionTitle" /> <c>&lt;dgm:title></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.StyleLabel" /> <c>&lt;dgm:styleLbl></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Scene3D" /> <c>&lt;dgm:scene3d></c></item>
+///   <item><see cref="StyleDisplayCategories" /> <c>&lt;dgm:catLst></c></item>
+///   <item><see cref="StyleLabelDescription" /> <c>&lt;dgm:desc></c></item>
+///   <item><see cref="StyleDefinitionTitle" /> <c>&lt;dgm:title></c></item>
+///   <item><see cref="StyleLabel" /> <c>&lt;dgm:styleLbl></c></item>
 /// </list>
 /// </remarks>
 public partial class StyleDefinition : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleDef");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleDefinition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleDef"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleDefinition"));
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinition class.
-    /// </summary>
     public StyleDefinition()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleDefinition(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinition class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public StyleDefinition(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Unique Style ID</para>
-    /// <para>Represents the following attribute in the schema: uniqueId</para>
-    /// </summary>
+    /// <summary>Unique Style ID</summary>
     public StringValue? UniqueId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Minimum Version</para>
-    /// <para>Represents the following attribute in the schema: minVer</para>
-    /// </summary>
+    /// <summary>Minimum Version. Represents minVer in the schema</summary>
     public StringValue? MinVersion
     {
         get => GetAttribute<StringValue>();
@@ -993,23 +720,23 @@ public partial class StyleDefinition : OpenXmlPartRootElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Scene3D.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Scene3D());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategories.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategories());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.StyleLabelDescription.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.StyleLabelDescription());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.StyleDefinitionTitle.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.StyleDefinitionTitle());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.StyleLabel.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.StyleLabel());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Scene3D.ElementType, static () => new Scene3D());
+        builder.AddChild(StyleDisplayCategories.ElementType, static () => new StyleDisplayCategories());
+        builder.AddChild(StyleLabelDescription.ElementType, static () => new StyleLabelDescription());
+        builder.AddChild(StyleDefinitionTitle.ElementType, static () => new StyleDefinitionTitle());
+        builder.AddChild(StyleLabel.ElementType, static () => new StyleLabel());
         builder.AddElement<StyleDefinition>()
-            .AddAttribute("uniqueId", a => a.UniqueId)
-            .AddAttribute("minVer", a => a.MinVersion);
+            .AddAttribute("uniqueId", _ => _.UniqueId)
+            .AddAttribute("minVer", _ => _.MinVersion);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.StyleDefinitionTitle.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.StyleLabelDescription.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategories.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Scene3D.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.StyleLabel.ElementType, 1, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(StyleDefinitionTitle.ElementType, 0, 0),
+            new ElementParticle(StyleLabelDescription.ElementType, 0, 0),
+            new ElementParticle(StyleDisplayCategories.ElementType, 0, 1),
+            new ElementParticle(Scene3D.ElementType, 0, 1),
+            new ElementParticle(StyleLabel.ElementType, 1, 0),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
     }
 
@@ -1048,81 +775,51 @@ public partial class StyleDefinition : OpenXmlPartRootElement
     }
 }
 
-/// <summary>
-/// <para>Style Definition Header.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:styleDefHdr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:styleDefHdr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategories" /> <c>&lt;dgm:catLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.StyleLabelDescription" /> <c>&lt;dgm:desc></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.StyleDefinitionTitle" /> <c>&lt;dgm:title></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="StyleDisplayCategories" /> <c>&lt;dgm:catLst></c></item>
+///   <item><see cref="StyleLabelDescription" /> <c>&lt;dgm:desc></c></item>
+///   <item><see cref="StyleDefinitionTitle" /> <c>&lt;dgm:title></c></item>
 /// </list>
 /// </remarks>
 public partial class StyleDefinitionHeader : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleDefHdr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleDefinitionHeader");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleDefHdr"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleDefinitionHeader"));
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinitionHeader class.
-    /// </summary>
     public StyleDefinitionHeader()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinitionHeader class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleDefinitionHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinitionHeader class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleDefinitionHeader(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinitionHeader class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public StyleDefinitionHeader(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Unique Style ID</para>
-    /// <para>Represents the following attribute in the schema: uniqueId</para>
-    /// </summary>
+    /// <summary>Unique Style ID</summary>
     public StringValue? UniqueId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Minimum Version</para>
-    /// <para>Represents the following attribute in the schema: minVer</para>
-    /// </summary>
+    /// <summary>Minimum Version. Represents minVer in the schema</summary>
     public StringValue? MinVersion
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Resource ID</para>
-    /// <para>Represents the following attribute in the schema: resId</para>
-    /// </summary>
+    /// <summary>Represents resId in the schema</summary>
     public Int32Value? ResourceId
     {
         get => GetAttribute<Int32Value>();
@@ -1133,23 +830,20 @@ public partial class StyleDefinitionHeader : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategories.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategories());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.StyleLabelDescription.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.StyleLabelDescription());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.StyleDefinitionTitle.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.StyleDefinitionTitle());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(StyleDisplayCategories.ElementType, static () => new StyleDisplayCategories());
+        builder.AddChild(StyleLabelDescription.ElementType, static () => new StyleLabelDescription());
+        builder.AddChild(StyleDefinitionTitle.ElementType, static () => new StyleDefinitionTitle());
         builder.AddElement<StyleDefinitionHeader>()
-            .AddAttribute("uniqueId", a => a.UniqueId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("minVer", a => a.MinVersion)
-            .AddAttribute("resId", a => a.ResourceId);
+            .AddAttribute("uniqueId", _ => _.UniqueId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("minVer", _ => _.MinVersion)
+            .AddAttribute("resId", _ => _.ResourceId);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.StyleDefinitionTitle.ElementType, 1, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.StyleLabelDescription.ElementType, 1, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategories.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(StyleDefinitionTitle.ElementType, 1, 0),
+            new ElementParticle(StyleLabelDescription.ElementType, 1, 0),
+            new ElementParticle(StyleDisplayCategories.ElementType, 0, 1),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
     }
 
@@ -1159,48 +853,30 @@ public partial class StyleDefinitionHeader : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>List of Style Definition Headers.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:styleDefHdrLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.StyleDefinitionHeader" /> <c>&lt;dgm:styleDefHdr></c></item>
+///   <item><see cref="StyleDefinitionHeader" /> <c>&lt;dgm:styleDefHdr></c></item>
 /// </list>
 /// </remarks>
 public partial class StyleDefinitionHeaderList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleDefHdrLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleDefinitionHeaderLst");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleDefHdrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleDefinitionHeaderLst"));
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinitionHeaderList class.
-    /// </summary>
     public StyleDefinitionHeaderList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinitionHeaderList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleDefinitionHeaderList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinitionHeaderList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleDefinitionHeaderList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDefinitionHeaderList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public StyleDefinitionHeaderList(string outerXml) : base(outerXml)
     {
     }
@@ -1209,10 +885,10 @@ public partial class StyleDefinitionHeaderList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.StyleDefinitionHeader.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.StyleDefinitionHeader());
+        builder.AddChild(StyleDefinitionHeader.ElementType, static () => new StyleDefinitionHeader());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.StyleDefinitionHeader.ElementType, 0, 0)
+            new ElementParticle(StyleDefinitionHeader.ElementType, 0, 0)
         };
     }
 
@@ -1220,31 +896,19 @@ public partial class StyleDefinitionHeaderList : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleDefinitionHeaderList>(deep);
 }
 
-/// <summary>
-/// <para>Color Transform Category.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:cat.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:cat.</summary>
 public partial class ColorTransformCategory : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cat");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTCategory");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cat"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTCategory"));
 
-    /// <summary>
-    /// <para>Category Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Category Type</summary>
     public StringValue? Type
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Priority</para>
-    /// <para>Represents the following attribute in the schema: pri</para>
-    /// </summary>
+    /// <summary>Represents pri in the schema</summary>
     public UInt32Value? Priority
     {
         get => GetAttribute<UInt32Value>();
@@ -1256,28 +920,21 @@ public partial class ColorTransformCategory : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ColorTransformCategory>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
+            .AddAttribute("type", _ => _.Type, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsUri = (true) });
             })
-            .AddAttribute("pri", a => a.Priority, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("pri", _ => _.Priority, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorTransformCategory>(deep);
 }
 
-/// <summary>
-/// <para>Fill Color List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:fillClrLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:fillClrLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -1289,37 +946,20 @@ public partial class ColorTransformCategory : OpenXmlLeafElement
 /// </remarks>
 public partial class FillColorList : ColorsType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "fillClrLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "fillClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
 
-    /// <summary>
-    /// Initializes a new instance of the FillColorList class.
-    /// </summary>
     public FillColorList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FillColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FillColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FillColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FillColorList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FillColorList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FillColorList(string outerXml) : base(outerXml)
     {
     }
@@ -1349,13 +989,9 @@ public partial class FillColorList : ColorsType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FillColorList>(deep);
 }
 
-/// <summary>
-/// <para>Line Color List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:linClrLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:linClrLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -1367,37 +1003,20 @@ public partial class FillColorList : ColorsType
 /// </remarks>
 public partial class LineColorList : ColorsType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "linClrLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "linClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
 
-    /// <summary>
-    /// Initializes a new instance of the LineColorList class.
-    /// </summary>
     public LineColorList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LineColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LineColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LineColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LineColorList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LineColorList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LineColorList(string outerXml) : base(outerXml)
     {
     }
@@ -1427,13 +1046,9 @@ public partial class LineColorList : ColorsType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineColorList>(deep);
 }
 
-/// <summary>
-/// <para>Effect Color List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:effectClrLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:effectClrLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -1445,37 +1060,20 @@ public partial class LineColorList : ColorsType
 /// </remarks>
 public partial class EffectColorList : ColorsType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "effectClrLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "effectClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
 
-    /// <summary>
-    /// Initializes a new instance of the EffectColorList class.
-    /// </summary>
     public EffectColorList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EffectColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EffectColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EffectColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EffectColorList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EffectColorList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public EffectColorList(string outerXml) : base(outerXml)
     {
     }
@@ -1505,13 +1103,9 @@ public partial class EffectColorList : ColorsType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EffectColorList>(deep);
 }
 
-/// <summary>
-/// <para>Text Line Color List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:txLinClrLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:txLinClrLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -1523,37 +1117,20 @@ public partial class EffectColorList : ColorsType
 /// </remarks>
 public partial class TextLineColorList : ColorsType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txLinClrLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txLinClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextLineColorList class.
-    /// </summary>
     public TextLineColorList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextLineColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextLineColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextLineColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextLineColorList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextLineColorList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextLineColorList(string outerXml) : base(outerXml)
     {
     }
@@ -1583,13 +1160,9 @@ public partial class TextLineColorList : ColorsType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextLineColorList>(deep);
 }
 
-/// <summary>
-/// <para>Text Fill Color List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:txFillClrLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:txFillClrLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -1601,37 +1174,20 @@ public partial class TextLineColorList : ColorsType
 /// </remarks>
 public partial class TextFillColorList : ColorsType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txFillClrLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txFillClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextFillColorList class.
-    /// </summary>
     public TextFillColorList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextFillColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextFillColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextFillColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextFillColorList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextFillColorList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextFillColorList(string outerXml) : base(outerXml)
     {
     }
@@ -1661,13 +1217,9 @@ public partial class TextFillColorList : ColorsType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextFillColorList>(deep);
 }
 
-/// <summary>
-/// <para>Text Effect Color List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:txEffectClrLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:txEffectClrLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -1679,37 +1231,20 @@ public partial class TextFillColorList : ColorsType
 /// </remarks>
 public partial class TextEffectColorList : ColorsType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txEffectClrLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txEffectClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextEffectColorList class.
-    /// </summary>
     public TextEffectColorList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextEffectColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextEffectColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextEffectColorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextEffectColorList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextEffectColorList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextEffectColorList(string outerXml) : base(outerXml)
     {
     }
@@ -1739,13 +1274,8 @@ public partial class TextEffectColorList : ColorsType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextEffectColorList>(deep);
 }
 
-/// <summary>
-/// <para>Defines the ColorsType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -1757,58 +1287,35 @@ public partial class TextEffectColorList : ColorsType
 /// </remarks>
 public abstract partial class ColorsType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsType class.
-    /// </summary>
     protected ColorsType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected ColorsType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected ColorsType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorsType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected ColorsType(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Color Application Method Type</para>
-    /// <para>Represents the following attribute in the schema: meth</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ColorApplicationMethodValues>? Method
+    /// <summary>Color Application Method Type. Represents meth in the schema</summary>
+    public EnumValue<ColorApplicationMethodValues>? Method
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ColorApplicationMethodValues>>();
+        get => GetAttribute<EnumValue<ColorApplicationMethodValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Hue Direction</para>
-    /// <para>Represents the following attribute in the schema: hueDir</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.HueDirectionValues>? HueDirection
+    /// <summary>Represents hueDir in the schema</summary>
+    public EnumValue<HueDirectionValues>? HueDirection
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.HueDirectionValues>>();
+        get => GetAttribute<EnumValue<HueDirectionValues>>();
         set => SetAttribute(value);
     }
 
@@ -1822,61 +1329,34 @@ public abstract partial class ColorsType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
         builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
         builder.AddElement<ColorsType>()
-            .AddAttribute("meth", a => a.Method, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("hueDir", a => a.HueDirection, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("meth", _ => _.Method, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("hueDir", _ => _.HueDirection, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
     }
 }
 
-/// <summary>
-/// <para>Defines the ExtensionList Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:extLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:extLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -1904,29 +1384,20 @@ public partial class ExtensionList : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:title.</para>
 /// </summary>
 public partial class ColorDefinitionTitle : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "title");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTName");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "title"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTName"));
 
-    /// <summary>
-    /// <para>Language</para>
-    /// <para>Represents the following attribute in the schema: lang</para>
-    /// </summary>
+    /// <summary>Represents lang in the schema</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Description Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Description Value</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -1938,11 +1409,8 @@ public partial class ColorDefinitionTitle : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ColorDefinitionTitle>()
-            .AddAttribute("lang", a => a.Language)
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("lang", _ => _.Language)
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1951,29 +1419,20 @@ public partial class ColorDefinitionTitle : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Description.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:desc.</para>
 /// </summary>
 public partial class ColorTransformDescription : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "desc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTDescription");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "desc"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTDescription"));
 
-    /// <summary>
-    /// <para>Language</para>
-    /// <para>Represents the following attribute in the schema: lang</para>
-    /// </summary>
+    /// <summary>Represents lang in the schema</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Description Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Description Value</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -1985,11 +1444,8 @@ public partial class ColorTransformDescription : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ColorTransformDescription>()
-            .AddAttribute("lang", a => a.Language)
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("lang", _ => _.Language)
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1998,48 +1454,30 @@ public partial class ColorTransformDescription : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Color Transform Category List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:catLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ColorTransformCategory" /> <c>&lt;dgm:cat></c></item>
+///   <item><see cref="ColorTransformCategory" /> <c>&lt;dgm:cat></c></item>
 /// </list>
 /// </remarks>
 public partial class ColorTransformCategories : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "catLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTCategories");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "catLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTCategories"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorTransformCategories class.
-    /// </summary>
     public ColorTransformCategories()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorTransformCategories class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorTransformCategories(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorTransformCategories class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorTransformCategories(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorTransformCategories class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColorTransformCategories(string outerXml) : base(outerXml)
     {
     }
@@ -2048,10 +1486,10 @@ public partial class ColorTransformCategories : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorTransformCategory.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorTransformCategory());
+        builder.AddChild(ColorTransformCategory.ElementType, static () => new ColorTransformCategory());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ColorTransformCategory.ElementType, 0, 0)
+            new ElementParticle(ColorTransformCategory.ElementType, 0, 0)
         };
     }
 
@@ -2061,11 +1499,10 @@ public partial class ColorTransformCategories : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Style Label.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:styleLbl.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.FillColorList" /> <c>&lt;dgm:fillClrLst></c></item>
@@ -2078,45 +1515,24 @@ public partial class ColorTransformCategories : OpenXmlCompositeElement
 /// </remarks>
 public partial class ColorTransformStyleLabel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleLbl");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTStyleLabel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleLbl"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTStyleLabel"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorTransformStyleLabel class.
-    /// </summary>
     public ColorTransformStyleLabel()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorTransformStyleLabel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorTransformStyleLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorTransformStyleLabel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorTransformStyleLabel(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorTransformStyleLabel class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColorTransformStyleLabel(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -2127,132 +1543,83 @@ public partial class ColorTransformStyleLabel : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.FillColorList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.FillColorList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.LineColorList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.LineColorList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.EffectColorList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.EffectColorList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.TextLineColorList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.TextLineColorList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.TextFillColorList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.TextFillColorList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.TextEffectColorList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.TextEffectColorList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(FillColorList.ElementType, static () => new FillColorList());
+        builder.AddChild(LineColorList.ElementType, static () => new LineColorList());
+        builder.AddChild(EffectColorList.ElementType, static () => new EffectColorList());
+        builder.AddChild(TextLineColorList.ElementType, static () => new TextLineColorList());
+        builder.AddChild(TextFillColorList.ElementType, static () => new TextFillColorList());
+        builder.AddChild(TextEffectColorList.ElementType, static () => new TextEffectColorList());
         builder.AddElement<ColorTransformStyleLabel>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.FillColorList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.LineColorList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.EffectColorList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.TextLineColorList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.TextFillColorList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.TextEffectColorList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(FillColorList.ElementType, 0, 1),
+            new ElementParticle(LineColorList.ElementType, 0, 1),
+            new ElementParticle(EffectColorList.ElementType, 0, 1),
+            new ElementParticle(TextLineColorList.ElementType, 0, 1),
+            new ElementParticle(TextFillColorList.ElementType, 0, 1),
+            new ElementParticle(TextEffectColorList.ElementType, 0, 1),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Fill Color List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:fillClrLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.FillColorList? FillColorList
+    /// <summary>Represents dgm:fillClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public FillColorList? FillColorList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.FillColorList.ElementType) as OfficeOpenXml.Drawing.Diagrams.FillColorList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.FillColorList.ElementType);
+        get => GetElement(FillColorList.ElementType) as FillColorList;
+        set => SetElement(value, FillColorList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Line Color List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:linClrLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.LineColorList? LineColorList
+    /// <summary>Represents dgm:linClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public LineColorList? LineColorList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.LineColorList.ElementType) as OfficeOpenXml.Drawing.Diagrams.LineColorList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.LineColorList.ElementType);
+        get => GetElement(LineColorList.ElementType) as LineColorList;
+        set => SetElement(value, LineColorList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Effect Color List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:effectClrLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.EffectColorList? EffectColorList
+    /// <summary>Represents dgm:effectClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public EffectColorList? EffectColorList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.EffectColorList.ElementType) as OfficeOpenXml.Drawing.Diagrams.EffectColorList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.EffectColorList.ElementType);
+        get => GetElement(EffectColorList.ElementType) as EffectColorList;
+        set => SetElement(value, EffectColorList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Text Line Color List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:txLinClrLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.TextLineColorList? TextLineColorList
+    /// <summary>Represents dgm:txLinClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public TextLineColorList? TextLineColorList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.TextLineColorList.ElementType) as OfficeOpenXml.Drawing.Diagrams.TextLineColorList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.TextLineColorList.ElementType);
+        get => GetElement(TextLineColorList.ElementType) as TextLineColorList;
+        set => SetElement(value, TextLineColorList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Text Fill Color List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:txFillClrLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.TextFillColorList? TextFillColorList
+    /// <summary>Represents dgm:txFillClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public TextFillColorList? TextFillColorList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.TextFillColorList.ElementType) as OfficeOpenXml.Drawing.Diagrams.TextFillColorList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.TextFillColorList.ElementType);
+        get => GetElement(TextFillColorList.ElementType) as TextFillColorList;
+        set => SetElement(value, TextFillColorList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Text Effect Color List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:txEffectClrLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.TextEffectColorList? TextEffectColorList
+    /// <summary>Represents dgm:txEffectClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public TextEffectColorList? TextEffectColorList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.TextEffectColorList.ElementType) as OfficeOpenXml.Drawing.Diagrams.TextEffectColorList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.TextEffectColorList.ElementType);
+        get => GetElement(TextEffectColorList.ElementType) as TextEffectColorList;
+        set => SetElement(value, TextEffectColorList.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: dgm:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ExtensionList? ExtensionList
+    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorTransformStyleLabel>(deep);
 }
 
-/// <summary>
-/// <para>Point.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:pt.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:pt.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PtExtensionList" /> <c>&lt;dgm:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ShapeProperties" /> <c>&lt;dgm:spPr></c></item>
@@ -2262,65 +1629,39 @@ public partial class ColorTransformStyleLabel : OpenXmlCompositeElement
 /// </remarks>
 public partial class Point : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "pt");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Pt");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "pt"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Pt"));
 
-    /// <summary>
-    /// Initializes a new instance of the Point class.
-    /// </summary>
     public Point()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Point class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Point(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Point class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Point(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Point class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Point(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Model Identifier</para>
-    /// <para>Represents the following attribute in the schema: modelId</para>
-    /// </summary>
+    /// <summary>Model Identifier</summary>
     public StringValue? ModelId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Point Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.PointValues>? Type
+    /// <summary>Point Type</summary>
+    public EnumValue<PointValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.PointValues>>();
+        get => GetAttribute<EnumValue<PointValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Connection Identifier</para>
-    /// <para>Represents the following attribute in the schema: cxnId</para>
-    /// </summary>
+    /// <summary>Connection Identifier. Represents cxnId in the schema</summary>
     public StringValue? ConnectionId
     {
         get => GetAttribute<StringValue>();
@@ -2331,27 +1672,24 @@ public partial class Point : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.PtExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.PtExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ShapeProperties.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.TextBody.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.TextBody());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.PropertySet.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.PropertySet());
+        builder.AddChild(PtExtensionList.ElementType, static () => new PtExtensionList());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(TextBody.ElementType, static () => new TextBody());
+        builder.AddChild(PropertySet.ElementType, static () => new PropertySet());
         builder.AddElement<Point>()
-            .AddAttribute("modelId", a => a.ModelId, aBuilder =>
+            .AddAttribute("modelId", _ => _.ModelId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddUnion(union =>
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddUnion(union =>
                 {
                     union.AddValidator<Int32Value>(NumberValidator.Instance);
                     union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
                 });
             })
-            .AddAttribute("type", a => a.Type, aBuilder =>
+            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("cxnId", _ => _.ConnectionId, _ =>
             {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("cxnId", a => a.ConnectionId, aBuilder =>
-            {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<Int32Value>(NumberValidator.Instance);
                     union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
@@ -2359,201 +1697,129 @@ public partial class Point : OpenXmlCompositeElement
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PropertySet.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ShapeProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.TextBody.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PtExtensionList.ElementType, 0, 1)
+            new ElementParticle(PropertySet.ElementType, 0, 1),
+            new ElementParticle(ShapeProperties.ElementType, 0, 1),
+            new ElementParticle(TextBody.ElementType, 0, 1),
+            new ElementParticle(PtExtensionList.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Property Set.</para>
-    /// <para>Represents the following element tag in the schema: dgm:prSet.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.PropertySet? PropertySet
+    /// <summary>Represents dgm:prSet. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public PropertySet? PropertySet
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.PropertySet.ElementType) as OfficeOpenXml.Drawing.Diagrams.PropertySet;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.PropertySet.ElementType);
+        get => GetElement(PropertySet.ElementType) as PropertySet;
+        set => SetElement(value, PropertySet.ElementType);
     }
 
-    /// <summary>
-    /// <para>Shape Properties.</para>
-    /// <para>Represents the following element tag in the schema: dgm:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ShapeProperties? ShapeProperties
+    /// <summary>Represents dgm:spPr. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ShapeProperties.ElementType) as OfficeOpenXml.Drawing.Diagrams.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Text Body.</para>
-    /// <para>Represents the following element tag in the schema: dgm:t.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.TextBody? TextBody
+    /// <summary>Represents dgm:t. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public TextBody? TextBody
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.TextBody.ElementType) as OfficeOpenXml.Drawing.Diagrams.TextBody;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.TextBody.ElementType);
+        get => GetElement(TextBody.ElementType) as TextBody;
+        set => SetElement(value, TextBody.ElementType);
     }
 
-    /// <summary>
-    /// <para>PtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: dgm:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.PtExtensionList? PtExtensionList
+    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public PtExtensionList? PtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.PtExtensionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.PtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.PtExtensionList.ElementType);
+        get => GetElement(PtExtensionList.ElementType) as PtExtensionList;
+        set => SetElement(value, PtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Point>(deep);
 }
 
-/// <summary>
-/// <para>Connection.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:cxn.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:cxn.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Connection : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cxn");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Cxn");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cxn"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Cxn"));
 
-    /// <summary>
-    /// Initializes a new instance of the Connection class.
-    /// </summary>
     public Connection()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Connection class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Connection(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Connection class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Connection(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Connection class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Connection(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Model Identifier</para>
-    /// <para>Represents the following attribute in the schema: modelId</para>
-    /// </summary>
+    /// <summary>Model Identifier</summary>
     public StringValue? ModelId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Point Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ConnectionValues>? Type
+    /// <summary>Point Type</summary>
+    public EnumValue<ConnectionValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ConnectionValues>>();
+        get => GetAttribute<EnumValue<ConnectionValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Source Identifier</para>
-    /// <para>Represents the following attribute in the schema: srcId</para>
-    /// </summary>
+    /// <summary>Source Identifier. Represents srcId in the schema</summary>
     public StringValue? SourceId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Destination Identifier</para>
-    /// <para>Represents the following attribute in the schema: destId</para>
-    /// </summary>
+    /// <summary>Destination Identifier. Represents destId in the schema</summary>
     public StringValue? DestinationId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Source Position</para>
-    /// <para>Represents the following attribute in the schema: srcOrd</para>
-    /// </summary>
+    /// <summary>Represents srcOrd in the schema</summary>
     public UInt32Value? SourcePosition
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Destination Position</para>
-    /// <para>Represents the following attribute in the schema: destOrd</para>
-    /// </summary>
+    /// <summary>Represents destOrd in the schema</summary>
     public UInt32Value? DestinationPosition
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Parent Transition Identifier</para>
-    /// <para>Represents the following attribute in the schema: parTransId</para>
-    /// </summary>
+    /// <summary>Parent Transition Identifier. Represents parTransId in the schema</summary>
     public StringValue? ParentTransitionId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Sibling Transition Identifier</para>
-    /// <para>Represents the following attribute in the schema: sibTransId</para>
-    /// </summary>
+    /// <summary>Sibling Transition Identifier. Represents sibTransId in the schema</summary>
     public StringValue? SiblingTransitionId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Presentation Identifier</para>
-    /// <para>Represents the following attribute in the schema: presId</para>
-    /// </summary>
+    /// <summary>Presentation Identifier. Represents presId in the schema</summary>
     public StringValue? PresentationId
     {
         get => GetAttribute<StringValue>();
@@ -2564,241 +1830,170 @@ public partial class Connection : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<Connection>()
-            .AddAttribute("modelId", a => a.ModelId, aBuilder =>
+            .AddAttribute("modelId", _ => _.ModelId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddUnion(union =>
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddUnion(union =>
                 {
                     union.AddValidator<Int32Value>(NumberValidator.Instance);
                     union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
                 });
             })
-            .AddAttribute("type", a => a.Type, aBuilder =>
+            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("srcId", _ => _.SourceId, _ =>
             {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("srcId", a => a.SourceId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddUnion(union =>
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddUnion(union =>
                 {
                     union.AddValidator<Int32Value>(NumberValidator.Instance);
                     union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
                 });
             })
-            .AddAttribute("destId", a => a.DestinationId, aBuilder =>
+            .AddAttribute("destId", _ => _.DestinationId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddUnion(union =>
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddUnion(union =>
                 {
                     union.AddValidator<Int32Value>(NumberValidator.Instance);
                     union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
                 });
             })
-            .AddAttribute("srcOrd", a => a.SourcePosition, aBuilder =>
+            .AddAttribute("srcOrd", _ => _.SourcePosition, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("destOrd", _ => _.DestinationPosition, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("parTransId", _ => _.ParentTransitionId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("destOrd", a => a.DestinationPosition, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("parTransId", a => a.ParentTransitionId, aBuilder =>
-            {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<Int32Value>(NumberValidator.Instance);
                     union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
                 });
             })
-            .AddAttribute("sibTransId", a => a.SiblingTransitionId, aBuilder =>
+            .AddAttribute("sibTransId", _ => _.SiblingTransitionId, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<Int32Value>(NumberValidator.Instance);
                     union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
                 });
             })
-            .AddAttribute("presId", a => a.PresentationId);
+            .AddAttribute("presId", _ => _.PresentationId);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:modelId"), true, builder.CreateQName("dgm:cxnLst")));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:parTransId"), true, null));
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: dgm:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ExtensionList? ExtensionList
+    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Connection>(deep);
 }
 
-/// <summary>
-/// <para>Constraint.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:constr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:constr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Constraint : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "constr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Constraint");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "constr"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Constraint"));
 
-    /// <summary>
-    /// Initializes a new instance of the Constraint class.
-    /// </summary>
     public Constraint()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Constraint class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Constraint(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Constraint class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Constraint(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Constraint class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Constraint(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Constraint Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintValues>? Type
+    /// <summary>Constraint Type</summary>
+    public EnumValue<ConstraintValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintValues>>();
+        get => GetAttribute<EnumValue<ConstraintValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>For</para>
-    /// <para>Represents the following attribute in the schema: for</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintRelationshipValues>? For
+    public EnumValue<ConstraintRelationshipValues>? For
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintRelationshipValues>>();
+        get => GetAttribute<EnumValue<ConstraintRelationshipValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>For Name</para>
-    /// <para>Represents the following attribute in the schema: forName</para>
-    /// </summary>
     public StringValue? ForName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Data Point Type</para>
-    /// <para>Represents the following attribute in the schema: ptType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>? PointType
+    /// <summary>Data Point Type. Represents ptType in the schema</summary>
+    public EnumValue<ElementValues>? PointType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>>();
+        get => GetAttribute<EnumValue<ElementValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Reference Type</para>
-    /// <para>Represents the following attribute in the schema: refType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintValues>? ReferenceType
+    /// <summary>Represents refType in the schema</summary>
+    public EnumValue<ConstraintValues>? ReferenceType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintValues>>();
+        get => GetAttribute<EnumValue<ConstraintValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Reference For</para>
-    /// <para>Represents the following attribute in the schema: refFor</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintRelationshipValues>? ReferenceFor
+    /// <summary>Represents refFor in the schema</summary>
+    public EnumValue<ConstraintRelationshipValues>? ReferenceFor
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintRelationshipValues>>();
+        get => GetAttribute<EnumValue<ConstraintRelationshipValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Reference For Name</para>
-    /// <para>Represents the following attribute in the schema: refForName</para>
-    /// </summary>
+    /// <summary>Represents refForName in the schema</summary>
     public StringValue? ReferenceForName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Reference Point Type</para>
-    /// <para>Represents the following attribute in the schema: refPtType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>? ReferencePointType
+    /// <summary>Represents refPtType in the schema</summary>
+    public EnumValue<ElementValues>? ReferencePointType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>>();
+        get => GetAttribute<EnumValue<ElementValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Operator</para>
-    /// <para>Represents the following attribute in the schema: op</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.BoolOperatorValues>? Operator
+    /// <summary>Represents op in the schema</summary>
+    public EnumValue<BoolOperatorValues>? Operator
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.BoolOperatorValues>>();
+        get => GetAttribute<EnumValue<BoolOperatorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Value</summary>
     public DoubleValue? Val
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Factor</para>
-    /// <para>Represents the following attribute in the schema: fact</para>
-    /// </summary>
+    /// <summary>Factor</summary>
     public DoubleValue? Fact
     {
         get => GetAttribute<DoubleValue>();
@@ -2809,176 +2004,108 @@ public partial class Constraint : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<Constraint>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
+            .AddAttribute("type", _ => _.Type, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("for", a => a.For, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("forName", a => a.ForName)
-            .AddAttribute("ptType", a => a.PointType, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("refType", a => a.ReferenceType, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("refFor", a => a.ReferenceFor, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("refForName", a => a.ReferenceForName)
-            .AddAttribute("refPtType", a => a.ReferencePointType, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("op", a => a.Operator, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("val", a => a.Val)
-            .AddAttribute("fact", a => a.Fact);
+            .AddAttribute("for", _ => _.For, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("forName", _ => _.ForName)
+            .AddAttribute("ptType", _ => _.PointType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("refType", _ => _.ReferenceType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("refFor", _ => _.ReferenceFor, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("refForName", _ => _.ReferenceForName)
+            .AddAttribute("refPtType", _ => _.ReferencePointType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("op", _ => _.Operator, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("val", _ => _.Val)
+            .AddAttribute("fact", _ => _.Fact);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: dgm:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ExtensionList? ExtensionList
+    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Constraint>(deep);
 }
 
-/// <summary>
-/// <para>Rule.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:rule.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:rule.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Rule : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "rule");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_NumericRule");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "rule"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_NumericRule"));
 
-    /// <summary>
-    /// Initializes a new instance of the Rule class.
-    /// </summary>
     public Rule()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Rule class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Rule(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Rule class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Rule(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Rule class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Rule(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Constraint Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintValues>? Type
+    /// <summary>Constraint Type</summary>
+    public EnumValue<ConstraintValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintValues>>();
+        get => GetAttribute<EnumValue<ConstraintValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>For</para>
-    /// <para>Represents the following attribute in the schema: for</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintRelationshipValues>? For
+    public EnumValue<ConstraintRelationshipValues>? For
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ConstraintRelationshipValues>>();
+        get => GetAttribute<EnumValue<ConstraintRelationshipValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>For Name</para>
-    /// <para>Represents the following attribute in the schema: forName</para>
-    /// </summary>
     public StringValue? ForName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Data Point Type</para>
-    /// <para>Represents the following attribute in the schema: ptType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>? PointType
+    /// <summary>Data Point Type. Represents ptType in the schema</summary>
+    public EnumValue<ElementValues>? PointType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>>();
+        get => GetAttribute<EnumValue<ElementValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Value</summary>
     public DoubleValue? Val
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Factor</para>
-    /// <para>Represents the following attribute in the schema: fact</para>
-    /// </summary>
+    /// <summary>Factor</summary>
     public DoubleValue? Fact
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Max Value</para>
-    /// <para>Represents the following attribute in the schema: max</para>
-    /// </summary>
+    /// <summary>Max Value</summary>
     public DoubleValue? Max
     {
         get => GetAttribute<DoubleValue>();
@@ -2989,42 +2116,30 @@ public partial class Rule : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<Rule>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
+            .AddAttribute("type", _ => _.Type, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("for", a => a.For, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("forName", a => a.ForName)
-            .AddAttribute("ptType", a => a.PointType, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("val", a => a.Val)
-            .AddAttribute("fact", a => a.Fact)
-            .AddAttribute("max", a => a.Max);
+            .AddAttribute("for", _ => _.For, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("forName", _ => _.ForName)
+            .AddAttribute("ptType", _ => _.PointType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("val", _ => _.Val)
+            .AddAttribute("fact", _ => _.Fact)
+            .AddAttribute("max", _ => _.Max);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: dgm:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ExtensionList? ExtensionList
+    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -3033,29 +2148,20 @@ public partial class Rule : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Shape Adjust.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:adj.</para>
 /// </summary>
 public partial class Adjust : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "adj");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Adj");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "adj"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Adj"));
 
-    /// <summary>
-    /// <para>Adjust Handle Index</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Adjust Handle Index. Represents idx in the schema</summary>
     public UInt32Value? Index
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Value</summary>
     public DoubleValue? Val
     {
         get => GetAttribute<DoubleValue>();
@@ -3067,15 +2173,12 @@ public partial class Adjust : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Adjust>()
-            .AddAttribute("idx", a => a.Index, aBuilder =>
+            .AddAttribute("idx", _ => _.Index, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (1L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (1L) });
             })
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -3084,48 +2187,30 @@ public partial class Adjust : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Shape Adjust List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:adjLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Adjust" /> <c>&lt;dgm:adj></c></item>
+///   <item><see cref="Adjust" /> <c>&lt;dgm:adj></c></item>
 /// </list>
 /// </remarks>
 public partial class AdjustList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "adjLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_AdjLst");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "adjLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_AdjLst"));
 
-    /// <summary>
-    /// Initializes a new instance of the AdjustList class.
-    /// </summary>
     public AdjustList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AdjustList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AdjustList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AdjustList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AdjustList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AdjustList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public AdjustList(string outerXml) : base(outerXml)
     {
     }
@@ -3134,10 +2219,10 @@ public partial class AdjustList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Adjust.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Adjust());
+        builder.AddChild(Adjust.ElementType, static () => new Adjust());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Adjust.ElementType, 0, 0)
+            new ElementParticle(Adjust.ElementType, 0, 0)
         };
     }
 
@@ -3145,31 +2230,19 @@ public partial class AdjustList : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AdjustList>(deep);
 }
 
-/// <summary>
-/// <para>Parameter.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:param.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:param.</summary>
 public partial class Parameter : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "param");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Parameter");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "param"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Parameter"));
 
-    /// <summary>
-    /// <para>Parameter Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ParameterIdValues>? Type
+    /// <summary>Parameter Type</summary>
+    public EnumValue<ParameterIdValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ParameterIdValues>>();
+        get => GetAttribute<EnumValue<ParameterIdValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Value</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -3181,51 +2254,51 @@ public partial class Parameter : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Parameter>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
+            .AddAttribute("type", _ => _.Type, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("val", a => a.Val, aBuilder =>
+            .AddAttribute("val", _ => _.Val, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.HorizontalAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.VerticalAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.ChildDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.ChildAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.SecondaryChildAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.LinearDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.SecondaryLinearDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.StartingElementValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.BendPointValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.ConnectorRoutingValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.ArrowheadStyleValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.ConnectorDimensionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.RotationPathValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.CenterShapeMappingValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.NodeHorizontalAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.NodeVerticalAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.FallbackDimensionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.TextDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.PyramidAccentPositionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.PyramidAccentTextMarginValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.TextBlockDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.TextAnchorHorizontalValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.TextAnchorVerticalValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.TextAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.AutoTextRotationValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.GrowDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.FlowDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.ContinueDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.BreakpointValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.OffsetValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.HierarchyAlignmentValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<HorizontalAlignmentValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<VerticalAlignmentValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<ChildDirectionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<ChildAlignmentValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<SecondaryChildAlignmentValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<LinearDirectionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<SecondaryLinearDirectionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StartingElementValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<BendPointValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<ConnectorRoutingValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<ArrowheadStyleValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<ConnectorDimensionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<RotationPathValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<CenterShapeMappingValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<NodeHorizontalAlignmentValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<NodeVerticalAlignmentValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<FallbackDimensionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<TextDirectionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<PyramidAccentPositionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<PyramidAccentTextMarginValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<TextBlockDirectionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<TextAnchorHorizontalValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<TextAnchorVerticalValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<TextAlignmentValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<AutoTextRotationValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<GrowDirectionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<FlowDirectionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<ContinueDirectionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<BreakpointValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<OffsetValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<HierarchyAlignmentValues>>(EnumValidator.Instance);
                     union.AddValidator<Int32Value>(NumberValidator.Instance);
                     union.AddValidator<DoubleValue>(NumberValidator.Instance);
                     union.AddValidator<BooleanValue>(NumberValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.ConnectorPointValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<ConnectorPointValues>>(EnumValidator.Instance);
                 });
             });
     }
@@ -3234,69 +2307,42 @@ public partial class Parameter : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Parameter>(deep);
 }
 
-/// <summary>
-/// <para>Algorithm.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:alg.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:alg.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Parameter" /> <c>&lt;dgm:param></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Parameter" /> <c>&lt;dgm:param></c></item>
 /// </list>
 /// </remarks>
 public partial class Algorithm : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "alg");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Algorithm");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "alg"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Algorithm"));
 
-    /// <summary>
-    /// Initializes a new instance of the Algorithm class.
-    /// </summary>
     public Algorithm()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Algorithm class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Algorithm(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Algorithm class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Algorithm(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Algorithm class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Algorithm(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Algorithm Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.AlgorithmValues>? Type
+    /// <summary>Algorithm Type</summary>
+    public EnumValue<AlgorithmValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.AlgorithmValues>>();
+        get => GetAttribute<EnumValue<AlgorithmValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Revision Number</para>
-    /// <para>Represents the following attribute in the schema: rev</para>
-    /// </summary>
+    /// <summary>Revision Number. Represents rev in the schema</summary>
     public UInt32Value? Revision
     {
         get => GetAttribute<UInt32Value>();
@@ -3307,19 +2353,19 @@ public partial class Algorithm : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Parameter.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Parameter());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Parameter.ElementType, static () => new Parameter());
         builder.AddElement<Algorithm>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
+            .AddAttribute("type", _ => _.Type, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("rev", a => a.Revision);
+            .AddAttribute("rev", _ => _.Revision);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Parameter.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(Parameter.ElementType, 0, 0),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
     }
 
@@ -3327,13 +2373,9 @@ public partial class Algorithm : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Algorithm>(deep);
 }
 
-/// <summary>
-/// <para>Shape.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:shape.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:shape.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AdjustList" /> <c>&lt;dgm:adjLst></c></item>
@@ -3341,108 +2383,67 @@ public partial class Algorithm : OpenXmlCompositeElement
 /// </remarks>
 public partial class Shape : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "shape");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Shape");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "shape"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Shape"));
 
-    /// <summary>
-    /// Initializes a new instance of the Shape class.
-    /// </summary>
     public Shape()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Shape class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Shape(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Shape class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Shape(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Shape class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Shape(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Rotation</para>
-    /// <para>Represents the following attribute in the schema: rot</para>
-    /// </summary>
+    /// <summary>Represents rot in the schema</summary>
     public DoubleValue? Rotation
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Shape Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Shape Type</summary>
     public StringValue? Type
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Relationship to Image Part</para>
-    /// <para>Represents the following attribute in the schema: r:blip</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Relationship to Image Part. Represents r:blip in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Blip
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Z-Order Offset</para>
-    /// <para>Represents the following attribute in the schema: zOrderOff</para>
-    /// </summary>
+    /// <summary>Represents zOrderOff in the schema</summary>
     public Int32Value? ZOrderOffset
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Hide Geometry</para>
-    /// <para>Represents the following attribute in the schema: hideGeom</para>
-    /// </summary>
+    /// <summary>Represents hideGeom in the schema</summary>
     public BooleanValue? HideGeometry
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Prevent Text Editing</para>
-    /// <para>Represents the following attribute in the schema: lkTxEntry</para>
-    /// </summary>
+    /// <summary>Prevent Text Editing. Represents lkTxEntry in the schema</summary>
     public BooleanValue? LockedText
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Image Placeholder</para>
-    /// <para>Represents the following attribute in the schema: blipPhldr</para>
-    /// </summary>
+    /// <summary>Image Placeholder. Represents blipPhldr in the schema</summary>
     public BooleanValue? BlipPlaceholder
     {
         get => GetAttribute<BooleanValue>();
@@ -3453,164 +2454,111 @@ public partial class Shape : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.AdjustList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.AdjustList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(AdjustList.ElementType, static () => new AdjustList());
         builder.AddElement<Shape>()
-            .AddAttribute("rot", a => a.Rotation)
-            .AddAttribute("type", a => a.Type, aBuilder =>
+            .AddAttribute("rot", _ => _.Rotation)
+            .AddAttribute("type", _ => _.Type, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<EnumValue<OfficeOpenXml.Drawing.ShapeTypeValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.OutputShapeValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<OutputShapeValues>>(EnumValidator.Instance);
                 });
             })
-            .AddAttribute("r:blip", a => a.Blip)
-            .AddAttribute("zOrderOff", a => a.ZOrderOffset)
-            .AddAttribute("hideGeom", a => a.HideGeometry)
-            .AddAttribute("lkTxEntry", a => a.LockedText)
-            .AddAttribute("blipPhldr", a => a.BlipPlaceholder);
+            .AddAttribute("r:blip", _ => _.Blip)
+            .AddAttribute("zOrderOff", _ => _.ZOrderOffset)
+            .AddAttribute("hideGeom", _ => _.HideGeometry)
+            .AddAttribute("lkTxEntry", _ => _.LockedText)
+            .AddAttribute("blipPhldr", _ => _.BlipPlaceholder);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.AdjustList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(AdjustList.ElementType, 0, 1),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("dgm:blip"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:blip")));
     }
 
-    /// <summary>
-    /// <para>Shape Adjust List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:adjLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.AdjustList? AdjustList
+    /// <summary>Represents dgm:adjLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public AdjustList? AdjustList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.AdjustList.ElementType) as OfficeOpenXml.Drawing.Diagrams.AdjustList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.AdjustList.ElementType);
+        get => GetElement(AdjustList.ElementType) as AdjustList;
+        set => SetElement(value, AdjustList.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: dgm:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ExtensionList? ExtensionList
+    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shape>(deep);
 }
 
-/// <summary>
-/// <para>Presentation Of.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:presOf.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:presOf.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class PresentationOf : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "presOf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_PresentationOf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "presOf"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_PresentationOf"));
 
-    /// <summary>
-    /// Initializes a new instance of the PresentationOf class.
-    /// </summary>
     public PresentationOf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PresentationOf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PresentationOf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PresentationOf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PresentationOf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PresentationOf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PresentationOf(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Axis</para>
-    /// <para>Represents the following attribute in the schema: axis</para>
-    /// </summary>
-    public ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>>? Axis
+    public ListValue<EnumValue<AxisValues>>? Axis
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>>>();
+        get => GetAttribute<ListValue<EnumValue<AxisValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Data Point Type</para>
-    /// <para>Represents the following attribute in the schema: ptType</para>
-    /// </summary>
-    public ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>>? PointType
+    /// <summary>Data Point Type. Represents ptType in the schema</summary>
+    public ListValue<EnumValue<ElementValues>>? PointType
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>>>();
+        get => GetAttribute<ListValue<EnumValue<ElementValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Hide Last Transition</para>
-    /// <para>Represents the following attribute in the schema: hideLastTrans</para>
-    /// </summary>
+    /// <summary>Hide Last Transition</summary>
     public ListValue<BooleanValue>? HideLastTrans
     {
         get => GetAttribute<ListValue<BooleanValue>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Start</para>
-    /// <para>Represents the following attribute in the schema: st</para>
-    /// </summary>
+    /// <summary>Represents st in the schema</summary>
     public ListValue<Int32Value>? Start
     {
         get => GetAttribute<ListValue<Int32Value>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Count</para>
-    /// <para>Represents the following attribute in the schema: cnt</para>
-    /// </summary>
+    /// <summary>Represents cnt in the schema</summary>
     public ListValue<UInt32Value>? Count
     {
         get => GetAttribute<ListValue<UInt32Value>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Step</para>
-    /// <para>Represents the following attribute in the schema: step</para>
-    /// </summary>
     public ListValue<Int32Value>? Step
     {
         get => GetAttribute<ListValue<Int32Value>>();
@@ -3621,31 +2569,25 @@ public partial class PresentationOf : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<PresentationOf>()
-            .AddAttribute("axis", a => a.Axis)
-            .AddAttribute("ptType", a => a.PointType)
-            .AddAttribute("hideLastTrans", a => a.HideLastTrans)
-            .AddAttribute("st", a => a.Start)
-            .AddAttribute("cnt", a => a.Count)
-            .AddAttribute("step", a => a.Step);
+            .AddAttribute("axis", _ => _.Axis)
+            .AddAttribute("ptType", _ => _.PointType)
+            .AddAttribute("hideLastTrans", _ => _.HideLastTrans)
+            .AddAttribute("st", _ => _.Start)
+            .AddAttribute("cnt", _ => _.Count)
+            .AddAttribute("step", _ => _.Step);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: dgm:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ExtensionList? ExtensionList
+    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -3654,48 +2596,30 @@ public partial class PresentationOf : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Constraint List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:constrLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Constraint" /> <c>&lt;dgm:constr></c></item>
+///   <item><see cref="Constraint" /> <c>&lt;dgm:constr></c></item>
 /// </list>
 /// </remarks>
 public partial class Constraints : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "constrLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Constraints");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "constrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Constraints"));
 
-    /// <summary>
-    /// Initializes a new instance of the Constraints class.
-    /// </summary>
     public Constraints()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Constraints class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Constraints(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Constraints class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Constraints(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Constraints class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Constraints(string outerXml) : base(outerXml)
     {
     }
@@ -3704,10 +2628,10 @@ public partial class Constraints : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Constraint.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Constraint());
+        builder.AddChild(Constraint.ElementType, static () => new Constraint());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Constraint.ElementType, 0, 0)
+            new ElementParticle(Constraint.ElementType, 0, 0)
         };
     }
 
@@ -3715,50 +2639,29 @@ public partial class Constraints : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Constraints>(deep);
 }
 
-/// <summary>
-/// <para>Rule List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:ruleLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:ruleLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Rule" /> <c>&lt;dgm:rule></c></item>
+///   <item><see cref="Rule" /> <c>&lt;dgm:rule></c></item>
 /// </list>
 /// </remarks>
 public partial class RuleList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "ruleLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Rules");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "ruleLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Rules"));
 
-    /// <summary>
-    /// Initializes a new instance of the RuleList class.
-    /// </summary>
     public RuleList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RuleList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RuleList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RuleList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RuleList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RuleList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RuleList(string outerXml) : base(outerXml)
     {
     }
@@ -3767,10 +2670,10 @@ public partial class RuleList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Rule.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Rule());
+        builder.AddChild(Rule.ElementType, static () => new Rule());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Rule.ElementType, 0, 0)
+            new ElementParticle(Rule.ElementType, 0, 0)
         };
     }
 
@@ -3778,13 +2681,9 @@ public partial class RuleList : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RuleList>(deep);
 }
 
-/// <summary>
-/// <para>Variable List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:varLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:varLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimationLevel" /> <c>&lt;dgm:animLvl></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne" /> <c>&lt;dgm:animOne></c></item>
@@ -3799,37 +2698,20 @@ public partial class RuleList : OpenXmlCompositeElement
 /// </remarks>
 public partial class VariableList : LayoutVariablePropertySetType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "varLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutVariablePropertySet");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "varLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutVariablePropertySet"));
 
-    /// <summary>
-    /// Initializes a new instance of the VariableList class.
-    /// </summary>
     public VariableList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the VariableList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public VariableList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the VariableList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public VariableList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the VariableList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public VariableList(string outerXml) : base(outerXml)
     {
     }
@@ -3840,15 +2722,15 @@ public partial class VariableList : LayoutVariablePropertySetType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.OrganizationChart.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.BulletEnabled.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Direction.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.HierarchyBranch.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.AnimationLevel.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ResizeHandles.ElementType, 0, 1)
+            new ElementParticle(OrganizationChart.ElementType, 0, 1),
+            new ElementParticle(MaxNumberOfChildren.ElementType, 0, 1),
+            new ElementParticle(PreferredNumberOfChildren.ElementType, 0, 1),
+            new ElementParticle(BulletEnabled.ElementType, 0, 1),
+            new ElementParticle(Direction.ElementType, 0, 1),
+            new ElementParticle(HierarchyBranch.ElementType, 0, 1),
+            new ElementParticle(AnimateOneByOne.ElementType, 0, 1),
+            new ElementParticle(AnimationLevel.ElementType, 0, 1),
+            new ElementParticle(ResizeHandles.ElementType, 0, 1)
         };
     }
 
@@ -3856,13 +2738,9 @@ public partial class VariableList : LayoutVariablePropertySetType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VariableList>(deep);
 }
 
-/// <summary>
-/// <para>Presentation Layout Variables.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:presLayoutVars.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:presLayoutVars.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimationLevel" /> <c>&lt;dgm:animLvl></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne" /> <c>&lt;dgm:animOne></c></item>
@@ -3877,37 +2755,20 @@ public partial class VariableList : LayoutVariablePropertySetType
 /// </remarks>
 public partial class PresentationLayoutVariables : LayoutVariablePropertySetType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "presLayoutVars");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutVariablePropertySet");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "presLayoutVars"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutVariablePropertySet"));
 
-    /// <summary>
-    /// Initializes a new instance of the PresentationLayoutVariables class.
-    /// </summary>
     public PresentationLayoutVariables()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PresentationLayoutVariables class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PresentationLayoutVariables(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PresentationLayoutVariables class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PresentationLayoutVariables(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PresentationLayoutVariables class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PresentationLayoutVariables(string outerXml) : base(outerXml)
     {
     }
@@ -3918,15 +2779,15 @@ public partial class PresentationLayoutVariables : LayoutVariablePropertySetType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.OrganizationChart.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.BulletEnabled.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Direction.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.HierarchyBranch.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.AnimationLevel.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ResizeHandles.ElementType, 0, 1)
+            new ElementParticle(OrganizationChart.ElementType, 0, 1),
+            new ElementParticle(MaxNumberOfChildren.ElementType, 0, 1),
+            new ElementParticle(PreferredNumberOfChildren.ElementType, 0, 1),
+            new ElementParticle(BulletEnabled.ElementType, 0, 1),
+            new ElementParticle(Direction.ElementType, 0, 1),
+            new ElementParticle(HierarchyBranch.ElementType, 0, 1),
+            new ElementParticle(AnimateOneByOne.ElementType, 0, 1),
+            new ElementParticle(AnimationLevel.ElementType, 0, 1),
+            new ElementParticle(ResizeHandles.ElementType, 0, 1)
         };
     }
 
@@ -3934,13 +2795,8 @@ public partial class PresentationLayoutVariables : LayoutVariablePropertySetType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PresentationLayoutVariables>(deep);
 }
 
-/// <summary>
-/// <para>Defines the LayoutVariablePropertySetType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimationLevel" /> <c>&lt;dgm:animLvl></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne" /> <c>&lt;dgm:animOne></c></item>
@@ -3955,37 +2811,20 @@ public partial class PresentationLayoutVariables : LayoutVariablePropertySetType
 /// </remarks>
 public abstract partial class LayoutVariablePropertySetType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutVariablePropertySet");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutVariablePropertySet"));
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutVariablePropertySetType class.
-    /// </summary>
     protected LayoutVariablePropertySetType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutVariablePropertySetType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected LayoutVariablePropertySetType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutVariablePropertySetType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected LayoutVariablePropertySetType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutVariablePropertySetType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected LayoutVariablePropertySetType(string outerXml) : base(outerXml)
     {
     }
@@ -3993,265 +2832,163 @@ public abstract partial class LayoutVariablePropertySetType : OpenXmlCompositeEl
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.AnimationLevel.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.AnimationLevel());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.BulletEnabled.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.BulletEnabled());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Direction.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Direction());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.HierarchyBranch.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.HierarchyBranch());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.OrganizationChart.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.OrganizationChart());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ResizeHandles.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ResizeHandles());
+        builder.AddChild(AnimationLevel.ElementType, static () => new AnimationLevel());
+        builder.AddChild(AnimateOneByOne.ElementType, static () => new AnimateOneByOne());
+        builder.AddChild(BulletEnabled.ElementType, static () => new BulletEnabled());
+        builder.AddChild(MaxNumberOfChildren.ElementType, static () => new MaxNumberOfChildren());
+        builder.AddChild(PreferredNumberOfChildren.ElementType, static () => new PreferredNumberOfChildren());
+        builder.AddChild(Direction.ElementType, static () => new Direction());
+        builder.AddChild(HierarchyBranch.ElementType, static () => new HierarchyBranch());
+        builder.AddChild(OrganizationChart.ElementType, static () => new OrganizationChart());
+        builder.AddChild(ResizeHandles.ElementType, static () => new ResizeHandles());
     }
 
-    /// <summary>
-    /// <para>Show Organization Chart User Interface.</para>
-    /// <para>Represents the following element tag in the schema: dgm:orgChart.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.OrganizationChart? OrganizationChart
+    /// <summary>Represents dgm:orgChart. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public OrganizationChart? OrganizationChart
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.OrganizationChart.ElementType) as OfficeOpenXml.Drawing.Diagrams.OrganizationChart;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.OrganizationChart.ElementType);
+        get => GetElement(OrganizationChart.ElementType) as OrganizationChart;
+        set => SetElement(value, OrganizationChart.ElementType);
     }
 
-    /// <summary>
-    /// <para>Maximum Children.</para>
-    /// <para>Represents the following element tag in the schema: dgm:chMax.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren? MaxNumberOfChildren
+    /// <summary>Represents dgm:chMax. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public MaxNumberOfChildren? MaxNumberOfChildren
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren.ElementType) as OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren.ElementType);
+        get => GetElement(MaxNumberOfChildren.ElementType) as MaxNumberOfChildren;
+        set => SetElement(value, MaxNumberOfChildren.ElementType);
     }
 
-    /// <summary>
-    /// <para>Preferred Number of Children.</para>
-    /// <para>Represents the following element tag in the schema: dgm:chPref.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren? PreferredNumberOfChildren
+    /// <summary>Represents dgm:chPref. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public PreferredNumberOfChildren? PreferredNumberOfChildren
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren.ElementType) as OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren.ElementType);
+        get => GetElement(PreferredNumberOfChildren.ElementType) as PreferredNumberOfChildren;
+        set => SetElement(value, PreferredNumberOfChildren.ElementType);
     }
 
-    /// <summary>
-    /// <para>Show Insert Bullet.</para>
-    /// <para>Represents the following element tag in the schema: dgm:bulletEnabled.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.BulletEnabled? BulletEnabled
+    /// <summary>Represents dgm:bulletEnabled. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public BulletEnabled? BulletEnabled
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.BulletEnabled.ElementType) as OfficeOpenXml.Drawing.Diagrams.BulletEnabled;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.BulletEnabled.ElementType);
+        get => GetElement(BulletEnabled.ElementType) as BulletEnabled;
+        set => SetElement(value, BulletEnabled.ElementType);
     }
 
-    /// <summary>
-    /// <para>Diagram Direction.</para>
-    /// <para>Represents the following element tag in the schema: dgm:dir.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.Direction? Direction
+    /// <summary>Represents dgm:dir. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public Direction? Direction
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.Direction.ElementType) as OfficeOpenXml.Drawing.Diagrams.Direction;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.Direction.ElementType);
+        get => GetElement(Direction.ElementType) as Direction;
+        set => SetElement(value, Direction.ElementType);
     }
 
-    /// <summary>
-    /// <para>Organization Chart Branch Style.</para>
-    /// <para>Represents the following element tag in the schema: dgm:hierBranch.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.HierarchyBranch? HierarchyBranch
+    /// <summary>Represents dgm:hierBranch. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public HierarchyBranch? HierarchyBranch
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.HierarchyBranch.ElementType) as OfficeOpenXml.Drawing.Diagrams.HierarchyBranch;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.HierarchyBranch.ElementType);
+        get => GetElement(HierarchyBranch.ElementType) as HierarchyBranch;
+        set => SetElement(value, HierarchyBranch.ElementType);
     }
 
-    /// <summary>
-    /// <para>One by One Animation String.</para>
-    /// <para>Represents the following element tag in the schema: dgm:animOne.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne? AnimateOneByOne
+    /// <summary>Represents dgm:animOne. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public AnimateOneByOne? AnimateOneByOne
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne.ElementType) as OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne.ElementType);
+        get => GetElement(AnimateOneByOne.ElementType) as AnimateOneByOne;
+        set => SetElement(value, AnimateOneByOne.ElementType);
     }
 
-    /// <summary>
-    /// <para>Level Animation.</para>
-    /// <para>Represents the following element tag in the schema: dgm:animLvl.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.AnimationLevel? AnimationLevel
+    /// <summary>Represents dgm:animLvl. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public AnimationLevel? AnimationLevel
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.AnimationLevel.ElementType) as OfficeOpenXml.Drawing.Diagrams.AnimationLevel;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.AnimationLevel.ElementType);
+        get => GetElement(AnimationLevel.ElementType) as AnimationLevel;
+        set => SetElement(value, AnimationLevel.ElementType);
     }
 
-    /// <summary>
-    /// <para>Shape Resize Style.</para>
-    /// <para>Represents the following element tag in the schema: dgm:resizeHandles.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ResizeHandles? ResizeHandles
+    /// <summary>Represents dgm:resizeHandles. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ResizeHandles? ResizeHandles
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ResizeHandles.ElementType) as OfficeOpenXml.Drawing.Diagrams.ResizeHandles;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ResizeHandles.ElementType);
+        get => GetElement(ResizeHandles.ElementType) as ResizeHandles;
+        set => SetElement(value, ResizeHandles.ElementType);
     }
 }
 
-/// <summary>
-/// <para>For Each.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:forEach.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:forEach.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Algorithm" /> <c>&lt;dgm:alg></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Choose" /> <c>&lt;dgm:choose></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Constraints" /> <c>&lt;dgm:constrLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ForEach" /> <c>&lt;dgm:forEach></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.LayoutNode" /> <c>&lt;dgm:layoutNode></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PresentationOf" /> <c>&lt;dgm:presOf></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.RuleList" /> <c>&lt;dgm:ruleLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Shape" /> <c>&lt;dgm:shape></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Algorithm" /> <c>&lt;dgm:alg></c></item>
+///   <item><see cref="Choose" /> <c>&lt;dgm:choose></c></item>
+///   <item><see cref="Constraints" /> <c>&lt;dgm:constrLst></c></item>
+///   <item><see cref="ForEach" /> <c>&lt;dgm:forEach></c></item>
+///   <item><see cref="LayoutNode" /> <c>&lt;dgm:layoutNode></c></item>
+///   <item><see cref="PresentationOf" /> <c>&lt;dgm:presOf></c></item>
+///   <item><see cref="RuleList" /> <c>&lt;dgm:ruleLst></c></item>
+///   <item><see cref="Shape" /> <c>&lt;dgm:shape></c></item>
 /// </list>
 /// </remarks>
 public partial class ForEach : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "forEach");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ForEach");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "forEach"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ForEach"));
 
-    /// <summary>
-    /// Initializes a new instance of the ForEach class.
-    /// </summary>
     public ForEach()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ForEach class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ForEach(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ForEach class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ForEach(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ForEach class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ForEach(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Reference</para>
-    /// <para>Represents the following attribute in the schema: ref</para>
-    /// </summary>
+    /// <summary>Represents ref in the schema</summary>
     public StringValue? Reference
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Axis</para>
-    /// <para>Represents the following attribute in the schema: axis</para>
-    /// </summary>
-    public ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>>? Axis
+    public ListValue<EnumValue<AxisValues>>? Axis
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>>>();
+        get => GetAttribute<ListValue<EnumValue<AxisValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Data Point Type</para>
-    /// <para>Represents the following attribute in the schema: ptType</para>
-    /// </summary>
-    public ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>>? PointType
+    /// <summary>Data Point Type. Represents ptType in the schema</summary>
+    public ListValue<EnumValue<ElementValues>>? PointType
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>>>();
+        get => GetAttribute<ListValue<EnumValue<ElementValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Hide Last Transition</para>
-    /// <para>Represents the following attribute in the schema: hideLastTrans</para>
-    /// </summary>
+    /// <summary>Hide Last Transition</summary>
     public ListValue<BooleanValue>? HideLastTrans
     {
         get => GetAttribute<ListValue<BooleanValue>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Start</para>
-    /// <para>Represents the following attribute in the schema: st</para>
-    /// </summary>
+    /// <summary>Represents st in the schema</summary>
     public ListValue<Int32Value>? Start
     {
         get => GetAttribute<ListValue<Int32Value>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Count</para>
-    /// <para>Represents the following attribute in the schema: cnt</para>
-    /// </summary>
+    /// <summary>Represents cnt in the schema</summary>
     public ListValue<UInt32Value>? Count
     {
         get => GetAttribute<ListValue<UInt32Value>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Step</para>
-    /// <para>Represents the following attribute in the schema: step</para>
-    /// </summary>
     public ListValue<Int32Value>? Step
     {
         get => GetAttribute<ListValue<Int32Value>>();
@@ -4262,35 +2999,35 @@ public partial class ForEach : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Algorithm.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Algorithm());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Choose.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Choose());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Constraints.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Constraints());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ForEach.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ForEach());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.LayoutNode.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.LayoutNode());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.PresentationOf.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.PresentationOf());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.RuleList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.RuleList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Shape.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Shape());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Algorithm.ElementType, static () => new Algorithm());
+        builder.AddChild(Choose.ElementType, static () => new Choose());
+        builder.AddChild(Constraints.ElementType, static () => new Constraints());
+        builder.AddChild(ForEach.ElementType, static () => new ForEach());
+        builder.AddChild(LayoutNode.ElementType, static () => new LayoutNode());
+        builder.AddChild(PresentationOf.ElementType, static () => new PresentationOf());
+        builder.AddChild(RuleList.ElementType, static () => new RuleList());
+        builder.AddChild(Shape.ElementType, static () => new Shape());
         builder.AddElement<ForEach>()
-            .AddAttribute("name", a => a.Name)
-            .AddAttribute("ref", a => a.Reference)
-            .AddAttribute("axis", a => a.Axis)
-            .AddAttribute("ptType", a => a.PointType)
-            .AddAttribute("hideLastTrans", a => a.HideLastTrans)
-            .AddAttribute("st", a => a.Start)
-            .AddAttribute("cnt", a => a.Count)
-            .AddAttribute("step", a => a.Step);
+            .AddAttribute("name", _ => _.Name)
+            .AddAttribute("ref", _ => _.Reference)
+            .AddAttribute("axis", _ => _.Axis)
+            .AddAttribute("ptType", _ => _.PointType)
+            .AddAttribute("hideLastTrans", _ => _.HideLastTrans)
+            .AddAttribute("st", _ => _.Start)
+            .AddAttribute("cnt", _ => _.Count)
+            .AddAttribute("step", _ => _.Step);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Algorithm.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Shape.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PresentationOf.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Constraints.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.RuleList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ForEach.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.LayoutNode.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Choose.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(Algorithm.ElementType, 0, 1),
+            new ElementParticle(Shape.ElementType, 0, 1),
+            new ElementParticle(PresentationOf.ElementType, 0, 1),
+            new ElementParticle(Constraints.ElementType, 0, 1),
+            new ElementParticle(RuleList.ElementType, 0, 1),
+            new ElementParticle(ForEach.ElementType, 1, 1),
+            new ElementParticle(LayoutNode.ElementType, 1, 1),
+            new ElementParticle(Choose.ElementType, 1, 1),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:name"), true, null));
     }
@@ -4299,97 +3036,62 @@ public partial class ForEach : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ForEach>(deep);
 }
 
-/// <summary>
-/// <para>Layout Node.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:layoutNode.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:layoutNode.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Algorithm" /> <c>&lt;dgm:alg></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Choose" /> <c>&lt;dgm:choose></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Constraints" /> <c>&lt;dgm:constrLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ForEach" /> <c>&lt;dgm:forEach></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.LayoutNode" /> <c>&lt;dgm:layoutNode></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.VariableList" /> <c>&lt;dgm:varLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PresentationOf" /> <c>&lt;dgm:presOf></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.RuleList" /> <c>&lt;dgm:ruleLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Shape" /> <c>&lt;dgm:shape></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Algorithm" /> <c>&lt;dgm:alg></c></item>
+///   <item><see cref="Choose" /> <c>&lt;dgm:choose></c></item>
+///   <item><see cref="Constraints" /> <c>&lt;dgm:constrLst></c></item>
+///   <item><see cref="ForEach" /> <c>&lt;dgm:forEach></c></item>
+///   <item><see cref="LayoutNode" /> <c>&lt;dgm:layoutNode></c></item>
+///   <item><see cref="VariableList" /> <c>&lt;dgm:varLst></c></item>
+///   <item><see cref="PresentationOf" /> <c>&lt;dgm:presOf></c></item>
+///   <item><see cref="RuleList" /> <c>&lt;dgm:ruleLst></c></item>
+///   <item><see cref="Shape" /> <c>&lt;dgm:shape></c></item>
 /// </list>
 /// </remarks>
 public partial class LayoutNode : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutNode");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutNode");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutNode"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutNode"));
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutNode class.
-    /// </summary>
     public LayoutNode()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutNode class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LayoutNode(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutNode class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LayoutNode(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LayoutNode class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LayoutNode(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Style Label</para>
-    /// <para>Represents the following attribute in the schema: styleLbl</para>
-    /// </summary>
+    /// <summary>Represents styleLbl in the schema</summary>
     public StringValue? StyleLabel
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Child Order</para>
-    /// <para>Represents the following attribute in the schema: chOrder</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ChildOrderValues>? ChildOrder
+    /// <summary>Represents chOrder in the schema</summary>
+    public EnumValue<ChildOrderValues>? ChildOrder
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ChildOrderValues>>();
+        get => GetAttribute<EnumValue<ChildOrderValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Move With</para>
-    /// <para>Represents the following attribute in the schema: moveWith</para>
-    /// </summary>
     public StringValue? MoveWith
     {
         get => GetAttribute<StringValue>();
@@ -4400,36 +3102,33 @@ public partial class LayoutNode : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Algorithm.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Algorithm());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Choose.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Choose());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Constraints.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Constraints());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ForEach.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ForEach());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.LayoutNode.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.LayoutNode());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.VariableList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.VariableList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.PresentationOf.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.PresentationOf());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.RuleList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.RuleList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Shape.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Shape());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Algorithm.ElementType, static () => new Algorithm());
+        builder.AddChild(Choose.ElementType, static () => new Choose());
+        builder.AddChild(Constraints.ElementType, static () => new Constraints());
+        builder.AddChild(ForEach.ElementType, static () => new ForEach());
+        builder.AddChild(LayoutNode.ElementType, static () => new LayoutNode());
+        builder.AddChild(VariableList.ElementType, static () => new VariableList());
+        builder.AddChild(PresentationOf.ElementType, static () => new PresentationOf());
+        builder.AddChild(RuleList.ElementType, static () => new RuleList());
+        builder.AddChild(Shape.ElementType, static () => new Shape());
         builder.AddElement<LayoutNode>()
-            .AddAttribute("name", a => a.Name)
-            .AddAttribute("styleLbl", a => a.StyleLabel)
-            .AddAttribute("chOrder", a => a.ChildOrder, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("moveWith", a => a.MoveWith);
+            .AddAttribute("name", _ => _.Name)
+            .AddAttribute("styleLbl", _ => _.StyleLabel)
+            .AddAttribute("chOrder", _ => _.ChildOrder, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("moveWith", _ => _.MoveWith);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Algorithm.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Shape.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PresentationOf.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Constraints.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.RuleList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.VariableList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ForEach.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.LayoutNode.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Choose.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(Algorithm.ElementType, 0, 1),
+            new ElementParticle(Shape.ElementType, 0, 1),
+            new ElementParticle(PresentationOf.ElementType, 0, 1),
+            new ElementParticle(Constraints.ElementType, 0, 1),
+            new ElementParticle(RuleList.ElementType, 0, 1),
+            new ElementParticle(VariableList.ElementType, 0, 1),
+            new ElementParticle(ForEach.ElementType, 1, 1),
+            new ElementParticle(LayoutNode.ElementType, 1, 1),
+            new ElementParticle(Choose.ElementType, 1, 1),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:name"), true, null));
     }
@@ -4440,57 +3139,35 @@ public partial class LayoutNode : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Choose Element.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:choose.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DiagramChooseElse" /> <c>&lt;dgm:else></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DiagramChooseIf" /> <c>&lt;dgm:if></c></item>
+///   <item><see cref="DiagramChooseElse" /> <c>&lt;dgm:else></c></item>
+///   <item><see cref="DiagramChooseIf" /> <c>&lt;dgm:if></c></item>
 /// </list>
 /// </remarks>
 public partial class Choose : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "choose");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Choose");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "choose"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Choose"));
 
-    /// <summary>
-    /// Initializes a new instance of the Choose class.
-    /// </summary>
     public Choose()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Choose class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Choose(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Choose class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Choose(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Choose class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Choose(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -4501,14 +3178,14 @@ public partial class Choose : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.DiagramChooseElse.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.DiagramChooseElse());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.DiagramChooseIf.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.DiagramChooseIf());
+        builder.AddChild(DiagramChooseElse.ElementType, static () => new DiagramChooseElse());
+        builder.AddChild(DiagramChooseIf.ElementType, static () => new DiagramChooseIf());
         builder.AddElement<Choose>()
-            .AddAttribute("name", a => a.Name);
+            .AddAttribute("name", _ => _.Name);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.DiagramChooseIf.ElementType, 1, 0),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.DiagramChooseElse.ElementType, 0, 1)
+            new ElementParticle(DiagramChooseIf.ElementType, 1, 0),
+            new ElementParticle(DiagramChooseElse.ElementType, 0, 1)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:name"), true, null));
     }
@@ -4519,164 +3196,110 @@ public partial class Choose : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>If.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:if.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Algorithm" /> <c>&lt;dgm:alg></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Choose" /> <c>&lt;dgm:choose></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Constraints" /> <c>&lt;dgm:constrLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ForEach" /> <c>&lt;dgm:forEach></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.LayoutNode" /> <c>&lt;dgm:layoutNode></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PresentationOf" /> <c>&lt;dgm:presOf></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.RuleList" /> <c>&lt;dgm:ruleLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Shape" /> <c>&lt;dgm:shape></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Algorithm" /> <c>&lt;dgm:alg></c></item>
+///   <item><see cref="Choose" /> <c>&lt;dgm:choose></c></item>
+///   <item><see cref="Constraints" /> <c>&lt;dgm:constrLst></c></item>
+///   <item><see cref="ForEach" /> <c>&lt;dgm:forEach></c></item>
+///   <item><see cref="LayoutNode" /> <c>&lt;dgm:layoutNode></c></item>
+///   <item><see cref="PresentationOf" /> <c>&lt;dgm:presOf></c></item>
+///   <item><see cref="RuleList" /> <c>&lt;dgm:ruleLst></c></item>
+///   <item><see cref="Shape" /> <c>&lt;dgm:shape></c></item>
 /// </list>
 /// </remarks>
 public partial class DiagramChooseIf : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "if");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_When");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "if"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_When"));
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramChooseIf class.
-    /// </summary>
     public DiagramChooseIf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramChooseIf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DiagramChooseIf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramChooseIf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DiagramChooseIf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramChooseIf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DiagramChooseIf(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Axis</para>
-    /// <para>Represents the following attribute in the schema: axis</para>
-    /// </summary>
-    public ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>>? Axis
+    public ListValue<EnumValue<AxisValues>>? Axis
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>>>();
+        get => GetAttribute<ListValue<EnumValue<AxisValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Data Point Type</para>
-    /// <para>Represents the following attribute in the schema: ptType</para>
-    /// </summary>
-    public ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>>? PointType
+    /// <summary>Data Point Type. Represents ptType in the schema</summary>
+    public ListValue<EnumValue<ElementValues>>? PointType
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>>>();
+        get => GetAttribute<ListValue<EnumValue<ElementValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Hide Last Transition</para>
-    /// <para>Represents the following attribute in the schema: hideLastTrans</para>
-    /// </summary>
+    /// <summary>Hide Last Transition</summary>
     public ListValue<BooleanValue>? HideLastTrans
     {
         get => GetAttribute<ListValue<BooleanValue>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Start</para>
-    /// <para>Represents the following attribute in the schema: st</para>
-    /// </summary>
+    /// <summary>Represents st in the schema</summary>
     public ListValue<Int32Value>? Start
     {
         get => GetAttribute<ListValue<Int32Value>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Count</para>
-    /// <para>Represents the following attribute in the schema: cnt</para>
-    /// </summary>
+    /// <summary>Represents cnt in the schema</summary>
     public ListValue<UInt32Value>? Count
     {
         get => GetAttribute<ListValue<UInt32Value>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Step</para>
-    /// <para>Represents the following attribute in the schema: step</para>
-    /// </summary>
     public ListValue<Int32Value>? Step
     {
         get => GetAttribute<ListValue<Int32Value>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Function</para>
-    /// <para>Represents the following attribute in the schema: func</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.FunctionValues>? Function
+    /// <summary>Represents func in the schema</summary>
+    public EnumValue<FunctionValues>? Function
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.FunctionValues>>();
+        get => GetAttribute<EnumValue<FunctionValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Argument</para>
-    /// <para>Represents the following attribute in the schema: arg</para>
-    /// </summary>
+    /// <summary>Represents arg in the schema</summary>
     public StringValue? Argument
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Operator</para>
-    /// <para>Represents the following attribute in the schema: op</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.FunctionOperatorValues>? Operator
+    /// <summary>Represents op in the schema</summary>
+    public EnumValue<FunctionOperatorValues>? Operator
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.FunctionOperatorValues>>();
+        get => GetAttribute<EnumValue<FunctionOperatorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Value</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -4687,65 +3310,65 @@ public partial class DiagramChooseIf : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Algorithm.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Algorithm());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Choose.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Choose());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Constraints.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Constraints());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ForEach.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ForEach());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.LayoutNode.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.LayoutNode());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.PresentationOf.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.PresentationOf());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.RuleList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.RuleList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Shape.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Shape());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Algorithm.ElementType, static () => new Algorithm());
+        builder.AddChild(Choose.ElementType, static () => new Choose());
+        builder.AddChild(Constraints.ElementType, static () => new Constraints());
+        builder.AddChild(ForEach.ElementType, static () => new ForEach());
+        builder.AddChild(LayoutNode.ElementType, static () => new LayoutNode());
+        builder.AddChild(PresentationOf.ElementType, static () => new PresentationOf());
+        builder.AddChild(RuleList.ElementType, static () => new RuleList());
+        builder.AddChild(Shape.ElementType, static () => new Shape());
         builder.AddElement<DiagramChooseIf>()
-            .AddAttribute("name", a => a.Name)
-            .AddAttribute("axis", a => a.Axis)
-            .AddAttribute("ptType", a => a.PointType)
-            .AddAttribute("hideLastTrans", a => a.HideLastTrans)
-            .AddAttribute("st", a => a.Start)
-            .AddAttribute("cnt", a => a.Count)
-            .AddAttribute("step", a => a.Step)
-            .AddAttribute("func", a => a.Function, aBuilder =>
+            .AddAttribute("name", _ => _.Name)
+            .AddAttribute("axis", _ => _.Axis)
+            .AddAttribute("ptType", _ => _.PointType)
+            .AddAttribute("hideLastTrans", _ => _.HideLastTrans)
+            .AddAttribute("st", _ => _.Start)
+            .AddAttribute("cnt", _ => _.Count)
+            .AddAttribute("step", _ => _.Step)
+            .AddAttribute("func", _ => _.Function, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("arg", a => a.Argument, aBuilder =>
+            .AddAttribute("arg", _ => _.Argument, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.VariableValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<VariableValues>>(EnumValidator.Instance);
                 });
             })
-            .AddAttribute("op", a => a.Operator, aBuilder =>
+            .AddAttribute("op", _ => _.Operator, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("val", a => a.Val, aBuilder =>
+            .AddAttribute("val", _ => _.Val, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddUnion(union =>
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddUnion(union =>
                 {
                     union.AddValidator<Int32Value>(NumberValidator.Instance);
                     union.AddValidator<BooleanValue>(NumberValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.DirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.HierarchyBranchStyleValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.AnimateOneByOneValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.AnimationLevelStringValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.Diagrams.ResizeHandlesStringValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<DirectionValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<HierarchyBranchStyleValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<AnimateOneByOneValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<AnimationLevelStringValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<ResizeHandlesStringValues>>(EnumValidator.Instance);
                 });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Algorithm.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Shape.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PresentationOf.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Constraints.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.RuleList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ForEach.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.LayoutNode.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Choose.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(Algorithm.ElementType, 0, 1),
+            new ElementParticle(Shape.ElementType, 0, 1),
+            new ElementParticle(PresentationOf.ElementType, 0, 1),
+            new ElementParticle(Constraints.ElementType, 0, 1),
+            new ElementParticle(RuleList.ElementType, 0, 1),
+            new ElementParticle(ForEach.ElementType, 1, 1),
+            new ElementParticle(LayoutNode.ElementType, 1, 1),
+            new ElementParticle(Choose.ElementType, 1, 1),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:name"), true, null));
     }
@@ -4756,64 +3379,42 @@ public partial class DiagramChooseIf : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Else.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:else.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Algorithm" /> <c>&lt;dgm:alg></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Choose" /> <c>&lt;dgm:choose></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Constraints" /> <c>&lt;dgm:constrLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ForEach" /> <c>&lt;dgm:forEach></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.LayoutNode" /> <c>&lt;dgm:layoutNode></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PresentationOf" /> <c>&lt;dgm:presOf></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.RuleList" /> <c>&lt;dgm:ruleLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Shape" /> <c>&lt;dgm:shape></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Algorithm" /> <c>&lt;dgm:alg></c></item>
+///   <item><see cref="Choose" /> <c>&lt;dgm:choose></c></item>
+///   <item><see cref="Constraints" /> <c>&lt;dgm:constrLst></c></item>
+///   <item><see cref="ForEach" /> <c>&lt;dgm:forEach></c></item>
+///   <item><see cref="LayoutNode" /> <c>&lt;dgm:layoutNode></c></item>
+///   <item><see cref="PresentationOf" /> <c>&lt;dgm:presOf></c></item>
+///   <item><see cref="RuleList" /> <c>&lt;dgm:ruleLst></c></item>
+///   <item><see cref="Shape" /> <c>&lt;dgm:shape></c></item>
 /// </list>
 /// </remarks>
 public partial class DiagramChooseElse : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "else");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Otherwise");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "else"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Otherwise"));
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramChooseElse class.
-    /// </summary>
     public DiagramChooseElse()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramChooseElse class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DiagramChooseElse(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramChooseElse class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DiagramChooseElse(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramChooseElse class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DiagramChooseElse(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -4824,28 +3425,28 @@ public partial class DiagramChooseElse : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Algorithm.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Algorithm());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Choose.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Choose());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Constraints.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Constraints());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ForEach.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ForEach());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.LayoutNode.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.LayoutNode());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.PresentationOf.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.PresentationOf());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.RuleList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.RuleList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Shape.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Shape());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Algorithm.ElementType, static () => new Algorithm());
+        builder.AddChild(Choose.ElementType, static () => new Choose());
+        builder.AddChild(Constraints.ElementType, static () => new Constraints());
+        builder.AddChild(ForEach.ElementType, static () => new ForEach());
+        builder.AddChild(LayoutNode.ElementType, static () => new LayoutNode());
+        builder.AddChild(PresentationOf.ElementType, static () => new PresentationOf());
+        builder.AddChild(RuleList.ElementType, static () => new RuleList());
+        builder.AddChild(Shape.ElementType, static () => new Shape());
         builder.AddElement<DiagramChooseElse>()
-            .AddAttribute("name", a => a.Name);
+            .AddAttribute("name", _ => _.Name);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Algorithm.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Shape.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PresentationOf.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Constraints.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.RuleList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ForEach.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.LayoutNode.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Choose.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(Algorithm.ElementType, 0, 1),
+            new ElementParticle(Shape.ElementType, 0, 1),
+            new ElementParticle(PresentationOf.ElementType, 0, 1),
+            new ElementParticle(Constraints.ElementType, 0, 1),
+            new ElementParticle(RuleList.ElementType, 0, 1),
+            new ElementParticle(ForEach.ElementType, 1, 1),
+            new ElementParticle(LayoutNode.ElementType, 1, 1),
+            new ElementParticle(Choose.ElementType, 1, 1),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:name"), true, null));
     }
@@ -4854,13 +3455,9 @@ public partial class DiagramChooseElse : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiagramChooseElse>(deep);
 }
 
-/// <summary>
-/// <para>Data Model.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:dataModel.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:dataModel.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Background" /> <c>&lt;dgm:bg></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList" /> <c>&lt;dgm:extLst></c></item>
@@ -4871,37 +3468,20 @@ public partial class DiagramChooseElse : OpenXmlCompositeElement
 /// </remarks>
 public partial class DataModel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "dataModel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DataModel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "dataModel"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DataModel"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataModel class.
-    /// </summary>
     public DataModel()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataModel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataModel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataModel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataModel(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataModel class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataModel(string outerXml) : base(outerXml)
     {
     }
@@ -4910,115 +3490,73 @@ public partial class DataModel : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Background.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Background());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Whole.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Whole());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ConnectionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ConnectionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.PointList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.PointList());
+        builder.AddChild(Background.ElementType, static () => new Background());
+        builder.AddChild(DataModelExtensionList.ElementType, static () => new DataModelExtensionList());
+        builder.AddChild(Whole.ElementType, static () => new Whole());
+        builder.AddChild(ConnectionList.ElementType, static () => new ConnectionList());
+        builder.AddChild(PointList.ElementType, static () => new PointList());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PointList.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ConnectionList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Background.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Whole.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList.ElementType, 0, 1)
+            new ElementParticle(PointList.ElementType, 1, 1),
+            new ElementParticle(ConnectionList.ElementType, 0, 1),
+            new ElementParticle(Background.ElementType, 0, 1),
+            new ElementParticle(Whole.ElementType, 0, 1),
+            new ElementParticle(DataModelExtensionList.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Point List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:ptLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.PointList? PointList
+    /// <summary>Represents dgm:ptLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public PointList? PointList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.PointList.ElementType) as OfficeOpenXml.Drawing.Diagrams.PointList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.PointList.ElementType);
+        get => GetElement(PointList.ElementType) as PointList;
+        set => SetElement(value, PointList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Connection List.</para>
-    /// <para>Represents the following element tag in the schema: dgm:cxnLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ConnectionList? ConnectionList
+    /// <summary>Represents dgm:cxnLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ConnectionList? ConnectionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ConnectionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.ConnectionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ConnectionList.ElementType);
+        get => GetElement(ConnectionList.ElementType) as ConnectionList;
+        set => SetElement(value, ConnectionList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Background Formatting.</para>
-    /// <para>Represents the following element tag in the schema: dgm:bg.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.Background? Background
+    /// <summary>Represents dgm:bg. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public Background? Background
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.Background.ElementType) as OfficeOpenXml.Drawing.Diagrams.Background;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.Background.ElementType);
+        get => GetElement(Background.ElementType) as Background;
+        set => SetElement(value, Background.ElementType);
     }
 
-    /// <summary>
-    /// <para>Whole E2O Formatting.</para>
-    /// <para>Represents the following element tag in the schema: dgm:whole.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.Whole? Whole
+    /// <summary>Represents dgm:whole. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public Whole? Whole
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.Whole.ElementType) as OfficeOpenXml.Drawing.Diagrams.Whole;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.Whole.ElementType);
+        get => GetElement(Whole.ElementType) as Whole;
+        set => SetElement(value, Whole.ElementType);
     }
 
-    /// <summary>
-    /// <para>DataModelExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: dgm:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList? DataModelExtensionList
+    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public DataModelExtensionList? DataModelExtensionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList.ElementType);
+        get => GetElement(DataModelExtensionList.ElementType) as DataModelExtensionList;
+        set => SetElement(value, DataModelExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataModel>(deep);
 }
 
-/// <summary>
-/// <para>Category.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:cat.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:cat.</summary>
 public partial class Category : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cat");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Category");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cat"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Category"));
 
-    /// <summary>
-    /// <para>Category Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Category Type</summary>
     public StringValue? Type
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Priority</para>
-    /// <para>Represents the following attribute in the schema: pri</para>
-    /// </summary>
+    /// <summary>Represents pri in the schema</summary>
     public UInt32Value? Priority
     {
         get => GetAttribute<UInt32Value>();
@@ -5030,46 +3568,31 @@ public partial class Category : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Category>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
+            .AddAttribute("type", _ => _.Type, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsUri = (true) });
             })
-            .AddAttribute("pri", a => a.Priority, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("pri", _ => _.Priority, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Category>(deep);
 }
 
-/// <summary>
-/// <para>Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:title.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:title.</summary>
 public partial class Title : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "title");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Name");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "title"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Name"));
 
-    /// <summary>
-    /// <para>Language</para>
-    /// <para>Represents the following attribute in the schema: lang</para>
-    /// </summary>
+    /// <summary>Represents lang in the schema</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Value</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -5081,42 +3604,27 @@ public partial class Title : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Title>()
-            .AddAttribute("lang", a => a.Language)
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("lang", _ => _.Language)
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Title>(deep);
 }
 
-/// <summary>
-/// <para>Description.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:desc.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:desc.</summary>
 public partial class Description : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "desc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Description");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "desc"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Description"));
 
-    /// <summary>
-    /// <para>Language</para>
-    /// <para>Represents the following attribute in the schema: lang</para>
-    /// </summary>
+    /// <summary>Represents lang in the schema</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Value</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -5128,61 +3636,37 @@ public partial class Description : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Description>()
-            .AddAttribute("lang", a => a.Language)
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("lang", _ => _.Language)
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Description>(deep);
 }
 
-/// <summary>
-/// <para>Category List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:catLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:catLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Category" /> <c>&lt;dgm:cat></c></item>
+///   <item><see cref="Category" /> <c>&lt;dgm:cat></c></item>
 /// </list>
 /// </remarks>
 public partial class CategoryList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "catLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Categories");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "catLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Categories"));
 
-    /// <summary>
-    /// Initializes a new instance of the CategoryList class.
-    /// </summary>
     public CategoryList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CategoryList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CategoryList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CategoryList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CategoryList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CategoryList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CategoryList(string outerXml) : base(outerXml)
     {
     }
@@ -5191,10 +3675,10 @@ public partial class CategoryList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Category.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Category());
+        builder.AddChild(Category.ElementType, static () => new Category());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Category.ElementType, 0, 0)
+            new ElementParticle(Category.ElementType, 0, 0)
         };
     }
 
@@ -5204,11 +3688,10 @@ public partial class CategoryList : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Shape Style.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:style.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.FontReference" /> <c>&lt;a:fontRef></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.LineReference" /> <c>&lt;a:lnRef></c></item>
@@ -5218,37 +3701,20 @@ public partial class CategoryList : OpenXmlCompositeElement
 /// </remarks>
 public partial class Style : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "style");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeStyle");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "style"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeStyle"));
 
-    /// <summary>
-    /// Initializes a new instance of the Style class.
-    /// </summary>
     public Style()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Style class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Style(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Style class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Style(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Style class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Style(string outerXml) : base(outerXml)
     {
     }
@@ -5270,52 +3736,28 @@ public partial class Style : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>LineReference.</para>
-    /// <para>Represents the following element tag in the schema: a:lnRef.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lnRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.LineReference? LineReference
     {
         get => GetElement(OfficeOpenXml.Drawing.LineReference.ElementType) as OfficeOpenXml.Drawing.LineReference;
         set => SetElement(value, OfficeOpenXml.Drawing.LineReference.ElementType);
     }
 
-    /// <summary>
-    /// <para>FillReference.</para>
-    /// <para>Represents the following element tag in the schema: a:fillRef.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:fillRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.FillReference? FillReference
     {
         get => GetElement(OfficeOpenXml.Drawing.FillReference.ElementType) as OfficeOpenXml.Drawing.FillReference;
         set => SetElement(value, OfficeOpenXml.Drawing.FillReference.ElementType);
     }
 
-    /// <summary>
-    /// <para>EffectReference.</para>
-    /// <para>Represents the following element tag in the schema: a:effectRef.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:effectRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.EffectReference? EffectReference
     {
         get => GetElement(OfficeOpenXml.Drawing.EffectReference.ElementType) as OfficeOpenXml.Drawing.EffectReference;
         set => SetElement(value, OfficeOpenXml.Drawing.EffectReference.ElementType);
     }
 
-    /// <summary>
-    /// <para>Font Reference.</para>
-    /// <para>Represents the following element tag in the schema: a:fontRef.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:fontRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.FontReference? FontReference
     {
         get => GetElement(OfficeOpenXml.Drawing.FontReference.ElementType) as OfficeOpenXml.Drawing.FontReference;
@@ -5328,19 +3770,13 @@ public partial class Style : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Show Organization Chart User Interface.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:orgChart.</para>
 /// </summary>
 public partial class OrganizationChart : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "orgChart");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_OrgChart");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "orgChart"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_OrgChart"));
 
-    /// <summary>
-    /// <para>Show Organization Chart User Interface Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Show Organization Chart User Interface Value</summary>
     public BooleanValue? Val
     {
         get => GetAttribute<BooleanValue>();
@@ -5352,7 +3788,7 @@ public partial class OrganizationChart : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<OrganizationChart>()
-            .AddAttribute("val", a => a.Val);
+            .AddAttribute("val", _ => _.Val);
     }
 
     /// <inheritdoc/>
@@ -5361,19 +3797,13 @@ public partial class OrganizationChart : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Maximum Children.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:chMax.</para>
 /// </summary>
 public partial class MaxNumberOfChildren : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "chMax");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ChildMax");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "chMax"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ChildMax"));
 
-    /// <summary>
-    /// <para>Maximum Children Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Maximum Children Value</summary>
     public Int32Value? Val
     {
         get => GetAttribute<Int32Value>();
@@ -5385,31 +3815,19 @@ public partial class MaxNumberOfChildren : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<MaxNumberOfChildren>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-1L) });
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-1L) }));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MaxNumberOfChildren>(deep);
 }
 
-/// <summary>
-/// <para>Preferred Number of Children.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:chPref.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:chPref.</summary>
 public partial class PreferredNumberOfChildren : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "chPref");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ChildPref");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "chPref"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ChildPref"));
 
-    /// <summary>
-    /// <para>Preferred Number of CHildren Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Preferred Number of CHildren Value</summary>
     public Int32Value? Val
     {
         get => GetAttribute<Int32Value>();
@@ -5421,10 +3839,7 @@ public partial class PreferredNumberOfChildren : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<PreferredNumberOfChildren>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-1L) });
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-1L) }));
     }
 
     /// <inheritdoc/>
@@ -5433,19 +3848,13 @@ public partial class PreferredNumberOfChildren : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Show Insert Bullet.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:bulletEnabled.</para>
 /// </summary>
 public partial class BulletEnabled : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "bulletEnabled");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_BulletEnabled");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "bulletEnabled"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_BulletEnabled"));
 
-    /// <summary>
-    /// <para>Show Insert Bullet Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Show Insert Bullet Value</summary>
     public BooleanValue? Val
     {
         get => GetAttribute<BooleanValue>();
@@ -5457,7 +3866,7 @@ public partial class BulletEnabled : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<BulletEnabled>()
-            .AddAttribute("val", a => a.Val);
+            .AddAttribute("val", _ => _.Val);
     }
 
     /// <inheritdoc/>
@@ -5466,22 +3875,16 @@ public partial class BulletEnabled : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Diagram Direction.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:dir.</para>
 /// </summary>
 public partial class Direction : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "dir");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Direction");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "dir"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Direction"));
 
-    /// <summary>
-    /// <para>Diagram Direction Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.DirectionValues>? Val
+    /// <summary>Diagram Direction Value</summary>
+    public EnumValue<DirectionValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.DirectionValues>>();
+        get => GetAttribute<EnumValue<DirectionValues>>();
         set => SetAttribute(value);
     }
 
@@ -5490,10 +3893,7 @@ public partial class Direction : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Direction>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
     }
 
     /// <inheritdoc/>
@@ -5502,22 +3902,16 @@ public partial class Direction : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Organization Chart Branch Style.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:hierBranch.</para>
 /// </summary>
 public partial class HierarchyBranch : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "hierBranch");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_HierBranchStyle");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "hierBranch"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_HierBranchStyle"));
 
-    /// <summary>
-    /// <para>Organization Chart Branch Style Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.HierarchyBranchStyleValues>? Val
+    /// <summary>Organization Chart Branch Style Value</summary>
+    public EnumValue<HierarchyBranchStyleValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.HierarchyBranchStyleValues>>();
+        get => GetAttribute<EnumValue<HierarchyBranchStyleValues>>();
         set => SetAttribute(value);
     }
 
@@ -5526,10 +3920,7 @@ public partial class HierarchyBranch : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<HierarchyBranch>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
     }
 
     /// <inheritdoc/>
@@ -5538,22 +3929,16 @@ public partial class HierarchyBranch : OpenXmlLeafElement
 
 /// <summary>
 /// <para>One by One Animation String.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:animOne.</para>
 /// </summary>
 public partial class AnimateOneByOne : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "animOne");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_AnimOne");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "animOne"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_AnimOne"));
 
-    /// <summary>
-    /// <para>One By One Animation Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.AnimateOneByOneValues>? Val
+    /// <summary>One By One Animation Value</summary>
+    public EnumValue<AnimateOneByOneValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.AnimateOneByOneValues>>();
+        get => GetAttribute<EnumValue<AnimateOneByOneValues>>();
         set => SetAttribute(value);
     }
 
@@ -5562,34 +3947,22 @@ public partial class AnimateOneByOne : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<AnimateOneByOne>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnimateOneByOne>(deep);
 }
 
-/// <summary>
-/// <para>Level Animation.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:animLvl.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:animLvl.</summary>
 public partial class AnimationLevel : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "animLvl");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_AnimLvl");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "animLvl"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_AnimLvl"));
 
-    /// <summary>
-    /// <para>Level Animation Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.AnimationLevelStringValues>? Val
+    /// <summary>Level Animation Value</summary>
+    public EnumValue<AnimationLevelStringValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.AnimationLevelStringValues>>();
+        get => GetAttribute<EnumValue<AnimationLevelStringValues>>();
         set => SetAttribute(value);
     }
 
@@ -5598,10 +3971,7 @@ public partial class AnimationLevel : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<AnimationLevel>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
     }
 
     /// <inheritdoc/>
@@ -5610,22 +3980,16 @@ public partial class AnimationLevel : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Shape Resize Style.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:resizeHandles.</para>
 /// </summary>
 public partial class ResizeHandles : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "resizeHandles");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ResizeHandles");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "resizeHandles"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ResizeHandles"));
 
-    /// <summary>
-    /// <para>Shape Resize Style Type</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Drawing.Diagrams.ResizeHandlesStringValues>? Val
+    /// <summary>Shape Resize Style Type</summary>
+    public EnumValue<ResizeHandlesStringValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.Diagrams.ResizeHandlesStringValues>>();
+        get => GetAttribute<EnumValue<ResizeHandlesStringValues>>();
         set => SetAttribute(value);
     }
 
@@ -5634,10 +3998,7 @@ public partial class ResizeHandles : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ResizeHandles>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
     }
 
     /// <inheritdoc/>
@@ -5646,29 +4007,20 @@ public partial class ResizeHandles : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Category.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:cat.</para>
 /// </summary>
 public partial class StyleDisplayCategory : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cat");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDCategory");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cat"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDCategory"));
 
-    /// <summary>
-    /// <para>Category Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Category Type</summary>
     public StringValue? Type
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Priority</para>
-    /// <para>Represents the following attribute in the schema: pri</para>
-    /// </summary>
+    /// <summary>Represents pri in the schema</summary>
     public UInt32Value? Priority
     {
         get => GetAttribute<UInt32Value>();
@@ -5680,15 +4032,12 @@ public partial class StyleDisplayCategory : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<StyleDisplayCategory>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
+            .AddAttribute("type", _ => _.Type, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsUri = (true) });
             })
-            .AddAttribute("pri", a => a.Priority, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("pri", _ => _.Priority, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -5697,11 +4046,10 @@ public partial class StyleDisplayCategory : OpenXmlLeafElement
 
 /// <summary>
 /// <para>3-D Scene.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:scene3d.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Backdrop" /> <c>&lt;a:backdrop></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Camera" /> <c>&lt;a:camera></c></item>
@@ -5711,37 +4059,20 @@ public partial class StyleDisplayCategory : OpenXmlLeafElement
 /// </remarks>
 public partial class Scene3D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "scene3d");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Scene3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "scene3d"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Scene3D"));
 
-    /// <summary>
-    /// Initializes a new instance of the Scene3D class.
-    /// </summary>
     public Scene3D()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Scene3D class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Scene3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Scene3D class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Scene3D(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Scene3D class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Scene3D(string outerXml) : base(outerXml)
     {
     }
@@ -5763,52 +4094,28 @@ public partial class Scene3D : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Camera.</para>
-    /// <para>Represents the following element tag in the schema: a:camera.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:camera. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Camera? Camera
     {
         get => GetElement(OfficeOpenXml.Drawing.Camera.ElementType) as OfficeOpenXml.Drawing.Camera;
         set => SetElement(value, OfficeOpenXml.Drawing.Camera.ElementType);
     }
 
-    /// <summary>
-    /// <para>Light Rig.</para>
-    /// <para>Represents the following element tag in the schema: a:lightRig.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lightRig. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.LightRig? LightRig
     {
         get => GetElement(OfficeOpenXml.Drawing.LightRig.ElementType) as OfficeOpenXml.Drawing.LightRig;
         set => SetElement(value, OfficeOpenXml.Drawing.LightRig.ElementType);
     }
 
-    /// <summary>
-    /// <para>Backdrop Plane.</para>
-    /// <para>Represents the following element tag in the schema: a:backdrop.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:backdrop. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Backdrop? Backdrop
     {
         get => GetElement(OfficeOpenXml.Drawing.Backdrop.ElementType) as OfficeOpenXml.Drawing.Backdrop;
         set => SetElement(value, OfficeOpenXml.Drawing.Backdrop.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: a:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
     {
         get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
@@ -5821,11 +4128,10 @@ public partial class Scene3D : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>3-D Shape Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:sp3d.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BevelTop" /> <c>&lt;a:bevelT></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.BevelBottom" /> <c>&lt;a:bevelB></c></item>
@@ -5836,75 +4142,46 @@ public partial class Scene3D : OpenXmlCompositeElement
 /// </remarks>
 public partial class Shape3D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "sp3d");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Shape3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "sp3d"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Shape3D"));
 
-    /// <summary>
-    /// Initializes a new instance of the Shape3D class.
-    /// </summary>
     public Shape3D()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Shape3D class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Shape3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Shape3D class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Shape3D(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Shape3D class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Shape3D(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Shape Depth</para>
-    /// <para>Represents the following attribute in the schema: z</para>
-    /// </summary>
+    /// <summary>Shape Depth</summary>
     public Int64Value? Z
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Extrusion Height</para>
-    /// <para>Represents the following attribute in the schema: extrusionH</para>
-    /// </summary>
+    /// <summary>Represents extrusionH in the schema</summary>
     public Int64Value? ExtrusionHeight
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Contour Width</para>
-    /// <para>Represents the following attribute in the schema: contourW</para>
-    /// </summary>
+    /// <summary>Represents contourW in the schema</summary>
     public Int64Value? ContourWidth
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Preset Material Type</para>
-    /// <para>Represents the following attribute in the schema: prstMaterial</para>
-    /// </summary>
+    /// <summary>Preset Material Type. Represents prstMaterial in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>? PresetMaterial
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>>();
@@ -5921,22 +4198,10 @@ public partial class Shape3D : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.ContourColor.ElementType, static () => new OfficeOpenXml.Drawing.ContourColor());
         builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
         builder.AddElement<Shape3D>()
-            .AddAttribute("z", a => a.Z, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            })
-            .AddAttribute("extrusionH", a => a.ExtrusionHeight, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-            })
-            .AddAttribute("contourW", a => a.ContourWidth, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-            })
-            .AddAttribute("prstMaterial", a => a.PresetMaterial, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("z", _ => _.Z, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
+            .AddAttribute("extrusionH", _ => _.ExtrusionHeight, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) }))
+            .AddAttribute("contourW", _ => _.ContourWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) }))
+            .AddAttribute("prstMaterial", _ => _.PresetMaterial, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.BevelTop.ElementType, 0, 1),
@@ -5947,65 +4212,35 @@ public partial class Shape3D : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Top Bevel.</para>
-    /// <para>Represents the following element tag in the schema: a:bevelT.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:bevelT. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.BevelTop? BevelTop
     {
         get => GetElement(OfficeOpenXml.Drawing.BevelTop.ElementType) as OfficeOpenXml.Drawing.BevelTop;
         set => SetElement(value, OfficeOpenXml.Drawing.BevelTop.ElementType);
     }
 
-    /// <summary>
-    /// <para>Bottom Bevel.</para>
-    /// <para>Represents the following element tag in the schema: a:bevelB.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:bevelB. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.BevelBottom? BevelBottom
     {
         get => GetElement(OfficeOpenXml.Drawing.BevelBottom.ElementType) as OfficeOpenXml.Drawing.BevelBottom;
         set => SetElement(value, OfficeOpenXml.Drawing.BevelBottom.ElementType);
     }
 
-    /// <summary>
-    /// <para>Extrusion Color.</para>
-    /// <para>Represents the following element tag in the schema: a:extrusionClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:extrusionClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.ExtrusionColor? ExtrusionColor
     {
         get => GetElement(OfficeOpenXml.Drawing.ExtrusionColor.ElementType) as OfficeOpenXml.Drawing.ExtrusionColor;
         set => SetElement(value, OfficeOpenXml.Drawing.ExtrusionColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Contour Color.</para>
-    /// <para>Represents the following element tag in the schema: a:contourClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:contourClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.ContourColor? ContourColor
     {
         get => GetElement(OfficeOpenXml.Drawing.ContourColor.ElementType) as OfficeOpenXml.Drawing.ContourColor;
         set => SetElement(value, OfficeOpenXml.Drawing.ContourColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: a:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
     {
         get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
@@ -6016,13 +4251,9 @@ public partial class Shape3D : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shape3D>(deep);
 }
 
-/// <summary>
-/// <para>Text Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:txPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:txPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.FlatText" /> <c>&lt;a:flatTx></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Shape3DType" /> <c>&lt;a:sp3d></c></item>
@@ -6030,37 +4261,20 @@ public partial class Shape3D : OpenXmlCompositeElement
 /// </remarks>
 public partial class TextProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_TextProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txPr"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_TextProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextProperties class.
-    /// </summary>
     public TextProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextProperties(string outerXml) : base(outerXml)
     {
     }
@@ -6084,26 +4298,14 @@ public partial class TextProperties : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Apply 3D shape properties.</para>
-    /// <para>Represents the following element tag in the schema: a:sp3d.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:sp3d. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Shape3DType? Shape3DType
     {
         get => GetElement(OfficeOpenXml.Drawing.Shape3DType.ElementType) as OfficeOpenXml.Drawing.Shape3DType;
         set => SetElement(value, OfficeOpenXml.Drawing.Shape3DType.ElementType);
     }
 
-    /// <summary>
-    /// <para>No text in 3D scene.</para>
-    /// <para>Represents the following element tag in the schema: a:flatTx.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:flatTx. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.FlatText? FlatText
     {
         get => GetElement(OfficeOpenXml.Drawing.FlatText.ElementType) as OfficeOpenXml.Drawing.FlatText;
@@ -6116,29 +4318,20 @@ public partial class TextProperties : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:title.</para>
 /// </summary>
 public partial class StyleDefinitionTitle : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "title");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDName");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "title"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDName"));
 
-    /// <summary>
-    /// <para>Natural Language</para>
-    /// <para>Represents the following attribute in the schema: lang</para>
-    /// </summary>
+    /// <summary>Natural Language. Represents lang in the schema</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Description Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Description Value</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -6150,42 +4343,27 @@ public partial class StyleDefinitionTitle : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<StyleDefinitionTitle>()
-            .AddAttribute("lang", a => a.Language)
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("lang", _ => _.Language)
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleDefinitionTitle>(deep);
 }
 
-/// <summary>
-/// <para>Style Label Description.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:desc.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:desc.</summary>
 public partial class StyleLabelDescription : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "desc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDDescription");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "desc"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDDescription"));
 
-    /// <summary>
-    /// <para>Natural Language</para>
-    /// <para>Represents the following attribute in the schema: lang</para>
-    /// </summary>
+    /// <summary>Natural Language. Represents lang in the schema</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Description Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Description Value</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -6197,11 +4375,8 @@ public partial class StyleLabelDescription : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<StyleLabelDescription>()
-            .AddAttribute("lang", a => a.Language)
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("lang", _ => _.Language)
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -6210,48 +4385,30 @@ public partial class StyleLabelDescription : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Category List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:catLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategory" /> <c>&lt;dgm:cat></c></item>
+///   <item><see cref="StyleDisplayCategory" /> <c>&lt;dgm:cat></c></item>
 /// </list>
 /// </remarks>
 public partial class StyleDisplayCategories : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "catLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDCategories");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "catLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDCategories"));
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDisplayCategories class.
-    /// </summary>
     public StyleDisplayCategories()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDisplayCategories class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleDisplayCategories(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDisplayCategories class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleDisplayCategories(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleDisplayCategories class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public StyleDisplayCategories(string outerXml) : base(outerXml)
     {
     }
@@ -6260,10 +4417,10 @@ public partial class StyleDisplayCategories : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategory.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategory());
+        builder.AddChild(StyleDisplayCategory.ElementType, static () => new StyleDisplayCategory());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategory.ElementType, 0, 0)
+            new ElementParticle(StyleDisplayCategory.ElementType, 0, 0)
         };
     }
 
@@ -6271,13 +4428,9 @@ public partial class StyleDisplayCategories : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleDisplayCategories>(deep);
 }
 
-/// <summary>
-/// <para>Style Label.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:styleLbl.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:styleLbl.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Scene3D" /> <c>&lt;dgm:scene3d></c></item>
@@ -6288,45 +4441,25 @@ public partial class StyleDisplayCategories : OpenXmlCompositeElement
 /// </remarks>
 public partial class StyleLabel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleLbl");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleLabel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleLbl"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleLabel"));
 
-    /// <summary>
-    /// Initializes a new instance of the StyleLabel class.
-    /// </summary>
     public StyleLabel()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleLabel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleLabel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleLabel(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleLabel class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public StyleLabel(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Style Name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Style Name</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -6337,139 +4470,85 @@ public partial class StyleLabel : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Scene3D.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Scene3D());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Shape3D.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Shape3D());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Style.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Style());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.TextProperties.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.TextProperties());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Scene3D.ElementType, static () => new Scene3D());
+        builder.AddChild(Shape3D.ElementType, static () => new Shape3D());
+        builder.AddChild(Style.ElementType, static () => new Style());
+        builder.AddChild(TextProperties.ElementType, static () => new TextProperties());
         builder.AddElement<StyleLabel>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Scene3D.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Shape3D.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.TextProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Style.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType, 0, 1)
+            new ElementParticle(Scene3D.ElementType, 0, 1),
+            new ElementParticle(Shape3D.ElementType, 0, 1),
+            new ElementParticle(TextProperties.ElementType, 0, 1),
+            new ElementParticle(Style.ElementType, 0, 1),
+            new ElementParticle(ExtensionList.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>3-D Scene.</para>
-    /// <para>Represents the following element tag in the schema: dgm:scene3d.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.Scene3D? Scene3D
+    /// <summary>Represents dgm:scene3d. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public Scene3D? Scene3D
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.Scene3D.ElementType) as OfficeOpenXml.Drawing.Diagrams.Scene3D;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.Scene3D.ElementType);
+        get => GetElement(Scene3D.ElementType) as Scene3D;
+        set => SetElement(value, Scene3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>3-D Shape Properties.</para>
-    /// <para>Represents the following element tag in the schema: dgm:sp3d.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.Shape3D? Shape3D
+    /// <summary>Represents dgm:sp3d. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public Shape3D? Shape3D
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.Shape3D.ElementType) as OfficeOpenXml.Drawing.Diagrams.Shape3D;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.Shape3D.ElementType);
+        get => GetElement(Shape3D.ElementType) as Shape3D;
+        set => SetElement(value, Shape3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>Text Properties.</para>
-    /// <para>Represents the following element tag in the schema: dgm:txPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.TextProperties? TextProperties
+    /// <summary>Represents dgm:txPr. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public TextProperties? TextProperties
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.TextProperties.ElementType) as OfficeOpenXml.Drawing.Diagrams.TextProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.TextProperties.ElementType);
+        get => GetElement(TextProperties.ElementType) as TextProperties;
+        set => SetElement(value, TextProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Shape Style.</para>
-    /// <para>Represents the following element tag in the schema: dgm:style.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.Style? Style
+    /// <summary>Represents dgm:style. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public Style? Style
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.Style.ElementType) as OfficeOpenXml.Drawing.Diagrams.Style;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.Style.ElementType);
+        get => GetElement(Style.ElementType) as Style;
+        set => SetElement(value, Style.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: dgm:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.ExtensionList? ExtensionList
+    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType) as OfficeOpenXml.Drawing.Diagrams.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleLabel>(deep);
 }
 
-/// <summary>
-/// <para>Point List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:ptLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:ptLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Point" /> <c>&lt;dgm:pt></c></item>
+///   <item><see cref="Point" /> <c>&lt;dgm:pt></c></item>
 /// </list>
 /// </remarks>
 public partial class PointList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "ptLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_PtList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "ptLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_PtList"));
 
-    /// <summary>
-    /// Initializes a new instance of the PointList class.
-    /// </summary>
     public PointList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PointList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PointList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PointList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PointList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PointList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PointList(string outerXml) : base(outerXml)
     {
     }
@@ -6478,10 +4557,10 @@ public partial class PointList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Point.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Point());
+        builder.AddChild(Point.ElementType, static () => new Point());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Point.ElementType, 0, 0)
+            new ElementParticle(Point.ElementType, 0, 0)
         };
     }
 
@@ -6489,50 +4568,29 @@ public partial class PointList : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PointList>(deep);
 }
 
-/// <summary>
-/// <para>Connection List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:cxnLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:cxnLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Connection" /> <c>&lt;dgm:cxn></c></item>
+///   <item><see cref="Connection" /> <c>&lt;dgm:cxn></c></item>
 /// </list>
 /// </remarks>
 public partial class ConnectionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cxnLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CxnList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cxnLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CxnList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ConnectionList class.
-    /// </summary>
     public ConnectionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConnectionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConnectionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConnectionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConnectionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConnectionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ConnectionList(string outerXml) : base(outerXml)
     {
     }
@@ -6541,10 +4599,10 @@ public partial class ConnectionList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Connection.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Connection());
+        builder.AddChild(Connection.ElementType, static () => new Connection());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Connection.ElementType, 0, 0)
+            new ElementParticle(Connection.ElementType, 0, 0)
         };
     }
 
@@ -6554,11 +4612,10 @@ public partial class ConnectionList : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Background Formatting.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:bg.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
@@ -6572,37 +4629,20 @@ public partial class ConnectionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class Background : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "bg");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_BackgroundFormatting");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "bg"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_BackgroundFormatting"));
 
-    /// <summary>
-    /// Initializes a new instance of the Background class.
-    /// </summary>
     public Background()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Background class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Background(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Background class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Background(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Background class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Background(string outerXml) : base(outerXml)
     {
     }
@@ -6650,11 +4690,10 @@ public partial class Background : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Whole E2O Formatting.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:whole.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.EffectList" /> <c>&lt;a:effectLst></c></item>
@@ -6663,37 +4702,20 @@ public partial class Background : OpenXmlCompositeElement
 /// </remarks>
 public partial class Whole : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "whole");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_WholeE2oFormatting");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "whole"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_WholeE2oFormatting"));
 
-    /// <summary>
-    /// Initializes a new instance of the Whole class.
-    /// </summary>
     public Whole()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Whole class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Whole(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Whole class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Whole(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Whole class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Whole(string outerXml) : base(outerXml)
     {
     }
@@ -6719,13 +4741,7 @@ public partial class Whole : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Outline.</para>
-    /// <para>Represents the following element tag in the schema: a:ln.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:ln. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Outline? Outline
     {
         get => GetElement(OfficeOpenXml.Drawing.Outline.ElementType) as OfficeOpenXml.Drawing.Outline;
@@ -6736,50 +4752,29 @@ public partial class Whole : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Whole>(deep);
 }
 
-/// <summary>
-/// <para>Defines the DataModelExtensionList Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:extLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:extLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.DataModelExtension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class DataModelExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_DataModelExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_DataModelExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataModelExtensionList class.
-    /// </summary>
     public DataModelExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataModelExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataModelExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataModelExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataModelExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataModelExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataModelExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -6799,13 +4794,9 @@ public partial class DataModelExtensionList : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataModelExtensionList>(deep);
 }
 
-/// <summary>
-/// <para>Property Set.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:prSet.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:prSet.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Style" /> <c>&lt;dgm:style></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PresentationLayoutVariables" /> <c>&lt;dgm:presLayoutVars></c></item>
@@ -6813,315 +4804,214 @@ public partial class DataModelExtensionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class PropertySet : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "prSet");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ElemPropSet");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "prSet"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ElemPropSet"));
 
-    /// <summary>
-    /// Initializes a new instance of the PropertySet class.
-    /// </summary>
     public PropertySet()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PropertySet class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PropertySet(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PropertySet class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PropertySet(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PropertySet class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PropertySet(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Presentation Element Identifier</para>
-    /// <para>Represents the following attribute in the schema: presAssocID</para>
-    /// </summary>
+    /// <summary>Presentation Element Identifier. Represents presAssocID in the schema</summary>
     public StringValue? PresentationElementId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Presentation Name</para>
-    /// <para>Represents the following attribute in the schema: presName</para>
-    /// </summary>
+    /// <summary>Represents presName in the schema</summary>
     public StringValue? PresentationName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Presentation Style Label</para>
-    /// <para>Represents the following attribute in the schema: presStyleLbl</para>
-    /// </summary>
+    /// <summary>Represents presStyleLbl in the schema</summary>
     public StringValue? PresentationStyleLabel
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Presentation Style Index</para>
-    /// <para>Represents the following attribute in the schema: presStyleIdx</para>
-    /// </summary>
+    /// <summary>Represents presStyleIdx in the schema</summary>
     public Int32Value? PresentationStyleIndex
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Presentation Style Count</para>
-    /// <para>Represents the following attribute in the schema: presStyleCnt</para>
-    /// </summary>
+    /// <summary>Represents presStyleCnt in the schema</summary>
     public Int32Value? PresentationStyleCount
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Current Diagram Type</para>
-    /// <para>Represents the following attribute in the schema: loTypeId</para>
-    /// </summary>
+    /// <summary>Current Diagram Type. Represents loTypeId in the schema</summary>
     public StringValue? LayoutTypeId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Current Diagram Category</para>
-    /// <para>Represents the following attribute in the schema: loCatId</para>
-    /// </summary>
+    /// <summary>Current Diagram Category. Represents loCatId in the schema</summary>
     public StringValue? LayoutCategoryId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Current Style Type</para>
-    /// <para>Represents the following attribute in the schema: qsTypeId</para>
-    /// </summary>
+    /// <summary>Current Style Type. Represents qsTypeId in the schema</summary>
     public StringValue? QuickStyleTypeId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Current Style Category</para>
-    /// <para>Represents the following attribute in the schema: qsCatId</para>
-    /// </summary>
+    /// <summary>Current Style Category. Represents qsCatId in the schema</summary>
     public StringValue? QuickStyleCategoryId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Color Transform Type Identifier</para>
-    /// <para>Represents the following attribute in the schema: csTypeId</para>
-    /// </summary>
+    /// <summary>Color Transform Type Identifier. Represents csTypeId in the schema</summary>
     public StringValue? ColorType
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Color Transform Category</para>
-    /// <para>Represents the following attribute in the schema: csCatId</para>
-    /// </summary>
+    /// <summary>Color Transform Category. Represents csCatId in the schema</summary>
     public StringValue? ColorCategoryId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Coherent 3D Behavior</para>
-    /// <para>Represents the following attribute in the schema: coherent3DOff</para>
-    /// </summary>
+    /// <summary>Coherent 3D Behavior. Represents coherent3DOff in the schema</summary>
     public BooleanValue? Coherent3D
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Placeholder Text</para>
-    /// <para>Represents the following attribute in the schema: phldrT</para>
-    /// </summary>
+    /// <summary>Represents phldrT in the schema</summary>
     public StringValue? PlaceholderText
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Placeholder</para>
-    /// <para>Represents the following attribute in the schema: phldr</para>
-    /// </summary>
+    /// <summary>Represents phldr in the schema</summary>
     public BooleanValue? Placeholder
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Custom Rotation</para>
-    /// <para>Represents the following attribute in the schema: custAng</para>
-    /// </summary>
+    /// <summary>Custom Rotation. Represents custAng in the schema</summary>
     public Int32Value? Rotation
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Custom Vertical Flip</para>
-    /// <para>Represents the following attribute in the schema: custFlipVert</para>
-    /// </summary>
+    /// <summary>Custom Vertical Flip. Represents custFlipVert in the schema</summary>
     public BooleanValue? VerticalFlip
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Custom Horizontal Flip</para>
-    /// <para>Represents the following attribute in the schema: custFlipHor</para>
-    /// </summary>
+    /// <summary>Custom Horizontal Flip. Represents custFlipHor in the schema</summary>
     public BooleanValue? HorizontalFlip
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Fixed Width Override</para>
-    /// <para>Represents the following attribute in the schema: custSzX</para>
-    /// </summary>
+    /// <summary>Represents custSzX in the schema</summary>
     public Int32Value? FixedWidthOverride
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Fixed Height Override</para>
-    /// <para>Represents the following attribute in the schema: custSzY</para>
-    /// </summary>
+    /// <summary>Represents custSzY in the schema</summary>
     public Int32Value? FixedHeightOverride
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Width Scale</para>
-    /// <para>Represents the following attribute in the schema: custScaleX</para>
-    /// </summary>
+    /// <summary>Represents custScaleX in the schema</summary>
     public Int32Value? WidthScale
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Height Scale</para>
-    /// <para>Represents the following attribute in the schema: custScaleY</para>
-    /// </summary>
+    /// <summary>Represents custScaleY in the schema</summary>
     public Int32Value? HeightScale
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Text Changed</para>
-    /// <para>Represents the following attribute in the schema: custT</para>
-    /// </summary>
+    /// <summary>Represents custT in the schema</summary>
     public BooleanValue? TextChanged
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Custom Factor Width</para>
-    /// <para>Represents the following attribute in the schema: custLinFactX</para>
-    /// </summary>
+    /// <summary>Custom Factor Width. Represents custLinFactX in the schema</summary>
     public Int32Value? FactorWidth
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Custom Factor Height</para>
-    /// <para>Represents the following attribute in the schema: custLinFactY</para>
-    /// </summary>
+    /// <summary>Custom Factor Height. Represents custLinFactY in the schema</summary>
     public Int32Value? FactorHeight
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Neighbor Offset Width</para>
-    /// <para>Represents the following attribute in the schema: custLinFactNeighborX</para>
-    /// </summary>
+    /// <summary>Represents custLinFactNeighborX in the schema</summary>
     public Int32Value? NeighborOffsetWidth
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Neighbor Offset Height</para>
-    /// <para>Represents the following attribute in the schema: custLinFactNeighborY</para>
-    /// </summary>
+    /// <summary>Represents custLinFactNeighborY in the schema</summary>
     public Int32Value? NeighborOffsetHeight
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Radius Scale</para>
-    /// <para>Represents the following attribute in the schema: custRadScaleRad</para>
-    /// </summary>
+    /// <summary>Represents custRadScaleRad in the schema</summary>
     public Int32Value? RadiusScale
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Include Angle Scale</para>
-    /// <para>Represents the following attribute in the schema: custRadScaleInc</para>
-    /// </summary>
+    /// <summary>Represents custRadScaleInc in the schema</summary>
     public Int32Value? IncludeAngleScale
     {
         get => GetAttribute<Int32Value>();
@@ -7132,88 +5022,72 @@ public partial class PropertySet : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.Style.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.Style());
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.PresentationLayoutVariables.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.PresentationLayoutVariables());
+        builder.AddChild(Style.ElementType, static () => new Style());
+        builder.AddChild(PresentationLayoutVariables.ElementType, static () => new PresentationLayoutVariables());
         builder.AddElement<PropertySet>()
-            .AddAttribute("presAssocID", a => a.PresentationElementId, aBuilder =>
+            .AddAttribute("presAssocID", _ => _.PresentationElementId, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<Int32Value>(NumberValidator.Instance);
                     union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
                 });
             })
-            .AddAttribute("presName", a => a.PresentationName)
-            .AddAttribute("presStyleLbl", a => a.PresentationStyleLabel)
-            .AddAttribute("presStyleIdx", a => a.PresentationStyleIndex)
-            .AddAttribute("presStyleCnt", a => a.PresentationStyleCount)
-            .AddAttribute("loTypeId", a => a.LayoutTypeId)
-            .AddAttribute("loCatId", a => a.LayoutCategoryId)
-            .AddAttribute("qsTypeId", a => a.QuickStyleTypeId)
-            .AddAttribute("qsCatId", a => a.QuickStyleCategoryId)
-            .AddAttribute("csTypeId", a => a.ColorType)
-            .AddAttribute("csCatId", a => a.ColorCategoryId)
-            .AddAttribute("coherent3DOff", a => a.Coherent3D)
-            .AddAttribute("phldrT", a => a.PlaceholderText)
-            .AddAttribute("phldr", a => a.Placeholder)
-            .AddAttribute("custAng", a => a.Rotation)
-            .AddAttribute("custFlipVert", a => a.VerticalFlip)
-            .AddAttribute("custFlipHor", a => a.HorizontalFlip)
-            .AddAttribute("custSzX", a => a.FixedWidthOverride)
-            .AddAttribute("custSzY", a => a.FixedHeightOverride)
-            .AddAttribute("custScaleX", a => a.WidthScale)
-            .AddAttribute("custScaleY", a => a.HeightScale)
-            .AddAttribute("custT", a => a.TextChanged)
-            .AddAttribute("custLinFactX", a => a.FactorWidth)
-            .AddAttribute("custLinFactY", a => a.FactorHeight)
-            .AddAttribute("custLinFactNeighborX", a => a.NeighborOffsetWidth)
-            .AddAttribute("custLinFactNeighborY", a => a.NeighborOffsetHeight)
-            .AddAttribute("custRadScaleRad", a => a.RadiusScale)
-            .AddAttribute("custRadScaleInc", a => a.IncludeAngleScale);
+            .AddAttribute("presName", _ => _.PresentationName)
+            .AddAttribute("presStyleLbl", _ => _.PresentationStyleLabel)
+            .AddAttribute("presStyleIdx", _ => _.PresentationStyleIndex)
+            .AddAttribute("presStyleCnt", _ => _.PresentationStyleCount)
+            .AddAttribute("loTypeId", _ => _.LayoutTypeId)
+            .AddAttribute("loCatId", _ => _.LayoutCategoryId)
+            .AddAttribute("qsTypeId", _ => _.QuickStyleTypeId)
+            .AddAttribute("qsCatId", _ => _.QuickStyleCategoryId)
+            .AddAttribute("csTypeId", _ => _.ColorType)
+            .AddAttribute("csCatId", _ => _.ColorCategoryId)
+            .AddAttribute("coherent3DOff", _ => _.Coherent3D)
+            .AddAttribute("phldrT", _ => _.PlaceholderText)
+            .AddAttribute("phldr", _ => _.Placeholder)
+            .AddAttribute("custAng", _ => _.Rotation)
+            .AddAttribute("custFlipVert", _ => _.VerticalFlip)
+            .AddAttribute("custFlipHor", _ => _.HorizontalFlip)
+            .AddAttribute("custSzX", _ => _.FixedWidthOverride)
+            .AddAttribute("custSzY", _ => _.FixedHeightOverride)
+            .AddAttribute("custScaleX", _ => _.WidthScale)
+            .AddAttribute("custScaleY", _ => _.HeightScale)
+            .AddAttribute("custT", _ => _.TextChanged)
+            .AddAttribute("custLinFactX", _ => _.FactorWidth)
+            .AddAttribute("custLinFactY", _ => _.FactorHeight)
+            .AddAttribute("custLinFactNeighborX", _ => _.NeighborOffsetWidth)
+            .AddAttribute("custLinFactNeighborY", _ => _.NeighborOffsetHeight)
+            .AddAttribute("custRadScaleRad", _ => _.RadiusScale)
+            .AddAttribute("custRadScaleInc", _ => _.IncludeAngleScale);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.PresentationLayoutVariables.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.Style.ElementType, 0, 1)
+            new ElementParticle(PresentationLayoutVariables.ElementType, 0, 1),
+            new ElementParticle(Style.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Presentation Layout Variables.</para>
-    /// <para>Represents the following element tag in the schema: dgm:presLayoutVars.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.PresentationLayoutVariables? PresentationLayoutVariables
+    /// <summary>Represents dgm:presLayoutVars. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public PresentationLayoutVariables? PresentationLayoutVariables
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.PresentationLayoutVariables.ElementType) as OfficeOpenXml.Drawing.Diagrams.PresentationLayoutVariables;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.PresentationLayoutVariables.ElementType);
+        get => GetElement(PresentationLayoutVariables.ElementType) as PresentationLayoutVariables;
+        set => SetElement(value, PresentationLayoutVariables.ElementType);
     }
 
-    /// <summary>
-    /// <para>Shape Style.</para>
-    /// <para>Represents the following element tag in the schema: dgm:style.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.Style? Style
+    /// <summary>Represents dgm:style. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public Style? Style
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.Style.ElementType) as OfficeOpenXml.Drawing.Diagrams.Style;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.Style.ElementType);
+        get => GetElement(Style.ElementType) as Style;
+        set => SetElement(value, Style.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PropertySet>(deep);
 }
 
-/// <summary>
-/// <para>Shape Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:spPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:spPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.CustomGeometry" /> <c>&lt;a:custGeom></c></item>
@@ -7234,45 +5108,25 @@ public partial class PropertySet : OpenXmlCompositeElement
 /// </remarks>
 public partial class ShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "spPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "spPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class.
-    /// </summary>
     public ShapeProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ShapeProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Black and White Mode</para>
-    /// <para>Represents the following attribute in the schema: bwMode</para>
-    /// </summary>
+    /// <summary>Represents bwMode in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
@@ -7299,10 +5153,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
         builder.AddElement<ShapeProperties>()
-            .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
@@ -7341,13 +5192,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>2D Transform for Individual Objects.</para>
-    /// <para>Represents the following element tag in the schema: a:xfrm.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>2D Transform for Individual Objects. Represents a:xfrm. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Transform2D? Transform2D
     {
         get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
@@ -7358,13 +5203,9 @@ public partial class ShapeProperties : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeProperties>(deep);
 }
 
-/// <summary>
-/// <para>Text Body.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:t.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:t.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BodyProperties" /> <c>&lt;a:bodyPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.ListStyle" /> <c>&lt;a:lstStyle></c></item>
@@ -7373,37 +5214,20 @@ public partial class ShapeProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class TextBody : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "t");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "t"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextBody class.
-    /// </summary>
     public TextBody()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBody class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextBody(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBody class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextBody(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBody class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextBody(string outerXml) : base(outerXml)
     {
     }
@@ -7423,26 +5247,14 @@ public partial class TextBody : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Body Properties.</para>
-    /// <para>Represents the following element tag in the schema: a:bodyPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:bodyPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.BodyProperties? BodyProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.BodyProperties.ElementType) as OfficeOpenXml.Drawing.BodyProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.BodyProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Text List Styles.</para>
-    /// <para>Represents the following element tag in the schema: a:lstStyle.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Text List Styles. Represents a:lstStyle. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.ListStyle? ListStyle
     {
         get => GetElement(OfficeOpenXml.Drawing.ListStyle.ElementType) as OfficeOpenXml.Drawing.ListStyle;
@@ -7453,50 +5265,29 @@ public partial class TextBody : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextBody>(deep);
 }
 
-/// <summary>
-/// <para>Defines the PtExtensionList Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:extLst.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:extLst.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.PtExtension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class PtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_PtExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_PtExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the PtExtensionList class.
-    /// </summary>
     public PtExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PtExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PtExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PtExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PtExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -7516,13 +5307,9 @@ public partial class PtExtensionList : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PtExtensionList>(deep);
 }
 
-/// <summary>
-/// <para>Defines the DiagramDefinitionExtension Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:ext.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:ext.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Diagram12.TextListStyleType" /> <c>&lt;dgm1612:lstStyle></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Diagram11.NumberDiagramInfoList" /> <c>&lt;dgm1611:autoBuNodeInfoLst></c></item>
@@ -7530,45 +5317,24 @@ public partial class PtExtensionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class DiagramDefinitionExtension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "ext");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionExtension");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "ext"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionExtension"));
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramDefinitionExtension class.
-    /// </summary>
     public DiagramDefinitionExtension()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramDefinitionExtension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DiagramDefinitionExtension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramDefinitionExtension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DiagramDefinitionExtension(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramDefinitionExtension class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DiagramDefinitionExtension(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>URI</para>
-    /// <para>Represents the following attribute in the schema: uri</para>
-    /// </summary>
     public StringValue? Uri
     {
         get => GetAttribute<StringValue>();
@@ -7582,10 +5348,10 @@ public partial class DiagramDefinitionExtension : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2019.Drawing.Diagram12.TextListStyleType.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Diagram12.TextListStyleType());
         builder.AddChild(OfficeOpenXml.Office2019.Drawing.Diagram11.NumberDiagramInfoList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Diagram11.NumberDiagramInfoList());
         builder.AddElement<DiagramDefinitionExtension>()
-            .AddAttribute("uri", a => a.Uri, aBuilder =>
+            .AddAttribute("uri", _ => _.Uri, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
@@ -7599,50 +5365,29 @@ public partial class DiagramDefinitionExtension : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiagramDefinitionExtension>(deep);
 }
 
-/// <summary>
-/// <para>Defines the SampleData Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:sampData.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:sampData.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
 /// </list>
 /// </remarks>
 public partial class SampleData : SampleDataType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "sampData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "sampData"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData"));
 
-    /// <summary>
-    /// Initializes a new instance of the SampleData class.
-    /// </summary>
     public SampleData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SampleData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SampleData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SampleData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SampleData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SampleData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SampleData(string outerXml) : base(outerXml)
     {
     }
@@ -7653,7 +5398,7 @@ public partial class SampleData : SampleDataType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.DataModel.ElementType, 0, 1)
+            new ElementParticle(DataModel.ElementType, 0, 1)
         };
     }
 
@@ -7661,50 +5406,29 @@ public partial class SampleData : SampleDataType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SampleData>(deep);
 }
 
-/// <summary>
-/// <para>Defines the StyleData Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:styleData.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:styleData.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
 /// </list>
 /// </remarks>
 public partial class StyleData : SampleDataType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleData"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData"));
 
-    /// <summary>
-    /// Initializes a new instance of the StyleData class.
-    /// </summary>
     public StyleData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public StyleData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public StyleData(string outerXml) : base(outerXml)
     {
     }
@@ -7715,7 +5439,7 @@ public partial class StyleData : SampleDataType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.DataModel.ElementType, 0, 1)
+            new ElementParticle(DataModel.ElementType, 0, 1)
         };
     }
 
@@ -7723,50 +5447,29 @@ public partial class StyleData : SampleDataType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleData>(deep);
 }
 
-/// <summary>
-/// <para>Defines the ColorData Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:clrData.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is dgm:clrData.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
 /// </list>
 /// </remarks>
 public partial class ColorData : SampleDataType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "clrData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "clrData"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorData class.
-    /// </summary>
     public ColorData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColorData(string outerXml) : base(outerXml)
     {
     }
@@ -7777,7 +5480,7 @@ public partial class ColorData : SampleDataType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.DataModel.ElementType, 0, 1)
+            new ElementParticle(DataModel.ElementType, 0, 1)
         };
     }
 
@@ -7785,58 +5488,33 @@ public partial class ColorData : SampleDataType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorData>(deep);
 }
 
-/// <summary>
-/// <para>Defines the SampleDataType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class SampleDataType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData"));
 
-    /// <summary>
-    /// Initializes a new instance of the SampleDataType class.
-    /// </summary>
     protected SampleDataType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SampleDataType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected SampleDataType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SampleDataType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected SampleDataType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SampleDataType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected SampleDataType(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Use Default</para>
-    /// <para>Represents the following attribute in the schema: useDef</para>
-    /// </summary>
+    /// <summary>Represents useDef in the schema</summary>
     public BooleanValue? UseDefault
     {
         get => GetAttribute<BooleanValue>();
@@ -7846,69 +5524,45 @@ public abstract partial class SampleDataType : OpenXmlCompositeElement
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.DataModel.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.DataModel());
+        builder.AddChild(DataModel.ElementType, static () => new DataModel());
         builder.AddElement<SampleDataType>()
-            .AddAttribute("useDef", a => a.UseDefault);
+            .AddAttribute("useDef", _ => _.UseDefault);
     }
 
-    /// <summary>
-    /// <para>Data Model.</para>
-    /// <para>Represents the following element tag in the schema: dgm:dataModel.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram
-    /// </remarks>
-    public OfficeOpenXml.Drawing.Diagrams.DataModel? DataModel
+    /// <summary>Represents dgm:dataModel. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
+    public DataModel? DataModel
     {
-        get => GetElement(OfficeOpenXml.Drawing.Diagrams.DataModel.ElementType) as OfficeOpenXml.Drawing.Diagrams.DataModel;
-        set => SetElement(value, OfficeOpenXml.Drawing.Diagrams.DataModel.ElementType);
+        get => GetElement(DataModel.ElementType) as DataModel;
+        set => SetElement(value, DataModel.ElementType);
     }
 }
 
 /// <summary>
 /// <para>List of extensions to the CT_DiagramDefintions type..</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtension" /> <c>&lt;dgm:ext></c></item>
+///   <item><see cref="DiagramDefinitionExtension" /> <c>&lt;dgm:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class DiagramDefinitionExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramDefinitionExtensionList class.
-    /// </summary>
     public DiagramDefinitionExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramDefinitionExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DiagramDefinitionExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramDefinitionExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DiagramDefinitionExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DiagramDefinitionExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DiagramDefinitionExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -7917,10 +5571,10 @@ public partial class DiagramDefinitionExtensionList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtension.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtension());
+        builder.AddChild(DiagramDefinitionExtension.ElementType, static () => new DiagramDefinitionExtension());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtension.ElementType, 0, 0)
+            new ElementParticle(DiagramDefinitionExtension.ElementType, 0, 0)
         };
     }
 
@@ -7928,15 +5582,9 @@ public partial class DiagramDefinitionExtensionList : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiagramDefinitionExtensionList>(deep);
 }
 
-/// <summary>
-/// Color Application Method Type
-/// </summary>
 public readonly record struct ColorApplicationMethodValues : IEnumValue, IEnumValueFactory<ColorApplicationMethodValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ColorApplicationMethodValues enum instance
-    /// </summary>
     public ColorApplicationMethodValues(string value) => _value = value;
     ColorApplicationMethodValues IEnumValueFactory<ColorApplicationMethodValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -7949,33 +5597,15 @@ public readonly record struct ColorApplicationMethodValues : IEnumValue, IEnumVa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "span";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Span.
-    /// <para>When the item is serialized out as xml, its value is "span".</para>
-    /// </summary>
     public static ColorApplicationMethodValues Span => new("span");
-    /// <summary>
-    /// Cycle.
-    /// <para>When the item is serialized out as xml, its value is "cycle".</para>
-    /// </summary>
     public static ColorApplicationMethodValues Cycle => new("cycle");
-    /// <summary>
-    /// Repeat.
-    /// <para>When the item is serialized out as xml, its value is "repeat".</para>
-    /// </summary>
     public static ColorApplicationMethodValues Repeat => new("repeat");
 
 }
 
-/// <summary>
-/// Hue Direction
-/// </summary>
 public readonly record struct HueDirectionValues : IEnumValue, IEnumValueFactory<HueDirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new HueDirectionValues enum instance
-    /// </summary>
     public HueDirectionValues(string value) => _value = value;
     HueDirectionValues IEnumValueFactory<HueDirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -7987,28 +5617,16 @@ public readonly record struct HueDirectionValues : IEnumValue, IEnumValueFactory
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "cw";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Clockwise Hue Direction.
-    /// <para>When the item is serialized out as xml, its value is "cw".</para>
-    /// </summary>
+    /// <summary>Clockwise Hue Direction. Represents "cw" in the schema</summary>
     public static HueDirectionValues Clockwise => new("cw");
-    /// <summary>
-    /// Counterclockwise Hue Direction.
-    /// <para>When the item is serialized out as xml, its value is "ccw".</para>
-    /// </summary>
+    /// <summary>Counterclockwise Hue Direction. Represents "ccw" in the schema</summary>
     public static HueDirectionValues Counterclockwise => new("ccw");
 
 }
 
-/// <summary>
-/// Point Type
-/// </summary>
 public readonly record struct PointValues : IEnumValue, IEnumValueFactory<PointValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new PointValues enum instance
-    /// </summary>
     public PointValues(string value) => _value = value;
     PointValues IEnumValueFactory<PointValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8024,48 +5642,23 @@ public readonly record struct PointValues : IEnumValue, IEnumValueFactory<PointV
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "node";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Node.
-    /// <para>When the item is serialized out as xml, its value is "node".</para>
-    /// </summary>
     public static PointValues Node => new("node");
-    /// <summary>
-    /// Assistant Element.
-    /// <para>When the item is serialized out as xml, its value is "asst".</para>
-    /// </summary>
+    /// <summary>Assistant Element. Represents "asst" in the schema</summary>
     public static PointValues Assistant => new("asst");
-    /// <summary>
-    /// Document.
-    /// <para>When the item is serialized out as xml, its value is "doc".</para>
-    /// </summary>
+    /// <summary>Represents "doc" in the schema</summary>
     public static PointValues Document => new("doc");
-    /// <summary>
-    /// Presentation.
-    /// <para>When the item is serialized out as xml, its value is "pres".</para>
-    /// </summary>
+    /// <summary>Represents "pres" in the schema</summary>
     public static PointValues Presentation => new("pres");
-    /// <summary>
-    /// Parent Transition.
-    /// <para>When the item is serialized out as xml, its value is "parTrans".</para>
-    /// </summary>
+    /// <summary>Represents "parTrans" in the schema</summary>
     public static PointValues ParentTransition => new("parTrans");
-    /// <summary>
-    /// Sibling Transition.
-    /// <para>When the item is serialized out as xml, its value is "sibTrans".</para>
-    /// </summary>
+    /// <summary>Represents "sibTrans" in the schema</summary>
     public static PointValues SiblingTransition => new("sibTrans");
 
 }
 
-/// <summary>
-/// Connection Type
-/// </summary>
 public readonly record struct ConnectionValues : IEnumValue, IEnumValueFactory<ConnectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ConnectionValues enum instance
-    /// </summary>
     public ConnectionValues(string value) => _value = value;
     ConnectionValues IEnumValueFactory<ConnectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8079,38 +5672,20 @@ public readonly record struct ConnectionValues : IEnumValue, IEnumValueFactory<C
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "parOf";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Parent Of.
-    /// <para>When the item is serialized out as xml, its value is "parOf".</para>
-    /// </summary>
+    /// <summary>Represents "parOf" in the schema</summary>
     public static ConnectionValues ParentOf => new("parOf");
-    /// <summary>
-    /// Presentation Of.
-    /// <para>When the item is serialized out as xml, its value is "presOf".</para>
-    /// </summary>
+    /// <summary>Represents "presOf" in the schema</summary>
     public static ConnectionValues PresentationOf => new("presOf");
-    /// <summary>
-    /// Presentation Parent Of.
-    /// <para>When the item is serialized out as xml, its value is "presParOf".</para>
-    /// </summary>
+    /// <summary>Represents "presParOf" in the schema</summary>
     public static ConnectionValues PresentationParentOf => new("presParOf");
-    /// <summary>
-    /// Unknown Relationship.
-    /// <para>When the item is serialized out as xml, its value is "unknownRelationship".</para>
-    /// </summary>
     public static ConnectionValues UnknownRelationship => new("unknownRelationship");
 
 }
 
-/// <summary>
-/// Diagram Direction Definition
-/// </summary>
+/// <summary>Diagram Direction Definition</summary>
 public readonly record struct DirectionValues : IEnumValue, IEnumValueFactory<DirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new DirectionValues enum instance
-    /// </summary>
     public DirectionValues(string value) => _value = value;
     DirectionValues IEnumValueFactory<DirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8122,28 +5697,16 @@ public readonly record struct DirectionValues : IEnumValue, IEnumValueFactory<Di
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "norm";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Normal Direction.
-    /// <para>When the item is serialized out as xml, its value is "norm".</para>
-    /// </summary>
+    /// <summary>Normal Direction. Represents "norm" in the schema</summary>
     public static DirectionValues Normal => new("norm");
-    /// <summary>
-    /// Reversed Direction.
-    /// <para>When the item is serialized out as xml, its value is "rev".</para>
-    /// </summary>
+    /// <summary>Reversed Direction. Represents "rev" in the schema</summary>
     public static DirectionValues Reversed => new("rev");
 
 }
 
-/// <summary>
-/// Hierarchy Branch Style Definition
-/// </summary>
 public readonly record struct HierarchyBranchStyleValues : IEnumValue, IEnumValueFactory<HierarchyBranchStyleValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new HierarchyBranchStyleValues enum instance
-    /// </summary>
     public HierarchyBranchStyleValues(string value) => _value = value;
     HierarchyBranchStyleValues IEnumValueFactory<HierarchyBranchStyleValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8158,43 +5721,23 @@ public readonly record struct HierarchyBranchStyleValues : IEnumValue, IEnumValu
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Left.
-    /// <para>When the item is serialized out as xml, its value is "l".</para>
-    /// </summary>
+    /// <summary>Represents "l" in the schema</summary>
     public static HierarchyBranchStyleValues Left => new("l");
-    /// <summary>
-    /// Right.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
+    /// <summary>Represents "r" in the schema</summary>
     public static HierarchyBranchStyleValues Right => new("r");
-    /// <summary>
-    /// Hanging.
-    /// <para>When the item is serialized out as xml, its value is "hang".</para>
-    /// </summary>
+    /// <summary>Represents "hang" in the schema</summary>
     public static HierarchyBranchStyleValues Hanging => new("hang");
-    /// <summary>
-    /// Standard.
-    /// <para>When the item is serialized out as xml, its value is "std".</para>
-    /// </summary>
+    /// <summary>Represents "std" in the schema</summary>
     public static HierarchyBranchStyleValues Standard => new("std");
-    /// <summary>
-    /// Initial.
-    /// <para>When the item is serialized out as xml, its value is "init".</para>
-    /// </summary>
+    /// <summary>Represents "init" in the schema</summary>
     public static HierarchyBranchStyleValues Initial => new("init");
 
 }
 
-/// <summary>
-/// One by One Animation Value Definition
-/// </summary>
+/// <summary>One by One Animation Value Definition</summary>
 public readonly record struct AnimateOneByOneValues : IEnumValue, IEnumValueFactory<AnimateOneByOneValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AnimateOneByOneValues enum instance
-    /// </summary>
     public AnimateOneByOneValues(string value) => _value = value;
     AnimateOneByOneValues IEnumValueFactory<AnimateOneByOneValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8207,33 +5750,17 @@ public readonly record struct AnimateOneByOneValues : IEnumValue, IEnumValueFact
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Disable One-by-One.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
+    /// <summary>Disable One-by-One</summary>
     public static AnimateOneByOneValues None => new("none");
-    /// <summary>
-    /// One By One.
-    /// <para>When the item is serialized out as xml, its value is "one".</para>
-    /// </summary>
     public static AnimateOneByOneValues One => new("one");
-    /// <summary>
-    /// By Branch One By One.
-    /// <para>When the item is serialized out as xml, its value is "branch".</para>
-    /// </summary>
+    /// <summary>By Branch One By One</summary>
     public static AnimateOneByOneValues Branch => new("branch");
 
 }
 
-/// <summary>
-/// Animation Level String Definition
-/// </summary>
 public readonly record struct AnimationLevelStringValues : IEnumValue, IEnumValueFactory<AnimationLevelStringValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AnimationLevelStringValues enum instance
-    /// </summary>
     public AnimationLevelStringValues(string value) => _value = value;
     AnimationLevelStringValues IEnumValueFactory<AnimationLevelStringValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8246,33 +5773,19 @@ public readonly record struct AnimationLevelStringValues : IEnumValue, IEnumValu
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Disable Level At Once.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
+    /// <summary>Disable Level At Once</summary>
     public static AnimationLevelStringValues None => new("none");
-    /// <summary>
-    /// By Level Animation.
-    /// <para>When the item is serialized out as xml, its value is "lvl".</para>
-    /// </summary>
+    /// <summary>By Level Animation. Represents "lvl" in the schema</summary>
     public static AnimationLevelStringValues Level => new("lvl");
-    /// <summary>
-    /// From Center Animation.
-    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-    /// </summary>
+    /// <summary>From Center Animation. Represents "ctr" in the schema</summary>
     public static AnimationLevelStringValues Center => new("ctr");
 
 }
 
-/// <summary>
-/// Resize Handle
-/// </summary>
+/// <summary>Resize Handle</summary>
 public readonly record struct ResizeHandlesStringValues : IEnumValue, IEnumValueFactory<ResizeHandlesStringValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ResizeHandlesStringValues enum instance
-    /// </summary>
     public ResizeHandlesStringValues(string value) => _value = value;
     ResizeHandlesStringValues IEnumValueFactory<ResizeHandlesStringValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8284,28 +5797,15 @@ public readonly record struct ResizeHandlesStringValues : IEnumValue, IEnumValue
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "exact";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Exact.
-    /// <para>When the item is serialized out as xml, its value is "exact".</para>
-    /// </summary>
     public static ResizeHandlesStringValues Exact => new("exact");
-    /// <summary>
-    /// Relative.
-    /// <para>When the item is serialized out as xml, its value is "rel".</para>
-    /// </summary>
+    /// <summary>Represents "rel" in the schema</summary>
     public static ResizeHandlesStringValues Relative => new("rel");
 
 }
 
-/// <summary>
-/// Algorithm Types
-/// </summary>
 public readonly record struct AlgorithmValues : IEnumValue, IEnumValueFactory<AlgorithmValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AlgorithmValues enum instance
-    /// </summary>
     public AlgorithmValues(string value) => _value = value;
     AlgorithmValues IEnumValueFactory<AlgorithmValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8325,68 +5825,31 @@ public readonly record struct AlgorithmValues : IEnumValue, IEnumValueFactory<Al
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "composite";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Composite.
-    /// <para>When the item is serialized out as xml, its value is "composite".</para>
-    /// </summary>
     public static AlgorithmValues Composite => new("composite");
-    /// <summary>
-    /// Connector Algorithm.
-    /// <para>When the item is serialized out as xml, its value is "conn".</para>
-    /// </summary>
+    /// <summary>Connector Algorithm. Represents "conn" in the schema</summary>
     public static AlgorithmValues Connector => new("conn");
-    /// <summary>
-    /// Cycle Algorithm.
-    /// <para>When the item is serialized out as xml, its value is "cycle".</para>
-    /// </summary>
+    /// <summary>Cycle Algorithm</summary>
     public static AlgorithmValues Cycle => new("cycle");
-    /// <summary>
-    /// Hierarchy Child Algorithm.
-    /// <para>When the item is serialized out as xml, its value is "hierChild".</para>
-    /// </summary>
+    /// <summary>Hierarchy Child Algorithm. Represents "hierChild" in the schema</summary>
     public static AlgorithmValues HierarchyChild => new("hierChild");
-    /// <summary>
-    /// Hierarchy Root Algorithm.
-    /// <para>When the item is serialized out as xml, its value is "hierRoot".</para>
-    /// </summary>
+    /// <summary>Hierarchy Root Algorithm. Represents "hierRoot" in the schema</summary>
     public static AlgorithmValues HierarchyRoot => new("hierRoot");
-    /// <summary>
-    /// Pyramid Algorithm.
-    /// <para>When the item is serialized out as xml, its value is "pyra".</para>
-    /// </summary>
+    /// <summary>Pyramid Algorithm. Represents "pyra" in the schema</summary>
     public static AlgorithmValues Pyramid => new("pyra");
-    /// <summary>
-    /// Linear Algorithm.
-    /// <para>When the item is serialized out as xml, its value is "lin".</para>
-    /// </summary>
+    /// <summary>Linear Algorithm. Represents "lin" in the schema</summary>
     public static AlgorithmValues Linear => new("lin");
-    /// <summary>
-    /// Space Algorithm.
-    /// <para>When the item is serialized out as xml, its value is "sp".</para>
-    /// </summary>
+    /// <summary>Space Algorithm. Represents "sp" in the schema</summary>
     public static AlgorithmValues Space => new("sp");
-    /// <summary>
-    /// Text Algorithm.
-    /// <para>When the item is serialized out as xml, its value is "tx".</para>
-    /// </summary>
+    /// <summary>Text Algorithm. Represents "tx" in the schema</summary>
     public static AlgorithmValues Text => new("tx");
-    /// <summary>
-    /// Snake Algorithm.
-    /// <para>When the item is serialized out as xml, its value is "snake".</para>
-    /// </summary>
+    /// <summary>Snake Algorithm</summary>
     public static AlgorithmValues Snake => new("snake");
 
 }
 
-/// <summary>
-/// Axis Type
-/// </summary>
 public readonly record struct AxisValues : IEnumValue, IEnumValueFactory<AxisValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AxisValues enum instance
-    /// </summary>
     public AxisValues(string value) => _value = value;
     AxisValues IEnumValueFactory<AxisValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8409,83 +5872,35 @@ public readonly record struct AxisValues : IEnumValue, IEnumValueFactory<AxisVal
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "self";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Self.
-    /// <para>When the item is serialized out as xml, its value is "self".</para>
-    /// </summary>
     public static AxisValues Self => new("self");
-    /// <summary>
-    /// Child.
-    /// <para>When the item is serialized out as xml, its value is "ch".</para>
-    /// </summary>
+    /// <summary>Represents "ch" in the schema</summary>
     public static AxisValues Child => new("ch");
-    /// <summary>
-    /// Descendant.
-    /// <para>When the item is serialized out as xml, its value is "des".</para>
-    /// </summary>
+    /// <summary>Represents "des" in the schema</summary>
     public static AxisValues Descendant => new("des");
-    /// <summary>
-    /// Descendant or Self.
-    /// <para>When the item is serialized out as xml, its value is "desOrSelf".</para>
-    /// </summary>
+    /// <summary>Represents "desOrSelf" in the schema</summary>
     public static AxisValues DescendantOrSelf => new("desOrSelf");
-    /// <summary>
-    /// Parent.
-    /// <para>When the item is serialized out as xml, its value is "par".</para>
-    /// </summary>
+    /// <summary>Represents "par" in the schema</summary>
     public static AxisValues Parent => new("par");
-    /// <summary>
-    /// Ancestor.
-    /// <para>When the item is serialized out as xml, its value is "ancst".</para>
-    /// </summary>
+    /// <summary>Represents "ancst" in the schema</summary>
     public static AxisValues Ancestor => new("ancst");
-    /// <summary>
-    /// Ancestor or Self.
-    /// <para>When the item is serialized out as xml, its value is "ancstOrSelf".</para>
-    /// </summary>
+    /// <summary>Represents "ancstOrSelf" in the schema</summary>
     public static AxisValues AncestorOrSelf => new("ancstOrSelf");
-    /// <summary>
-    /// Follow Sibling.
-    /// <para>When the item is serialized out as xml, its value is "followSib".</para>
-    /// </summary>
+    /// <summary>Represents "followSib" in the schema</summary>
     public static AxisValues FollowSibling => new("followSib");
-    /// <summary>
-    /// Preceding Sibling.
-    /// <para>When the item is serialized out as xml, its value is "precedSib".</para>
-    /// </summary>
+    /// <summary>Represents "precedSib" in the schema</summary>
     public static AxisValues PrecedingSibling => new("precedSib");
-    /// <summary>
-    /// Follow.
-    /// <para>When the item is serialized out as xml, its value is "follow".</para>
-    /// </summary>
     public static AxisValues Follow => new("follow");
-    /// <summary>
-    /// Preceding.
-    /// <para>When the item is serialized out as xml, its value is "preced".</para>
-    /// </summary>
+    /// <summary>Represents "preced" in the schema</summary>
     public static AxisValues Preceding => new("preced");
-    /// <summary>
-    /// Root.
-    /// <para>When the item is serialized out as xml, its value is "root".</para>
-    /// </summary>
     public static AxisValues Root => new("root");
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static AxisValues None => new("none");
 
 }
 
-/// <summary>
-/// Boolean Constraint
-/// </summary>
+/// <summary>Boolean Constraint</summary>
 public readonly record struct BoolOperatorValues : IEnumValue, IEnumValueFactory<BoolOperatorValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new BoolOperatorValues enum instance
-    /// </summary>
     public BoolOperatorValues(string value) => _value = value;
     BoolOperatorValues IEnumValueFactory<BoolOperatorValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8499,38 +5914,19 @@ public readonly record struct BoolOperatorValues : IEnumValue, IEnumValueFactory
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static BoolOperatorValues None => new("none");
-    /// <summary>
-    /// Equal.
-    /// <para>When the item is serialized out as xml, its value is "equ".</para>
-    /// </summary>
+    /// <summary>Represents "equ" in the schema</summary>
     public static BoolOperatorValues Equal => new("equ");
-    /// <summary>
-    /// Greater Than or Equal to.
-    /// <para>When the item is serialized out as xml, its value is "gte".</para>
-    /// </summary>
+    /// <summary>Represents "gte" in the schema</summary>
     public static BoolOperatorValues GreaterThanOrEqualTo => new("gte");
-    /// <summary>
-    /// Less Than or Equal to.
-    /// <para>When the item is serialized out as xml, its value is "lte".</para>
-    /// </summary>
+    /// <summary>Represents "lte" in the schema</summary>
     public static BoolOperatorValues LessThanOrEqualTo => new("lte");
 
 }
 
-/// <summary>
-/// Child Order
-/// </summary>
 public readonly record struct ChildOrderValues : IEnumValue, IEnumValueFactory<ChildOrderValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ChildOrderValues enum instance
-    /// </summary>
     public ChildOrderValues(string value) => _value = value;
     ChildOrderValues IEnumValueFactory<ChildOrderValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8542,28 +5938,16 @@ public readonly record struct ChildOrderValues : IEnumValue, IEnumValueFactory<C
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "b";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Bottom.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
+    /// <summary>Represents "b" in the schema</summary>
     public static ChildOrderValues Bottom => new("b");
-    /// <summary>
-    /// Top.
-    /// <para>When the item is serialized out as xml, its value is "t".</para>
-    /// </summary>
+    /// <summary>Represents "t" in the schema</summary>
     public static ChildOrderValues Top => new("t");
 
 }
 
-/// <summary>
-/// Constraint Type
-/// </summary>
 public readonly record struct ConstraintValues : IEnumValue, IEnumValueFactory<ConstraintValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ConstraintValues enum instance
-    /// </summary>
     public ConstraintValues(string value) => _value = value;
     ConstraintValues IEnumValueFactory<ConstraintValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8637,338 +6021,140 @@ public readonly record struct ConstraintValues : IEnumValue, IEnumValueFactory<C
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Unknown.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
+    /// <summary>Unknown</summary>
     public static ConstraintValues None => new("none");
-    /// <summary>
-    /// Alignment Offset.
-    /// <para>When the item is serialized out as xml, its value is "alignOff".</para>
-    /// </summary>
+    /// <summary>Represents "alignOff" in the schema</summary>
     public static ConstraintValues AlignmentOffset => new("alignOff");
-    /// <summary>
-    /// Beginning Margin.
-    /// <para>When the item is serialized out as xml, its value is "begMarg".</para>
-    /// </summary>
+    /// <summary>Represents "begMarg" in the schema</summary>
     public static ConstraintValues BeginningMargin => new("begMarg");
-    /// <summary>
-    /// Bending Distance.
-    /// <para>When the item is serialized out as xml, its value is "bendDist".</para>
-    /// </summary>
+    /// <summary>Represents "bendDist" in the schema</summary>
     public static ConstraintValues BendingDistance => new("bendDist");
-    /// <summary>
-    /// Beginning Padding.
-    /// <para>When the item is serialized out as xml, its value is "begPad".</para>
-    /// </summary>
+    /// <summary>Represents "begPad" in the schema</summary>
     public static ConstraintValues BeginningPadding => new("begPad");
-    /// <summary>
-    /// Bottom.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
+    /// <summary>Represents "b" in the schema</summary>
     public static ConstraintValues Bottom => new("b");
-    /// <summary>
-    /// Bottom Margin.
-    /// <para>When the item is serialized out as xml, its value is "bMarg".</para>
-    /// </summary>
+    /// <summary>Represents "bMarg" in the schema</summary>
     public static ConstraintValues BottomMargin => new("bMarg");
-    /// <summary>
-    /// Bottom Offset.
-    /// <para>When the item is serialized out as xml, its value is "bOff".</para>
-    /// </summary>
+    /// <summary>Represents "bOff" in the schema</summary>
     public static ConstraintValues BottomOffset => new("bOff");
-    /// <summary>
-    /// Center Height.
-    /// <para>When the item is serialized out as xml, its value is "ctrX".</para>
-    /// </summary>
+    /// <summary>Represents "ctrX" in the schema</summary>
     public static ConstraintValues CenterHeight => new("ctrX");
-    /// <summary>
-    /// Center X Offset.
-    /// <para>When the item is serialized out as xml, its value is "ctrXOff".</para>
-    /// </summary>
+    /// <summary>Represents "ctrXOff" in the schema</summary>
     public static ConstraintValues CenterXOffset => new("ctrXOff");
-    /// <summary>
-    /// Center Width.
-    /// <para>When the item is serialized out as xml, its value is "ctrY".</para>
-    /// </summary>
+    /// <summary>Represents "ctrY" in the schema</summary>
     public static ConstraintValues CenterWidth => new("ctrY");
-    /// <summary>
-    /// Center Y Offset.
-    /// <para>When the item is serialized out as xml, its value is "ctrYOff".</para>
-    /// </summary>
+    /// <summary>Represents "ctrYOff" in the schema</summary>
     public static ConstraintValues CenterYOffset => new("ctrYOff");
-    /// <summary>
-    /// Connection Distance.
-    /// <para>When the item is serialized out as xml, its value is "connDist".</para>
-    /// </summary>
+    /// <summary>Represents "connDist" in the schema</summary>
     public static ConstraintValues ConnectionDistance => new("connDist");
-    /// <summary>
-    /// Diameter.
-    /// <para>When the item is serialized out as xml, its value is "diam".</para>
-    /// </summary>
+    /// <summary>Represents "diam" in the schema</summary>
     public static ConstraintValues Diameter => new("diam");
-    /// <summary>
-    /// End Margin.
-    /// <para>When the item is serialized out as xml, its value is "endMarg".</para>
-    /// </summary>
+    /// <summary>Represents "endMarg" in the schema</summary>
     public static ConstraintValues EndMargin => new("endMarg");
-    /// <summary>
-    /// End Padding.
-    /// <para>When the item is serialized out as xml, its value is "endPad".</para>
-    /// </summary>
+    /// <summary>Represents "endPad" in the schema</summary>
     public static ConstraintValues EndPadding => new("endPad");
-    /// <summary>
-    /// Height.
-    /// <para>When the item is serialized out as xml, its value is "h".</para>
-    /// </summary>
+    /// <summary>Represents "h" in the schema</summary>
     public static ConstraintValues Height => new("h");
-    /// <summary>
-    /// Arrowhead Height.
-    /// <para>When the item is serialized out as xml, its value is "hArH".</para>
-    /// </summary>
+    /// <summary>Represents "hArH" in the schema</summary>
     public static ConstraintValues ArrowheadHeight => new("hArH");
-    /// <summary>
-    /// Height Offset.
-    /// <para>When the item is serialized out as xml, its value is "hOff".</para>
-    /// </summary>
+    /// <summary>Represents "hOff" in the schema</summary>
     public static ConstraintValues HeightOffset => new("hOff");
-    /// <summary>
-    /// Left.
-    /// <para>When the item is serialized out as xml, its value is "l".</para>
-    /// </summary>
+    /// <summary>Represents "l" in the schema</summary>
     public static ConstraintValues Left => new("l");
-    /// <summary>
-    /// Left Margin.
-    /// <para>When the item is serialized out as xml, its value is "lMarg".</para>
-    /// </summary>
+    /// <summary>Represents "lMarg" in the schema</summary>
     public static ConstraintValues LeftMargin => new("lMarg");
-    /// <summary>
-    /// Left Offset.
-    /// <para>When the item is serialized out as xml, its value is "lOff".</para>
-    /// </summary>
+    /// <summary>Represents "lOff" in the schema</summary>
     public static ConstraintValues LeftOffset => new("lOff");
-    /// <summary>
-    /// Right.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
+    /// <summary>Represents "r" in the schema</summary>
     public static ConstraintValues Right => new("r");
-    /// <summary>
-    /// Right Margin.
-    /// <para>When the item is serialized out as xml, its value is "rMarg".</para>
-    /// </summary>
+    /// <summary>Represents "rMarg" in the schema</summary>
     public static ConstraintValues RightMargin => new("rMarg");
-    /// <summary>
-    /// Right Offset.
-    /// <para>When the item is serialized out as xml, its value is "rOff".</para>
-    /// </summary>
+    /// <summary>Represents "rOff" in the schema</summary>
     public static ConstraintValues RightOffset => new("rOff");
-    /// <summary>
-    /// Primary Font Size.
-    /// <para>When the item is serialized out as xml, its value is "primFontSz".</para>
-    /// </summary>
+    /// <summary>Represents "primFontSz" in the schema</summary>
     public static ConstraintValues PrimaryFontSize => new("primFontSz");
-    /// <summary>
-    /// Pyramid Accent Ratio.
-    /// <para>When the item is serialized out as xml, its value is "pyraAcctRatio".</para>
-    /// </summary>
+    /// <summary>Represents "pyraAcctRatio" in the schema</summary>
     public static ConstraintValues PyramidAccentRatio => new("pyraAcctRatio");
-    /// <summary>
-    /// Secondary Font Size.
-    /// <para>When the item is serialized out as xml, its value is "secFontSz".</para>
-    /// </summary>
+    /// <summary>Represents "secFontSz" in the schema</summary>
     public static ConstraintValues SecondaryFontSize => new("secFontSz");
-    /// <summary>
-    /// Sibling Spacing.
-    /// <para>When the item is serialized out as xml, its value is "sibSp".</para>
-    /// </summary>
+    /// <summary>Represents "sibSp" in the schema</summary>
     public static ConstraintValues SiblingSpacing => new("sibSp");
-    /// <summary>
-    /// Secondary Sibling Spacing.
-    /// <para>When the item is serialized out as xml, its value is "secSibSp".</para>
-    /// </summary>
+    /// <summary>Represents "secSibSp" in the schema</summary>
     public static ConstraintValues SecondarySiblingSpacing => new("secSibSp");
-    /// <summary>
-    /// Spacing.
-    /// <para>When the item is serialized out as xml, its value is "sp".</para>
-    /// </summary>
+    /// <summary>Represents "sp" in the schema</summary>
     public static ConstraintValues Spacing => new("sp");
-    /// <summary>
-    /// Stem Thickness.
-    /// <para>When the item is serialized out as xml, its value is "stemThick".</para>
-    /// </summary>
+    /// <summary>Represents "stemThick" in the schema</summary>
     public static ConstraintValues StemThickness => new("stemThick");
-    /// <summary>
-    /// Top.
-    /// <para>When the item is serialized out as xml, its value is "t".</para>
-    /// </summary>
+    /// <summary>Represents "t" in the schema</summary>
     public static ConstraintValues Top => new("t");
-    /// <summary>
-    /// Top Margin.
-    /// <para>When the item is serialized out as xml, its value is "tMarg".</para>
-    /// </summary>
+    /// <summary>Represents "tMarg" in the schema</summary>
     public static ConstraintValues TopMargin => new("tMarg");
-    /// <summary>
-    /// Top Offset.
-    /// <para>When the item is serialized out as xml, its value is "tOff".</para>
-    /// </summary>
+    /// <summary>Represents "tOff" in the schema</summary>
     public static ConstraintValues TopOffset => new("tOff");
-    /// <summary>
-    /// User Defined A.
-    /// <para>When the item is serialized out as xml, its value is "userA".</para>
-    /// </summary>
+    /// <summary>Represents "userA" in the schema</summary>
     public static ConstraintValues UserDefinedA => new("userA");
-    /// <summary>
-    /// User Defined B.
-    /// <para>When the item is serialized out as xml, its value is "userB".</para>
-    /// </summary>
+    /// <summary>Represents "userB" in the schema</summary>
     public static ConstraintValues UserDefinedB => new("userB");
-    /// <summary>
-    /// User Defined C.
-    /// <para>When the item is serialized out as xml, its value is "userC".</para>
-    /// </summary>
+    /// <summary>Represents "userC" in the schema</summary>
     public static ConstraintValues UserDefinedC => new("userC");
-    /// <summary>
-    /// User Defined D.
-    /// <para>When the item is serialized out as xml, its value is "userD".</para>
-    /// </summary>
+    /// <summary>Represents "userD" in the schema</summary>
     public static ConstraintValues UserDefinedD => new("userD");
-    /// <summary>
-    /// User Defined E.
-    /// <para>When the item is serialized out as xml, its value is "userE".</para>
-    /// </summary>
+    /// <summary>Represents "userE" in the schema</summary>
     public static ConstraintValues UserDefinedE => new("userE");
-    /// <summary>
-    /// User Defined F.
-    /// <para>When the item is serialized out as xml, its value is "userF".</para>
-    /// </summary>
+    /// <summary>Represents "userF" in the schema</summary>
     public static ConstraintValues UserDefinedF => new("userF");
-    /// <summary>
-    /// User Defined G.
-    /// <para>When the item is serialized out as xml, its value is "userG".</para>
-    /// </summary>
+    /// <summary>Represents "userG" in the schema</summary>
     public static ConstraintValues UserDefinedG => new("userG");
-    /// <summary>
-    /// User Defined H.
-    /// <para>When the item is serialized out as xml, its value is "userH".</para>
-    /// </summary>
+    /// <summary>Represents "userH" in the schema</summary>
     public static ConstraintValues UserDefinedH => new("userH");
-    /// <summary>
-    /// User Defined I.
-    /// <para>When the item is serialized out as xml, its value is "userI".</para>
-    /// </summary>
+    /// <summary>Represents "userI" in the schema</summary>
     public static ConstraintValues UserDefinedI => new("userI");
-    /// <summary>
-    /// User Defined J.
-    /// <para>When the item is serialized out as xml, its value is "userJ".</para>
-    /// </summary>
+    /// <summary>Represents "userJ" in the schema</summary>
     public static ConstraintValues UserDefinedJ => new("userJ");
-    /// <summary>
-    /// User Defined K.
-    /// <para>When the item is serialized out as xml, its value is "userK".</para>
-    /// </summary>
+    /// <summary>Represents "userK" in the schema</summary>
     public static ConstraintValues UserDefinedK => new("userK");
-    /// <summary>
-    /// User Defined L.
-    /// <para>When the item is serialized out as xml, its value is "userL".</para>
-    /// </summary>
+    /// <summary>Represents "userL" in the schema</summary>
     public static ConstraintValues UserDefinedL => new("userL");
-    /// <summary>
-    /// User Defined M.
-    /// <para>When the item is serialized out as xml, its value is "userM".</para>
-    /// </summary>
+    /// <summary>Represents "userM" in the schema</summary>
     public static ConstraintValues UserDefinedM => new("userM");
-    /// <summary>
-    /// User Defined N.
-    /// <para>When the item is serialized out as xml, its value is "userN".</para>
-    /// </summary>
+    /// <summary>Represents "userN" in the schema</summary>
     public static ConstraintValues UserDefinedN => new("userN");
-    /// <summary>
-    /// User Defined O.
-    /// <para>When the item is serialized out as xml, its value is "userO".</para>
-    /// </summary>
+    /// <summary>Represents "userO" in the schema</summary>
     public static ConstraintValues UserDefinedO => new("userO");
-    /// <summary>
-    /// User Defined P.
-    /// <para>When the item is serialized out as xml, its value is "userP".</para>
-    /// </summary>
+    /// <summary>Represents "userP" in the schema</summary>
     public static ConstraintValues UserDefinedP => new("userP");
-    /// <summary>
-    /// User Defined Q.
-    /// <para>When the item is serialized out as xml, its value is "userQ".</para>
-    /// </summary>
+    /// <summary>Represents "userQ" in the schema</summary>
     public static ConstraintValues UserDefinedQ => new("userQ");
-    /// <summary>
-    /// User Defined R.
-    /// <para>When the item is serialized out as xml, its value is "userR".</para>
-    /// </summary>
+    /// <summary>Represents "userR" in the schema</summary>
     public static ConstraintValues UserDefinedR => new("userR");
-    /// <summary>
-    /// User Defined S.
-    /// <para>When the item is serialized out as xml, its value is "userS".</para>
-    /// </summary>
+    /// <summary>Represents "userS" in the schema</summary>
     public static ConstraintValues UserDefinedS => new("userS");
-    /// <summary>
-    /// User Defined T.
-    /// <para>When the item is serialized out as xml, its value is "userT".</para>
-    /// </summary>
+    /// <summary>Represents "userT" in the schema</summary>
     public static ConstraintValues UserDefinedT => new("userT");
-    /// <summary>
-    /// User Defined U.
-    /// <para>When the item is serialized out as xml, its value is "userU".</para>
-    /// </summary>
+    /// <summary>Represents "userU" in the schema</summary>
     public static ConstraintValues UserDefinedU => new("userU");
-    /// <summary>
-    /// User Defined V.
-    /// <para>When the item is serialized out as xml, its value is "userV".</para>
-    /// </summary>
+    /// <summary>Represents "userV" in the schema</summary>
     public static ConstraintValues UserDefinedV => new("userV");
-    /// <summary>
-    /// User Defined W.
-    /// <para>When the item is serialized out as xml, its value is "userW".</para>
-    /// </summary>
+    /// <summary>Represents "userW" in the schema</summary>
     public static ConstraintValues UserDefinedW => new("userW");
-    /// <summary>
-    /// User Defined X.
-    /// <para>When the item is serialized out as xml, its value is "userX".</para>
-    /// </summary>
+    /// <summary>Represents "userX" in the schema</summary>
     public static ConstraintValues UserDefinedX => new("userX");
-    /// <summary>
-    /// User Defined Y.
-    /// <para>When the item is serialized out as xml, its value is "userY".</para>
-    /// </summary>
+    /// <summary>Represents "userY" in the schema</summary>
     public static ConstraintValues UserDefinedY => new("userY");
-    /// <summary>
-    /// User Defined Z.
-    /// <para>When the item is serialized out as xml, its value is "userZ".</para>
-    /// </summary>
+    /// <summary>Represents "userZ" in the schema</summary>
     public static ConstraintValues UserDefinedZ => new("userZ");
-    /// <summary>
-    /// Width.
-    /// <para>When the item is serialized out as xml, its value is "w".</para>
-    /// </summary>
+    /// <summary>Represents "w" in the schema</summary>
     public static ConstraintValues Width => new("w");
-    /// <summary>
-    /// Arrowhead Width.
-    /// <para>When the item is serialized out as xml, its value is "wArH".</para>
-    /// </summary>
+    /// <summary>Represents "wArH" in the schema</summary>
     public static ConstraintValues ArrowheadWidth => new("wArH");
-    /// <summary>
-    /// Width Offset.
-    /// <para>When the item is serialized out as xml, its value is "wOff".</para>
-    /// </summary>
+    /// <summary>Represents "wOff" in the schema</summary>
     public static ConstraintValues WidthOffset => new("wOff");
 
 }
 
-/// <summary>
-/// Constraint Relationship
-/// </summary>
 public readonly record struct ConstraintRelationshipValues : IEnumValue, IEnumValueFactory<ConstraintRelationshipValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ConstraintRelationshipValues enum instance
-    /// </summary>
     public ConstraintRelationshipValues(string value) => _value = value;
     ConstraintRelationshipValues IEnumValueFactory<ConstraintRelationshipValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8981,33 +6167,17 @@ public readonly record struct ConstraintRelationshipValues : IEnumValue, IEnumVa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "self";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Self.
-    /// <para>When the item is serialized out as xml, its value is "self".</para>
-    /// </summary>
     public static ConstraintRelationshipValues Self => new("self");
-    /// <summary>
-    /// Child.
-    /// <para>When the item is serialized out as xml, its value is "ch".</para>
-    /// </summary>
+    /// <summary>Represents "ch" in the schema</summary>
     public static ConstraintRelationshipValues Child => new("ch");
-    /// <summary>
-    /// Descendant.
-    /// <para>When the item is serialized out as xml, its value is "des".</para>
-    /// </summary>
+    /// <summary>Represents "des" in the schema</summary>
     public static ConstraintRelationshipValues Descendant => new("des");
 
 }
 
-/// <summary>
-/// Element Type
-/// </summary>
 public readonly record struct ElementValues : IEnumValue, IEnumValueFactory<ElementValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ElementValues enum instance
-    /// </summary>
     public ElementValues(string value) => _value = value;
     ElementValues IEnumValueFactory<ElementValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9027,68 +6197,31 @@ public readonly record struct ElementValues : IEnumValue, IEnumValueFactory<Elem
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "all";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// All.
-    /// <para>When the item is serialized out as xml, its value is "all".</para>
-    /// </summary>
     public static ElementValues All => new("all");
-    /// <summary>
-    /// Document.
-    /// <para>When the item is serialized out as xml, its value is "doc".</para>
-    /// </summary>
+    /// <summary>Represents "doc" in the schema</summary>
     public static ElementValues Document => new("doc");
-    /// <summary>
-    /// Node.
-    /// <para>When the item is serialized out as xml, its value is "node".</para>
-    /// </summary>
     public static ElementValues Node => new("node");
-    /// <summary>
-    /// Normal.
-    /// <para>When the item is serialized out as xml, its value is "norm".</para>
-    /// </summary>
+    /// <summary>Represents "norm" in the schema</summary>
     public static ElementValues Normal => new("norm");
-    /// <summary>
-    /// Non Normal.
-    /// <para>When the item is serialized out as xml, its value is "nonNorm".</para>
-    /// </summary>
+    /// <summary>Represents "nonNorm" in the schema</summary>
     public static ElementValues NonNormal => new("nonNorm");
-    /// <summary>
-    /// Assistant.
-    /// <para>When the item is serialized out as xml, its value is "asst".</para>
-    /// </summary>
+    /// <summary>Represents "asst" in the schema</summary>
     public static ElementValues Assistant => new("asst");
-    /// <summary>
-    /// Non Assistant.
-    /// <para>When the item is serialized out as xml, its value is "nonAsst".</para>
-    /// </summary>
+    /// <summary>Represents "nonAsst" in the schema</summary>
     public static ElementValues NonAssistant => new("nonAsst");
-    /// <summary>
-    /// Parent Transition.
-    /// <para>When the item is serialized out as xml, its value is "parTrans".</para>
-    /// </summary>
+    /// <summary>Represents "parTrans" in the schema</summary>
     public static ElementValues ParentTransition => new("parTrans");
-    /// <summary>
-    /// Presentation.
-    /// <para>When the item is serialized out as xml, its value is "pres".</para>
-    /// </summary>
+    /// <summary>Represents "pres" in the schema</summary>
     public static ElementValues Presentation => new("pres");
-    /// <summary>
-    /// Sibling Transition.
-    /// <para>When the item is serialized out as xml, its value is "sibTrans".</para>
-    /// </summary>
+    /// <summary>Represents "sibTrans" in the schema</summary>
     public static ElementValues SiblingTransition => new("sibTrans");
 
 }
 
-/// <summary>
-/// Parameter Identifier
-/// </summary>
+/// <summary>Parameter Identifier</summary>
 public readonly record struct ParameterIdValues : IEnumValue, IEnumValueFactory<ParameterIdValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ParameterIdValues enum instance
-    /// </summary>
     public ParameterIdValues(string value) => _value = value;
     ParameterIdValues IEnumValueFactory<ParameterIdValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9153,293 +6286,122 @@ public readonly record struct ParameterIdValues : IEnumValue, IEnumValueFactory<
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "horzAlign";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Horizontal Alignment.
-    /// <para>When the item is serialized out as xml, its value is "horzAlign".</para>
-    /// </summary>
+    /// <summary>Represents "horzAlign" in the schema</summary>
     public static ParameterIdValues HorizontalAlignment => new("horzAlign");
-    /// <summary>
-    /// Vertical Alignment.
-    /// <para>When the item is serialized out as xml, its value is "vertAlign".</para>
-    /// </summary>
+    /// <summary>Represents "vertAlign" in the schema</summary>
     public static ParameterIdValues VerticalAlignment => new("vertAlign");
-    /// <summary>
-    /// Child Direction.
-    /// <para>When the item is serialized out as xml, its value is "chDir".</para>
-    /// </summary>
+    /// <summary>Represents "chDir" in the schema</summary>
     public static ParameterIdValues ChildDirection => new("chDir");
-    /// <summary>
-    /// Child Alignment.
-    /// <para>When the item is serialized out as xml, its value is "chAlign".</para>
-    /// </summary>
+    /// <summary>Represents "chAlign" in the schema</summary>
     public static ParameterIdValues ChildAlignment => new("chAlign");
-    /// <summary>
-    /// Secondary Child Alignment.
-    /// <para>When the item is serialized out as xml, its value is "secChAlign".</para>
-    /// </summary>
+    /// <summary>Represents "secChAlign" in the schema</summary>
     public static ParameterIdValues SecondaryChildAlignment => new("secChAlign");
-    /// <summary>
-    /// Linear Direction.
-    /// <para>When the item is serialized out as xml, its value is "linDir".</para>
-    /// </summary>
+    /// <summary>Represents "linDir" in the schema</summary>
     public static ParameterIdValues LinearDirection => new("linDir");
-    /// <summary>
-    /// Secondary Linear Direction.
-    /// <para>When the item is serialized out as xml, its value is "secLinDir".</para>
-    /// </summary>
+    /// <summary>Represents "secLinDir" in the schema</summary>
     public static ParameterIdValues SecondaryLinearDirection => new("secLinDir");
-    /// <summary>
-    /// Start Element.
-    /// <para>When the item is serialized out as xml, its value is "stElem".</para>
-    /// </summary>
+    /// <summary>Represents "stElem" in the schema</summary>
     public static ParameterIdValues StartElement => new("stElem");
-    /// <summary>
-    /// Bend Point.
-    /// <para>When the item is serialized out as xml, its value is "bendPt".</para>
-    /// </summary>
+    /// <summary>Represents "bendPt" in the schema</summary>
     public static ParameterIdValues BendPoint => new("bendPt");
-    /// <summary>
-    /// Connection Route.
-    /// <para>When the item is serialized out as xml, its value is "connRout".</para>
-    /// </summary>
+    /// <summary>Represents "connRout" in the schema</summary>
     public static ParameterIdValues ConnectionRoute => new("connRout");
-    /// <summary>
-    /// Beginning Arrowhead Style.
-    /// <para>When the item is serialized out as xml, its value is "begSty".</para>
-    /// </summary>
+    /// <summary>Represents "begSty" in the schema</summary>
     public static ParameterIdValues BeginningArrowheadStyle => new("begSty");
-    /// <summary>
-    /// End Style.
-    /// <para>When the item is serialized out as xml, its value is "endSty".</para>
-    /// </summary>
+    /// <summary>Represents "endSty" in the schema</summary>
     public static ParameterIdValues EndStyle => new("endSty");
-    /// <summary>
-    /// Connector Dimension.
-    /// <para>When the item is serialized out as xml, its value is "dim".</para>
-    /// </summary>
+    /// <summary>Represents "dim" in the schema</summary>
     public static ParameterIdValues ConnectorDimension => new("dim");
-    /// <summary>
-    /// Rotation Path.
-    /// <para>When the item is serialized out as xml, its value is "rotPath".</para>
-    /// </summary>
+    /// <summary>Represents "rotPath" in the schema</summary>
     public static ParameterIdValues RotationPath => new("rotPath");
-    /// <summary>
-    /// Center Shape Mapping.
-    /// <para>When the item is serialized out as xml, its value is "ctrShpMap".</para>
-    /// </summary>
+    /// <summary>Represents "ctrShpMap" in the schema</summary>
     public static ParameterIdValues CenterShapeMapping => new("ctrShpMap");
-    /// <summary>
-    /// Node Horizontal Alignment.
-    /// <para>When the item is serialized out as xml, its value is "nodeHorzAlign".</para>
-    /// </summary>
+    /// <summary>Represents "nodeHorzAlign" in the schema</summary>
     public static ParameterIdValues NodeHorizontalAlignment => new("nodeHorzAlign");
-    /// <summary>
-    /// Node Vertical Alignment.
-    /// <para>When the item is serialized out as xml, its value is "nodeVertAlign".</para>
-    /// </summary>
+    /// <summary>Represents "nodeVertAlign" in the schema</summary>
     public static ParameterIdValues NodeVerticalAlignment => new("nodeVertAlign");
-    /// <summary>
-    /// Fallback Scale.
-    /// <para>When the item is serialized out as xml, its value is "fallback".</para>
-    /// </summary>
+    /// <summary>Represents "fallback" in the schema</summary>
     public static ParameterIdValues FallbackScale => new("fallback");
-    /// <summary>
-    /// Text Direction.
-    /// <para>When the item is serialized out as xml, its value is "txDir".</para>
-    /// </summary>
+    /// <summary>Represents "txDir" in the schema</summary>
     public static ParameterIdValues TextDirection => new("txDir");
-    /// <summary>
-    /// Pyramid Accent Position.
-    /// <para>When the item is serialized out as xml, its value is "pyraAcctPos".</para>
-    /// </summary>
+    /// <summary>Represents "pyraAcctPos" in the schema</summary>
     public static ParameterIdValues PyramidAccentPosition => new("pyraAcctPos");
-    /// <summary>
-    /// Pyramid Accent Text Margin.
-    /// <para>When the item is serialized out as xml, its value is "pyraAcctTxMar".</para>
-    /// </summary>
+    /// <summary>Represents "pyraAcctTxMar" in the schema</summary>
     public static ParameterIdValues PyramidAccentTextMargin => new("pyraAcctTxMar");
-    /// <summary>
-    /// Text Block Direction.
-    /// <para>When the item is serialized out as xml, its value is "txBlDir".</para>
-    /// </summary>
+    /// <summary>Represents "txBlDir" in the schema</summary>
     public static ParameterIdValues TextBlockDirection => new("txBlDir");
-    /// <summary>
-    /// Text Anchor Horizontal.
-    /// <para>When the item is serialized out as xml, its value is "txAnchorHorz".</para>
-    /// </summary>
+    /// <summary>Represents "txAnchorHorz" in the schema</summary>
     public static ParameterIdValues TextAnchorHorizontal => new("txAnchorHorz");
-    /// <summary>
-    /// Text Anchor Vertical.
-    /// <para>When the item is serialized out as xml, its value is "txAnchorVert".</para>
-    /// </summary>
+    /// <summary>Represents "txAnchorVert" in the schema</summary>
     public static ParameterIdValues TextAnchorVertical => new("txAnchorVert");
-    /// <summary>
-    /// Text Anchor Horizontal With Children.
-    /// <para>When the item is serialized out as xml, its value is "txAnchorHorzCh".</para>
-    /// </summary>
+    /// <summary>Represents "txAnchorHorzCh" in the schema</summary>
     public static ParameterIdValues TextAnchorHorizontalWithChildren => new("txAnchorHorzCh");
-    /// <summary>
-    /// Text Anchor Vertical With Children.
-    /// <para>When the item is serialized out as xml, its value is "txAnchorVertCh".</para>
-    /// </summary>
+    /// <summary>Represents "txAnchorVertCh" in the schema</summary>
     public static ParameterIdValues TextAnchorVerticalWithChildren => new("txAnchorVertCh");
-    /// <summary>
-    /// Parent Text Left-to-Right Alignment.
-    /// <para>When the item is serialized out as xml, its value is "parTxLTRAlign".</para>
-    /// </summary>
+    /// <summary>Represents "parTxLTRAlign" in the schema</summary>
     public static ParameterIdValues ParentTextLeftToRightAlignment => new("parTxLTRAlign");
-    /// <summary>
-    /// Parent Text Right-to-Left Alignment.
-    /// <para>When the item is serialized out as xml, its value is "parTxRTLAlign".</para>
-    /// </summary>
+    /// <summary>Represents "parTxRTLAlign" in the schema</summary>
     public static ParameterIdValues ParentTextRightToLeftAlignment => new("parTxRTLAlign");
-    /// <summary>
-    /// Shape Text Left-to-Right Alignment.
-    /// <para>When the item is serialized out as xml, its value is "shpTxLTRAlignCh".</para>
-    /// </summary>
+    /// <summary>Represents "shpTxLTRAlignCh" in the schema</summary>
     public static ParameterIdValues ShapeTextLeftToRightAlignment => new("shpTxLTRAlignCh");
-    /// <summary>
-    /// Shape Text Right-to-Left Alignment.
-    /// <para>When the item is serialized out as xml, its value is "shpTxRTLAlignCh".</para>
-    /// </summary>
+    /// <summary>Represents "shpTxRTLAlignCh" in the schema</summary>
     public static ParameterIdValues ShapeTextRightToLeftAlignment => new("shpTxRTLAlignCh");
-    /// <summary>
-    /// Auto Text Rotation.
-    /// <para>When the item is serialized out as xml, its value is "autoTxRot".</para>
-    /// </summary>
+    /// <summary>Represents "autoTxRot" in the schema</summary>
     public static ParameterIdValues AutoTextRotation => new("autoTxRot");
-    /// <summary>
-    /// Grow Direction.
-    /// <para>When the item is serialized out as xml, its value is "grDir".</para>
-    /// </summary>
+    /// <summary>Represents "grDir" in the schema</summary>
     public static ParameterIdValues GrowDirection => new("grDir");
-    /// <summary>
-    /// Flow Direction.
-    /// <para>When the item is serialized out as xml, its value is "flowDir".</para>
-    /// </summary>
+    /// <summary>Represents "flowDir" in the schema</summary>
     public static ParameterIdValues FlowDirection => new("flowDir");
-    /// <summary>
-    /// Continue Direction.
-    /// <para>When the item is serialized out as xml, its value is "contDir".</para>
-    /// </summary>
+    /// <summary>Represents "contDir" in the schema</summary>
     public static ParameterIdValues ContinueDirection => new("contDir");
-    /// <summary>
-    /// Breakpoint.
-    /// <para>When the item is serialized out as xml, its value is "bkpt".</para>
-    /// </summary>
+    /// <summary>Represents "bkpt" in the schema</summary>
     public static ParameterIdValues Breakpoint => new("bkpt");
-    /// <summary>
-    /// Offset.
-    /// <para>When the item is serialized out as xml, its value is "off".</para>
-    /// </summary>
+    /// <summary>Represents "off" in the schema</summary>
     public static ParameterIdValues Offset => new("off");
-    /// <summary>
-    /// Hierarchy Alignment.
-    /// <para>When the item is serialized out as xml, its value is "hierAlign".</para>
-    /// </summary>
+    /// <summary>Represents "hierAlign" in the schema</summary>
     public static ParameterIdValues HierarchyAlignment => new("hierAlign");
-    /// <summary>
-    /// Breakpoint Fixed Value.
-    /// <para>When the item is serialized out as xml, its value is "bkPtFixedVal".</para>
-    /// </summary>
+    /// <summary>Represents "bkPtFixedVal" in the schema</summary>
     public static ParameterIdValues BreakpointFixedValue => new("bkPtFixedVal");
-    /// <summary>
-    /// Start Bullets At Level.
-    /// <para>When the item is serialized out as xml, its value is "stBulletLvl".</para>
-    /// </summary>
+    /// <summary>Represents "stBulletLvl" in the schema</summary>
     public static ParameterIdValues StartBulletsAtLevel => new("stBulletLvl");
-    /// <summary>
-    /// Start Angle.
-    /// <para>When the item is serialized out as xml, its value is "stAng".</para>
-    /// </summary>
+    /// <summary>Represents "stAng" in the schema</summary>
     public static ParameterIdValues StartAngle => new("stAng");
-    /// <summary>
-    /// Span Angle.
-    /// <para>When the item is serialized out as xml, its value is "spanAng".</para>
-    /// </summary>
+    /// <summary>Represents "spanAng" in the schema</summary>
     public static ParameterIdValues SpanAngle => new("spanAng");
-    /// <summary>
-    /// Aspect Ratio.
-    /// <para>When the item is serialized out as xml, its value is "ar".</para>
-    /// </summary>
+    /// <summary>Represents "ar" in the schema</summary>
     public static ParameterIdValues AspectRatio => new("ar");
-    /// <summary>
-    /// Line Spacing Parent.
-    /// <para>When the item is serialized out as xml, its value is "lnSpPar".</para>
-    /// </summary>
+    /// <summary>Represents "lnSpPar" in the schema</summary>
     public static ParameterIdValues LineSpacingParent => new("lnSpPar");
-    /// <summary>
-    /// Line Spacing After Parent Paragraph.
-    /// <para>When the item is serialized out as xml, its value is "lnSpAfParP".</para>
-    /// </summary>
+    /// <summary>Represents "lnSpAfParP" in the schema</summary>
     public static ParameterIdValues LineSpacingAfterParentParagraph => new("lnSpAfParP");
-    /// <summary>
-    /// Line Spacing Children.
-    /// <para>When the item is serialized out as xml, its value is "lnSpCh".</para>
-    /// </summary>
+    /// <summary>Represents "lnSpCh" in the schema</summary>
     public static ParameterIdValues LineSpacingChildren => new("lnSpCh");
-    /// <summary>
-    /// Line Spacing After Children Paragraph.
-    /// <para>When the item is serialized out as xml, its value is "lnSpAfChP".</para>
-    /// </summary>
+    /// <summary>Represents "lnSpAfChP" in the schema</summary>
     public static ParameterIdValues LineSpacingAfterChildrenParagraph => new("lnSpAfChP");
-    /// <summary>
-    /// Route Shortest Distance.
-    /// <para>When the item is serialized out as xml, its value is "rtShortDist".</para>
-    /// </summary>
+    /// <summary>Represents "rtShortDist" in the schema</summary>
     public static ParameterIdValues RouteShortestDistance => new("rtShortDist");
-    /// <summary>
-    /// Text Alignment.
-    /// <para>When the item is serialized out as xml, its value is "alignTx".</para>
-    /// </summary>
+    /// <summary>Represents "alignTx" in the schema</summary>
     public static ParameterIdValues TextAlignment => new("alignTx");
-    /// <summary>
-    /// Pyramid Level Node.
-    /// <para>When the item is serialized out as xml, its value is "pyraLvlNode".</para>
-    /// </summary>
+    /// <summary>Represents "pyraLvlNode" in the schema</summary>
     public static ParameterIdValues PyramidLevelNode => new("pyraLvlNode");
-    /// <summary>
-    /// Pyramid Accent Background Node.
-    /// <para>When the item is serialized out as xml, its value is "pyraAcctBkgdNode".</para>
-    /// </summary>
+    /// <summary>Represents "pyraAcctBkgdNode" in the schema</summary>
     public static ParameterIdValues PyramidAccentBackgroundNode => new("pyraAcctBkgdNode");
-    /// <summary>
-    /// Pyramid Accent Text Node.
-    /// <para>When the item is serialized out as xml, its value is "pyraAcctTxNode".</para>
-    /// </summary>
+    /// <summary>Represents "pyraAcctTxNode" in the schema</summary>
     public static ParameterIdValues PyramidAccentTextNode => new("pyraAcctTxNode");
-    /// <summary>
-    /// Source Node.
-    /// <para>When the item is serialized out as xml, its value is "srcNode".</para>
-    /// </summary>
+    /// <summary>Represents "srcNode" in the schema</summary>
     public static ParameterIdValues SourceNode => new("srcNode");
-    /// <summary>
-    /// Destination Node.
-    /// <para>When the item is serialized out as xml, its value is "dstNode".</para>
-    /// </summary>
+    /// <summary>Represents "dstNode" in the schema</summary>
     public static ParameterIdValues DestinationNode => new("dstNode");
-    /// <summary>
-    /// Beginning Points.
-    /// <para>When the item is serialized out as xml, its value is "begPts".</para>
-    /// </summary>
+    /// <summary>Represents "begPts" in the schema</summary>
     public static ParameterIdValues BeginningPoints => new("begPts");
-    /// <summary>
-    /// End Points.
-    /// <para>When the item is serialized out as xml, its value is "endPts".</para>
-    /// </summary>
+    /// <summary>Represents "endPts" in the schema</summary>
     public static ParameterIdValues EndPoints => new("endPts");
 
 }
 
-/// <summary>
-/// Function Type
-/// </summary>
 public readonly record struct FunctionValues : IEnumValue, IEnumValueFactory<FunctionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new FunctionValues enum instance
-    /// </summary>
     public FunctionValues(string value) => _value = value;
     FunctionValues IEnumValueFactory<FunctionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9457,58 +6419,26 @@ public readonly record struct FunctionValues : IEnumValue, IEnumValueFactory<Fun
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "cnt";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Count.
-    /// <para>When the item is serialized out as xml, its value is "cnt".</para>
-    /// </summary>
+    /// <summary>Represents "cnt" in the schema</summary>
     public static FunctionValues Count => new("cnt");
-    /// <summary>
-    /// Position.
-    /// <para>When the item is serialized out as xml, its value is "pos".</para>
-    /// </summary>
+    /// <summary>Represents "pos" in the schema</summary>
     public static FunctionValues Position => new("pos");
-    /// <summary>
-    /// Reverse Position.
-    /// <para>When the item is serialized out as xml, its value is "revPos".</para>
-    /// </summary>
+    /// <summary>Represents "revPos" in the schema</summary>
     public static FunctionValues ReversePosition => new("revPos");
-    /// <summary>
-    /// Position Even.
-    /// <para>When the item is serialized out as xml, its value is "posEven".</para>
-    /// </summary>
+    /// <summary>Represents "posEven" in the schema</summary>
     public static FunctionValues PositionEven => new("posEven");
-    /// <summary>
-    /// Position Odd.
-    /// <para>When the item is serialized out as xml, its value is "posOdd".</para>
-    /// </summary>
+    /// <summary>Represents "posOdd" in the schema</summary>
     public static FunctionValues PositionOdd => new("posOdd");
-    /// <summary>
-    /// Variable.
-    /// <para>When the item is serialized out as xml, its value is "var".</para>
-    /// </summary>
+    /// <summary>Represents "var" in the schema</summary>
     public static FunctionValues Variable => new("var");
-    /// <summary>
-    /// Depth.
-    /// <para>When the item is serialized out as xml, its value is "depth".</para>
-    /// </summary>
     public static FunctionValues Depth => new("depth");
-    /// <summary>
-    /// Max Depth.
-    /// <para>When the item is serialized out as xml, its value is "maxDepth".</para>
-    /// </summary>
     public static FunctionValues MaxDepth => new("maxDepth");
 
 }
 
-/// <summary>
-/// Function Operator
-/// </summary>
 public readonly record struct FunctionOperatorValues : IEnumValue, IEnumValueFactory<FunctionOperatorValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new FunctionOperatorValues enum instance
-    /// </summary>
     public FunctionOperatorValues(string value) => _value = value;
     FunctionOperatorValues IEnumValueFactory<FunctionOperatorValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9524,48 +6454,24 @@ public readonly record struct FunctionOperatorValues : IEnumValue, IEnumValueFac
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "equ";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Equal.
-    /// <para>When the item is serialized out as xml, its value is "equ".</para>
-    /// </summary>
+    /// <summary>Represents "equ" in the schema</summary>
     public static FunctionOperatorValues Equal => new("equ");
-    /// <summary>
-    /// Not Equal To.
-    /// <para>When the item is serialized out as xml, its value is "neq".</para>
-    /// </summary>
+    /// <summary>Represents "neq" in the schema</summary>
     public static FunctionOperatorValues NotEqualTo => new("neq");
-    /// <summary>
-    /// Greater Than.
-    /// <para>When the item is serialized out as xml, its value is "gt".</para>
-    /// </summary>
+    /// <summary>Represents "gt" in the schema</summary>
     public static FunctionOperatorValues GreaterThan => new("gt");
-    /// <summary>
-    /// Less Than.
-    /// <para>When the item is serialized out as xml, its value is "lt".</para>
-    /// </summary>
+    /// <summary>Represents "lt" in the schema</summary>
     public static FunctionOperatorValues LessThan => new("lt");
-    /// <summary>
-    /// Greater Than or Equal to.
-    /// <para>When the item is serialized out as xml, its value is "gte".</para>
-    /// </summary>
+    /// <summary>Represents "gte" in the schema</summary>
     public static FunctionOperatorValues GreaterThanOrEqualTo => new("gte");
-    /// <summary>
-    /// Less Than or Equal to.
-    /// <para>When the item is serialized out as xml, its value is "lte".</para>
-    /// </summary>
+    /// <summary>Represents "lte" in the schema</summary>
     public static FunctionOperatorValues LessThanOrEqualTo => new("lte");
 
 }
 
-/// <summary>
-/// Horizontal Alignment
-/// </summary>
 public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValueFactory<HorizontalAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new HorizontalAlignmentValues enum instance
-    /// </summary>
     public HorizontalAlignmentValues(string value) => _value = value;
     HorizontalAlignmentValues IEnumValueFactory<HorizontalAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9579,38 +6485,19 @@ public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValue
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Left.
-    /// <para>When the item is serialized out as xml, its value is "l".</para>
-    /// </summary>
+    /// <summary>Represents "l" in the schema</summary>
     public static HorizontalAlignmentValues Left => new("l");
-    /// <summary>
-    /// Center.
-    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-    /// </summary>
+    /// <summary>Represents "ctr" in the schema</summary>
     public static HorizontalAlignmentValues Center => new("ctr");
-    /// <summary>
-    /// Right.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
+    /// <summary>Represents "r" in the schema</summary>
     public static HorizontalAlignmentValues Right => new("r");
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static HorizontalAlignmentValues None => new("none");
 
 }
 
-/// <summary>
-/// Child Direction
-/// </summary>
 public readonly record struct ChildDirectionValues : IEnumValue, IEnumValueFactory<ChildDirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ChildDirectionValues enum instance
-    /// </summary>
     public ChildDirectionValues(string value) => _value = value;
     ChildDirectionValues IEnumValueFactory<ChildDirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9622,28 +6509,16 @@ public readonly record struct ChildDirectionValues : IEnumValue, IEnumValueFacto
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "horz";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Horizontal.
-    /// <para>When the item is serialized out as xml, its value is "horz".</para>
-    /// </summary>
+    /// <summary>Represents "horz" in the schema</summary>
     public static ChildDirectionValues Horizontal => new("horz");
-    /// <summary>
-    /// Vertical.
-    /// <para>When the item is serialized out as xml, its value is "vert".</para>
-    /// </summary>
+    /// <summary>Represents "vert" in the schema</summary>
     public static ChildDirectionValues Vertical => new("vert");
 
 }
 
-/// <summary>
-/// Child Alignment
-/// </summary>
 public readonly record struct ChildAlignmentValues : IEnumValue, IEnumValueFactory<ChildAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ChildAlignmentValues enum instance
-    /// </summary>
     public ChildAlignmentValues(string value) => _value = value;
     ChildAlignmentValues IEnumValueFactory<ChildAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9657,38 +6532,20 @@ public readonly record struct ChildAlignmentValues : IEnumValue, IEnumValueFacto
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "t";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Top.
-    /// <para>When the item is serialized out as xml, its value is "t".</para>
-    /// </summary>
+    /// <summary>Represents "t" in the schema</summary>
     public static ChildAlignmentValues Top => new("t");
-    /// <summary>
-    /// Bottom.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
+    /// <summary>Represents "b" in the schema</summary>
     public static ChildAlignmentValues Bottom => new("b");
-    /// <summary>
-    /// Left.
-    /// <para>When the item is serialized out as xml, its value is "l".</para>
-    /// </summary>
+    /// <summary>Represents "l" in the schema</summary>
     public static ChildAlignmentValues Left => new("l");
-    /// <summary>
-    /// Right.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
+    /// <summary>Represents "r" in the schema</summary>
     public static ChildAlignmentValues Right => new("r");
 
 }
 
-/// <summary>
-/// Secondary Child Alignment
-/// </summary>
 public readonly record struct SecondaryChildAlignmentValues : IEnumValue, IEnumValueFactory<SecondaryChildAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SecondaryChildAlignmentValues enum instance
-    /// </summary>
     public SecondaryChildAlignmentValues(string value) => _value = value;
     SecondaryChildAlignmentValues IEnumValueFactory<SecondaryChildAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9703,43 +6560,21 @@ public readonly record struct SecondaryChildAlignmentValues : IEnumValue, IEnumV
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static SecondaryChildAlignmentValues None => new("none");
-    /// <summary>
-    /// Top.
-    /// <para>When the item is serialized out as xml, its value is "t".</para>
-    /// </summary>
+    /// <summary>Represents "t" in the schema</summary>
     public static SecondaryChildAlignmentValues Top => new("t");
-    /// <summary>
-    /// Bottom.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
+    /// <summary>Represents "b" in the schema</summary>
     public static SecondaryChildAlignmentValues Bottom => new("b");
-    /// <summary>
-    /// Left.
-    /// <para>When the item is serialized out as xml, its value is "l".</para>
-    /// </summary>
+    /// <summary>Represents "l" in the schema</summary>
     public static SecondaryChildAlignmentValues Left => new("l");
-    /// <summary>
-    /// Right.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
+    /// <summary>Represents "r" in the schema</summary>
     public static SecondaryChildAlignmentValues Right => new("r");
 
 }
 
-/// <summary>
-/// Linear Direction
-/// </summary>
 public readonly record struct LinearDirectionValues : IEnumValue, IEnumValueFactory<LinearDirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new LinearDirectionValues enum instance
-    /// </summary>
     public LinearDirectionValues(string value) => _value = value;
     LinearDirectionValues IEnumValueFactory<LinearDirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9753,38 +6588,20 @@ public readonly record struct LinearDirectionValues : IEnumValue, IEnumValueFact
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "fromL";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// From Left.
-    /// <para>When the item is serialized out as xml, its value is "fromL".</para>
-    /// </summary>
+    /// <summary>Represents "fromL" in the schema</summary>
     public static LinearDirectionValues FromLeft => new("fromL");
-    /// <summary>
-    /// From Right.
-    /// <para>When the item is serialized out as xml, its value is "fromR".</para>
-    /// </summary>
+    /// <summary>Represents "fromR" in the schema</summary>
     public static LinearDirectionValues FromRight => new("fromR");
-    /// <summary>
-    /// From Top.
-    /// <para>When the item is serialized out as xml, its value is "fromT".</para>
-    /// </summary>
+    /// <summary>Represents "fromT" in the schema</summary>
     public static LinearDirectionValues FromTop => new("fromT");
-    /// <summary>
-    /// From Bottom.
-    /// <para>When the item is serialized out as xml, its value is "fromB".</para>
-    /// </summary>
+    /// <summary>Represents "fromB" in the schema</summary>
     public static LinearDirectionValues FromBottom => new("fromB");
 
 }
 
-/// <summary>
-/// Secondary Linear Direction
-/// </summary>
 public readonly record struct SecondaryLinearDirectionValues : IEnumValue, IEnumValueFactory<SecondaryLinearDirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SecondaryLinearDirectionValues enum instance
-    /// </summary>
     public SecondaryLinearDirectionValues(string value) => _value = value;
     SecondaryLinearDirectionValues IEnumValueFactory<SecondaryLinearDirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9799,43 +6616,21 @@ public readonly record struct SecondaryLinearDirectionValues : IEnumValue, IEnum
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static SecondaryLinearDirectionValues None => new("none");
-    /// <summary>
-    /// From Left.
-    /// <para>When the item is serialized out as xml, its value is "fromL".</para>
-    /// </summary>
+    /// <summary>Represents "fromL" in the schema</summary>
     public static SecondaryLinearDirectionValues FromLeft => new("fromL");
-    /// <summary>
-    /// From Right.
-    /// <para>When the item is serialized out as xml, its value is "fromR".</para>
-    /// </summary>
+    /// <summary>Represents "fromR" in the schema</summary>
     public static SecondaryLinearDirectionValues FromRight => new("fromR");
-    /// <summary>
-    /// From Top.
-    /// <para>When the item is serialized out as xml, its value is "fromT".</para>
-    /// </summary>
+    /// <summary>Represents "fromT" in the schema</summary>
     public static SecondaryLinearDirectionValues FromTop => new("fromT");
-    /// <summary>
-    /// From Bottom.
-    /// <para>When the item is serialized out as xml, its value is "fromB".</para>
-    /// </summary>
+    /// <summary>Represents "fromB" in the schema</summary>
     public static SecondaryLinearDirectionValues FromBottom => new("fromB");
 
 }
 
-/// <summary>
-/// Starting Element
-/// </summary>
 public readonly record struct StartingElementValues : IEnumValue, IEnumValueFactory<StartingElementValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StartingElementValues enum instance
-    /// </summary>
     public StartingElementValues(string value) => _value = value;
     StartingElementValues IEnumValueFactory<StartingElementValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9847,28 +6642,15 @@ public readonly record struct StartingElementValues : IEnumValue, IEnumValueFact
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "node";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Node.
-    /// <para>When the item is serialized out as xml, its value is "node".</para>
-    /// </summary>
     public static StartingElementValues Node => new("node");
-    /// <summary>
-    /// Transition.
-    /// <para>When the item is serialized out as xml, its value is "trans".</para>
-    /// </summary>
+    /// <summary>Represents "trans" in the schema</summary>
     public static StartingElementValues Transition => new("trans");
 
 }
 
-/// <summary>
-/// Rotation Path
-/// </summary>
 public readonly record struct RotationPathValues : IEnumValue, IEnumValueFactory<RotationPathValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new RotationPathValues enum instance
-    /// </summary>
     public RotationPathValues(string value) => _value = value;
     RotationPathValues IEnumValueFactory<RotationPathValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9880,28 +6662,14 @@ public readonly record struct RotationPathValues : IEnumValue, IEnumValueFactory
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static RotationPathValues None => new("none");
-    /// <summary>
-    /// Along Path.
-    /// <para>When the item is serialized out as xml, its value is "alongPath".</para>
-    /// </summary>
     public static RotationPathValues AlongPath => new("alongPath");
 
 }
 
-/// <summary>
-/// Center Shape Mapping
-/// </summary>
 public readonly record struct CenterShapeMappingValues : IEnumValue, IEnumValueFactory<CenterShapeMappingValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new CenterShapeMappingValues enum instance
-    /// </summary>
     public CenterShapeMappingValues(string value) => _value = value;
     CenterShapeMappingValues IEnumValueFactory<CenterShapeMappingValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9913,28 +6681,15 @@ public readonly record struct CenterShapeMappingValues : IEnumValue, IEnumValueF
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static CenterShapeMappingValues None => new("none");
-    /// <summary>
-    /// First Node.
-    /// <para>When the item is serialized out as xml, its value is "fNode".</para>
-    /// </summary>
+    /// <summary>Represents "fNode" in the schema</summary>
     public static CenterShapeMappingValues FirstNode => new("fNode");
 
 }
 
-/// <summary>
-/// Bend Point
-/// </summary>
 public readonly record struct BendPointValues : IEnumValue, IEnumValueFactory<BendPointValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new BendPointValues enum instance
-    /// </summary>
     public BendPointValues(string value) => _value = value;
     BendPointValues IEnumValueFactory<BendPointValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9947,33 +6702,17 @@ public readonly record struct BendPointValues : IEnumValue, IEnumValueFactory<Be
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "beg";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Beginning.
-    /// <para>When the item is serialized out as xml, its value is "beg".</para>
-    /// </summary>
+    /// <summary>Represents "beg" in the schema</summary>
     public static BendPointValues Beginning => new("beg");
-    /// <summary>
-    /// Default.
-    /// <para>When the item is serialized out as xml, its value is "def".</para>
-    /// </summary>
+    /// <summary>Represents "def" in the schema</summary>
     public static BendPointValues Default => new("def");
-    /// <summary>
-    /// End.
-    /// <para>When the item is serialized out as xml, its value is "end".</para>
-    /// </summary>
     public static BendPointValues End => new("end");
 
 }
 
-/// <summary>
-/// Connector Routing
-/// </summary>
 public readonly record struct ConnectorRoutingValues : IEnumValue, IEnumValueFactory<ConnectorRoutingValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ConnectorRoutingValues enum instance
-    /// </summary>
     public ConnectorRoutingValues(string value) => _value = value;
     ConnectorRoutingValues IEnumValueFactory<ConnectorRoutingValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -9987,38 +6726,19 @@ public readonly record struct ConnectorRoutingValues : IEnumValue, IEnumValueFac
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "stra";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Straight.
-    /// <para>When the item is serialized out as xml, its value is "stra".</para>
-    /// </summary>
+    /// <summary>Represents "stra" in the schema</summary>
     public static ConnectorRoutingValues Straight => new("stra");
-    /// <summary>
-    /// Bending.
-    /// <para>When the item is serialized out as xml, its value is "bend".</para>
-    /// </summary>
+    /// <summary>Represents "bend" in the schema</summary>
     public static ConnectorRoutingValues Bending => new("bend");
-    /// <summary>
-    /// Curve.
-    /// <para>When the item is serialized out as xml, its value is "curve".</para>
-    /// </summary>
     public static ConnectorRoutingValues Curve => new("curve");
-    /// <summary>
-    /// Long Curve.
-    /// <para>When the item is serialized out as xml, its value is "longCurve".</para>
-    /// </summary>
     public static ConnectorRoutingValues LongCurve => new("longCurve");
 
 }
 
-/// <summary>
-/// Arrowhead Styles
-/// </summary>
+/// <summary>Arrowhead Styles</summary>
 public readonly record struct ArrowheadStyleValues : IEnumValue, IEnumValueFactory<ArrowheadStyleValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ArrowheadStyleValues enum instance
-    /// </summary>
     public ArrowheadStyleValues(string value) => _value = value;
     ArrowheadStyleValues IEnumValueFactory<ArrowheadStyleValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10031,33 +6751,17 @@ public readonly record struct ArrowheadStyleValues : IEnumValue, IEnumValueFacto
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "auto";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Auto.
-    /// <para>When the item is serialized out as xml, its value is "auto".</para>
-    /// </summary>
     public static ArrowheadStyleValues Auto => new("auto");
-    /// <summary>
-    /// Arrowhead Present.
-    /// <para>When the item is serialized out as xml, its value is "arr".</para>
-    /// </summary>
+    /// <summary>Arrowhead Present. Represents "arr" in the schema</summary>
     public static ArrowheadStyleValues Arrow => new("arr");
-    /// <summary>
-    /// No Arrowhead.
-    /// <para>When the item is serialized out as xml, its value is "noArr".</para>
-    /// </summary>
+    /// <summary>No Arrowhead. Represents "noArr" in the schema</summary>
     public static ArrowheadStyleValues NoArrow => new("noArr");
 
 }
 
-/// <summary>
-/// Connector Dimension
-/// </summary>
 public readonly record struct ConnectorDimensionValues : IEnumValue, IEnumValueFactory<ConnectorDimensionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ConnectorDimensionValues enum instance
-    /// </summary>
     public ConnectorDimensionValues(string value) => _value = value;
     ConnectorDimensionValues IEnumValueFactory<ConnectorDimensionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10070,33 +6774,18 @@ public readonly record struct ConnectorDimensionValues : IEnumValue, IEnumValueF
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "1D";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// 1 Dimension.
-    /// <para>When the item is serialized out as xml, its value is "1D".</para>
-    /// </summary>
+    /// <summary>1 Dimension. Represents "1D" in the schema</summary>
     public static ConnectorDimensionValues OneDimension => new("1D");
-    /// <summary>
-    /// 2 Dimensions.
-    /// <para>When the item is serialized out as xml, its value is "2D".</para>
-    /// </summary>
+    /// <summary>2 Dimensions. Represents "2D" in the schema</summary>
     public static ConnectorDimensionValues TwoDimension => new("2D");
-    /// <summary>
-    /// Custom.
-    /// <para>When the item is serialized out as xml, its value is "cust".</para>
-    /// </summary>
+    /// <summary>Represents "cust" in the schema</summary>
     public static ConnectorDimensionValues Custom => new("cust");
 
 }
 
-/// <summary>
-/// Connector Point
-/// </summary>
 public readonly record struct ConnectorPointValues : IEnumValue, IEnumValueFactory<ConnectorPointValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ConnectorPointValues enum instance
-    /// </summary>
     public ConnectorPointValues(string value) => _value = value;
     ConnectorPointValues IEnumValueFactory<ConnectorPointValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10117,73 +6806,32 @@ public readonly record struct ConnectorPointValues : IEnumValue, IEnumValueFacto
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "auto";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Auto.
-    /// <para>When the item is serialized out as xml, its value is "auto".</para>
-    /// </summary>
     public static ConnectorPointValues Auto => new("auto");
-    /// <summary>
-    /// Bottom Center.
-    /// <para>When the item is serialized out as xml, its value is "bCtr".</para>
-    /// </summary>
+    /// <summary>Represents "bCtr" in the schema</summary>
     public static ConnectorPointValues BottomCenter => new("bCtr");
-    /// <summary>
-    /// Center.
-    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-    /// </summary>
+    /// <summary>Represents "ctr" in the schema</summary>
     public static ConnectorPointValues Center => new("ctr");
-    /// <summary>
-    /// Middle Left.
-    /// <para>When the item is serialized out as xml, its value is "midL".</para>
-    /// </summary>
+    /// <summary>Represents "midL" in the schema</summary>
     public static ConnectorPointValues MiddleLeft => new("midL");
-    /// <summary>
-    /// Middle Right.
-    /// <para>When the item is serialized out as xml, its value is "midR".</para>
-    /// </summary>
+    /// <summary>Represents "midR" in the schema</summary>
     public static ConnectorPointValues MiddleRight => new("midR");
-    /// <summary>
-    /// Top Center.
-    /// <para>When the item is serialized out as xml, its value is "tCtr".</para>
-    /// </summary>
+    /// <summary>Represents "tCtr" in the schema</summary>
     public static ConnectorPointValues TopCenter => new("tCtr");
-    /// <summary>
-    /// Bottom Left.
-    /// <para>When the item is serialized out as xml, its value is "bL".</para>
-    /// </summary>
+    /// <summary>Represents "bL" in the schema</summary>
     public static ConnectorPointValues BottomLeft => new("bL");
-    /// <summary>
-    /// Bottom Right.
-    /// <para>When the item is serialized out as xml, its value is "bR".</para>
-    /// </summary>
+    /// <summary>Represents "bR" in the schema</summary>
     public static ConnectorPointValues BottomRight => new("bR");
-    /// <summary>
-    /// Top Left.
-    /// <para>When the item is serialized out as xml, its value is "tL".</para>
-    /// </summary>
+    /// <summary>Represents "tL" in the schema</summary>
     public static ConnectorPointValues TopLeft => new("tL");
-    /// <summary>
-    /// Top Right.
-    /// <para>When the item is serialized out as xml, its value is "tR".</para>
-    /// </summary>
+    /// <summary>Represents "tR" in the schema</summary>
     public static ConnectorPointValues TopRight => new("tR");
-    /// <summary>
-    /// Radial.
-    /// <para>When the item is serialized out as xml, its value is "radial".</para>
-    /// </summary>
     public static ConnectorPointValues Radial => new("radial");
 
 }
 
-/// <summary>
-/// Node Horizontal Alignment
-/// </summary>
 public readonly record struct NodeHorizontalAlignmentValues : IEnumValue, IEnumValueFactory<NodeHorizontalAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new NodeHorizontalAlignmentValues enum instance
-    /// </summary>
     public NodeHorizontalAlignmentValues(string value) => _value = value;
     NodeHorizontalAlignmentValues IEnumValueFactory<NodeHorizontalAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10196,33 +6844,18 @@ public readonly record struct NodeHorizontalAlignmentValues : IEnumValue, IEnumV
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Left.
-    /// <para>When the item is serialized out as xml, its value is "l".</para>
-    /// </summary>
+    /// <summary>Represents "l" in the schema</summary>
     public static NodeHorizontalAlignmentValues Left => new("l");
-    /// <summary>
-    /// Center.
-    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-    /// </summary>
+    /// <summary>Represents "ctr" in the schema</summary>
     public static NodeHorizontalAlignmentValues Center => new("ctr");
-    /// <summary>
-    /// Right.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
+    /// <summary>Represents "r" in the schema</summary>
     public static NodeHorizontalAlignmentValues Right => new("r");
 
 }
 
-/// <summary>
-/// Node Vertical Alignment
-/// </summary>
 public readonly record struct NodeVerticalAlignmentValues : IEnumValue, IEnumValueFactory<NodeVerticalAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new NodeVerticalAlignmentValues enum instance
-    /// </summary>
     public NodeVerticalAlignmentValues(string value) => _value = value;
     NodeVerticalAlignmentValues IEnumValueFactory<NodeVerticalAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10235,33 +6868,18 @@ public readonly record struct NodeVerticalAlignmentValues : IEnumValue, IEnumVal
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "t";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Top.
-    /// <para>When the item is serialized out as xml, its value is "t".</para>
-    /// </summary>
+    /// <summary>Represents "t" in the schema</summary>
     public static NodeVerticalAlignmentValues Top => new("t");
-    /// <summary>
-    /// Middle.
-    /// <para>When the item is serialized out as xml, its value is "mid".</para>
-    /// </summary>
+    /// <summary>Represents "mid" in the schema</summary>
     public static NodeVerticalAlignmentValues Middle => new("mid");
-    /// <summary>
-    /// Bottom.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
+    /// <summary>Represents "b" in the schema</summary>
     public static NodeVerticalAlignmentValues Bottom => new("b");
 
 }
 
-/// <summary>
-/// Fallback Dimension
-/// </summary>
 public readonly record struct FallbackDimensionValues : IEnumValue, IEnumValueFactory<FallbackDimensionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new FallbackDimensionValues enum instance
-    /// </summary>
     public FallbackDimensionValues(string value) => _value = value;
     FallbackDimensionValues IEnumValueFactory<FallbackDimensionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10273,28 +6891,16 @@ public readonly record struct FallbackDimensionValues : IEnumValue, IEnumValueFa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "1D";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// 1 Dimension.
-    /// <para>When the item is serialized out as xml, its value is "1D".</para>
-    /// </summary>
+    /// <summary>1 Dimension. Represents "1D" in the schema</summary>
     public static FallbackDimensionValues OneDimension => new("1D");
-    /// <summary>
-    /// 2 Dimensions.
-    /// <para>When the item is serialized out as xml, its value is "2D".</para>
-    /// </summary>
+    /// <summary>2 Dimensions. Represents "2D" in the schema</summary>
     public static FallbackDimensionValues TwoDimension => new("2D");
 
 }
 
-/// <summary>
-/// Text Direction
-/// </summary>
 public readonly record struct TextDirectionValues : IEnumValue, IEnumValueFactory<TextDirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TextDirectionValues enum instance
-    /// </summary>
     public TextDirectionValues(string value) => _value = value;
     TextDirectionValues IEnumValueFactory<TextDirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10306,28 +6912,16 @@ public readonly record struct TextDirectionValues : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "fromT";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// From Top.
-    /// <para>When the item is serialized out as xml, its value is "fromT".</para>
-    /// </summary>
+    /// <summary>Represents "fromT" in the schema</summary>
     public static TextDirectionValues FromTop => new("fromT");
-    /// <summary>
-    /// From Bottom.
-    /// <para>When the item is serialized out as xml, its value is "fromB".</para>
-    /// </summary>
+    /// <summary>Represents "fromB" in the schema</summary>
     public static TextDirectionValues FromBottom => new("fromB");
 
 }
 
-/// <summary>
-/// Pyramid Accent Position
-/// </summary>
 public readonly record struct PyramidAccentPositionValues : IEnumValue, IEnumValueFactory<PyramidAccentPositionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new PyramidAccentPositionValues enum instance
-    /// </summary>
     public PyramidAccentPositionValues(string value) => _value = value;
     PyramidAccentPositionValues IEnumValueFactory<PyramidAccentPositionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10339,28 +6933,16 @@ public readonly record struct PyramidAccentPositionValues : IEnumValue, IEnumVal
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "bef";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Before.
-    /// <para>When the item is serialized out as xml, its value is "bef".</para>
-    /// </summary>
+    /// <summary>Represents "bef" in the schema</summary>
     public static PyramidAccentPositionValues Before => new("bef");
-    /// <summary>
-    /// Pyramid Accent After.
-    /// <para>When the item is serialized out as xml, its value is "aft".</para>
-    /// </summary>
+    /// <summary>Pyramid Accent After. Represents "aft" in the schema</summary>
     public static PyramidAccentPositionValues After => new("aft");
 
 }
 
-/// <summary>
-/// Pyramid Accent Text Margin
-/// </summary>
 public readonly record struct PyramidAccentTextMarginValues : IEnumValue, IEnumValueFactory<PyramidAccentTextMarginValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new PyramidAccentTextMarginValues enum instance
-    /// </summary>
     public PyramidAccentTextMarginValues(string value) => _value = value;
     PyramidAccentTextMarginValues IEnumValueFactory<PyramidAccentTextMarginValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10372,28 +6954,14 @@ public readonly record struct PyramidAccentTextMarginValues : IEnumValue, IEnumV
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "step";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Step.
-    /// <para>When the item is serialized out as xml, its value is "step".</para>
-    /// </summary>
     public static PyramidAccentTextMarginValues Step => new("step");
-    /// <summary>
-    /// Stack.
-    /// <para>When the item is serialized out as xml, its value is "stack".</para>
-    /// </summary>
     public static PyramidAccentTextMarginValues Stack => new("stack");
 
 }
 
-/// <summary>
-/// Text Block Direction
-/// </summary>
 public readonly record struct TextBlockDirectionValues : IEnumValue, IEnumValueFactory<TextBlockDirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TextBlockDirectionValues enum instance
-    /// </summary>
     public TextBlockDirectionValues(string value) => _value = value;
     TextBlockDirectionValues IEnumValueFactory<TextBlockDirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10405,28 +6973,16 @@ public readonly record struct TextBlockDirectionValues : IEnumValue, IEnumValueF
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "horz";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Horizontal.
-    /// <para>When the item is serialized out as xml, its value is "horz".</para>
-    /// </summary>
+    /// <summary>Represents "horz" in the schema</summary>
     public static TextBlockDirectionValues Horizontal => new("horz");
-    /// <summary>
-    /// Vertical Direction.
-    /// <para>When the item is serialized out as xml, its value is "vert".</para>
-    /// </summary>
+    /// <summary>Vertical Direction. Represents "vert" in the schema</summary>
     public static TextBlockDirectionValues Vertical => new("vert");
 
 }
 
-/// <summary>
-/// Text Anchor Horizontal
-/// </summary>
 public readonly record struct TextAnchorHorizontalValues : IEnumValue, IEnumValueFactory<TextAnchorHorizontalValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TextAnchorHorizontalValues enum instance
-    /// </summary>
     public TextAnchorHorizontalValues(string value) => _value = value;
     TextAnchorHorizontalValues IEnumValueFactory<TextAnchorHorizontalValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10438,28 +6994,15 @@ public readonly record struct TextAnchorHorizontalValues : IEnumValue, IEnumValu
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static TextAnchorHorizontalValues None => new("none");
-    /// <summary>
-    /// Center.
-    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-    /// </summary>
+    /// <summary>Represents "ctr" in the schema</summary>
     public static TextAnchorHorizontalValues Center => new("ctr");
 
 }
 
-/// <summary>
-/// Text Anchor Vertical
-/// </summary>
 public readonly record struct TextAnchorVerticalValues : IEnumValue, IEnumValueFactory<TextAnchorVerticalValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TextAnchorVerticalValues enum instance
-    /// </summary>
     public TextAnchorVerticalValues(string value) => _value = value;
     TextAnchorVerticalValues IEnumValueFactory<TextAnchorVerticalValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10472,33 +7015,18 @@ public readonly record struct TextAnchorVerticalValues : IEnumValue, IEnumValueF
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "t";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Top.
-    /// <para>When the item is serialized out as xml, its value is "t".</para>
-    /// </summary>
+    /// <summary>Represents "t" in the schema</summary>
     public static TextAnchorVerticalValues Top => new("t");
-    /// <summary>
-    /// Middle.
-    /// <para>When the item is serialized out as xml, its value is "mid".</para>
-    /// </summary>
+    /// <summary>Represents "mid" in the schema</summary>
     public static TextAnchorVerticalValues Middle => new("mid");
-    /// <summary>
-    /// Bottom.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
+    /// <summary>Represents "b" in the schema</summary>
     public static TextAnchorVerticalValues Bottom => new("b");
 
 }
 
-/// <summary>
-/// Text Alignment
-/// </summary>
 public readonly record struct TextAlignmentValues : IEnumValue, IEnumValueFactory<TextAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TextAlignmentValues enum instance
-    /// </summary>
     public TextAlignmentValues(string value) => _value = value;
     TextAlignmentValues IEnumValueFactory<TextAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10511,33 +7039,18 @@ public readonly record struct TextAlignmentValues : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Left.
-    /// <para>When the item is serialized out as xml, its value is "l".</para>
-    /// </summary>
+    /// <summary>Represents "l" in the schema</summary>
     public static TextAlignmentValues Left => new("l");
-    /// <summary>
-    /// Center.
-    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-    /// </summary>
+    /// <summary>Represents "ctr" in the schema</summary>
     public static TextAlignmentValues Center => new("ctr");
-    /// <summary>
-    /// Right.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
+    /// <summary>Represents "r" in the schema</summary>
     public static TextAlignmentValues Right => new("r");
 
 }
 
-/// <summary>
-/// Auto Text Rotation
-/// </summary>
 public readonly record struct AutoTextRotationValues : IEnumValue, IEnumValueFactory<AutoTextRotationValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AutoTextRotationValues enum instance
-    /// </summary>
     public AutoTextRotationValues(string value) => _value = value;
     AutoTextRotationValues IEnumValueFactory<AutoTextRotationValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10550,33 +7063,17 @@ public readonly record struct AutoTextRotationValues : IEnumValue, IEnumValueFac
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static AutoTextRotationValues None => new("none");
-    /// <summary>
-    /// Upright.
-    /// <para>When the item is serialized out as xml, its value is "upr".</para>
-    /// </summary>
+    /// <summary>Represents "upr" in the schema</summary>
     public static AutoTextRotationValues Upright => new("upr");
-    /// <summary>
-    /// Gravity.
-    /// <para>When the item is serialized out as xml, its value is "grav".</para>
-    /// </summary>
+    /// <summary>Represents "grav" in the schema</summary>
     public static AutoTextRotationValues Gravity => new("grav");
 
 }
 
-/// <summary>
-/// Grow Direction
-/// </summary>
 public readonly record struct GrowDirectionValues : IEnumValue, IEnumValueFactory<GrowDirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new GrowDirectionValues enum instance
-    /// </summary>
     public GrowDirectionValues(string value) => _value = value;
     GrowDirectionValues IEnumValueFactory<GrowDirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10590,38 +7087,20 @@ public readonly record struct GrowDirectionValues : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "tL";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Top Left.
-    /// <para>When the item is serialized out as xml, its value is "tL".</para>
-    /// </summary>
+    /// <summary>Represents "tL" in the schema</summary>
     public static GrowDirectionValues TopLeft => new("tL");
-    /// <summary>
-    /// Top Right.
-    /// <para>When the item is serialized out as xml, its value is "tR".</para>
-    /// </summary>
+    /// <summary>Represents "tR" in the schema</summary>
     public static GrowDirectionValues TopRight => new("tR");
-    /// <summary>
-    /// Bottom Left.
-    /// <para>When the item is serialized out as xml, its value is "bL".</para>
-    /// </summary>
+    /// <summary>Represents "bL" in the schema</summary>
     public static GrowDirectionValues BottomLeft => new("bL");
-    /// <summary>
-    /// Bottom Right.
-    /// <para>When the item is serialized out as xml, its value is "bR".</para>
-    /// </summary>
+    /// <summary>Represents "bR" in the schema</summary>
     public static GrowDirectionValues BottomRight => new("bR");
 
 }
 
-/// <summary>
-/// Flow Direction
-/// </summary>
 public readonly record struct FlowDirectionValues : IEnumValue, IEnumValueFactory<FlowDirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new FlowDirectionValues enum instance
-    /// </summary>
     public FlowDirectionValues(string value) => _value = value;
     FlowDirectionValues IEnumValueFactory<FlowDirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10633,28 +7112,15 @@ public readonly record struct FlowDirectionValues : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "row";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Row.
-    /// <para>When the item is serialized out as xml, its value is "row".</para>
-    /// </summary>
     public static FlowDirectionValues Row => new("row");
-    /// <summary>
-    /// Column.
-    /// <para>When the item is serialized out as xml, its value is "col".</para>
-    /// </summary>
+    /// <summary>Represents "col" in the schema</summary>
     public static FlowDirectionValues Column => new("col");
 
 }
 
-/// <summary>
-/// Continue Direction
-/// </summary>
 public readonly record struct ContinueDirectionValues : IEnumValue, IEnumValueFactory<ContinueDirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ContinueDirectionValues enum instance
-    /// </summary>
     public ContinueDirectionValues(string value) => _value = value;
     ContinueDirectionValues IEnumValueFactory<ContinueDirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10666,28 +7132,16 @@ public readonly record struct ContinueDirectionValues : IEnumValue, IEnumValueFa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "revDir";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Reverse Direction.
-    /// <para>When the item is serialized out as xml, its value is "revDir".</para>
-    /// </summary>
+    /// <summary>Represents "revDir" in the schema</summary>
     public static ContinueDirectionValues ReverseDirection => new("revDir");
-    /// <summary>
-    /// Same Direction.
-    /// <para>When the item is serialized out as xml, its value is "sameDir".</para>
-    /// </summary>
+    /// <summary>Represents "sameDir" in the schema</summary>
     public static ContinueDirectionValues SameDirection => new("sameDir");
 
 }
 
-/// <summary>
-/// Breakpoint
-/// </summary>
 public readonly record struct BreakpointValues : IEnumValue, IEnumValueFactory<BreakpointValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new BreakpointValues enum instance
-    /// </summary>
     public BreakpointValues(string value) => _value = value;
     BreakpointValues IEnumValueFactory<BreakpointValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10700,33 +7154,17 @@ public readonly record struct BreakpointValues : IEnumValue, IEnumValueFactory<B
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "endCnv";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// End of Canvas.
-    /// <para>When the item is serialized out as xml, its value is "endCnv".</para>
-    /// </summary>
+    /// <summary>Represents "endCnv" in the schema</summary>
     public static BreakpointValues EndCanvas => new("endCnv");
-    /// <summary>
-    /// Balanced.
-    /// <para>When the item is serialized out as xml, its value is "bal".</para>
-    /// </summary>
+    /// <summary>Represents "bal" in the schema</summary>
     public static BreakpointValues Balanced => new("bal");
-    /// <summary>
-    /// Fixed.
-    /// <para>When the item is serialized out as xml, its value is "fixed".</para>
-    /// </summary>
     public static BreakpointValues Fixed => new("fixed");
 
 }
 
-/// <summary>
-/// Offset
-/// </summary>
 public readonly record struct OffsetValues : IEnumValue, IEnumValueFactory<OffsetValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new OffsetValues enum instance
-    /// </summary>
     public OffsetValues(string value) => _value = value;
     OffsetValues IEnumValueFactory<OffsetValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10738,28 +7176,16 @@ public readonly record struct OffsetValues : IEnumValue, IEnumValueFactory<Offse
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "ctr";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Center.
-    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-    /// </summary>
+    /// <summary>Represents "ctr" in the schema</summary>
     public static OffsetValues Center => new("ctr");
-    /// <summary>
-    /// Offset.
-    /// <para>When the item is serialized out as xml, its value is "off".</para>
-    /// </summary>
+    /// <summary>Represents "off" in the schema</summary>
     public static OffsetValues Offset => new("off");
 
 }
 
-/// <summary>
-/// Hierarchy Alignment
-/// </summary>
 public readonly record struct HierarchyAlignmentValues : IEnumValue, IEnumValueFactory<HierarchyAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new HierarchyAlignmentValues enum instance
-    /// </summary>
     public HierarchyAlignmentValues(string value) => _value = value;
     HierarchyAlignmentValues IEnumValueFactory<HierarchyAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10785,98 +7211,44 @@ public readonly record struct HierarchyAlignmentValues : IEnumValue, IEnumValueF
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "tL";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Top Left.
-    /// <para>When the item is serialized out as xml, its value is "tL".</para>
-    /// </summary>
+    /// <summary>Represents "tL" in the schema</summary>
     public static HierarchyAlignmentValues TopLeft => new("tL");
-    /// <summary>
-    /// Top Right.
-    /// <para>When the item is serialized out as xml, its value is "tR".</para>
-    /// </summary>
+    /// <summary>Represents "tR" in the schema</summary>
     public static HierarchyAlignmentValues TopRight => new("tR");
-    /// <summary>
-    /// Top Center Children.
-    /// <para>When the item is serialized out as xml, its value is "tCtrCh".</para>
-    /// </summary>
+    /// <summary>Represents "tCtrCh" in the schema</summary>
     public static HierarchyAlignmentValues TopCenterChildren => new("tCtrCh");
-    /// <summary>
-    /// Top Center Descendants.
-    /// <para>When the item is serialized out as xml, its value is "tCtrDes".</para>
-    /// </summary>
+    /// <summary>Represents "tCtrDes" in the schema</summary>
     public static HierarchyAlignmentValues TopCenterDescendants => new("tCtrDes");
-    /// <summary>
-    /// Bottom Left.
-    /// <para>When the item is serialized out as xml, its value is "bL".</para>
-    /// </summary>
+    /// <summary>Represents "bL" in the schema</summary>
     public static HierarchyAlignmentValues BottomLeft => new("bL");
-    /// <summary>
-    /// Bottom Right.
-    /// <para>When the item is serialized out as xml, its value is "bR".</para>
-    /// </summary>
+    /// <summary>Represents "bR" in the schema</summary>
     public static HierarchyAlignmentValues BottomRight => new("bR");
-    /// <summary>
-    /// Bottom Center Child.
-    /// <para>When the item is serialized out as xml, its value is "bCtrCh".</para>
-    /// </summary>
+    /// <summary>Represents "bCtrCh" in the schema</summary>
     public static HierarchyAlignmentValues BottomCenterChild => new("bCtrCh");
-    /// <summary>
-    /// Bottom Center Descendant.
-    /// <para>When the item is serialized out as xml, its value is "bCtrDes".</para>
-    /// </summary>
+    /// <summary>Represents "bCtrDes" in the schema</summary>
     public static HierarchyAlignmentValues BottomCenterDescendant => new("bCtrDes");
-    /// <summary>
-    /// Left Top.
-    /// <para>When the item is serialized out as xml, its value is "lT".</para>
-    /// </summary>
+    /// <summary>Represents "lT" in the schema</summary>
     public static HierarchyAlignmentValues LeftTop => new("lT");
-    /// <summary>
-    /// Left Bottom.
-    /// <para>When the item is serialized out as xml, its value is "lB".</para>
-    /// </summary>
+    /// <summary>Represents "lB" in the schema</summary>
     public static HierarchyAlignmentValues LeftBottom => new("lB");
-    /// <summary>
-    /// Left Center Child.
-    /// <para>When the item is serialized out as xml, its value is "lCtrCh".</para>
-    /// </summary>
+    /// <summary>Represents "lCtrCh" in the schema</summary>
     public static HierarchyAlignmentValues LeftCenterChild => new("lCtrCh");
-    /// <summary>
-    /// Left Center Descendant.
-    /// <para>When the item is serialized out as xml, its value is "lCtrDes".</para>
-    /// </summary>
+    /// <summary>Represents "lCtrDes" in the schema</summary>
     public static HierarchyAlignmentValues LeftCenterDescendant => new("lCtrDes");
-    /// <summary>
-    /// Right Top.
-    /// <para>When the item is serialized out as xml, its value is "rT".</para>
-    /// </summary>
+    /// <summary>Represents "rT" in the schema</summary>
     public static HierarchyAlignmentValues RightTop => new("rT");
-    /// <summary>
-    /// Right Bottom.
-    /// <para>When the item is serialized out as xml, its value is "rB".</para>
-    /// </summary>
+    /// <summary>Represents "rB" in the schema</summary>
     public static HierarchyAlignmentValues RightBottom => new("rB");
-    /// <summary>
-    /// Right Center Children.
-    /// <para>When the item is serialized out as xml, its value is "rCtrCh".</para>
-    /// </summary>
+    /// <summary>Represents "rCtrCh" in the schema</summary>
     public static HierarchyAlignmentValues RightCenterChildren => new("rCtrCh");
-    /// <summary>
-    /// Right Center Descendants.
-    /// <para>When the item is serialized out as xml, its value is "rCtrDes".</para>
-    /// </summary>
+    /// <summary>Represents "rCtrDes" in the schema</summary>
     public static HierarchyAlignmentValues RightCenterDescendants => new("rCtrDes");
 
 }
 
-/// <summary>
-/// Variable Type
-/// </summary>
 public readonly record struct VariableValues : IEnumValue, IEnumValueFactory<VariableValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new VariableValues enum instance
-    /// </summary>
     public VariableValues(string value) => _value = value;
     VariableValues IEnumValueFactory<VariableValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10896,68 +7268,31 @@ public readonly record struct VariableValues : IEnumValue, IEnumValueFactory<Var
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Unknown.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
+    /// <summary>Unknown</summary>
     public static VariableValues None => new("none");
-    /// <summary>
-    /// Organizational Chart Algorithm.
-    /// <para>When the item is serialized out as xml, its value is "orgChart".</para>
-    /// </summary>
+    /// <summary>Organizational Chart Algorithm. Represents "orgChart" in the schema</summary>
     public static VariableValues OrganizationalChart => new("orgChart");
-    /// <summary>
-    /// Child Max.
-    /// <para>When the item is serialized out as xml, its value is "chMax".</para>
-    /// </summary>
+    /// <summary>Represents "chMax" in the schema</summary>
     public static VariableValues ChildMax => new("chMax");
-    /// <summary>
-    /// Child Preference.
-    /// <para>When the item is serialized out as xml, its value is "chPref".</para>
-    /// </summary>
+    /// <summary>Represents "chPref" in the schema</summary>
     public static VariableValues ChildPreference => new("chPref");
-    /// <summary>
-    /// Bullets Enabled.
-    /// <para>When the item is serialized out as xml, its value is "bulEnabled".</para>
-    /// </summary>
+    /// <summary>Represents "bulEnabled" in the schema</summary>
     public static VariableValues BulletsEnabled => new("bulEnabled");
-    /// <summary>
-    /// Direction.
-    /// <para>When the item is serialized out as xml, its value is "dir".</para>
-    /// </summary>
+    /// <summary>Represents "dir" in the schema</summary>
     public static VariableValues Direction => new("dir");
-    /// <summary>
-    /// Hierarchy Branch.
-    /// <para>When the item is serialized out as xml, its value is "hierBranch".</para>
-    /// </summary>
+    /// <summary>Represents "hierBranch" in the schema</summary>
     public static VariableValues HierarchyBranch => new("hierBranch");
-    /// <summary>
-    /// Animate One.
-    /// <para>When the item is serialized out as xml, its value is "animOne".</para>
-    /// </summary>
+    /// <summary>Represents "animOne" in the schema</summary>
     public static VariableValues AnimateOne => new("animOne");
-    /// <summary>
-    /// Animation Level.
-    /// <para>When the item is serialized out as xml, its value is "animLvl".</para>
-    /// </summary>
+    /// <summary>Represents "animLvl" in the schema</summary>
     public static VariableValues AnimationLevel => new("animLvl");
-    /// <summary>
-    /// Resize Handles.
-    /// <para>When the item is serialized out as xml, its value is "resizeHandles".</para>
-    /// </summary>
     public static VariableValues ResizeHandles => new("resizeHandles");
 
 }
 
-/// <summary>
-/// Output Shape Type
-/// </summary>
 public readonly record struct OutputShapeValues : IEnumValue, IEnumValueFactory<OutputShapeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new OutputShapeValues enum instance
-    /// </summary>
     public OutputShapeValues(string value) => _value = value;
     OutputShapeValues IEnumValueFactory<OutputShapeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10969,28 +7304,15 @@ public readonly record struct OutputShapeValues : IEnumValue, IEnumValueFactory<
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static OutputShapeValues None => new("none");
-    /// <summary>
-    /// Connection.
-    /// <para>When the item is serialized out as xml, its value is "conn".</para>
-    /// </summary>
+    /// <summary>Represents "conn" in the schema</summary>
     public static OutputShapeValues Connection => new("conn");
 
 }
 
-/// <summary>
-/// Vertical Alignment
-/// </summary>
 public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFactory<VerticalAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new VerticalAlignmentValues enum instance
-    /// </summary>
     public VerticalAlignmentValues(string value) => _value = value;
     VerticalAlignmentValues IEnumValueFactory<VerticalAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -11013,43 +7335,18 @@ public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFa
         "bottom" => FileFormatVersions.Office2010,
         _ => FileFormatVersions.Office2007,
     };
-    /// <summary>
-    /// Top.
-    /// <para>When the item is serialized out as xml, its value is "t".</para>
-    /// </summary>
+    /// <summary>Represents "t" in the schema</summary>
     public static VerticalAlignmentValues Top => new("t");
-    /// <summary>
-    /// Middle.
-    /// <para>When the item is serialized out as xml, its value is "mid".</para>
-    /// </summary>
+    /// <summary>Represents "mid" in the schema</summary>
     public static VerticalAlignmentValues Middle => new("mid");
-    /// <summary>
-    /// Bottom.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
+    /// <summary>Represents "b" in the schema</summary>
     public static VerticalAlignmentValues Bottom => new("b");
-    /// <summary>
-    /// None.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static VerticalAlignmentValues None => new("none");
-    /// <summary>
-    /// top.
-    /// <para>When the item is serialized out as xml, its value is "top".</para>
-    /// <para>This item is only available in Office 2010 and later.</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents "top" in the schema</summary>
     public static VerticalAlignmentValues Top2010 => new("top");
-    /// <summary>
-    /// center.
-    /// <para>When the item is serialized out as xml, its value is "center".</para>
-    /// <para>This item is only available in Office 2010 and later.</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents "center" in the schema</summary>
     public static VerticalAlignmentValues Middle2010 => new("center");
-    /// <summary>
-    /// bottom.
-    /// <para>When the item is serialized out as xml, its value is "bottom".</para>
-    /// <para>This item is only available in Office 2010 and later.</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents "bottom" in the schema</summary>
     public static VerticalAlignmentValues Bottom2010 => new("bottom");
 
 }

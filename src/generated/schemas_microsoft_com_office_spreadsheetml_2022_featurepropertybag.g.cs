@@ -16,59 +16,38 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag;
 
 /// <summary>
-/// <para>Defines the FeaturePropertyBags Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:FeaturePropertyBags.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList" /> <c>&lt;xfpb:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagExtensions" /> <c>&lt;xfpb:bagExt></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBag" /> <c>&lt;xfpb:bag></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;xfpb:extLst></c></item>
+///   <item><see cref="BagExtensions" /> <c>&lt;xfpb:bagExt></c></item>
+///   <item><see cref="FeaturePropertyBag" /> <c>&lt;xfpb:bag></c></item>
 /// </list>
 /// </remarks>
 public partial class FeaturePropertyBags : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "FeaturePropertyBags");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_FeaturePropertyBags");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "FeaturePropertyBags"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_FeaturePropertyBags"));
 
-    /// <summary>
-    /// Initializes a new instance of the FeaturePropertyBags class.
-    /// </summary>
     public FeaturePropertyBags()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FeaturePropertyBags class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FeaturePropertyBags(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FeaturePropertyBags class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FeaturePropertyBags(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FeaturePropertyBags class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FeaturePropertyBags(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -80,16 +59,16 @@ public partial class FeaturePropertyBags : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagExtensions.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagExtensions());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBag.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBag());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(BagExtensions.ElementType, static () => new BagExtensions());
+        builder.AddChild(FeaturePropertyBag.ElementType, static () => new FeaturePropertyBag());
         builder.AddElement<FeaturePropertyBags>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagExtensions.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBag.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(BagExtensions.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(FeaturePropertyBag.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -129,51 +108,33 @@ public partial class FeaturePropertyBags : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the FpbsFeaturePropertyBags Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:fpbs.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList" /> <c>&lt;xfpb:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagExtensions" /> <c>&lt;xfpb:bagExt></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBag" /> <c>&lt;xfpb:bag></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;xfpb:extLst></c></item>
+///   <item><see cref="BagExtensions" /> <c>&lt;xfpb:bagExt></c></item>
+///   <item><see cref="FeaturePropertyBag" /> <c>&lt;xfpb:bag></c></item>
 /// </list>
 /// </remarks>
 public partial class FpbsFeaturePropertyBags : OpenXmlFeaturePropertyBagsElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "fpbs");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_FeaturePropertyBags");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "fpbs"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_FeaturePropertyBags"));
 
-    /// <summary>
-    /// Initializes a new instance of the FpbsFeaturePropertyBags class.
-    /// </summary>
     public FpbsFeaturePropertyBags()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FpbsFeaturePropertyBags class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FpbsFeaturePropertyBags(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FpbsFeaturePropertyBags class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FpbsFeaturePropertyBags(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FpbsFeaturePropertyBags class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FpbsFeaturePropertyBags(string outerXml) : base(outerXml)
     {
     }
@@ -185,9 +146,9 @@ public partial class FpbsFeaturePropertyBags : OpenXmlFeaturePropertyBagsElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagExtensions.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBag.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(BagExtensions.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(FeaturePropertyBag.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -195,60 +156,36 @@ public partial class FpbsFeaturePropertyBags : OpenXmlFeaturePropertyBagsElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FpbsFeaturePropertyBags>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlFeaturePropertyBagsElement Class.</para>
-/// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Microsoft365 and above.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList" /> <c>&lt;xfpb:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagExtensions" /> <c>&lt;xfpb:bagExt></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBag" /> <c>&lt;xfpb:bag></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;xfpb:extLst></c></item>
+///   <item><see cref="BagExtensions" /> <c>&lt;xfpb:bagExt></c></item>
+///   <item><see cref="FeaturePropertyBag" /> <c>&lt;xfpb:bag></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class OpenXmlFeaturePropertyBagsElement : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_FeaturePropertyBags");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_FeaturePropertyBags"));
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlFeaturePropertyBagsElement class.
-    /// </summary>
     protected OpenXmlFeaturePropertyBagsElement()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlFeaturePropertyBagsElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlFeaturePropertyBagsElement(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlFeaturePropertyBagsElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlFeaturePropertyBagsElement(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlFeaturePropertyBagsElement class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected OpenXmlFeaturePropertyBagsElement(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -258,29 +195,23 @@ public abstract partial class OpenXmlFeaturePropertyBagsElement : OpenXmlComposi
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagExtensions.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagExtensions());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBag.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBag());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(BagExtensions.ElementType, static () => new BagExtensions());
+        builder.AddChild(FeaturePropertyBag.ElementType, static () => new FeaturePropertyBag());
         builder.AddElement<OpenXmlFeaturePropertyBagsElement>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
     }
 }
 
 /// <summary>
-/// <para>Defines the XfComplement Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:xfComplement.</para>
 /// </summary>
 public partial class XfComplement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "xfComplement");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_XfComplement");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "xfComplement"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_XfComplement"));
 
-    /// <summary>
-    /// <para>i, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: i</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public UInt32Value? I
     {
         get => GetAttribute<UInt32Value>();
@@ -293,10 +224,7 @@ public partial class XfComplement : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<XfComplement>()
-            .AddAttribute("i", a => a.I, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("i", _ => _.I, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -304,20 +232,14 @@ public partial class XfComplement : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the DXFComplement Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:DXFComplement.</para>
 /// </summary>
 public partial class DXFComplement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "DXFComplement");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_DXFComplement");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "DXFComplement"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_DXFComplement"));
 
-    /// <summary>
-    /// <para>i, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: i</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public UInt32Value? I
     {
         get => GetAttribute<UInt32Value>();
@@ -330,10 +252,7 @@ public partial class DXFComplement : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<DXFComplement>()
-            .AddAttribute("i", a => a.I, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("i", _ => _.I, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -341,12 +260,11 @@ public partial class DXFComplement : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the RevDxf Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:revdxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -354,37 +272,20 @@ public partial class DXFComplement : OpenXmlLeafElement
 /// </remarks>
 public partial class RevDxf : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "revdxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_RevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "revdxf"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_RevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the RevDxf class.
-    /// </summary>
     public RevDxf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RevDxf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RevDxf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RevDxf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RevDxf(string outerXml) : base(outerXml)
     {
     }
@@ -394,39 +295,27 @@ public partial class RevDxf : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags());
+        builder.AddChild(DifferentialFormatType.ElementType, static () => new DifferentialFormatType());
+        builder.AddChild(FpbsFeaturePropertyBags.ElementType, static () => new FpbsFeaturePropertyBags());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
-    /// <summary>
-    /// <para>FpbsFeaturePropertyBags.</para>
-    /// <para>Represents the following element tag in the schema: xfpb:fpbs.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xfpb = http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag
-    /// </remarks>
-    public OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags? FpbsFeaturePropertyBags
+    /// <summary>Represents xfpb:fpbs. xmlns:xfpb = http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag</summary>
+    public FpbsFeaturePropertyBags? FpbsFeaturePropertyBags
     {
-        get => GetElement(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType) as OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags;
-        set => SetElement(value, OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType);
+        get => GetElement(FpbsFeaturePropertyBags.ElementType) as FpbsFeaturePropertyBags;
+        set => SetElement(value, FpbsFeaturePropertyBags.ElementType);
     }
 
-    /// <summary>
-    /// <para>DifferentialFormatType.</para>
-    /// <para>Represents the following element tag in the schema: xfpb:dxf.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xfpb = http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag
-    /// </remarks>
-    public OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType? DifferentialFormatType
+    /// <summary>Represents xfpb:dxf. xmlns:xfpb = http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag</summary>
+    public DifferentialFormatType? DifferentialFormatType
     {
-        get => GetElement(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType) as OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType;
-        set => SetElement(value, OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType);
+        get => GetElement(DifferentialFormatType.ElementType) as DifferentialFormatType;
+        set => SetElement(value, DifferentialFormatType.ElementType);
     }
 
     /// <inheritdoc/>
@@ -434,12 +323,11 @@ public partial class RevDxf : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the HeaderRowRevDxfTableRevDxf Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:headerRowRevDxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -447,37 +335,20 @@ public partial class RevDxf : OpenXmlCompositeElement
 /// </remarks>
 public partial class HeaderRowRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "headerRowRevDxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "headerRowRevDxf"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderRowRevDxfTableRevDxf class.
-    /// </summary>
     public HeaderRowRevDxfTableRevDxf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderRowRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HeaderRowRevDxfTableRevDxf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderRowRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HeaderRowRevDxfTableRevDxf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderRowRevDxfTableRevDxf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public HeaderRowRevDxfTableRevDxf(string outerXml) : base(outerXml)
     {
     }
@@ -489,8 +360,8 @@ public partial class HeaderRowRevDxfTableRevDxf : OpenXmlTableRevDxfElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -499,12 +370,11 @@ public partial class HeaderRowRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 }
 
 /// <summary>
-/// <para>Defines the DataRevDxfTableRevDxf Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:dataRevDxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -512,37 +382,20 @@ public partial class HeaderRowRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 /// </remarks>
 public partial class DataRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "dataRevDxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "dataRevDxf"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataRevDxfTableRevDxf class.
-    /// </summary>
     public DataRevDxfTableRevDxf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataRevDxfTableRevDxf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataRevDxfTableRevDxf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataRevDxfTableRevDxf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataRevDxfTableRevDxf(string outerXml) : base(outerXml)
     {
     }
@@ -554,8 +407,8 @@ public partial class DataRevDxfTableRevDxf : OpenXmlTableRevDxfElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -564,12 +417,11 @@ public partial class DataRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 }
 
 /// <summary>
-/// <para>Defines the TotalsRowRevDxfTableRevDxf Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:totalsRowRevDxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -577,37 +429,20 @@ public partial class DataRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 /// </remarks>
 public partial class TotalsRowRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "totalsRowRevDxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "totalsRowRevDxf"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the TotalsRowRevDxfTableRevDxf class.
-    /// </summary>
     public TotalsRowRevDxfTableRevDxf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TotalsRowRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TotalsRowRevDxfTableRevDxf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TotalsRowRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TotalsRowRevDxfTableRevDxf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TotalsRowRevDxfTableRevDxf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TotalsRowRevDxfTableRevDxf(string outerXml) : base(outerXml)
     {
     }
@@ -619,8 +454,8 @@ public partial class TotalsRowRevDxfTableRevDxf : OpenXmlTableRevDxfElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -629,12 +464,11 @@ public partial class TotalsRowRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 }
 
 /// <summary>
-/// <para>Defines the HeaderRowBorderRevDxfTableRevDxf Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:headerRowBorderRevDxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -642,37 +476,20 @@ public partial class TotalsRowRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 /// </remarks>
 public partial class HeaderRowBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "headerRowBorderRevDxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "headerRowBorderRevDxf"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderRowBorderRevDxfTableRevDxf class.
-    /// </summary>
     public HeaderRowBorderRevDxfTableRevDxf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderRowBorderRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HeaderRowBorderRevDxfTableRevDxf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderRowBorderRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HeaderRowBorderRevDxfTableRevDxf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HeaderRowBorderRevDxfTableRevDxf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public HeaderRowBorderRevDxfTableRevDxf(string outerXml) : base(outerXml)
     {
     }
@@ -684,8 +501,8 @@ public partial class HeaderRowBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElemen
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -694,12 +511,11 @@ public partial class HeaderRowBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElemen
 }
 
 /// <summary>
-/// <para>Defines the TableBorderRevDxfTableRevDxf Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:tableBorderRevDxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -707,37 +523,20 @@ public partial class HeaderRowBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElemen
 /// </remarks>
 public partial class TableBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "tableBorderRevDxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "tableBorderRevDxf"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the TableBorderRevDxfTableRevDxf class.
-    /// </summary>
     public TableBorderRevDxfTableRevDxf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableBorderRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TableBorderRevDxfTableRevDxf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableBorderRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TableBorderRevDxfTableRevDxf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableBorderRevDxfTableRevDxf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TableBorderRevDxfTableRevDxf(string outerXml) : base(outerXml)
     {
     }
@@ -749,8 +548,8 @@ public partial class TableBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -759,12 +558,11 @@ public partial class TableBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 }
 
 /// <summary>
-/// <para>Defines the TotalsRowBorderRevDxfTableRevDxf Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:totalsRowBorderRevDxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -772,37 +570,20 @@ public partial class TableBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 /// </remarks>
 public partial class TotalsRowBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "totalsRowBorderRevDxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "totalsRowBorderRevDxf"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the TotalsRowBorderRevDxfTableRevDxf class.
-    /// </summary>
     public TotalsRowBorderRevDxfTableRevDxf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TotalsRowBorderRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TotalsRowBorderRevDxfTableRevDxf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TotalsRowBorderRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TotalsRowBorderRevDxfTableRevDxf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TotalsRowBorderRevDxfTableRevDxf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TotalsRowBorderRevDxfTableRevDxf(string outerXml) : base(outerXml)
     {
     }
@@ -814,8 +595,8 @@ public partial class TotalsRowBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElemen
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -824,12 +605,11 @@ public partial class TotalsRowBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElemen
 }
 
 /// <summary>
-/// <para>Defines the ColumnHeaderRevDxfTableRevDxf Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:columnHeaderRevDxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -837,37 +617,20 @@ public partial class TotalsRowBorderRevDxfTableRevDxf : OpenXmlTableRevDxfElemen
 /// </remarks>
 public partial class ColumnHeaderRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "columnHeaderRevDxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "columnHeaderRevDxf"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnHeaderRevDxfTableRevDxf class.
-    /// </summary>
     public ColumnHeaderRevDxfTableRevDxf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnHeaderRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColumnHeaderRevDxfTableRevDxf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnHeaderRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColumnHeaderRevDxfTableRevDxf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnHeaderRevDxfTableRevDxf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColumnHeaderRevDxfTableRevDxf(string outerXml) : base(outerXml)
     {
     }
@@ -879,8 +642,8 @@ public partial class ColumnHeaderRevDxfTableRevDxf : OpenXmlTableRevDxfElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -889,12 +652,11 @@ public partial class ColumnHeaderRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 }
 
 /// <summary>
-/// <para>Defines the ColumnBodyRevDxfTableRevDxf Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:columnBodyRevDxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -902,37 +664,20 @@ public partial class ColumnHeaderRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 /// </remarks>
 public partial class ColumnBodyRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "columnBodyRevDxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "columnBodyRevDxf"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnBodyRevDxfTableRevDxf class.
-    /// </summary>
     public ColumnBodyRevDxfTableRevDxf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnBodyRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColumnBodyRevDxfTableRevDxf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnBodyRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColumnBodyRevDxfTableRevDxf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnBodyRevDxfTableRevDxf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColumnBodyRevDxfTableRevDxf(string outerXml) : base(outerXml)
     {
     }
@@ -944,8 +689,8 @@ public partial class ColumnBodyRevDxfTableRevDxf : OpenXmlTableRevDxfElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -954,12 +699,11 @@ public partial class ColumnBodyRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 }
 
 /// <summary>
-/// <para>Defines the ColumnTotalsRevDxfTableRevDxf Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:columnTotalsRevDxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -967,37 +711,20 @@ public partial class ColumnBodyRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 /// </remarks>
 public partial class ColumnTotalsRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "columnTotalsRevDxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "columnTotalsRevDxf"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnTotalsRevDxfTableRevDxf class.
-    /// </summary>
     public ColumnTotalsRevDxfTableRevDxf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnTotalsRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColumnTotalsRevDxfTableRevDxf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnTotalsRevDxfTableRevDxf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColumnTotalsRevDxfTableRevDxf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnTotalsRevDxfTableRevDxf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColumnTotalsRevDxfTableRevDxf(string outerXml) : base(outerXml)
     {
     }
@@ -1009,8 +736,8 @@ public partial class ColumnTotalsRevDxfTableRevDxf : OpenXmlTableRevDxfElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(FpbsFeaturePropertyBags.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -1018,13 +745,9 @@ public partial class ColumnTotalsRevDxfTableRevDxf : OpenXmlTableRevDxfElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnTotalsRevDxfTableRevDxf>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlTableRevDxfElement Class.</para>
-/// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Microsoft365 and above.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType" /> <c>&lt;xfpb:dxf></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags" /> <c>&lt;xfpb:fpbs></c></item>
@@ -1032,37 +755,20 @@ public partial class ColumnTotalsRevDxfTableRevDxf : OpenXmlTableRevDxfElement
 /// </remarks>
 public abstract partial class OpenXmlTableRevDxfElement : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_TableRevDxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlTableRevDxfElement class.
-    /// </summary>
     protected OpenXmlTableRevDxfElement()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlTableRevDxfElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlTableRevDxfElement(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlTableRevDxfElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlTableRevDxfElement(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlTableRevDxfElement class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected OpenXmlTableRevDxfElement(string outerXml) : base(outerXml)
     {
     }
@@ -1070,81 +776,51 @@ public abstract partial class OpenXmlTableRevDxfElement : OpenXmlCompositeElemen
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags());
+        builder.AddChild(DifferentialFormatType.ElementType, static () => new DifferentialFormatType());
+        builder.AddChild(FpbsFeaturePropertyBags.ElementType, static () => new FpbsFeaturePropertyBags());
     }
 
-    /// <summary>
-    /// <para>FpbsFeaturePropertyBags.</para>
-    /// <para>Represents the following element tag in the schema: xfpb:fpbs.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xfpb = http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag
-    /// </remarks>
-    public OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags? FpbsFeaturePropertyBags
+    /// <summary>Represents xfpb:fpbs. xmlns:xfpb = http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag</summary>
+    public FpbsFeaturePropertyBags? FpbsFeaturePropertyBags
     {
-        get => GetElement(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType) as OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags;
-        set => SetElement(value, OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FpbsFeaturePropertyBags.ElementType);
+        get => GetElement(FpbsFeaturePropertyBags.ElementType) as FpbsFeaturePropertyBags;
+        set => SetElement(value, FpbsFeaturePropertyBags.ElementType);
     }
 
-    /// <summary>
-    /// <para>DifferentialFormatType.</para>
-    /// <para>Represents the following element tag in the schema: xfpb:dxf.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xfpb = http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag
-    /// </remarks>
-    public OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType? DifferentialFormatType
+    /// <summary>Represents xfpb:dxf. xmlns:xfpb = http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag</summary>
+    public DifferentialFormatType? DifferentialFormatType
     {
-        get => GetElement(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType) as OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType;
-        set => SetElement(value, OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DifferentialFormatType.ElementType);
+        get => GetElement(DifferentialFormatType.ElementType) as DifferentialFormatType;
+        set => SetElement(value, DifferentialFormatType.ElementType);
     }
 }
 
 /// <summary>
-/// <para>Defines the BagExtensions Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:bagExt.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList" /> <c>&lt;xfpb:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class BagExtensions : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "bagExt");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_BagExtensions");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "bagExt"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_BagExtensions"));
 
-    /// <summary>
-    /// Initializes a new instance of the BagExtensions class.
-    /// </summary>
     public BagExtensions()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BagExtensions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BagExtensions(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BagExtensions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BagExtensions(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BagExtensions class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public BagExtensions(string outerXml) : base(outerXml)
     {
     }
@@ -1154,24 +830,18 @@ public partial class BagExtensions : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: xfpb:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xfpb = http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag
-    /// </remarks>
-    public OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList? ExtensionList
+    /// <summary>Represents xfpb:extLst. xmlns:xfpb = http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList.ElementType) as OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1179,93 +849,63 @@ public partial class BagExtensions : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the FeaturePropertyBag Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:bag.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ArrayFeatureProperty" /> <c>&lt;xfpb:a></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagFeatureProperty" /> <c>&lt;xfpb:bagId></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BoolFeatureProperty" /> <c>&lt;xfpb:b></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DecimalFeatureProperty" /> <c>&lt;xfpb:d></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.IntFeatureProperty" /> <c>&lt;xfpb:i></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.RelFeatureProperty" /> <c>&lt;xfpb:rel></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.StringFeatureProperty" /> <c>&lt;xfpb:s></c></item>
+///   <item><see cref="ArrayFeatureProperty" /> <c>&lt;xfpb:a></c></item>
+///   <item><see cref="BagFeatureProperty" /> <c>&lt;xfpb:bagId></c></item>
+///   <item><see cref="BoolFeatureProperty" /> <c>&lt;xfpb:b></c></item>
+///   <item><see cref="DecimalFeatureProperty" /> <c>&lt;xfpb:d></c></item>
+///   <item><see cref="IntFeatureProperty" /> <c>&lt;xfpb:i></c></item>
+///   <item><see cref="RelFeatureProperty" /> <c>&lt;xfpb:rel></c></item>
+///   <item><see cref="StringFeatureProperty" /> <c>&lt;xfpb:s></c></item>
 /// </list>
 /// </remarks>
 public partial class FeaturePropertyBag : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "bag");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_FeaturePropertyBag");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "bag"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_FeaturePropertyBag"));
 
-    /// <summary>
-    /// Initializes a new instance of the FeaturePropertyBag class.
-    /// </summary>
     public FeaturePropertyBag()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FeaturePropertyBag class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FeaturePropertyBag(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FeaturePropertyBag class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FeaturePropertyBag(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FeaturePropertyBag class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FeaturePropertyBag(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>type, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? Type
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>extRef, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: extRef</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? ExtRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>bagExtId, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: bagExtId</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public UInt32Value? BagExtId
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>att, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: att</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? Att
     {
         get => GetAttribute<StringValue>();
@@ -1277,30 +917,27 @@ public partial class FeaturePropertyBag : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ArrayFeatureProperty.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ArrayFeatureProperty());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagFeatureProperty.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagFeatureProperty());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BoolFeatureProperty.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BoolFeatureProperty());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DecimalFeatureProperty.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DecimalFeatureProperty());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.IntFeatureProperty.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.IntFeatureProperty());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.RelFeatureProperty.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.RelFeatureProperty());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.StringFeatureProperty.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.StringFeatureProperty());
+        builder.AddChild(ArrayFeatureProperty.ElementType, static () => new ArrayFeatureProperty());
+        builder.AddChild(BagFeatureProperty.ElementType, static () => new BagFeatureProperty());
+        builder.AddChild(BoolFeatureProperty.ElementType, static () => new BoolFeatureProperty());
+        builder.AddChild(DecimalFeatureProperty.ElementType, static () => new DecimalFeatureProperty());
+        builder.AddChild(IntFeatureProperty.ElementType, static () => new IntFeatureProperty());
+        builder.AddChild(RelFeatureProperty.ElementType, static () => new RelFeatureProperty());
+        builder.AddChild(StringFeatureProperty.ElementType, static () => new StringFeatureProperty());
         builder.AddElement<FeaturePropertyBag>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("extRef", a => a.ExtRef)
-            .AddAttribute("bagExtId", a => a.BagExtId)
-            .AddAttribute("att", a => a.Att);
+            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("extRef", _ => _.ExtRef)
+            .AddAttribute("bagExtId", _ => _.BagExtId)
+            .AddAttribute("att", _ => _.Att);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.ArrayFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BagFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.IntFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.StringFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.BoolFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.DecimalFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.RelFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(ArrayFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(BagFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(IntFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(StringFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(BoolFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(DecimalFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(RelFeatureProperty.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -1309,49 +946,31 @@ public partial class FeaturePropertyBag : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ExtensionList Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -1379,62 +998,41 @@ public partial class ExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ArrayFeatureProperty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:a.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsdboolean" /> <c>&lt;xfpb:b></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsddouble" /> <c>&lt;xfpb:d></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsdinteger" /> <c>&lt;xfpb:i></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.SXsdstring" /> <c>&lt;xfpb:s></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.RelXsdstring" /> <c>&lt;xfpb:rel></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.FeaturePropertyBag.XsdunsignedInt" /> <c>&lt;xfpb:bagId></c></item>
+///   <item><see cref="Xsdboolean" /> <c>&lt;xfpb:b></c></item>
+///   <item><see cref="Xsddouble" /> <c>&lt;xfpb:d></c></item>
+///   <item><see cref="Xsdinteger" /> <c>&lt;xfpb:i></c></item>
+///   <item><see cref="SXsdstring" /> <c>&lt;xfpb:s></c></item>
+///   <item><see cref="RelXsdstring" /> <c>&lt;xfpb:rel></c></item>
+///   <item><see cref="XsdunsignedInt" /> <c>&lt;xfpb:bagId></c></item>
 /// </list>
 /// </remarks>
 public partial class ArrayFeatureProperty : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "a");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_ArrayFeatureProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "a"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_ArrayFeatureProperty"));
 
-    /// <summary>
-    /// Initializes a new instance of the ArrayFeatureProperty class.
-    /// </summary>
     public ArrayFeatureProperty()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArrayFeatureProperty class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ArrayFeatureProperty(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArrayFeatureProperty class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ArrayFeatureProperty(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArrayFeatureProperty class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ArrayFeatureProperty(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Name of the key for the key value pair., this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: k</para>
-    /// </summary>
+    /// <summary>Name of the key for the key value pair. Only available in Microsoft365 and later</summary>
     public StringValue? K
     {
         get => GetAttribute<StringValue>();
@@ -1446,25 +1044,22 @@ public partial class ArrayFeatureProperty : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsdboolean.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsdboolean());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsddouble.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsddouble());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsdinteger.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsdinteger());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.SXsdstring.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.SXsdstring());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.RelXsdstring.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.RelXsdstring());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.XsdunsignedInt.ElementType, static () => new OfficeOpenXml.Office.Y2022.FeaturePropertyBag.XsdunsignedInt());
+        builder.AddChild(Xsdboolean.ElementType, static () => new Xsdboolean());
+        builder.AddChild(Xsddouble.ElementType, static () => new Xsddouble());
+        builder.AddChild(Xsdinteger.ElementType, static () => new Xsdinteger());
+        builder.AddChild(SXsdstring.ElementType, static () => new SXsdstring());
+        builder.AddChild(RelXsdstring.ElementType, static () => new RelXsdstring());
+        builder.AddChild(XsdunsignedInt.ElementType, static () => new XsdunsignedInt());
         builder.AddElement<ArrayFeatureProperty>()
-            .AddAttribute("k", a => a.K, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("k", _ => _.K, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.XsdunsignedInt.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsdinteger.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.SXsdstring.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsdboolean.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.Xsddouble.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.FeaturePropertyBag.RelXsdstring.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(XsdunsignedInt.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(Xsdinteger.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(SXsdstring.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(Xsdboolean.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(Xsddouble.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(RelXsdstring.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -1473,27 +1068,17 @@ public partial class ArrayFeatureProperty : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the BagFeatureProperty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:bagId.</para>
 /// </summary>
 public partial class BagFeatureProperty : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "bagId");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_BagFeatureProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "bagId"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_BagFeatureProperty"));
 
-    /// <summary>
-    /// Initializes a new instance of the BagFeatureProperty class.
-    /// </summary>
     public BagFeatureProperty()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BagFeatureProperty class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public BagFeatureProperty(string text) : base(text)
     {
     }
@@ -1503,10 +1088,7 @@ public partial class BagFeatureProperty : OpenXmlLeafTextElement
         return new UInt32Value { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>k, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: k</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? K
     {
         get => GetAttribute<StringValue>();
@@ -1519,10 +1101,7 @@ public partial class BagFeatureProperty : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<BagFeatureProperty>()
-            .AddAttribute("k", a => a.K, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("k", _ => _.K, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1530,27 +1109,17 @@ public partial class BagFeatureProperty : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the IntFeatureProperty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:i.</para>
 /// </summary>
 public partial class IntFeatureProperty : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "i");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_IntFeatureProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "i"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_IntFeatureProperty"));
 
-    /// <summary>
-    /// Initializes a new instance of the IntFeatureProperty class.
-    /// </summary>
     public IntFeatureProperty()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IntFeatureProperty class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public IntFeatureProperty(string text) : base(text)
     {
     }
@@ -1560,10 +1129,7 @@ public partial class IntFeatureProperty : OpenXmlLeafTextElement
         return new Int32Value { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>k, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: k</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? K
     {
         get => GetAttribute<StringValue>();
@@ -1576,10 +1142,7 @@ public partial class IntFeatureProperty : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<IntFeatureProperty>()
-            .AddAttribute("k", a => a.K, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("k", _ => _.K, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1587,27 +1150,17 @@ public partial class IntFeatureProperty : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the StringFeatureProperty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:s.</para>
 /// </summary>
 public partial class StringFeatureProperty : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "s");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_StringFeatureProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "s"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_StringFeatureProperty"));
 
-    /// <summary>
-    /// Initializes a new instance of the StringFeatureProperty class.
-    /// </summary>
     public StringFeatureProperty()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StringFeatureProperty class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public StringFeatureProperty(string text) : base(text)
     {
     }
@@ -1617,10 +1170,7 @@ public partial class StringFeatureProperty : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>k, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: k</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? K
     {
         get => GetAttribute<StringValue>();
@@ -1633,10 +1183,7 @@ public partial class StringFeatureProperty : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<StringFeatureProperty>()
-            .AddAttribute("k", a => a.K, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("k", _ => _.K, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1644,27 +1191,17 @@ public partial class StringFeatureProperty : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the BoolFeatureProperty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:b.</para>
 /// </summary>
 public partial class BoolFeatureProperty : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "b");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_BoolFeatureProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "b"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_BoolFeatureProperty"));
 
-    /// <summary>
-    /// Initializes a new instance of the BoolFeatureProperty class.
-    /// </summary>
     public BoolFeatureProperty()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BoolFeatureProperty class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public BoolFeatureProperty(string text) : base(text)
     {
     }
@@ -1674,10 +1211,7 @@ public partial class BoolFeatureProperty : OpenXmlLeafTextElement
         return new BooleanValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>k, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: k</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? K
     {
         get => GetAttribute<StringValue>();
@@ -1690,10 +1224,7 @@ public partial class BoolFeatureProperty : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<BoolFeatureProperty>()
-            .AddAttribute("k", a => a.K, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("k", _ => _.K, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1701,27 +1232,17 @@ public partial class BoolFeatureProperty : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the DecimalFeatureProperty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:d.</para>
 /// </summary>
 public partial class DecimalFeatureProperty : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "d");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_DecimalFeatureProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "d"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_DecimalFeatureProperty"));
 
-    /// <summary>
-    /// Initializes a new instance of the DecimalFeatureProperty class.
-    /// </summary>
     public DecimalFeatureProperty()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DecimalFeatureProperty class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public DecimalFeatureProperty(string text) : base(text)
     {
     }
@@ -1731,10 +1252,7 @@ public partial class DecimalFeatureProperty : OpenXmlLeafTextElement
         return new DoubleValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>k, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: k</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? K
     {
         get => GetAttribute<StringValue>();
@@ -1747,10 +1265,7 @@ public partial class DecimalFeatureProperty : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<DecimalFeatureProperty>()
-            .AddAttribute("k", a => a.K, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("k", _ => _.K, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1758,27 +1273,17 @@ public partial class DecimalFeatureProperty : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the RelFeatureProperty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:rel.</para>
 /// </summary>
 public partial class RelFeatureProperty : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "rel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_RelFeatureProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "rel"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "CT_RelFeatureProperty"));
 
-    /// <summary>
-    /// Initializes a new instance of the RelFeatureProperty class.
-    /// </summary>
     public RelFeatureProperty()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelFeatureProperty class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public RelFeatureProperty(string text) : base(text)
     {
     }
@@ -1788,10 +1293,7 @@ public partial class RelFeatureProperty : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>Name of the key for the key value pair., this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: k</para>
-    /// </summary>
+    /// <summary>Name of the key for the key value pair. Only available in Microsoft365 and later</summary>
     public StringValue? K
     {
         get => GetAttribute<StringValue>();
@@ -1804,10 +1306,7 @@ public partial class RelFeatureProperty : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<RelFeatureProperty>()
-            .AddAttribute("k", a => a.K, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("k", _ => _.K, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1815,12 +1314,11 @@ public partial class RelFeatureProperty : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the DifferentialFormatType Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:dxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Border" /> <c>&lt;x:border></c></item>
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Alignment" /> <c>&lt;x:alignment></c></item>
@@ -1833,37 +1331,20 @@ public partial class RelFeatureProperty : OpenXmlLeafTextElement
 /// </remarks>
 public partial class DifferentialFormatType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "dxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "dxf"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialFormatType class.
-    /// </summary>
     public DifferentialFormatType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialFormatType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DifferentialFormatType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialFormatType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DifferentialFormatType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialFormatType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DifferentialFormatType(string outerXml) : base(outerXml)
     {
     }
@@ -1892,91 +1373,49 @@ public partial class DifferentialFormatType : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Font Properties.</para>
-    /// <para>Represents the following element tag in the schema: x:font.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:font. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.Font? Font
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.Font.ElementType) as OfficeOpenXml.Spreadsheet.Font;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.Font.ElementType);
     }
 
-    /// <summary>
-    /// <para>Number Format.</para>
-    /// <para>Represents the following element tag in the schema: x:numFmt.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Number Format. Represents x:numFmt. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.NumberingFormat? NumberingFormat
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType) as OfficeOpenXml.Spreadsheet.NumberingFormat;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType);
     }
 
-    /// <summary>
-    /// <para>Fill.</para>
-    /// <para>Represents the following element tag in the schema: x:fill.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:fill. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.Fill? Fill
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.Fill.ElementType) as OfficeOpenXml.Spreadsheet.Fill;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.Fill.ElementType);
     }
 
-    /// <summary>
-    /// <para>Alignment.</para>
-    /// <para>Represents the following element tag in the schema: x:alignment.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:alignment. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.Alignment? Alignment
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.Alignment.ElementType) as OfficeOpenXml.Spreadsheet.Alignment;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.Alignment.ElementType);
     }
 
-    /// <summary>
-    /// <para>Border Properties.</para>
-    /// <para>Represents the following element tag in the schema: x:border.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:border. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.Border? Border
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.Border.ElementType) as OfficeOpenXml.Spreadsheet.Border;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.Border.ElementType);
     }
 
-    /// <summary>
-    /// <para>Protection Properties.</para>
-    /// <para>Represents the following element tag in the schema: x:protection.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Protection Properties. Represents x:protection. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.Protection? Protection
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.Protection.ElementType) as OfficeOpenXml.Spreadsheet.Protection;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.Protection.ElementType);
     }
 
-    /// <summary>
-    /// <para>Future Feature Data Storage Area.</para>
-    /// <para>Represents the following element tag in the schema: x:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Future Feature Data Storage Area. Represents x:extLst. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList;
@@ -1988,27 +1427,17 @@ public partial class DifferentialFormatType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the XsdunsignedInt Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:bagId.</para>
 /// </summary>
 public partial class XsdunsignedInt : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "bagId");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedInt");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "bagId"), new("http://www.w3.org/2001/XMLSchema", "unsignedInt"));
 
-    /// <summary>
-    /// Initializes a new instance of the XsdunsignedInt class.
-    /// </summary>
     public XsdunsignedInt()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the XsdunsignedInt class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public XsdunsignedInt(string text) : base(text)
     {
     }
@@ -2031,27 +1460,17 @@ public partial class XsdunsignedInt : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Xsdinteger Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:i.</para>
 /// </summary>
 public partial class Xsdinteger : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "i");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "integer");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "i"), new("http://www.w3.org/2001/XMLSchema", "integer"));
 
-    /// <summary>
-    /// Initializes a new instance of the Xsdinteger class.
-    /// </summary>
     public Xsdinteger()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Xsdinteger class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Xsdinteger(string text) : base(text)
     {
     }
@@ -2074,27 +1493,17 @@ public partial class Xsdinteger : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the SXsdstring Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:s.</para>
 /// </summary>
 public partial class SXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "s");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "s"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the SXsdstring class.
-    /// </summary>
     public SXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public SXsdstring(string text) : base(text)
     {
     }
@@ -2116,27 +1525,17 @@ public partial class SXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the RelXsdstring Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:rel.</para>
 /// </summary>
 public partial class RelXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "rel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "rel"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the RelXsdstring class.
-    /// </summary>
     public RelXsdstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelXsdstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public RelXsdstring(string text) : base(text)
     {
     }
@@ -2158,27 +1557,17 @@ public partial class RelXsdstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Xsdboolean Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:b.</para>
 /// </summary>
 public partial class Xsdboolean : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "b");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "boolean");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "b"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
 
-    /// <summary>
-    /// Initializes a new instance of the Xsdboolean class.
-    /// </summary>
     public Xsdboolean()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Xsdboolean class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Xsdboolean(string text) : base(text)
     {
     }
@@ -2201,27 +1590,17 @@ public partial class Xsdboolean : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Xsddouble Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xfpb:d.</para>
 /// </summary>
 public partial class Xsddouble : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "d");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "double");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag", "d"), new("http://www.w3.org/2001/XMLSchema", "double"));
 
-    /// <summary>
-    /// Initializes a new instance of the Xsddouble class.
-    /// </summary>
     public Xsddouble()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Xsddouble class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Xsddouble(string text) : base(text)
     {
     }

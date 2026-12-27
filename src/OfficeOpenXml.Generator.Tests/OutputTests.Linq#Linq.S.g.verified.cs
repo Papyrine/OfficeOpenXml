@@ -23,11 +23,20 @@ public static partial class S
     /// <para>As an XML element:</para>
     /// <list type="bullet">
     /// <item>child XML elements: <see cref="text" />, <see cref="S14.effect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.align" />, <see cref="version" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.align" />, <see cref="NoNamespace.settings" />, <see cref="version" />.</item>
     /// <item>corresponds to the following classes: <see cref="Sample.Main.Document" />.</item>
     /// </list>
     /// </remarks>
     public static readonly XName document = s + "document";
+
+    /// <remarks>
+    /// <para>As an XML attribute, it:</para>
+    /// <list type="bullet">
+    /// <item>is contained in the following XML elements: <see cref="slide" />.</item>
+    /// <item>corresponds to the following properties: <see cref="Sample.Main.Slide.Name" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName name = s + "name";
 
     /// <remarks>
     /// <para>As an XML element:</para>
@@ -40,6 +49,7 @@ public static partial class S
     /// <remarks>
     /// <para>As an XML element:</para>
     /// <list type="bullet">
+    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.rot" />, <see cref="NoNamespace.sourceLinked" />, <see cref="name" />.</item>
     /// <item>corresponds to the following classes: <see cref="Sample.Main.Slide" />.</item>
     /// </list>
     /// </remarks>

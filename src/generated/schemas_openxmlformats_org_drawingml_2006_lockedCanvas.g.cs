@@ -18,11 +18,10 @@ namespace OfficeOpenXml.Drawing.LockedCanvas;
 
 /// <summary>
 /// <para>Locked Canvas Container.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is lc:lockedCanvas.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.VisualGroupShapeProperties" /> <c>&lt;a:grpSpPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.ConnectionShape" /> <c>&lt;a:cxnSp></c></item>
@@ -38,37 +37,20 @@ namespace OfficeOpenXml.Drawing.LockedCanvas;
 /// </remarks>
 public partial class LockedCanvas : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas", "lockedCanvas");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_GvmlGroupShape");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas", "lockedCanvas"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_GvmlGroupShape"));
 
-    /// <summary>
-    /// Initializes a new instance of the LockedCanvas class.
-    /// </summary>
     public LockedCanvas()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LockedCanvas class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LockedCanvas(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LockedCanvas class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LockedCanvas(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LockedCanvas class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LockedCanvas(string outerXml) : base(outerXml)
     {
     }
@@ -105,26 +87,14 @@ public partial class LockedCanvas : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Non-Visual Properties for a Group Shape.</para>
-    /// <para>Represents the following element tag in the schema: a:nvGrpSpPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:nvGrpSpPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.NonVisualGroupShapeProperties? NonVisualGroupShapeProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.NonVisualGroupShapeProperties.ElementType) as OfficeOpenXml.Drawing.NonVisualGroupShapeProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.NonVisualGroupShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Visual Group Shape Properties.</para>
-    /// <para>Represents the following element tag in the schema: a:grpSpPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:grpSpPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.VisualGroupShapeProperties? VisualGroupShapeProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.VisualGroupShapeProperties.ElementType) as OfficeOpenXml.Drawing.VisualGroupShapeProperties;

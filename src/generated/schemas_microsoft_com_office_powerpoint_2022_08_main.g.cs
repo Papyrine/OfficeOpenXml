@@ -16,12 +16,11 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main;
 
 /// <summary>
-/// <para>Defines the TaskDetails Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:taskDetails.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList" /> <c>&lt;p228:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistory" /> <c>&lt;p228:history></c></item>
@@ -29,55 +28,32 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main;
 /// </remarks>
 public partial class TaskDetails : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "taskDetails");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskDetails");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "taskDetails"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskDetails"));
 
-    /// <summary>
-    /// Initializes a new instance of the TaskDetails class.
-    /// </summary>
     public TaskDetails()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskDetails class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskDetails(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskDetails class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskDetails(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskDetails class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TaskDetails(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>deleted, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: deleted</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public BooleanValue? Deleted
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>inactive, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: inactive</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public BooleanValue? Inactive
     {
         get => GetAttribute<BooleanValue>();
@@ -89,42 +65,30 @@ public partial class TaskDetails : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistory.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistory());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(TaskHistory.ElementType, static () => new TaskHistory());
         builder.AddElement<TaskDetails>()
-            .AddAttribute("deleted", a => a.Deleted)
-            .AddAttribute("inactive", a => a.Inactive);
+            .AddAttribute("deleted", _ => _.Deleted)
+            .AddAttribute("inactive", _ => _.Inactive);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistory.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(TaskHistory.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
-    /// <summary>
-    /// <para>TaskHistory.</para>
-    /// <para>Represents the following element tag in the schema: p228:history.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistory? TaskHistory
+    /// <summary>Represents p228:history. xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main</summary>
+    public TaskHistory? TaskHistory
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistory.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistory;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistory.ElementType);
+        get => GetElement(TaskHistory.ElementType) as TaskHistory;
+        set => SetElement(value, TaskHistory.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: p228:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList? ExtensionList
+    /// <summary>Represents p228:extLst. xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -132,20 +96,14 @@ public partial class TaskDetails : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CommentAnchor Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:comment.</para>
 /// </summary>
 public partial class CommentAnchor : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "comment");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_CommentAnchor");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "comment"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_CommentAnchor"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -158,10 +116,10 @@ public partial class CommentAnchor : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<CommentAnchor>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
             });
     }
 
@@ -170,49 +128,31 @@ public partial class CommentAnchor : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ExtensionList Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Presentation.Extension" /> <c>&lt;p:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "extLst"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -240,15 +180,12 @@ public partial class ExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the AtrbtnTaskAssignUnassignUser Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:atrbtn.</para>
 /// </summary>
 public partial class AtrbtnTaskAssignUnassignUser : OpenXmlTaskAssignUnassignUserElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "atrbtn");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskAssignUnassignUser");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "atrbtn"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskAssignUnassignUser"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -262,15 +199,12 @@ public partial class AtrbtnTaskAssignUnassignUser : OpenXmlTaskAssignUnassignUse
 }
 
 /// <summary>
-/// <para>Defines the AsgnTaskAssignUnassignUser Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:asgn.</para>
 /// </summary>
 public partial class AsgnTaskAssignUnassignUser : OpenXmlTaskAssignUnassignUserElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "asgn");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskAssignUnassignUser");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "asgn"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskAssignUnassignUser"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -283,21 +217,12 @@ public partial class AsgnTaskAssignUnassignUser : OpenXmlTaskAssignUnassignUserE
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AsgnTaskAssignUnassignUser>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlTaskAssignUnassignUserElement Class.</para>
-/// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Microsoft365 and above.</summary>
 public abstract partial class OpenXmlTaskAssignUnassignUserElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskAssignUnassignUser");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskAssignUnassignUser"));
 
-    /// <summary>
-    /// <para>authorId, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: authorId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? AuthorId
     {
         get => GetAttribute<StringValue>();
@@ -308,21 +233,20 @@ public abstract partial class OpenXmlTaskAssignUnassignUserElement : OpenXmlLeaf
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<OpenXmlTaskAssignUnassignUserElement>()
-            .AddAttribute("authorId", a => a.AuthorId, aBuilder =>
+            .AddAttribute("authorId", _ => _.AuthorId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
     }
 }
 
 /// <summary>
-/// <para>Defines the TaskAnchor Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:anchr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList" /> <c>&lt;p228:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.CommentAnchor" /> <c>&lt;p228:comment></c></item>
@@ -330,37 +254,20 @@ public abstract partial class OpenXmlTaskAssignUnassignUserElement : OpenXmlLeaf
 /// </remarks>
 public partial class TaskAnchor : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "anchr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskAnchor");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "anchr"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskAnchor"));
 
-    /// <summary>
-    /// Initializes a new instance of the TaskAnchor class.
-    /// </summary>
     public TaskAnchor()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskAnchor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskAnchor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskAnchor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskAnchor(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskAnchor class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TaskAnchor(string outerXml) : base(outerXml)
     {
     }
@@ -370,39 +277,27 @@ public partial class TaskAnchor : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.CommentAnchor.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.CommentAnchor());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(CommentAnchor.ElementType, static () => new CommentAnchor());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.CommentAnchor.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(CommentAnchor.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
-    /// <summary>
-    /// <para>CommentAnchor.</para>
-    /// <para>Represents the following element tag in the schema: p228:comment.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.CommentAnchor? CommentAnchor
+    /// <summary>Represents p228:comment. xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main</summary>
+    public CommentAnchor? CommentAnchor
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.CommentAnchor.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.CommentAnchor;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.CommentAnchor.ElementType);
+        get => GetElement(CommentAnchor.ElementType) as CommentAnchor;
+        set => SetElement(value, CommentAnchor.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: p228:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList? ExtensionList
+    /// <summary>Represents p228:extLst. xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -410,15 +305,12 @@ public partial class TaskAnchor : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the AddEmpty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:add.</para>
 /// </summary>
 public partial class AddEmpty : EmptyType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "add");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "add"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -432,15 +324,12 @@ public partial class AddEmpty : EmptyType
 }
 
 /// <summary>
-/// <para>Defines the UnasgnAllEmpty Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:unasgnAll.</para>
 /// </summary>
 public partial class UnasgnAllEmpty : EmptyType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "unasgnAll");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "unasgnAll"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -453,16 +342,9 @@ public partial class UnasgnAllEmpty : EmptyType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnasgnAllEmpty>(deep);
 }
 
-/// <summary>
-/// <para>Defines the EmptyType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class EmptyType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -471,20 +353,14 @@ public abstract partial class EmptyType : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskTitleEventInfo Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:title.</para>
 /// </summary>
 public partial class TaskTitleEventInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "title");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskTitleEventInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "title"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskTitleEventInfo"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -497,10 +373,7 @@ public partial class TaskTitleEventInfo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<TaskTitleEventInfo>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -508,30 +381,21 @@ public partial class TaskTitleEventInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskScheduleEventInfo Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:date.</para>
 /// </summary>
 public partial class TaskScheduleEventInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "date");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskScheduleEventInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "date"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskScheduleEventInfo"));
 
-    /// <summary>
-    /// <para>stDt, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: stDt</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public DateTimeValue? StDt
     {
         get => GetAttribute<DateTimeValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>endDt, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: endDt</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public DateTimeValue? EndDt
     {
         get => GetAttribute<DateTimeValue>();
@@ -544,8 +408,8 @@ public partial class TaskScheduleEventInfo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<TaskScheduleEventInfo>()
-            .AddAttribute("stDt", a => a.StDt)
-            .AddAttribute("endDt", a => a.EndDt);
+            .AddAttribute("stDt", _ => _.StDt)
+            .AddAttribute("endDt", _ => _.EndDt);
     }
 
     /// <inheritdoc/>
@@ -553,20 +417,14 @@ public partial class TaskScheduleEventInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskProgressEventInfo Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:pcntCmplt.</para>
 /// </summary>
 public partial class TaskProgressEventInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "pcntCmplt");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskProgressEventInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "pcntCmplt"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskProgressEventInfo"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public Int32Value? Val
     {
         get => GetAttribute<Int32Value>();
@@ -579,10 +437,10 @@ public partial class TaskProgressEventInfo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<TaskProgressEventInfo>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
+            .AddAttribute("val", _ => _.Val, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
             });
     }
 
@@ -591,20 +449,14 @@ public partial class TaskProgressEventInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskUndo Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:undo.</para>
 /// </summary>
 public partial class TaskUndo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "undo");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskUndo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "undo"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskUndo"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -617,10 +469,10 @@ public partial class TaskUndo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<TaskUndo>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
             });
     }
 
@@ -629,15 +481,12 @@ public partial class TaskUndo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskUnknownRecord Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:unknown.</para>
 /// </summary>
 public partial class TaskUnknownRecord : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "unknown");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskUnknownRecord");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "unknown"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskUnknownRecord"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -651,77 +500,53 @@ public partial class TaskUnknownRecord : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskHistoryEvent Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:event.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AddEmpty" /> <c>&lt;p228:add></c></item>
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.UnasgnAllEmpty" /> <c>&lt;p228:unasgnAll></c></item>
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList" /> <c>&lt;p228:extLst></c></item>
+///   <item><see cref="AddEmpty" /> <c>&lt;p228:add></c></item>
+///   <item><see cref="UnasgnAllEmpty" /> <c>&lt;p228:unasgnAll></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;p228:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskAnchor" /> <c>&lt;p228:anchr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AtrbtnTaskAssignUnassignUser" /> <c>&lt;p228:atrbtn></c></item>
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AsgnTaskAssignUnassignUser" /> <c>&lt;p228:asgn></c></item>
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskProgressEventInfo" /> <c>&lt;p228:pcntCmplt></c></item>
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskScheduleEventInfo" /> <c>&lt;p228:date></c></item>
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskTitleEventInfo" /> <c>&lt;p228:title></c></item>
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskUndo" /> <c>&lt;p228:undo></c></item>
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskUnknownRecord" /> <c>&lt;p228:unknown></c></item>
+///   <item><see cref="AsgnTaskAssignUnassignUser" /> <c>&lt;p228:asgn></c></item>
+///   <item><see cref="TaskProgressEventInfo" /> <c>&lt;p228:pcntCmplt></c></item>
+///   <item><see cref="TaskScheduleEventInfo" /> <c>&lt;p228:date></c></item>
+///   <item><see cref="TaskTitleEventInfo" /> <c>&lt;p228:title></c></item>
+///   <item><see cref="TaskUndo" /> <c>&lt;p228:undo></c></item>
+///   <item><see cref="TaskUnknownRecord" /> <c>&lt;p228:unknown></c></item>
 /// </list>
 /// </remarks>
 public partial class TaskHistoryEvent : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "event");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskHistoryEvent");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "event"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskHistoryEvent"));
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistoryEvent class.
-    /// </summary>
     public TaskHistoryEvent()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistoryEvent class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskHistoryEvent(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistoryEvent class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskHistoryEvent(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistoryEvent class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TaskHistoryEvent(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>time, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: time</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public DateTimeValue? Time
     {
         get => GetAttribute<DateTimeValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -733,70 +558,55 @@ public partial class TaskHistoryEvent : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AddEmpty.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AddEmpty());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.UnasgnAllEmpty.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.UnasgnAllEmpty());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskAnchor.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskAnchor());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AtrbtnTaskAssignUnassignUser.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AtrbtnTaskAssignUnassignUser());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AsgnTaskAssignUnassignUser.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AsgnTaskAssignUnassignUser());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskProgressEventInfo.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskProgressEventInfo());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskScheduleEventInfo.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskScheduleEventInfo());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskTitleEventInfo.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskTitleEventInfo());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskUndo.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskUndo());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskUnknownRecord.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskUnknownRecord());
+        builder.AddChild(AddEmpty.ElementType, static () => new AddEmpty());
+        builder.AddChild(UnasgnAllEmpty.ElementType, static () => new UnasgnAllEmpty());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(TaskAnchor.ElementType, static () => new TaskAnchor());
+        builder.AddChild(AtrbtnTaskAssignUnassignUser.ElementType, static () => new AtrbtnTaskAssignUnassignUser());
+        builder.AddChild(AsgnTaskAssignUnassignUser.ElementType, static () => new AsgnTaskAssignUnassignUser());
+        builder.AddChild(TaskProgressEventInfo.ElementType, static () => new TaskProgressEventInfo());
+        builder.AddChild(TaskScheduleEventInfo.ElementType, static () => new TaskScheduleEventInfo());
+        builder.AddChild(TaskTitleEventInfo.ElementType, static () => new TaskTitleEventInfo());
+        builder.AddChild(TaskUndo.ElementType, static () => new TaskUndo());
+        builder.AddChild(TaskUnknownRecord.ElementType, static () => new TaskUnknownRecord());
         builder.AddElement<TaskHistoryEvent>()
-            .AddAttribute("time", a => a.Time, aBuilder =>
+            .AddAttribute("time", _ => _.Time, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AtrbtnTaskAssignUnassignUser.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskAnchor.ElementType, 0, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(AtrbtnTaskAssignUnassignUser.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(TaskAnchor.ElementType, 0, 1, version: FileFormatVersions.Microsoft365),
             new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AsgnTaskAssignUnassignUser.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-                new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AddEmpty.ElementType, 0, 1, version: FileFormatVersions.Microsoft365),
-                new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskTitleEventInfo.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-                new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskScheduleEventInfo.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-                new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskProgressEventInfo.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-                new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.UnasgnAllEmpty.ElementType, 0, 1, version: FileFormatVersions.Microsoft365),
-                new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskUndo.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-                new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskUnknownRecord.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
+                new ElementParticle(AsgnTaskAssignUnassignUser.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+                new ElementParticle(AddEmpty.ElementType, 0, 1, version: FileFormatVersions.Microsoft365),
+                new ElementParticle(TaskTitleEventInfo.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+                new ElementParticle(TaskScheduleEventInfo.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+                new ElementParticle(TaskProgressEventInfo.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+                new ElementParticle(UnasgnAllEmpty.ElementType, 0, 1, version: FileFormatVersions.Microsoft365),
+                new ElementParticle(TaskUndo.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+                new ElementParticle(TaskUnknownRecord.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
             },
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
-    /// <summary>
-    /// <para>AtrbtnTaskAssignUnassignUser.</para>
-    /// <para>Represents the following element tag in the schema: p228:atrbtn.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AtrbtnTaskAssignUnassignUser? AtrbtnTaskAssignUnassignUser
+    /// <summary>Represents p228:atrbtn. xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main</summary>
+    public AtrbtnTaskAssignUnassignUser? AtrbtnTaskAssignUnassignUser
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AtrbtnTaskAssignUnassignUser.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AtrbtnTaskAssignUnassignUser;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AtrbtnTaskAssignUnassignUser.ElementType);
+        get => GetElement(AtrbtnTaskAssignUnassignUser.ElementType) as AtrbtnTaskAssignUnassignUser;
+        set => SetElement(value, AtrbtnTaskAssignUnassignUser.ElementType);
     }
 
-    /// <summary>
-    /// <para>TaskAnchor.</para>
-    /// <para>Represents the following element tag in the schema: p228:anchr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskAnchor? TaskAnchor
+    /// <summary>Represents p228:anchr. xmlns:p228 = http://schemas.microsoft.com/office/powerpoint/2022/08/main</summary>
+    public TaskAnchor? TaskAnchor
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskAnchor.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskAnchor;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskAnchor.ElementType);
+        get => GetElement(TaskAnchor.ElementType) as TaskAnchor;
+        set => SetElement(value, TaskAnchor.ElementType);
     }
 
     /// <inheritdoc/>
@@ -804,49 +614,31 @@ public partial class TaskHistoryEvent : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TaskHistory Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p228:history.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistoryEvent" /> <c>&lt;p228:event></c></item>
+///   <item><see cref="TaskHistoryEvent" /> <c>&lt;p228:event></c></item>
 /// </list>
 /// </remarks>
 public partial class TaskHistory : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "history");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskHistory");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "history"), new("http://schemas.microsoft.com/office/powerpoint/2022/08/main", "CT_TaskHistory"));
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistory class.
-    /// </summary>
     public TaskHistory()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistory class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskHistory(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistory class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskHistory(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistory class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TaskHistory(string outerXml) : base(outerXml)
     {
     }
@@ -856,10 +648,10 @@ public partial class TaskHistory : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistoryEvent.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistoryEvent());
+        builder.AddChild(TaskHistoryEvent.ElementType, static () => new TaskHistoryEvent());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistoryEvent.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(TaskHistoryEvent.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)
         };
     }
 

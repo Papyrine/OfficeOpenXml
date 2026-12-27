@@ -15,30 +15,21 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion;
 
 /// <summary>
-/// <para>Defines the Version Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlwcv:version.</para>
 /// </summary>
 public partial class Version : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion", "version");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion", "CT_Version");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion", "version"), new("http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion", "CT_Version"));
 
-    /// <summary>
-    /// <para>warnBelowVersion, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: warnBelowVersion</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public UInt32Value? WarnBelowVersion
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>setVersion, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: setVersion</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public UInt32Value? SetVersion
     {
         get => GetAttribute<UInt32Value>();
@@ -51,8 +42,8 @@ public partial class Version : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<Version>()
-            .AddAttribute("warnBelowVersion", a => a.WarnBelowVersion)
-            .AddAttribute("setVersion", a => a.SetVersion);
+            .AddAttribute("warnBelowVersion", _ => _.WarnBelowVersion)
+            .AddAttribute("setVersion", _ => _.SetVersion);
     }
 
     /// <inheritdoc/>

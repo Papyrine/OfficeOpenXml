@@ -15,30 +15,21 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation;
 
 /// <summary>
-/// <para>Defines the AggregationInfo Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlpcalc:aggregationInfo.</para>
 /// </summary>
 public partial class AggregationInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "aggregationInfo");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_AggregationInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "aggregationInfo"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_AggregationInfo"));
 
-    /// <summary>
-    /// <para>aggregationType, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: aggregationType</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public EnumValue<OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.AggregationType>? AggregationType
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.AggregationType>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sourceField, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: sourceField</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public UInt32Value? SourceField
     {
         get => GetAttribute<UInt32Value>();
@@ -51,14 +42,8 @@ public partial class AggregationInfo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<AggregationInfo>()
-            .AddAttribute("aggregationType", a => a.AggregationType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("sourceField", a => a.SourceField, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("aggregationType", _ => _.AggregationType, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("sourceField", _ => _.SourceField, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -66,20 +51,14 @@ public partial class AggregationInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the FeatureSupport Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlpcalc:featureSupportInfo.</para>
 /// </summary>
 public partial class FeatureSupport : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "featureSupportInfo");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_FeatureSupport");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "featureSupportInfo"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_FeatureSupport"));
 
-    /// <summary>
-    /// <para>featureName, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: featureName</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? FeatureName
     {
         get => GetAttribute<StringValue>();
@@ -92,10 +71,7 @@ public partial class FeatureSupport : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<FeatureSupport>()
-            .AddAttribute("featureName", a => a.FeatureName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("featureName", _ => _.FeatureName, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -103,49 +79,31 @@ public partial class FeatureSupport : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the PivotFieldSubtotals Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlpcalc:pivotFieldSubtotals.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.SubtotalPivotItemSubtotal" /> <c>&lt;xlpcalc:subtotal></c></item>
+///   <item><see cref="SubtotalPivotItemSubtotal" /> <c>&lt;xlpcalc:subtotal></c></item>
 /// </list>
 /// </remarks>
 public partial class PivotFieldSubtotals : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "pivotFieldSubtotals");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotFieldSubtotals");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "pivotFieldSubtotals"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotFieldSubtotals"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotFieldSubtotals class.
-    /// </summary>
     public PivotFieldSubtotals()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotFieldSubtotals class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotFieldSubtotals(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotFieldSubtotals class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotFieldSubtotals(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotFieldSubtotals class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotFieldSubtotals(string outerXml) : base(outerXml)
     {
     }
@@ -155,10 +113,10 @@ public partial class PivotFieldSubtotals : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.SubtotalPivotItemSubtotal.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.SubtotalPivotItemSubtotal());
+        builder.AddChild(SubtotalPivotItemSubtotal.ElementType, static () => new SubtotalPivotItemSubtotal());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.SubtotalPivotItemSubtotal.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(SubtotalPivotItemSubtotal.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -167,49 +125,31 @@ public partial class PivotFieldSubtotals : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotAreaReferenceSubtotals Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlpcalc:pivotAreaReferenceSubtotals.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.PivotSubtotalType" /> <c>&lt;xlpcalc:subtotal></c></item>
+///   <item><see cref="PivotSubtotalType" /> <c>&lt;xlpcalc:subtotal></c></item>
 /// </list>
 /// </remarks>
 public partial class PivotAreaReferenceSubtotals : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "pivotAreaReferenceSubtotals");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotAreaReferenceSubtotals");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "pivotAreaReferenceSubtotals"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotAreaReferenceSubtotals"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotAreaReferenceSubtotals class.
-    /// </summary>
     public PivotAreaReferenceSubtotals()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotAreaReferenceSubtotals class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotAreaReferenceSubtotals(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotAreaReferenceSubtotals class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotAreaReferenceSubtotals(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotAreaReferenceSubtotals class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotAreaReferenceSubtotals(string outerXml) : base(outerXml)
     {
     }
@@ -219,10 +159,10 @@ public partial class PivotAreaReferenceSubtotals : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.PivotSubtotalType.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.PivotSubtotalType());
+        builder.AddChild(PivotSubtotalType.ElementType, static () => new PivotSubtotalType());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.PivotSubtotalType.ElementType, 1, 0, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(PivotSubtotalType.ElementType, 1, 0, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -231,49 +171,31 @@ public partial class PivotAreaReferenceSubtotals : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotTableSubtotalLineItems Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlpcalc:pivotFieldSubtotalLineItems.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.SubtotalLineItemPivotItemSubtotal" /> <c>&lt;xlpcalc:subtotalLineItem></c></item>
+///   <item><see cref="SubtotalLineItemPivotItemSubtotal" /> <c>&lt;xlpcalc:subtotalLineItem></c></item>
 /// </list>
 /// </remarks>
 public partial class PivotTableSubtotalLineItems : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "pivotFieldSubtotalLineItems");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotTableSubtotalLineItems");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "pivotFieldSubtotalLineItems"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotTableSubtotalLineItems"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotTableSubtotalLineItems class.
-    /// </summary>
     public PivotTableSubtotalLineItems()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotTableSubtotalLineItems class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotTableSubtotalLineItems(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotTableSubtotalLineItems class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotTableSubtotalLineItems(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotTableSubtotalLineItems class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotTableSubtotalLineItems(string outerXml) : base(outerXml)
     {
     }
@@ -283,10 +205,10 @@ public partial class PivotTableSubtotalLineItems : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.SubtotalLineItemPivotItemSubtotal.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.SubtotalLineItemPivotItemSubtotal());
+        builder.AddChild(SubtotalLineItemPivotItemSubtotal.ElementType, static () => new SubtotalLineItemPivotItemSubtotal());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.SubtotalLineItemPivotItemSubtotal.ElementType, 1, 0, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(SubtotalLineItemPivotItemSubtotal.ElementType, 1, 0, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -295,15 +217,12 @@ public partial class PivotTableSubtotalLineItems : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SubtotalPivotItemSubtotal Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlpcalc:subtotal.</para>
 /// </summary>
 public partial class SubtotalPivotItemSubtotal : OpenXmlPivotItemSubtotalElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "subtotal");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotItemSubtotal");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "subtotal"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotItemSubtotal"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -317,15 +236,12 @@ public partial class SubtotalPivotItemSubtotal : OpenXmlPivotItemSubtotalElement
 }
 
 /// <summary>
-/// <para>Defines the SubtotalLineItemPivotItemSubtotal Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlpcalc:subtotalLineItem.</para>
 /// </summary>
 public partial class SubtotalLineItemPivotItemSubtotal : OpenXmlPivotItemSubtotalElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "subtotalLineItem");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotItemSubtotal");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "subtotalLineItem"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotItemSubtotal"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -338,31 +254,19 @@ public partial class SubtotalLineItemPivotItemSubtotal : OpenXmlPivotItemSubtota
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SubtotalLineItemPivotItemSubtotal>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlPivotItemSubtotalElement Class.</para>
-/// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Microsoft365 and above.</summary>
 public abstract partial class OpenXmlPivotItemSubtotalElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotItemSubtotal");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotItemSubtotal"));
 
-    /// <summary>
-    /// <para>subtotalType, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: subtotalType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.AggregationType>? SubtotalType
+    /// <summary>Only available in Microsoft365 and later</summary>
+    public EnumValue<AggregationType>? SubtotalType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.AggregationType>>();
+        get => GetAttribute<EnumValue<AggregationType>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>itemLocation, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: itemLocation</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public UInt32Value? ItemLocation
     {
         get => GetAttribute<UInt32Value>();
@@ -373,35 +277,23 @@ public abstract partial class OpenXmlPivotItemSubtotalElement : OpenXmlLeafEleme
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<OpenXmlPivotItemSubtotalElement>()
-            .AddAttribute("subtotalType", a => a.SubtotalType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("itemLocation", a => a.ItemLocation, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("subtotalType", _ => _.SubtotalType, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("itemLocation", _ => _.ItemLocation, _ => _.AddValidator(RequiredValidator.Instance));
     }
 }
 
 /// <summary>
-/// <para>Defines the PivotSubtotalType Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlpcalc:subtotal.</para>
 /// </summary>
 public partial class PivotSubtotalType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "subtotal");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotSubtotalType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "subtotal"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/pivot2023Calculation", "CT_PivotSubtotalType"));
 
-    /// <summary>
-    /// <para>subtotalType, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: subtotalType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.AggregationType>? SubtotalType
+    /// <summary>Only available in Microsoft365 and later</summary>
+    public EnumValue<AggregationType>? SubtotalType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation.AggregationType>>();
+        get => GetAttribute<EnumValue<AggregationType>>();
         set => SetAttribute(value);
     }
 
@@ -411,25 +303,16 @@ public partial class PivotSubtotalType : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<PivotSubtotalType>()
-            .AddAttribute("subtotalType", a => a.SubtotalType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("subtotalType", _ => _.SubtotalType, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotSubtotalType>(deep);
 }
 
-/// <summary>
-/// Defines the AggregationType enumeration.
-/// </summary>
 public readonly record struct AggregationType : IEnumValue, IEnumValueFactory<AggregationType>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AggregationType enum instance
-    /// </summary>
     public AggregationType(string value) => _value = value;
     AggregationType IEnumValueFactory<AggregationType>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -444,30 +327,10 @@ public readonly record struct AggregationType : IEnumValue, IEnumValueFactory<Ag
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "distinctCount";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Microsoft365;
-    /// <summary>
-    /// distinctCount.
-    /// <para>When the item is serialized out as xml, its value is "distinctCount".</para>
-    /// </summary>
     public static AggregationType DistinctCount => new("distinctCount");
-    /// <summary>
-    /// median.
-    /// <para>When the item is serialized out as xml, its value is "median".</para>
-    /// </summary>
     public static AggregationType Median => new("median");
-    /// <summary>
-    /// distinctDuplicates.
-    /// <para>When the item is serialized out as xml, its value is "distinctDuplicates".</para>
-    /// </summary>
     public static AggregationType DistinctDuplicates => new("distinctDuplicates");
-    /// <summary>
-    /// countValuesDuplicated.
-    /// <para>When the item is serialized out as xml, its value is "countValuesDuplicated".</para>
-    /// </summary>
     public static AggregationType CountValuesDuplicated => new("countValuesDuplicated");
-    /// <summary>
-    /// countRepeatValues.
-    /// <para>When the item is serialized out as xml, its value is "countRepeatValues".</para>
-    /// </summary>
     public static AggregationType CountRepeatValues => new("countRepeatValues");
 
 }

@@ -14,16 +14,10 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Vml.Wordprocessing;
 
-/// <summary>
-/// <para>Top Border.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w10:bordertop.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is w10:bordertop.</summary>
 public partial class TopBorder : BorderType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:word", "bordertop");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:word", "CT_Border");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "bordertop"), new("urn:schemas-microsoft-com:office:word", "CT_Border"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -35,16 +29,10 @@ public partial class TopBorder : BorderType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TopBorder>(deep);
 }
 
-/// <summary>
-/// <para>Left Border.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w10:borderleft.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is w10:borderleft.</summary>
 public partial class LeftBorder : BorderType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:word", "borderleft");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:word", "CT_Border");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "borderleft"), new("urn:schemas-microsoft-com:office:word", "CT_Border"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -56,16 +44,10 @@ public partial class LeftBorder : BorderType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LeftBorder>(deep);
 }
 
-/// <summary>
-/// <para>Right Border.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w10:borderright.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is w10:borderright.</summary>
 public partial class RightBorder : BorderType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:word", "borderright");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:word", "CT_Border");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "borderright"), new("urn:schemas-microsoft-com:office:word", "CT_Border"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -77,16 +59,10 @@ public partial class RightBorder : BorderType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RightBorder>(deep);
 }
 
-/// <summary>
-/// <para>Bottom Border.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w10:borderbottom.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is w10:borderbottom.</summary>
 public partial class BottomBorder : BorderType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:word", "borderbottom");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:word", "CT_Border");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "borderbottom"), new("urn:schemas-microsoft-com:office:word", "CT_Border"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -98,41 +74,25 @@ public partial class BottomBorder : BorderType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BottomBorder>(deep);
 }
 
-/// <summary>
-/// <para>Defines the BorderType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class BorderType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:word", "CT_Border");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("urn:schemas-microsoft-com:office:word", "CT_Border"));
 
-    /// <summary>
-    /// <para>Border Style</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Wordprocessing.BorderValues>? Type
+    /// <summary>Border Style</summary>
+    public EnumValue<BorderValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Wordprocessing.BorderValues>>();
+        get => GetAttribute<EnumValue<BorderValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Border Width</para>
-    /// <para>Represents the following attribute in the schema: width</para>
-    /// </summary>
+    /// <summary>Border Width</summary>
     public IntegerValue? Width
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Border shadow</para>
-    /// <para>Represents the following attribute in the schema: shadow</para>
-    /// </summary>
+    /// <summary>Border shadow</summary>
     public TrueFalseValue? Shadow
     {
         get => GetAttribute<TrueFalseValue>();
@@ -143,63 +103,45 @@ public abstract partial class BorderType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<BorderType>()
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("width", a => a.Width, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { IsPositive = (true) });
-            })
-            .AddAttribute("shadow", a => a.Shadow);
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("width", _ => _.Width, _ => _.AddValidator(new NumberValidator() { IsPositive = (true) }))
+            .AddAttribute("shadow", _ => _.Shadow);
     }
 }
 
 /// <summary>
 /// <para>Text Wrapping.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is w10:wrap.</para>
 /// </summary>
 public partial class TextWrap : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:word", "wrap");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:word", "CT_Wrap");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "wrap"), new("urn:schemas-microsoft-com:office:word", "CT_Wrap"));
 
-    /// <summary>
-    /// <para>Wrapping type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Wordprocessing.WrapValues>? Type
+    /// <summary>Wrapping type</summary>
+    public EnumValue<WrapValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Wordprocessing.WrapValues>>();
+        get => GetAttribute<EnumValue<WrapValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Wrapping side</para>
-    /// <para>Represents the following attribute in the schema: side</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Wordprocessing.WrapSideValues>? Side
+    /// <summary>Wrapping side</summary>
+    public EnumValue<WrapSideValues>? Side
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Wordprocessing.WrapSideValues>>();
+        get => GetAttribute<EnumValue<WrapSideValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Horizontal Positioning Base</para>
-    /// <para>Represents the following attribute in the schema: anchorx</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Wordprocessing.HorizontalAnchorValues>? AnchorX
+    /// <summary>Horizontal Positioning Base. Represents anchorx in the schema</summary>
+    public EnumValue<HorizontalAnchorValues>? AnchorX
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Wordprocessing.HorizontalAnchorValues>>();
+        get => GetAttribute<EnumValue<HorizontalAnchorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Vertical Positioning Base</para>
-    /// <para>Represents the following attribute in the schema: anchory</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Wordprocessing.VerticalAnchorValues>? AnchorY
+    /// <summary>Vertical Positioning Base. Represents anchory in the schema</summary>
+    public EnumValue<VerticalAnchorValues>? AnchorY
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Wordprocessing.VerticalAnchorValues>>();
+        get => GetAttribute<EnumValue<VerticalAnchorValues>>();
         set => SetAttribute(value);
     }
 
@@ -208,10 +150,10 @@ public partial class TextWrap : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<TextWrap>()
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("side", a => a.Side)
-            .AddAttribute("anchorx", a => a.AnchorX)
-            .AddAttribute("anchory", a => a.AnchorY);
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("side", _ => _.Side)
+            .AddAttribute("anchorx", _ => _.AnchorX)
+            .AddAttribute("anchory", _ => _.AnchorY);
     }
 
     /// <inheritdoc/>
@@ -220,14 +162,11 @@ public partial class TextWrap : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Anchor Location Is Locked.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is w10:anchorlock.</para>
 /// </summary>
 public partial class AnchorLock : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:word", "anchorlock");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:word", "CT_AnchorLock");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "anchorlock"), new("urn:schemas-microsoft-com:office:word", "CT_AnchorLock"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -239,15 +178,9 @@ public partial class AnchorLock : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnchorLock>(deep);
 }
 
-/// <summary>
-/// Border Type
-/// </summary>
 public readonly record struct BorderValues : IEnumValue, IEnumValueFactory<BorderValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new BorderValues enum instance
-    /// </summary>
     public BorderValues(string value) => _value = value;
     BorderValues IEnumValueFactory<BorderValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -284,153 +217,67 @@ public readonly record struct BorderValues : IEnumValue, IEnumValueFactory<Borde
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// No Border.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
+    /// <summary>No Border</summary>
     public static BorderValues None => new("none");
-    /// <summary>
-    /// Single Line Border.
-    /// <para>When the item is serialized out as xml, its value is "single".</para>
-    /// </summary>
+    /// <summary>Single Line Border</summary>
     public static BorderValues Single => new("single");
-    /// <summary>
-    /// Thick Line Border.
-    /// <para>When the item is serialized out as xml, its value is "thick".</para>
-    /// </summary>
+    /// <summary>Thick Line Border</summary>
     public static BorderValues Thick => new("thick");
-    /// <summary>
-    /// Double Line Border.
-    /// <para>When the item is serialized out as xml, its value is "double".</para>
-    /// </summary>
+    /// <summary>Double Line Border</summary>
     public static BorderValues Double => new("double");
-    /// <summary>
-    /// Hairline Border.
-    /// <para>When the item is serialized out as xml, its value is "hairline".</para>
-    /// </summary>
+    /// <summary>Hairline Border</summary>
     public static BorderValues Hairline => new("hairline");
-    /// <summary>
-    /// Dotted Border.
-    /// <para>When the item is serialized out as xml, its value is "dot".</para>
-    /// </summary>
+    /// <summary>Dotted Border</summary>
     public static BorderValues Dot => new("dot");
-    /// <summary>
-    /// pecifies a line border consisting of a dashed line around the parent object..
-    /// <para>When the item is serialized out as xml, its value is "dash".</para>
-    /// </summary>
+    /// <summary>pecifies a line border consisting of a dashed line around the parent object</summary>
     public static BorderValues Dash => new("dash");
-    /// <summary>
-    /// Dot Dash Border.
-    /// <para>When the item is serialized out as xml, its value is "dotDash".</para>
-    /// </summary>
+    /// <summary>Dot Dash Border</summary>
     public static BorderValues DotDash => new("dotDash");
-    /// <summary>
-    /// Dash Dot Dot Border.
-    /// <para>When the item is serialized out as xml, its value is "dashDotDot".</para>
-    /// </summary>
+    /// <summary>Dash Dot Dot Border</summary>
     public static BorderValues DashDotDot => new("dashDotDot");
-    /// <summary>
-    /// Triple Line Border.
-    /// <para>When the item is serialized out as xml, its value is "triple".</para>
-    /// </summary>
+    /// <summary>Triple Line Border</summary>
     public static BorderValues Triple => new("triple");
-    /// <summary>
-    /// Thin Thick Small Gap Border.
-    /// <para>When the item is serialized out as xml, its value is "thinThickSmall".</para>
-    /// </summary>
+    /// <summary>Thin Thick Small Gap Border</summary>
     public static BorderValues ThinThickSmall => new("thinThickSmall");
-    /// <summary>
-    /// Small thick-thin lines border.
-    /// <para>When the item is serialized out as xml, its value is "thickThinSmall".</para>
-    /// </summary>
+    /// <summary>Small thick-thin lines border</summary>
     public static BorderValues ThickThinSmall => new("thickThinSmall");
-    /// <summary>
-    /// Small thin-thick-thin Lines Border.
-    /// <para>When the item is serialized out as xml, its value is "thickBetweenThinSmall".</para>
-    /// </summary>
+    /// <summary>Small thin-thick-thin Lines Border</summary>
     public static BorderValues ThickBetweenThinSmall => new("thickBetweenThinSmall");
-    /// <summary>
-    /// Thin Thick Line Border.
-    /// <para>When the item is serialized out as xml, its value is "thinThick".</para>
-    /// </summary>
+    /// <summary>Thin Thick Line Border</summary>
     public static BorderValues ThinThick => new("thinThick");
-    /// <summary>
-    /// Thick Thin Line Border.
-    /// <para>When the item is serialized out as xml, its value is "thickThin".</para>
-    /// </summary>
+    /// <summary>Thick Thin Line Border</summary>
     public static BorderValues ThickThin => new("thickThin");
-    /// <summary>
-    /// Thin-thick-thin Border.
-    /// <para>When the item is serialized out as xml, its value is "thickBetweenThin".</para>
-    /// </summary>
+    /// <summary>Thin-thick-thin Border</summary>
     public static BorderValues ThickBetweenThin => new("thickBetweenThin");
-    /// <summary>
-    /// Thin Thick Large Gap Border.
-    /// <para>When the item is serialized out as xml, its value is "thinThickLarge".</para>
-    /// </summary>
+    /// <summary>Thin Thick Large Gap Border</summary>
     public static BorderValues ThinThickLarge => new("thinThickLarge");
-    /// <summary>
-    /// Thick Thin Large Gap Border.
-    /// <para>When the item is serialized out as xml, its value is "thickThinLarge".</para>
-    /// </summary>
+    /// <summary>Thick Thin Large Gap Border</summary>
     public static BorderValues ThickThinLarge => new("thickThinLarge");
-    /// <summary>
-    /// Large thin-thick-thin Border.
-    /// <para>When the item is serialized out as xml, its value is "thickBetweenThinLarge".</para>
-    /// </summary>
+    /// <summary>Large thin-thick-thin Border</summary>
     public static BorderValues ThickBetweenThinLarge => new("thickBetweenThinLarge");
-    /// <summary>
-    /// Wavy Border.
-    /// <para>When the item is serialized out as xml, its value is "wave".</para>
-    /// </summary>
+    /// <summary>Wavy Border</summary>
     public static BorderValues Wave => new("wave");
-    /// <summary>
-    /// Double Wavy Lines Border.
-    /// <para>When the item is serialized out as xml, its value is "doubleWave".</para>
-    /// </summary>
+    /// <summary>Double Wavy Lines Border</summary>
     public static BorderValues DoubleWave => new("doubleWave");
-    /// <summary>
-    /// Small Dash Border.
-    /// <para>When the item is serialized out as xml, its value is "dashedSmall".</para>
-    /// </summary>
+    /// <summary>Small Dash Border</summary>
     public static BorderValues DashedSmall => new("dashedSmall");
-    /// <summary>
-    /// Stroked Dash Dot Border.
-    /// <para>When the item is serialized out as xml, its value is "dashDotStroked".</para>
-    /// </summary>
+    /// <summary>Stroked Dash Dot Border</summary>
     public static BorderValues DashDotStroked => new("dashDotStroked");
-    /// <summary>
-    /// 3D Embossed Border.
-    /// <para>When the item is serialized out as xml, its value is "threeDEmboss".</para>
-    /// </summary>
+    /// <summary>3D Embossed Border</summary>
     public static BorderValues ThreeDEmboss => new("threeDEmboss");
-    /// <summary>
-    /// 3D Engraved Border.
-    /// <para>When the item is serialized out as xml, its value is "threeDEngrave".</para>
-    /// </summary>
+    /// <summary>3D Engraved Border</summary>
     public static BorderValues ThreeDEngrave => new("threeDEngrave");
-    /// <summary>
-    /// Outset Border.
-    /// <para>When the item is serialized out as xml, its value is "HTMLOutset".</para>
-    /// </summary>
+    /// <summary>Outset Border</summary>
     public static BorderValues HTMLOutset => new("HTMLOutset");
-    /// <summary>
-    /// Inset Border.
-    /// <para>When the item is serialized out as xml, its value is "HTMLInset".</para>
-    /// </summary>
+    /// <summary>Inset Border</summary>
     public static BorderValues HTMLInset => new("HTMLInset");
 
 }
 
-/// <summary>
-/// Text Wrapping Type
-/// </summary>
+/// <summary>Text Wrapping Type</summary>
 public readonly record struct WrapValues : IEnumValue, IEnumValueFactory<WrapValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new WrapValues enum instance
-    /// </summary>
     public WrapValues(string value) => _value = value;
     WrapValues IEnumValueFactory<WrapValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -445,43 +292,23 @@ public readonly record struct WrapValues : IEnumValue, IEnumValueFactory<WrapVal
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "topAndBottom";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Top and bottom wrapping.
-    /// <para>When the item is serialized out as xml, its value is "topAndBottom".</para>
-    /// </summary>
+    /// <summary>Top and bottom wrapping</summary>
     public static WrapValues TopAndBottom => new("topAndBottom");
-    /// <summary>
-    /// Square wrapping.
-    /// <para>When the item is serialized out as xml, its value is "square".</para>
-    /// </summary>
+    /// <summary>Square wrapping</summary>
     public static WrapValues Square => new("square");
-    /// <summary>
-    /// No wrapping.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
+    /// <summary>No wrapping</summary>
     public static WrapValues None => new("none");
-    /// <summary>
-    /// Tight wrapping.
-    /// <para>When the item is serialized out as xml, its value is "tight".</para>
-    /// </summary>
+    /// <summary>Tight wrapping</summary>
     public static WrapValues Tight => new("tight");
-    /// <summary>
-    /// Through wrapping.
-    /// <para>When the item is serialized out as xml, its value is "through".</para>
-    /// </summary>
+    /// <summary>Through wrapping</summary>
     public static WrapValues Through => new("through");
 
 }
 
-/// <summary>
-/// Text Wrapping Side
-/// </summary>
+/// <summary>Text Wrapping Side</summary>
 public readonly record struct WrapSideValues : IEnumValue, IEnumValueFactory<WrapSideValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new WrapSideValues enum instance
-    /// </summary>
     public WrapSideValues(string value) => _value = value;
     WrapSideValues IEnumValueFactory<WrapSideValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -495,38 +322,20 @@ public readonly record struct WrapSideValues : IEnumValue, IEnumValueFactory<Wra
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "both";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Both sides.
-    /// <para>When the item is serialized out as xml, its value is "both".</para>
-    /// </summary>
+    /// <summary>Both sides</summary>
     public static WrapSideValues Both => new("both");
-    /// <summary>
-    /// Left side.
-    /// <para>When the item is serialized out as xml, its value is "left".</para>
-    /// </summary>
+    /// <summary>Left side</summary>
     public static WrapSideValues Left => new("left");
-    /// <summary>
-    /// Right side.
-    /// <para>When the item is serialized out as xml, its value is "right".</para>
-    /// </summary>
+    /// <summary>Right side</summary>
     public static WrapSideValues Right => new("right");
-    /// <summary>
-    /// Largest side.
-    /// <para>When the item is serialized out as xml, its value is "largest".</para>
-    /// </summary>
+    /// <summary>Largest side</summary>
     public static WrapSideValues Largest => new("largest");
 
 }
 
-/// <summary>
-/// Horizontal Anchor Type
-/// </summary>
 public readonly record struct HorizontalAnchorValues : IEnumValue, IEnumValueFactory<HorizontalAnchorValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new HorizontalAnchorValues enum instance
-    /// </summary>
     public HorizontalAnchorValues(string value) => _value = value;
     HorizontalAnchorValues IEnumValueFactory<HorizontalAnchorValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -539,33 +348,15 @@ public readonly record struct HorizontalAnchorValues : IEnumValue, IEnumValueFac
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "margin";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Margin.
-    /// <para>When the item is serialized out as xml, its value is "margin".</para>
-    /// </summary>
     public static HorizontalAnchorValues Margin => new("margin");
-    /// <summary>
-    /// Page.
-    /// <para>When the item is serialized out as xml, its value is "page".</para>
-    /// </summary>
     public static HorizontalAnchorValues Page => new("page");
-    /// <summary>
-    /// Text.
-    /// <para>When the item is serialized out as xml, its value is "text".</para>
-    /// </summary>
     public static HorizontalAnchorValues Text => new("text");
 
 }
 
-/// <summary>
-/// Vertical Anchor Type
-/// </summary>
 public readonly record struct VerticalAnchorValues : IEnumValue, IEnumValueFactory<VerticalAnchorValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new VerticalAnchorValues enum instance
-    /// </summary>
     public VerticalAnchorValues(string value) => _value = value;
     VerticalAnchorValues IEnumValueFactory<VerticalAnchorValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -578,20 +369,8 @@ public readonly record struct VerticalAnchorValues : IEnumValue, IEnumValueFacto
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "margin";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Margin.
-    /// <para>When the item is serialized out as xml, its value is "margin".</para>
-    /// </summary>
     public static VerticalAnchorValues Margin => new("margin");
-    /// <summary>
-    /// Page.
-    /// <para>When the item is serialized out as xml, its value is "page".</para>
-    /// </summary>
     public static VerticalAnchorValues Page => new("page");
-    /// <summary>
-    /// Text.
-    /// <para>When the item is serialized out as xml, its value is "text".</para>
-    /// </summary>
     public static VerticalAnchorValues Text => new("text");
 
 }

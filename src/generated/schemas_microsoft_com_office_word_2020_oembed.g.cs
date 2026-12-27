@@ -15,40 +15,28 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.Word.Y2020.OEmbed;
 
 /// <summary>
-/// <para>Defines the OEmbed Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is woe:oembed.</para>
 /// </summary>
 public partial class OEmbed : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2020/oembed", "oembed");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2020/oembed", "CT_OEmbed");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2020/oembed", "oembed"), new("http://schemas.microsoft.com/office/word/2020/oembed", "CT_OEmbed"));
 
-    /// <summary>
-    /// <para>oEmbedUrl, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: oEmbedUrl</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? OEmbedUrl
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>mediaType, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: mediaType</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? MediaType
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>picLocksAutoForOEmbed, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: picLocksAutoForOEmbed</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public BooleanValue? PicLocksAutoForOEmbed
     {
         get => GetAttribute<BooleanValue>();
@@ -61,15 +49,9 @@ public partial class OEmbed : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<OEmbed>()
-            .AddAttribute("oEmbedUrl", a => a.OEmbedUrl, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("mediaType", a => a.MediaType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("picLocksAutoForOEmbed", a => a.PicLocksAutoForOEmbed);
+            .AddAttribute("oEmbedUrl", _ => _.OEmbedUrl, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("mediaType", _ => _.MediaType, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("picLocksAutoForOEmbed", _ => _.PicLocksAutoForOEmbed);
     }
 
     /// <inheritdoc/>

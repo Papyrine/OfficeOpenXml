@@ -16,49 +16,31 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2021.PowerPoint.Designer;
 
 /// <summary>
-/// <para>Defines the DesignerTagList Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p202:designTagLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTag" /> <c>&lt;p202:designTag></c></item>
+///   <item><see cref="DesignerTag" /> <c>&lt;p202:designTag></c></item>
 /// </list>
 /// </remarks>
 public partial class DesignerTagList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "designTagLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "CT_DesignerTagList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "designTagLst"), new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "CT_DesignerTagList"));
 
-    /// <summary>
-    /// Initializes a new instance of the DesignerTagList class.
-    /// </summary>
     public DesignerTagList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DesignerTagList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DesignerTagList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DesignerTagList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DesignerTagList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DesignerTagList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DesignerTagList(string outerXml) : base(outerXml)
     {
     }
@@ -68,10 +50,10 @@ public partial class DesignerTagList : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTag.ElementType, static () => new OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTag());
+        builder.AddChild(DesignerTag.ElementType, static () => new DesignerTag());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTag.ElementType, 0, 0, version: FileFormatVersions.Office2021)
+            new ElementParticle(DesignerTag.ElementType, 0, 0, version: FileFormatVersions.Office2021)
         };
     }
 
@@ -80,12 +62,11 @@ public partial class DesignerTagList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DesignerDrawingProps Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p202:designPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2021.PowerPoint.Designer.ExtensionList" /> <c>&lt;p202:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTagList" /> <c>&lt;p202:designTagLst></c></item>
@@ -93,45 +74,25 @@ public partial class DesignerTagList : OpenXmlCompositeElement
 /// </remarks>
 public partial class DesignerDrawingProps : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "designPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "CT_DesignerDrawingProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "designPr"), new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "CT_DesignerDrawingProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the DesignerDrawingProps class.
-    /// </summary>
     public DesignerDrawingProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DesignerDrawingProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DesignerDrawingProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DesignerDrawingProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DesignerDrawingProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DesignerDrawingProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DesignerDrawingProps(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>edtDesignElem, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: edtDesignElem</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public BooleanValue? EdtDesignElem
     {
         get => GetAttribute<BooleanValue>();
@@ -143,41 +104,29 @@ public partial class DesignerDrawingProps : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.PowerPoint.Designer.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.PowerPoint.Designer.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTagList.ElementType, static () => new OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTagList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(DesignerTagList.ElementType, static () => new DesignerTagList());
         builder.AddElement<DesignerDrawingProps>()
-            .AddAttribute("edtDesignElem", a => a.EdtDesignElem);
+            .AddAttribute("edtDesignElem", _ => _.EdtDesignElem);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTagList.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(OfficeOpenXml.Office2021.PowerPoint.Designer.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+            new ElementParticle(DesignerTagList.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
         };
     }
 
-    /// <summary>
-    /// <para>DesignerTagList.</para>
-    /// <para>Represents the following element tag in the schema: p202:designTagLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p202 = http://schemas.microsoft.com/office/powerpoint/2020/02/main
-    /// </remarks>
-    public OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTagList? DesignerTagList
+    /// <summary>Represents p202:designTagLst. xmlns:p202 = http://schemas.microsoft.com/office/powerpoint/2020/02/main</summary>
+    public DesignerTagList? DesignerTagList
     {
-        get => GetElement(OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTagList.ElementType) as OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTagList;
-        set => SetElement(value, OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerTagList.ElementType);
+        get => GetElement(DesignerTagList.ElementType) as DesignerTagList;
+        set => SetElement(value, DesignerTagList.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: p202:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p202 = http://schemas.microsoft.com/office/powerpoint/2020/02/main
-    /// </remarks>
-    public OfficeOpenXml.Office2021.PowerPoint.Designer.ExtensionList? ExtensionList
+    /// <summary>Represents p202:extLst. xmlns:p202 = http://schemas.microsoft.com/office/powerpoint/2020/02/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2021.PowerPoint.Designer.ExtensionList.ElementType) as OfficeOpenXml.Office2021.PowerPoint.Designer.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2021.PowerPoint.Designer.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -185,30 +134,21 @@ public partial class DesignerDrawingProps : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DesignerTag Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p202:designTag.</para>
 /// </summary>
 public partial class DesignerTag : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "designTag");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "CT_DesignerTag");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "designTag"), new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "CT_DesignerTag"));
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -221,14 +161,8 @@ public partial class DesignerTag : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<DesignerTag>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -236,49 +170,31 @@ public partial class DesignerTag : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ExtensionList Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p202:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Presentation.Extension" /> <c>&lt;p:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "extLst"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }

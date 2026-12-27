@@ -15,49 +15,31 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2019.Word.Cid;
 
 /// <summary>
-/// <para>Defines the CommentsIds Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is w16cid:commentsIds.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Word.Cid.CommentId" /> <c>&lt;w16cid:commentId></c></item>
+///   <item><see cref="CommentId" /> <c>&lt;w16cid:commentId></c></item>
 /// </list>
 /// </remarks>
 public partial class CommentsIds : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "commentsIds");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "CT_CommentsIds");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "commentsIds"), new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "CT_CommentsIds"));
 
-    /// <summary>
-    /// Initializes a new instance of the CommentsIds class.
-    /// </summary>
     public CommentsIds()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentsIds class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CommentsIds(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentsIds class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CommentsIds(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentsIds class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CommentsIds(string outerXml) : base(outerXml)
     {
     }
@@ -67,10 +49,10 @@ public partial class CommentsIds : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Word.Cid.CommentId.ElementType, static () => new OfficeOpenXml.Office2019.Word.Cid.CommentId());
+        builder.AddChild(CommentId.ElementType, static () => new CommentId());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Word.Cid.CommentId.ElementType, 0, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(CommentId.ElementType, 0, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -110,36 +92,21 @@ public partial class CommentsIds : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the CommentId Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is w16cid:commentId.</para>
 /// </summary>
 public partial class CommentId : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "commentId");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "CT_CommentId");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "commentId"), new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "CT_CommentId"));
 
-    /// <summary>
-    /// <para>paraId, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: w16cid:paraId</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:w16cid=http://schemas.microsoft.com/office/word/2016/wordml/cid
-    /// </remarks>
+    /// <summary>Only available in Office 2019 and later. Represents w16cid:paraId in the schema: xmlns:w16cid=http://schemas.microsoft.com/office/word/2016/wordml/cid</summary>
     public HexBinaryValue? ParaId
     {
         get => GetAttribute<HexBinaryValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>durableId, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: w16cid:durableId</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:w16cid=http://schemas.microsoft.com/office/word/2016/wordml/cid
-    /// </remarks>
+    /// <summary>Only available in Office 2019 and later. Represents w16cid:durableId in the schema: xmlns:w16cid=http://schemas.microsoft.com/office/word/2016/wordml/cid</summary>
     public HexBinaryValue? DurableId
     {
         get => GetAttribute<HexBinaryValue>();
@@ -152,17 +119,17 @@ public partial class CommentId : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<CommentId>()
-            .AddAttribute("w16cid:paraId", a => a.ParaId, aBuilder =>
+            .AddAttribute("w16cid:paraId", _ => _.ParaId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2019));
-                aBuilder.AddValidator(new StringValidator() { Length = (4L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2019));
+                _.AddValidator(new StringValidator() { Length = (4L) });
             })
-            .AddAttribute("w16cid:durableId", a => a.DurableId, aBuilder =>
+            .AddAttribute("w16cid:durableId", _ => _.DurableId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2019));
-                aBuilder.AddValidator(new StringValidator() { Length = (4L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2019));
+                _.AddValidator(new StringValidator() { Length = (4L) });
             });
     }
 

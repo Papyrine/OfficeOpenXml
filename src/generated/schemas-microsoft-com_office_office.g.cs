@@ -17,11 +17,10 @@ namespace OfficeOpenXml.Vml.Office;
 
 /// <summary>
 /// <para>New Shape Defaults.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:shapedefaults.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
 ///   <item><see cref="OfficeOpenXml.Vml.Office.ColorMenu" /> <c>&lt;o:colormenu></c></item>
@@ -38,150 +37,90 @@ namespace OfficeOpenXml.Vml.Office;
 /// </remarks>
 public partial class ShapeDefaults : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "shapedefaults");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_ShapeDefaults");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "shapedefaults"), new("urn:schemas-microsoft-com:office:office", "CT_ShapeDefaults"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeDefaults class.
-    /// </summary>
     public ShapeDefaults()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeDefaults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeDefaults(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeDefaults class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeDefaults(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeDefaults class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ShapeDefaults(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Shape ID Optional Storage</para>
-    /// <para>Represents the following attribute in the schema: spidmax</para>
-    /// </summary>
+    /// <summary>Shape ID Optional Storage. Represents spidmax in the schema</summary>
     public IntegerValue? MaxShapeId
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>style</para>
-    /// <para>Represents the following attribute in the schema: style</para>
-    /// </summary>
     public StringValue? Style
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Shape Fill Toggle</para>
-    /// <para>Represents the following attribute in the schema: fill</para>
-    /// </summary>
+    /// <summary>Shape Fill Toggle. Represents fill in the schema</summary>
     public TrueFalseValue? BeFilled
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Default Fill Color</para>
-    /// <para>Represents the following attribute in the schema: fillcolor</para>
-    /// </summary>
+    /// <summary>Default Fill Color. Represents fillcolor in the schema</summary>
     public StringValue? FillColor
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Shape Stroke Toggle</para>
-    /// <para>Represents the following attribute in the schema: stroke</para>
-    /// </summary>
+    /// <summary>Shape Stroke Toggle. Represents stroke in the schema</summary>
     public TrueFalseValue? IsStroke
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Shape Stroke Color</para>
-    /// <para>Represents the following attribute in the schema: strokecolor</para>
-    /// </summary>
+    /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
     public StringValue? StrokeColor
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Allow in Table Cell</para>
-    /// <para>Represents the following attribute in the schema: o:allowincell</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
     public TrueFalseValue? AllowInCell
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>allowoverlap</para>
-    /// <para>Represents the following attribute in the schema: o:allowoverlap</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
+    /// <summary>Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
     public TrueFalseValue? AllowOverlap
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>insetmode</para>
-    /// <para>Represents the following attribute in the schema: o:insetmode</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
+    /// <summary>Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
+    public EnumValue<InsetMarginValues>? InsetMode
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
+        get => GetAttribute<EnumValue<InsetMarginValues>>();
         set => SetAttribute(value);
     }
 
@@ -189,28 +128,28 @@ public partial class ShapeDefaults : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Vml.Office.Callout.ElementType, static () => new OfficeOpenXml.Vml.Office.Callout());
-        builder.AddChild(OfficeOpenXml.Vml.Office.ColorMenu.ElementType, static () => new OfficeOpenXml.Vml.Office.ColorMenu());
-        builder.AddChild(OfficeOpenXml.Vml.Office.ColorMostRecentlyUsed.ElementType, static () => new OfficeOpenXml.Vml.Office.ColorMostRecentlyUsed());
-        builder.AddChild(OfficeOpenXml.Vml.Office.Extrusion.ElementType, static () => new OfficeOpenXml.Vml.Office.Extrusion());
-        builder.AddChild(OfficeOpenXml.Vml.Office.Lock.ElementType, static () => new OfficeOpenXml.Vml.Office.Lock());
-        builder.AddChild(OfficeOpenXml.Vml.Office.Skew.ElementType, static () => new OfficeOpenXml.Vml.Office.Skew());
+        builder.AddChild(Callout.ElementType, static () => new Callout());
+        builder.AddChild(ColorMenu.ElementType, static () => new ColorMenu());
+        builder.AddChild(ColorMostRecentlyUsed.ElementType, static () => new ColorMostRecentlyUsed());
+        builder.AddChild(Extrusion.ElementType, static () => new Extrusion());
+        builder.AddChild(Lock.ElementType, static () => new Lock());
+        builder.AddChild(Skew.ElementType, static () => new Skew());
         builder.AddChild(OfficeOpenXml.Vml.Fill.ElementType, static () => new OfficeOpenXml.Vml.Fill());
         builder.AddChild(OfficeOpenXml.Vml.ImageData.ElementType, static () => new OfficeOpenXml.Vml.ImageData());
         builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
         builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
         builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
         builder.AddElement<ShapeDefaults>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("spidmax", a => a.MaxShapeId)
-            .AddAttribute("style", a => a.Style)
-            .AddAttribute("fill", a => a.BeFilled)
-            .AddAttribute("fillcolor", a => a.FillColor)
-            .AddAttribute("stroke", a => a.IsStroke)
-            .AddAttribute("strokecolor", a => a.StrokeColor)
-            .AddAttribute("o:allowincell", a => a.AllowInCell)
-            .AddAttribute("o:allowoverlap", a => a.AllowOverlap)
-            .AddAttribute("o:insetmode", a => a.InsetMode);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("spidmax", _ => _.MaxShapeId)
+            .AddAttribute("style", _ => _.Style)
+            .AddAttribute("fill", _ => _.BeFilled)
+            .AddAttribute("fillcolor", _ => _.FillColor)
+            .AddAttribute("stroke", _ => _.IsStroke)
+            .AddAttribute("strokecolor", _ => _.StrokeColor)
+            .AddAttribute("o:allowincell", _ => _.AllowInCell)
+            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
+            .AddAttribute("o:insetmode", _ => _.InsetMode);
         builder.Particle = new CompositeParticle.Builder(ParticleType.All, 0, 1)
         {
             new ElementParticle(OfficeOpenXml.Vml.Fill.ElementType, 0, 1),
@@ -218,156 +157,90 @@ public partial class ShapeDefaults : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Vml.Stroke.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Vml.TextBox.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Vml.Shadow.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.ColorMostRecentlyUsed.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.ColorMenu.ElementType, 0, 1)
+            new ElementParticle(Skew.ElementType, 0, 1),
+            new ElementParticle(Extrusion.ElementType, 0, 1),
+            new ElementParticle(Callout.ElementType, 0, 1),
+            new ElementParticle(Lock.ElementType, 0, 1),
+            new ElementParticle(ColorMostRecentlyUsed.ElementType, 0, 1),
+            new ElementParticle(ColorMenu.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Fill.</para>
-    /// <para>Represents the following element tag in the schema: v:fill.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v = urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>Represents v:fill. xmlns:v = urn:schemas-microsoft-com:vml</summary>
     public OfficeOpenXml.Vml.Fill? Fill
     {
         get => GetElement(OfficeOpenXml.Vml.Fill.ElementType) as OfficeOpenXml.Vml.Fill;
         set => SetElement(value, OfficeOpenXml.Vml.Fill.ElementType);
     }
 
-    /// <summary>
-    /// <para>ImageData.</para>
-    /// <para>Represents the following element tag in the schema: v:imagedata.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v = urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>Represents v:imagedata. xmlns:v = urn:schemas-microsoft-com:vml</summary>
     public OfficeOpenXml.Vml.ImageData? ImageData
     {
         get => GetElement(OfficeOpenXml.Vml.ImageData.ElementType) as OfficeOpenXml.Vml.ImageData;
         set => SetElement(value, OfficeOpenXml.Vml.ImageData.ElementType);
     }
 
-    /// <summary>
-    /// <para>Stroke.</para>
-    /// <para>Represents the following element tag in the schema: v:stroke.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v = urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>Represents v:stroke. xmlns:v = urn:schemas-microsoft-com:vml</summary>
     public OfficeOpenXml.Vml.Stroke? Stroke
     {
         get => GetElement(OfficeOpenXml.Vml.Stroke.ElementType) as OfficeOpenXml.Vml.Stroke;
         set => SetElement(value, OfficeOpenXml.Vml.Stroke.ElementType);
     }
 
-    /// <summary>
-    /// <para>TextBox.</para>
-    /// <para>Represents the following element tag in the schema: v:textbox.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v = urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>Represents v:textbox. xmlns:v = urn:schemas-microsoft-com:vml</summary>
     public OfficeOpenXml.Vml.TextBox? TextBox
     {
         get => GetElement(OfficeOpenXml.Vml.TextBox.ElementType) as OfficeOpenXml.Vml.TextBox;
         set => SetElement(value, OfficeOpenXml.Vml.TextBox.ElementType);
     }
 
-    /// <summary>
-    /// <para>Shadow.</para>
-    /// <para>Represents the following element tag in the schema: v:shadow.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v = urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>Represents v:shadow. xmlns:v = urn:schemas-microsoft-com:vml</summary>
     public OfficeOpenXml.Vml.Shadow? Shadow
     {
         get => GetElement(OfficeOpenXml.Vml.Shadow.ElementType) as OfficeOpenXml.Vml.Shadow;
         set => SetElement(value, OfficeOpenXml.Vml.Shadow.ElementType);
     }
 
-    /// <summary>
-    /// <para>Skew.</para>
-    /// <para>Represents the following element tag in the schema: o:skew.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.Skew? Skew
+    /// <summary>Represents o:skew. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public Skew? Skew
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.Skew.ElementType) as OfficeOpenXml.Vml.Office.Skew;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.Skew.ElementType);
+        get => GetElement(Skew.ElementType) as Skew;
+        set => SetElement(value, Skew.ElementType);
     }
 
-    /// <summary>
-    /// <para>Extrusion.</para>
-    /// <para>Represents the following element tag in the schema: o:extrusion.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.Extrusion? Extrusion
+    /// <summary>Represents o:extrusion. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public Extrusion? Extrusion
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.Extrusion.ElementType) as OfficeOpenXml.Vml.Office.Extrusion;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.Extrusion.ElementType);
+        get => GetElement(Extrusion.ElementType) as Extrusion;
+        set => SetElement(value, Extrusion.ElementType);
     }
 
-    /// <summary>
-    /// <para>Callout.</para>
-    /// <para>Represents the following element tag in the schema: o:callout.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.Callout? Callout
+    /// <summary>Represents o:callout. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public Callout? Callout
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.Callout.ElementType) as OfficeOpenXml.Vml.Office.Callout;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.Callout.ElementType);
+        get => GetElement(Callout.ElementType) as Callout;
+        set => SetElement(value, Callout.ElementType);
     }
 
-    /// <summary>
-    /// <para>Shape Protections.</para>
-    /// <para>Represents the following element tag in the schema: o:lock.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.Lock? Lock
+    /// <summary>Shape Protections. Represents o:lock. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public Lock? Lock
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.Lock.ElementType) as OfficeOpenXml.Vml.Office.Lock;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.Lock.ElementType);
+        get => GetElement(Lock.ElementType) as Lock;
+        set => SetElement(value, Lock.ElementType);
     }
 
-    /// <summary>
-    /// <para>Most Recently Used Colors.</para>
-    /// <para>Represents the following element tag in the schema: o:colormru.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.ColorMostRecentlyUsed? ColorMostRecentlyUsed
+    /// <summary>Represents o:colormru. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public ColorMostRecentlyUsed? ColorMostRecentlyUsed
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.ColorMostRecentlyUsed.ElementType) as OfficeOpenXml.Vml.Office.ColorMostRecentlyUsed;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.ColorMostRecentlyUsed.ElementType);
+        get => GetElement(ColorMostRecentlyUsed.ElementType) as ColorMostRecentlyUsed;
+        set => SetElement(value, ColorMostRecentlyUsed.ElementType);
     }
 
-    /// <summary>
-    /// <para>UI Default Colors.</para>
-    /// <para>Represents the following element tag in the schema: o:colormenu.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.ColorMenu? ColorMenu
+    /// <summary>Represents o:colormenu. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public ColorMenu? ColorMenu
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.ColorMenu.ElementType) as OfficeOpenXml.Vml.Office.ColorMenu;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.ColorMenu.ElementType);
+        get => GetElement(ColorMenu.ElementType) as ColorMenu;
+        set => SetElement(value, ColorMenu.ElementType);
     }
 
     /// <inheritdoc/>
@@ -376,11 +249,10 @@ public partial class ShapeDefaults : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Shape Layout Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:shapelayout.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Vml.Office.ShapeIdMap" /> <c>&lt;o:idmap></c></item>
 ///   <item><see cref="OfficeOpenXml.Vml.Office.RegroupTable" /> <c>&lt;o:regrouptable></c></item>
@@ -389,48 +261,25 @@ public partial class ShapeDefaults : OpenXmlCompositeElement
 /// </remarks>
 public partial class ShapeLayout : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "shapelayout");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_ShapeLayout");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "shapelayout"), new("urn:schemas-microsoft-com:office:office", "CT_ShapeLayout"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeLayout class.
-    /// </summary>
     public ShapeLayout()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeLayout class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeLayout(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeLayout class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeLayout(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeLayout class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ShapeLayout(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
@@ -441,56 +290,38 @@ public partial class ShapeLayout : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Vml.Office.ShapeIdMap.ElementType, static () => new OfficeOpenXml.Vml.Office.ShapeIdMap());
-        builder.AddChild(OfficeOpenXml.Vml.Office.RegroupTable.ElementType, static () => new OfficeOpenXml.Vml.Office.RegroupTable());
-        builder.AddChild(OfficeOpenXml.Vml.Office.Rules.ElementType, static () => new OfficeOpenXml.Vml.Office.Rules());
+        builder.AddChild(ShapeIdMap.ElementType, static () => new ShapeIdMap());
+        builder.AddChild(RegroupTable.ElementType, static () => new RegroupTable());
+        builder.AddChild(Rules.ElementType, static () => new Rules());
         builder.AddElement<ShapeLayout>()
-            .AddAttribute("v:ext", a => a.Extension);
+            .AddAttribute("v:ext", _ => _.Extension);
         builder.Particle = new CompositeParticle.Builder(ParticleType.All, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Vml.Office.ShapeIdMap.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.RegroupTable.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.Rules.ElementType, 0, 1)
+            new ElementParticle(ShapeIdMap.ElementType, 0, 1),
+            new ElementParticle(RegroupTable.ElementType, 0, 1),
+            new ElementParticle(Rules.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Shape ID Map.</para>
-    /// <para>Represents the following element tag in the schema: o:idmap.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.ShapeIdMap? ShapeIdMap
+    /// <summary>Represents o:idmap. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public ShapeIdMap? ShapeIdMap
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.ShapeIdMap.ElementType) as OfficeOpenXml.Vml.Office.ShapeIdMap;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.ShapeIdMap.ElementType);
+        get => GetElement(ShapeIdMap.ElementType) as ShapeIdMap;
+        set => SetElement(value, ShapeIdMap.ElementType);
     }
 
-    /// <summary>
-    /// <para>Shape Grouping History.</para>
-    /// <para>Represents the following element tag in the schema: o:regrouptable.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.RegroupTable? RegroupTable
+    /// <summary>Represents o:regrouptable. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public RegroupTable? RegroupTable
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.RegroupTable.ElementType) as OfficeOpenXml.Vml.Office.RegroupTable;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.RegroupTable.ElementType);
+        get => GetElement(RegroupTable.ElementType) as RegroupTable;
+        set => SetElement(value, RegroupTable.ElementType);
     }
 
-    /// <summary>
-    /// <para>Rule Set.</para>
-    /// <para>Represents the following element tag in the schema: o:rules.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.Rules? Rules
+    /// <summary>Represents o:rules. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public Rules? Rules
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.Rules.ElementType) as OfficeOpenXml.Vml.Office.Rules;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.Rules.ElementType);
+        get => GetElement(Rules.ElementType) as Rules;
+        set => SetElement(value, Rules.ElementType);
     }
 
     /// <inheritdoc/>
@@ -499,151 +330,97 @@ public partial class ShapeLayout : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Digital Signature Line.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:signatureline.</para>
 /// </summary>
 public partial class SignatureLine : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "signatureline");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_SignatureLine");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "signatureline"), new("urn:schemas-microsoft-com:office:office", "CT_SignatureLine"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Signature Line Flag</para>
-    /// <para>Represents the following attribute in the schema: issignatureline</para>
-    /// </summary>
+    /// <summary>Signature Line Flag. Represents issignatureline in the schema</summary>
     public TrueFalseValue? IsSignatureLine
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Unique ID</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Unique ID</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Signature Provider ID</para>
-    /// <para>Represents the following attribute in the schema: provid</para>
-    /// </summary>
+    /// <summary>Signature Provider ID. Represents provid in the schema</summary>
     public StringValue? ProviderId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Use Signing Instructions Flag</para>
-    /// <para>Represents the following attribute in the schema: signinginstructionsset</para>
-    /// </summary>
+    /// <summary>Use Signing Instructions Flag. Represents signinginstructionsset in the schema</summary>
     public TrueFalseValue? SigningInstructionsSet
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>User-specified Comments Flag</para>
-    /// <para>Represents the following attribute in the schema: allowcomments</para>
-    /// </summary>
+    /// <summary>User-specified Comments Flag. Represents allowcomments in the schema</summary>
     public TrueFalseValue? AllowComments
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Show Signed Date Flag</para>
-    /// <para>Represents the following attribute in the schema: showsigndate</para>
-    /// </summary>
+    /// <summary>Show Signed Date Flag. Represents showsigndate in the schema</summary>
     public TrueFalseValue? ShowSignDate
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Suggested Signer Line 1</para>
-    /// <para>Represents the following attribute in the schema: o:suggestedsigner</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
+    /// <summary>Suggested Signer Line 1. Represents o:suggestedsigner in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
     public StringValue? SuggestedSigner
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Suggested Signer Line 2</para>
-    /// <para>Represents the following attribute in the schema: o:suggestedsigner2</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
+    /// <summary>Suggested Signer Line 2. Represents o:suggestedsigner2 in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
     public StringValue? SuggestedSigner2
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Suggested Signer E-mail Address</para>
-    /// <para>Represents the following attribute in the schema: o:suggestedsigneremail</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
+    /// <summary>Suggested Signer E-mail Address. Represents o:suggestedsigneremail in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
     public StringValue? SuggestedSignerEmail
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Instructions for Signing</para>
-    /// <para>Represents the following attribute in the schema: signinginstructions</para>
-    /// </summary>
+    /// <summary>Represents signinginstructions in the schema</summary>
     public StringValue? SigningInstructions
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Additional Signature Information</para>
-    /// <para>Represents the following attribute in the schema: addlxml</para>
-    /// </summary>
+    /// <summary>Additional Signature Information. Represents addlxml in the schema</summary>
     public StringValue? AdditionalXml
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Signature Provider Download URL</para>
-    /// <para>Represents the following attribute in the schema: sigprovurl</para>
-    /// </summary>
+    /// <summary>Signature Provider Download URL. Represents sigprovurl in the schema</summary>
     public StringValue? SignatureProviderUrl
     {
         get => GetAttribute<StringValue>();
@@ -655,25 +432,19 @@ public partial class SignatureLine : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<SignatureLine>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("issignatureline", a => a.IsSignatureLine)
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("provid", a => a.ProviderId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("signinginstructionsset", a => a.SigningInstructionsSet)
-            .AddAttribute("allowcomments", a => a.AllowComments)
-            .AddAttribute("showsigndate", a => a.ShowSignDate)
-            .AddAttribute("o:suggestedsigner", a => a.SuggestedSigner)
-            .AddAttribute("o:suggestedsigner2", a => a.SuggestedSigner2)
-            .AddAttribute("o:suggestedsigneremail", a => a.SuggestedSignerEmail)
-            .AddAttribute("signinginstructions", a => a.SigningInstructions)
-            .AddAttribute("addlxml", a => a.AdditionalXml)
-            .AddAttribute("sigprovurl", a => a.SignatureProviderUrl);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("issignatureline", _ => _.IsSignatureLine)
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
+            .AddAttribute("provid", _ => _.ProviderId, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
+            .AddAttribute("signinginstructionsset", _ => _.SigningInstructionsSet)
+            .AddAttribute("allowcomments", _ => _.AllowComments)
+            .AddAttribute("showsigndate", _ => _.ShowSignDate)
+            .AddAttribute("o:suggestedsigner", _ => _.SuggestedSigner)
+            .AddAttribute("o:suggestedsigner2", _ => _.SuggestedSigner2)
+            .AddAttribute("o:suggestedsigneremail", _ => _.SuggestedSignerEmail)
+            .AddAttribute("signinginstructions", _ => _.SigningInstructions)
+            .AddAttribute("addlxml", _ => _.AdditionalXml)
+            .AddAttribute("sigprovurl", _ => _.SignatureProviderUrl);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("ovml:id"), true, null));
     }
 
@@ -681,31 +452,19 @@ public partial class SignatureLine : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SignatureLine>(deep);
 }
 
-/// <summary>
-/// <para>Ink.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is o:ink.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is o:ink.</summary>
 public partial class Ink : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "ink");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Ink");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "ink"), new("urn:schemas-microsoft-com:office:office", "CT_Ink"));
 
-    /// <summary>
-    /// <para>Ink Data</para>
-    /// <para>Represents the following attribute in the schema: i</para>
-    /// </summary>
+    /// <summary>Represents i in the schema</summary>
     public Base64BinaryValue? InkData
     {
         get => GetAttribute<Base64BinaryValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Annotation Flag</para>
-    /// <para>Represents the following attribute in the schema: annotation</para>
-    /// </summary>
+    /// <summary>Represents annotation in the schema</summary>
     public TrueFalseValue? AnnotationFlag
     {
         get => GetAttribute<TrueFalseValue>();
@@ -717,8 +476,8 @@ public partial class Ink : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Ink>()
-            .AddAttribute("i", a => a.InkData)
-            .AddAttribute("annotation", a => a.AnnotationFlag);
+            .AddAttribute("i", _ => _.InkData)
+            .AddAttribute("annotation", _ => _.AnnotationFlag);
     }
 
     /// <inheritdoc/>
@@ -727,149 +486,98 @@ public partial class Ink : OpenXmlLeafElement
 
 /// <summary>
 /// <para>VML Diagram.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:diagram.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Vml.Office.RelationTable" /> <c>&lt;o:relationtable></c></item>
 /// </list>
 /// </remarks>
 public partial class Diagram : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "diagram");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Diagram");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "diagram"), new("urn:schemas-microsoft-com:office:office", "CT_Diagram"));
 
-    /// <summary>
-    /// Initializes a new instance of the Diagram class.
-    /// </summary>
     public Diagram()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Diagram class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Diagram(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Diagram class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Diagram(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Diagram class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Diagram(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Style Options</para>
-    /// <para>Represents the following attribute in the schema: dgmstyle</para>
-    /// </summary>
+    /// <summary>Diagram Style Options. Represents dgmstyle in the schema</summary>
     public IntegerValue? Style
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Automatic Format</para>
-    /// <para>Represents the following attribute in the schema: autoformat</para>
-    /// </summary>
+    /// <summary>Diagram Automatic Format. Represents autoformat in the schema</summary>
     public TrueFalseValue? AutoFormat
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Reverse Direction</para>
-    /// <para>Represents the following attribute in the schema: reverse</para>
-    /// </summary>
+    /// <summary>Diagram Reverse Direction</summary>
     public TrueFalseValue? Reverse
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Automatic Layout</para>
-    /// <para>Represents the following attribute in the schema: autolayout</para>
-    /// </summary>
+    /// <summary>Diagram Automatic Layout. Represents autolayout in the schema</summary>
     public TrueFalseValue? AutoLayout
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Layout X Scale</para>
-    /// <para>Represents the following attribute in the schema: dgmscalex</para>
-    /// </summary>
+    /// <summary>Diagram Layout X Scale. Represents dgmscalex in the schema</summary>
     public IntegerValue? ScaleX
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Layout Y Scale</para>
-    /// <para>Represents the following attribute in the schema: dgmscaley</para>
-    /// </summary>
+    /// <summary>Diagram Layout Y Scale. Represents dgmscaley in the schema</summary>
     public IntegerValue? ScaleY
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Font Size</para>
-    /// <para>Represents the following attribute in the schema: dgmfontsize</para>
-    /// </summary>
+    /// <summary>Diagram Font Size. Represents dgmfontsize in the schema</summary>
     public IntegerValue? FontSize
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Layout Extents</para>
-    /// <para>Represents the following attribute in the schema: constrainbounds</para>
-    /// </summary>
+    /// <summary>Diagram Layout Extents. Represents constrainbounds in the schema</summary>
     public StringValue? ConstrainBounds
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Base Font Size</para>
-    /// <para>Represents the following attribute in the schema: dgmbasetextscale</para>
-    /// </summary>
+    /// <summary>Diagram Base Font Size. Represents dgmbasetextscale in the schema</summary>
     public IntegerValue? BaseTextScale
     {
         get => GetAttribute<IntegerValue>();
@@ -880,35 +588,29 @@ public partial class Diagram : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Vml.Office.RelationTable.ElementType, static () => new OfficeOpenXml.Vml.Office.RelationTable());
+        builder.AddChild(RelationTable.ElementType, static () => new RelationTable());
         builder.AddElement<Diagram>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("dgmstyle", a => a.Style)
-            .AddAttribute("autoformat", a => a.AutoFormat)
-            .AddAttribute("reverse", a => a.Reverse)
-            .AddAttribute("autolayout", a => a.AutoLayout)
-            .AddAttribute("dgmscalex", a => a.ScaleX)
-            .AddAttribute("dgmscaley", a => a.ScaleY)
-            .AddAttribute("dgmfontsize", a => a.FontSize)
-            .AddAttribute("constrainbounds", a => a.ConstrainBounds)
-            .AddAttribute("dgmbasetextscale", a => a.BaseTextScale);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("dgmstyle", _ => _.Style)
+            .AddAttribute("autoformat", _ => _.AutoFormat)
+            .AddAttribute("reverse", _ => _.Reverse)
+            .AddAttribute("autolayout", _ => _.AutoLayout)
+            .AddAttribute("dgmscalex", _ => _.ScaleX)
+            .AddAttribute("dgmscaley", _ => _.ScaleY)
+            .AddAttribute("dgmfontsize", _ => _.FontSize)
+            .AddAttribute("constrainbounds", _ => _.ConstrainBounds)
+            .AddAttribute("dgmbasetextscale", _ => _.BaseTextScale);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Vml.Office.RelationTable.ElementType, 0, 1)
+            new ElementParticle(RelationTable.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Diagram Relationship Table.</para>
-    /// <para>Represents the following element tag in the schema: o:relationtable.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.RelationTable? RelationTable
+    /// <summary>Represents o:relationtable. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public RelationTable? RelationTable
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.RelationTable.ElementType) as OfficeOpenXml.Vml.Office.RelationTable;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.RelationTable.ElementType);
+        get => GetElement(RelationTable.ElementType) as RelationTable;
+        set => SetElement(value, RelationTable.ElementType);
     }
 
     /// <inheritdoc/>
@@ -917,72 +619,48 @@ public partial class Diagram : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Skew Transform.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:skew.</para>
 /// </summary>
 public partial class Skew : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "skew");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Skew");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "skew"), new("urn:schemas-microsoft-com:office:office", "CT_Skew"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Skew ID</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Skew ID</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Skew Toggle</para>
-    /// <para>Represents the following attribute in the schema: on</para>
-    /// </summary>
+    /// <summary>Skew Toggle</summary>
     public TrueFalseValue? On
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Skew Offset</para>
-    /// <para>Represents the following attribute in the schema: offset</para>
-    /// </summary>
+    /// <summary>Skew Offset</summary>
     public StringValue? Offset
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Skew Origin</para>
-    /// <para>Represents the following attribute in the schema: origin</para>
-    /// </summary>
+    /// <summary>Skew Origin</summary>
     public StringValue? Origin
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Skew Perspective Matrix</para>
-    /// <para>Represents the following attribute in the schema: matrix</para>
-    /// </summary>
+    /// <summary>Skew Perspective Matrix</summary>
     public StringValue? Matrix
     {
         get => GetAttribute<StringValue>();
@@ -994,12 +672,12 @@ public partial class Skew : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Skew>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("id", a => a.Id)
-            .AddAttribute("on", a => a.On)
-            .AddAttribute("offset", a => a.Offset)
-            .AddAttribute("origin", a => a.Origin)
-            .AddAttribute("matrix", a => a.Matrix);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("id", _ => _.Id)
+            .AddAttribute("on", _ => _.On)
+            .AddAttribute("offset", _ => _.Offset)
+            .AddAttribute("origin", _ => _.Origin)
+            .AddAttribute("matrix", _ => _.Matrix);
     }
 
     /// <inheritdoc/>
@@ -1008,322 +686,220 @@ public partial class Skew : OpenXmlLeafElement
 
 /// <summary>
 /// <para>3D Extrusion.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:extrusion.</para>
 /// </summary>
 public partial class Extrusion : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "extrusion");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Extrusion");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "extrusion"), new("urn:schemas-microsoft-com:office:office", "CT_Extrusion"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Extrusion Toggle</para>
-    /// <para>Represents the following attribute in the schema: on</para>
-    /// </summary>
+    /// <summary>Extrusion Toggle</summary>
     public TrueFalseValue? On
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Extrusion Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ExtrusionValues>? Type
+    /// <summary>Extrusion Type</summary>
+    public EnumValue<ExtrusionValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ExtrusionValues>>();
+        get => GetAttribute<EnumValue<ExtrusionValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Extrusion Render Mode</para>
-    /// <para>Represents the following attribute in the schema: render</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ExtrusionRenderValues>? Render
+    /// <summary>Extrusion Render Mode</summary>
+    public EnumValue<ExtrusionRenderValues>? Render
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ExtrusionRenderValues>>();
+        get => GetAttribute<EnumValue<ExtrusionRenderValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Extrusion Viewpoint Origin</para>
-    /// <para>Represents the following attribute in the schema: viewpointorigin</para>
-    /// </summary>
+    /// <summary>Extrusion Viewpoint Origin. Represents viewpointorigin in the schema</summary>
     public StringValue? ViewpointOrigin
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Extrusion Viewpoint</para>
-    /// <para>Represents the following attribute in the schema: viewpoint</para>
-    /// </summary>
+    /// <summary>Extrusion Viewpoint</summary>
     public StringValue? Viewpoint
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Extrusion Skew Angle</para>
-    /// <para>Represents the following attribute in the schema: skewangle</para>
-    /// </summary>
+    /// <summary>Extrusion Skew Angle. Represents skewangle in the schema</summary>
     public SingleValue? SkewAngle
     {
         get => GetAttribute<SingleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Extrusion Skew</para>
-    /// <para>Represents the following attribute in the schema: skewamt</para>
-    /// </summary>
+    /// <summary>Extrusion Skew. Represents skewamt in the schema</summary>
     public StringValue? SkewAmount
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Forward Extrusion</para>
-    /// <para>Represents the following attribute in the schema: foredepth</para>
-    /// </summary>
+    /// <summary>Forward Extrusion. Represents foredepth in the schema</summary>
     public StringValue? ForceDepth
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Backward Extrusion Depth</para>
-    /// <para>Represents the following attribute in the schema: backdepth</para>
-    /// </summary>
+    /// <summary>Backward Extrusion Depth. Represents backdepth in the schema</summary>
     public StringValue? BackDepth
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Rotation Axis</para>
-    /// <para>Represents the following attribute in the schema: orientation</para>
-    /// </summary>
+    /// <summary>Rotation Axis</summary>
     public StringValue? Orientation
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Rotation Around Axis</para>
-    /// <para>Represents the following attribute in the schema: orientationangle</para>
-    /// </summary>
+    /// <summary>Rotation Around Axis. Represents orientationangle in the schema</summary>
     public SingleValue? OrientationAngle
     {
         get => GetAttribute<SingleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Rotation Toggle</para>
-    /// <para>Represents the following attribute in the schema: lockrotationcenter</para>
-    /// </summary>
+    /// <summary>Rotation Toggle. Represents lockrotationcenter in the schema</summary>
     public TrueFalseValue? LockRotationCenter
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Center of Rotation Toggle</para>
-    /// <para>Represents the following attribute in the schema: autorotationcenter</para>
-    /// </summary>
+    /// <summary>Center of Rotation Toggle. Represents autorotationcenter in the schema</summary>
     public TrueFalseValue? AutoRotationCenter
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Rotation Center</para>
-    /// <para>Represents the following attribute in the schema: rotationcenter</para>
-    /// </summary>
+    /// <summary>Represents rotationcenter in the schema</summary>
     public StringValue? RotationCenter
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>X-Y Rotation Angle</para>
-    /// <para>Represents the following attribute in the schema: rotationangle</para>
-    /// </summary>
+    /// <summary>X-Y Rotation Angle. Represents rotationangle in the schema</summary>
     public StringValue? RotationAngle
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Extrusion Color</para>
-    /// <para>Represents the following attribute in the schema: color</para>
-    /// </summary>
+    /// <summary>Extrusion Color</summary>
     public StringValue? Color
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Shininess</para>
-    /// <para>Represents the following attribute in the schema: shininess</para>
-    /// </summary>
     public SingleValue? Shininess
     {
         get => GetAttribute<SingleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Specularity</para>
-    /// <para>Represents the following attribute in the schema: specularity</para>
-    /// </summary>
     public StringValue? Specularity
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diffuse Reflection</para>
-    /// <para>Represents the following attribute in the schema: diffusity</para>
-    /// </summary>
+    /// <summary>Diffuse Reflection</summary>
     public StringValue? Diffusity
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Metallic Surface Toggle</para>
-    /// <para>Represents the following attribute in the schema: metal</para>
-    /// </summary>
+    /// <summary>Metallic Surface Toggle</summary>
     public TrueFalseValue? Metal
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Simulated Bevel</para>
-    /// <para>Represents the following attribute in the schema: edge</para>
-    /// </summary>
+    /// <summary>Simulated Bevel</summary>
     public StringValue? Edge
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Faceting Quality</para>
-    /// <para>Represents the following attribute in the schema: facet</para>
-    /// </summary>
+    /// <summary>Faceting Quality</summary>
     public StringValue? Facet
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Shape Face Lighting Toggle</para>
-    /// <para>Represents the following attribute in the schema: lightface</para>
-    /// </summary>
+    /// <summary>Shape Face Lighting Toggle. Represents lightface in the schema</summary>
     public TrueFalseValue? LightFace
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Brightness</para>
-    /// <para>Represents the following attribute in the schema: brightness</para>
-    /// </summary>
     public StringValue? Brightness
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Primary Light Position</para>
-    /// <para>Represents the following attribute in the schema: lightposition</para>
-    /// </summary>
+    /// <summary>Primary Light Position. Represents lightposition in the schema</summary>
     public StringValue? LightPosition
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Primary Light Intensity</para>
-    /// <para>Represents the following attribute in the schema: lightlevel</para>
-    /// </summary>
+    /// <summary>Primary Light Intensity. Represents lightlevel in the schema</summary>
     public StringValue? LightLevel
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Primary Light Harshness Toggle</para>
-    /// <para>Represents the following attribute in the schema: lightharsh</para>
-    /// </summary>
+    /// <summary>Primary Light Harshness Toggle. Represents lightharsh in the schema</summary>
     public TrueFalseValue? LightHarsh
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Secondary Light Position</para>
-    /// <para>Represents the following attribute in the schema: lightposition2</para>
-    /// </summary>
+    /// <summary>Secondary Light Position. Represents lightposition2 in the schema</summary>
     public StringValue? LightPosition2
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Secondary Light Intensity</para>
-    /// <para>Represents the following attribute in the schema: lightlevel2</para>
-    /// </summary>
+    /// <summary>Secondary Light Intensity. Represents lightlevel2 in the schema</summary>
     public StringValue? LightLevel2
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Secondary Light Harshness Toggle</para>
-    /// <para>Represents the following attribute in the schema: lightharsh2</para>
-    /// </summary>
+    /// <summary>Secondary Light Harshness Toggle. Represents lightharsh2 in the schema</summary>
     public TrueFalseValue? LightHarsh2
     {
         get => GetAttribute<TrueFalseValue>();
@@ -1335,37 +911,37 @@ public partial class Extrusion : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Extrusion>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("on", a => a.On)
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("render", a => a.Render)
-            .AddAttribute("viewpointorigin", a => a.ViewpointOrigin)
-            .AddAttribute("viewpoint", a => a.Viewpoint)
-            .AddAttribute("skewangle", a => a.SkewAngle)
-            .AddAttribute("skewamt", a => a.SkewAmount)
-            .AddAttribute("foredepth", a => a.ForceDepth)
-            .AddAttribute("backdepth", a => a.BackDepth)
-            .AddAttribute("orientation", a => a.Orientation)
-            .AddAttribute("orientationangle", a => a.OrientationAngle)
-            .AddAttribute("lockrotationcenter", a => a.LockRotationCenter)
-            .AddAttribute("autorotationcenter", a => a.AutoRotationCenter)
-            .AddAttribute("rotationcenter", a => a.RotationCenter)
-            .AddAttribute("rotationangle", a => a.RotationAngle)
-            .AddAttribute("color", a => a.Color)
-            .AddAttribute("shininess", a => a.Shininess)
-            .AddAttribute("specularity", a => a.Specularity)
-            .AddAttribute("diffusity", a => a.Diffusity)
-            .AddAttribute("metal", a => a.Metal)
-            .AddAttribute("edge", a => a.Edge)
-            .AddAttribute("facet", a => a.Facet)
-            .AddAttribute("lightface", a => a.LightFace)
-            .AddAttribute("brightness", a => a.Brightness)
-            .AddAttribute("lightposition", a => a.LightPosition)
-            .AddAttribute("lightlevel", a => a.LightLevel)
-            .AddAttribute("lightharsh", a => a.LightHarsh)
-            .AddAttribute("lightposition2", a => a.LightPosition2)
-            .AddAttribute("lightlevel2", a => a.LightLevel2)
-            .AddAttribute("lightharsh2", a => a.LightHarsh2);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("on", _ => _.On)
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("render", _ => _.Render)
+            .AddAttribute("viewpointorigin", _ => _.ViewpointOrigin)
+            .AddAttribute("viewpoint", _ => _.Viewpoint)
+            .AddAttribute("skewangle", _ => _.SkewAngle)
+            .AddAttribute("skewamt", _ => _.SkewAmount)
+            .AddAttribute("foredepth", _ => _.ForceDepth)
+            .AddAttribute("backdepth", _ => _.BackDepth)
+            .AddAttribute("orientation", _ => _.Orientation)
+            .AddAttribute("orientationangle", _ => _.OrientationAngle)
+            .AddAttribute("lockrotationcenter", _ => _.LockRotationCenter)
+            .AddAttribute("autorotationcenter", _ => _.AutoRotationCenter)
+            .AddAttribute("rotationcenter", _ => _.RotationCenter)
+            .AddAttribute("rotationangle", _ => _.RotationAngle)
+            .AddAttribute("color", _ => _.Color)
+            .AddAttribute("shininess", _ => _.Shininess)
+            .AddAttribute("specularity", _ => _.Specularity)
+            .AddAttribute("diffusity", _ => _.Diffusity)
+            .AddAttribute("metal", _ => _.Metal)
+            .AddAttribute("edge", _ => _.Edge)
+            .AddAttribute("facet", _ => _.Facet)
+            .AddAttribute("lightface", _ => _.LightFace)
+            .AddAttribute("brightness", _ => _.Brightness)
+            .AddAttribute("lightposition", _ => _.LightPosition)
+            .AddAttribute("lightlevel", _ => _.LightLevel)
+            .AddAttribute("lightharsh", _ => _.LightHarsh)
+            .AddAttribute("lightposition2", _ => _.LightPosition2)
+            .AddAttribute("lightlevel2", _ => _.LightLevel2)
+            .AddAttribute("lightharsh2", _ => _.LightHarsh2);
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:facet"), 1, true, 65536, true));
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("ovml:edge"), @"(\d{1,5}|1[0-6][0-8]\d{3}|1690[0-8]\d|16909[0-3])pt"));
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:orientationangle"), -32767, true, 32767, true));
@@ -1376,154 +952,103 @@ public partial class Extrusion : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Extrusion>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Callout Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is o:callout.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is o:callout.</summary>
 public partial class Callout : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "callout");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Callout");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "callout"), new("urn:schemas-microsoft-com:office:office", "CT_Callout"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout toggle</para>
-    /// <para>Represents the following attribute in the schema: on</para>
-    /// </summary>
+    /// <summary>Callout toggle</summary>
     public TrueFalseValue? On
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Callout type</summary>
     public StringValue? Type
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout gap</para>
-    /// <para>Represents the following attribute in the schema: gap</para>
-    /// </summary>
+    /// <summary>Callout gap</summary>
     public StringValue? Gap
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout angle</para>
-    /// <para>Represents the following attribute in the schema: angle</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.AngleValues>? Angle
+    /// <summary>Callout angle</summary>
+    public EnumValue<AngleValues>? Angle
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.AngleValues>>();
+        get => GetAttribute<EnumValue<AngleValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout automatic drop toggle</para>
-    /// <para>Represents the following attribute in the schema: dropauto</para>
-    /// </summary>
+    /// <summary>Callout automatic drop toggle. Represents dropauto in the schema</summary>
     public TrueFalseValue? DropAuto
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout drop position</para>
-    /// <para>Represents the following attribute in the schema: drop</para>
-    /// </summary>
+    /// <summary>Callout drop position</summary>
     public StringValue? Drop
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout drop distance</para>
-    /// <para>Represents the following attribute in the schema: distance</para>
-    /// </summary>
+    /// <summary>Callout drop distance</summary>
     public StringValue? Distance
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout length toggle</para>
-    /// <para>Represents the following attribute in the schema: lengthspecified</para>
-    /// </summary>
+    /// <summary>Callout length toggle. Represents lengthspecified in the schema</summary>
     public TrueFalseValue? LengthSpecified
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout length</para>
-    /// <para>Represents the following attribute in the schema: length</para>
-    /// </summary>
+    /// <summary>Callout length</summary>
     public StringValue? Length
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout accent bar toggle</para>
-    /// <para>Represents the following attribute in the schema: accentbar</para>
-    /// </summary>
+    /// <summary>Callout accent bar toggle. Represents accentbar in the schema</summary>
     public TrueFalseValue? AccentBar
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout text border toggle</para>
-    /// <para>Represents the following attribute in the schema: textborder</para>
-    /// </summary>
+    /// <summary>Callout text border toggle. Represents textborder in the schema</summary>
     public TrueFalseValue? TextBorder
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout flip x</para>
-    /// <para>Represents the following attribute in the schema: minusx</para>
-    /// </summary>
+    /// <summary>Callout flip x. Represents minusx in the schema</summary>
     public TrueFalseValue? MinusX
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Callout flip y</para>
-    /// <para>Represents the following attribute in the schema: minusy</para>
-    /// </summary>
+    /// <summary>Callout flip y. Represents minusy in the schema</summary>
     public TrueFalseValue? MinusY
     {
         get => GetAttribute<TrueFalseValue>();
@@ -1535,20 +1060,20 @@ public partial class Callout : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Callout>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("on", a => a.On)
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("gap", a => a.Gap)
-            .AddAttribute("angle", a => a.Angle)
-            .AddAttribute("dropauto", a => a.DropAuto)
-            .AddAttribute("drop", a => a.Drop)
-            .AddAttribute("distance", a => a.Distance)
-            .AddAttribute("lengthspecified", a => a.LengthSpecified)
-            .AddAttribute("length", a => a.Length)
-            .AddAttribute("accentbar", a => a.AccentBar)
-            .AddAttribute("textborder", a => a.TextBorder)
-            .AddAttribute("minusx", a => a.MinusX)
-            .AddAttribute("minusy", a => a.MinusY);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("on", _ => _.On)
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("gap", _ => _.Gap)
+            .AddAttribute("angle", _ => _.Angle)
+            .AddAttribute("dropauto", _ => _.DropAuto)
+            .AddAttribute("drop", _ => _.Drop)
+            .AddAttribute("distance", _ => _.Distance)
+            .AddAttribute("lengthspecified", _ => _.LengthSpecified)
+            .AddAttribute("length", _ => _.Length)
+            .AddAttribute("accentbar", _ => _.AccentBar)
+            .AddAttribute("textborder", _ => _.TextBorder)
+            .AddAttribute("minusx", _ => _.MinusX)
+            .AddAttribute("minusy", _ => _.MinusY);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("ovml:type"), true, new string[] { "rightAngle", "oneSegment", "twoSegment", "threeSegment" }));
     }
 
@@ -1556,134 +1081,89 @@ public partial class Callout : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Callout>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Lock Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is o:lock.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is o:lock.</summary>
 public partial class Lock : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "lock");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Lock");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "lock"), new("urn:schemas-microsoft-com:office:office", "CT_Lock"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Position Lock</para>
-    /// <para>Represents the following attribute in the schema: position</para>
-    /// </summary>
+    /// <summary>Position Lock</summary>
     public TrueFalseValue? Position
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Selection Lock</para>
-    /// <para>Represents the following attribute in the schema: selection</para>
-    /// </summary>
+    /// <summary>Selection Lock</summary>
     public TrueFalseValue? Selection
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Grouping Lock</para>
-    /// <para>Represents the following attribute in the schema: grouping</para>
-    /// </summary>
+    /// <summary>Grouping Lock</summary>
     public TrueFalseValue? Grouping
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Ungrouping Lock</para>
-    /// <para>Represents the following attribute in the schema: ungrouping</para>
-    /// </summary>
+    /// <summary>Ungrouping Lock</summary>
     public TrueFalseValue? Ungrouping
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Rotation Lock</para>
-    /// <para>Represents the following attribute in the schema: rotation</para>
-    /// </summary>
+    /// <summary>Rotation Lock</summary>
     public TrueFalseValue? Rotation
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Cropping Lock</para>
-    /// <para>Represents the following attribute in the schema: cropping</para>
-    /// </summary>
+    /// <summary>Cropping Lock</summary>
     public TrueFalseValue? Cropping
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Vertices Lock</para>
-    /// <para>Represents the following attribute in the schema: verticies</para>
-    /// </summary>
+    /// <summary>Vertices Lock</summary>
     public TrueFalseValue? Verticies
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Handles Lock</para>
-    /// <para>Represents the following attribute in the schema: adjusthandles</para>
-    /// </summary>
+    /// <summary>Handles Lock. Represents adjusthandles in the schema</summary>
     public TrueFalseValue? AdjustHandles
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Text Lock</para>
-    /// <para>Represents the following attribute in the schema: text</para>
-    /// </summary>
+    /// <summary>Represents text in the schema</summary>
     public TrueFalseValue? TextLock
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Aspect Ratio Lock</para>
-    /// <para>Represents the following attribute in the schema: aspectratio</para>
-    /// </summary>
+    /// <summary>Aspect Ratio Lock. Represents aspectratio in the schema</summary>
     public TrueFalseValue? AspectRatio
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>AutoShape Type Lock</para>
-    /// <para>Represents the following attribute in the schema: shapetype</para>
-    /// </summary>
+    /// <summary>AutoShape Type Lock. Represents shapetype in the schema</summary>
     public TrueFalseValue? ShapeType
     {
         get => GetAttribute<TrueFalseValue>();
@@ -1695,18 +1175,18 @@ public partial class Lock : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Lock>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("position", a => a.Position)
-            .AddAttribute("selection", a => a.Selection)
-            .AddAttribute("grouping", a => a.Grouping)
-            .AddAttribute("ungrouping", a => a.Ungrouping)
-            .AddAttribute("rotation", a => a.Rotation)
-            .AddAttribute("cropping", a => a.Cropping)
-            .AddAttribute("verticies", a => a.Verticies)
-            .AddAttribute("adjusthandles", a => a.AdjustHandles)
-            .AddAttribute("text", a => a.TextLock)
-            .AddAttribute("aspectratio", a => a.AspectRatio)
-            .AddAttribute("shapetype", a => a.ShapeType);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("position", _ => _.Position)
+            .AddAttribute("selection", _ => _.Selection)
+            .AddAttribute("grouping", _ => _.Grouping)
+            .AddAttribute("ungrouping", _ => _.Ungrouping)
+            .AddAttribute("rotation", _ => _.Rotation)
+            .AddAttribute("cropping", _ => _.Cropping)
+            .AddAttribute("verticies", _ => _.Verticies)
+            .AddAttribute("adjusthandles", _ => _.AdjustHandles)
+            .AddAttribute("text", _ => _.TextLock)
+            .AddAttribute("aspectratio", _ => _.AspectRatio)
+            .AddAttribute("shapetype", _ => _.ShapeType);
     }
 
     /// <inheritdoc/>
@@ -1715,11 +1195,10 @@ public partial class Lock : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Embedded OLE Object.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:OLEObject.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Vml.Office.LinkType" /> <c>&lt;o:LinkType></c></item>
 ///   <item><see cref="OfficeOpenXml.Vml.Office.LockedField" /> <c>&lt;o:LockedField></c></item>
@@ -1728,111 +1207,70 @@ public partial class Lock : OpenXmlLeafElement
 /// </remarks>
 public partial class OleObject : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "OLEObject");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_OLEObject");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "OLEObject"), new("urn:schemas-microsoft-com:office:office", "CT_OLEObject"));
 
-    /// <summary>
-    /// Initializes a new instance of the OleObject class.
-    /// </summary>
     public OleObject()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OleObject class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OleObject(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OleObject class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OleObject(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OleObject class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OleObject(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>OLE Object Type</para>
-    /// <para>Represents the following attribute in the schema: Type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.OleValues>? Type
+    /// <summary>OLE Object Type</summary>
+    public EnumValue<OleValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.OleValues>>();
+        get => GetAttribute<EnumValue<OleValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>OLE Object Application</para>
-    /// <para>Represents the following attribute in the schema: ProgID</para>
-    /// </summary>
+    /// <summary>OLE Object Application. Represents ProgID in the schema</summary>
     public StringValue? ProgId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>OLE Object Shape</para>
-    /// <para>Represents the following attribute in the schema: ShapeID</para>
-    /// </summary>
+    /// <summary>OLE Object Shape. Represents ShapeID in the schema</summary>
     public StringValue? ShapeId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>OLE Object Representation</para>
-    /// <para>Represents the following attribute in the schema: DrawAspect</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.OleDrawAspectValues>? DrawAspect
+    /// <summary>OLE Object Representation</summary>
+    public EnumValue<OleDrawAspectValues>? DrawAspect
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.OleDrawAspectValues>>();
+        get => GetAttribute<EnumValue<OleDrawAspectValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>OLE Object Unique ID</para>
-    /// <para>Represents the following attribute in the schema: ObjectID</para>
-    /// </summary>
+    /// <summary>OLE Object Unique ID. Represents ObjectID in the schema</summary>
     public StringValue? ObjectId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Relationship</para>
-    /// <para>Represents the following attribute in the schema: r:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Relationship. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>OLE Update Mode</para>
-    /// <para>Represents the following attribute in the schema: UpdateMode</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.OleUpdateModeValues>? UpdateMode
+    /// <summary>OLE Update Mode</summary>
+    public EnumValue<OleUpdateModeValues>? UpdateMode
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.OleUpdateModeValues>>();
+        get => GetAttribute<EnumValue<OleUpdateModeValues>>();
         set => SetAttribute(value);
     }
 
@@ -1840,88 +1278,58 @@ public partial class OleObject : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Vml.Office.LinkType.ElementType, static () => new OfficeOpenXml.Vml.Office.LinkType());
-        builder.AddChild(OfficeOpenXml.Vml.Office.LockedField.ElementType, static () => new OfficeOpenXml.Vml.Office.LockedField());
-        builder.AddChild(OfficeOpenXml.Vml.Office.FieldCodes.ElementType, static () => new OfficeOpenXml.Vml.Office.FieldCodes());
+        builder.AddChild(LinkType.ElementType, static () => new LinkType());
+        builder.AddChild(LockedField.ElementType, static () => new LockedField());
+        builder.AddChild(FieldCodes.ElementType, static () => new FieldCodes());
         builder.AddElement<OleObject>()
-            .AddAttribute("Type", a => a.Type)
-            .AddAttribute("ProgID", a => a.ProgId)
-            .AddAttribute("ShapeID", a => a.ShapeId)
-            .AddAttribute("DrawAspect", a => a.DrawAspect)
-            .AddAttribute("ObjectID", a => a.ObjectId)
-            .AddAttribute("r:id", a => a.Id)
-            .AddAttribute("UpdateMode", a => a.UpdateMode);
+            .AddAttribute("Type", _ => _.Type)
+            .AddAttribute("ProgID", _ => _.ProgId)
+            .AddAttribute("ShapeID", _ => _.ShapeId)
+            .AddAttribute("DrawAspect", _ => _.DrawAspect)
+            .AddAttribute("ObjectID", _ => _.ObjectId)
+            .AddAttribute("r:id", _ => _.Id)
+            .AddAttribute("UpdateMode", _ => _.UpdateMode);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Vml.Office.LinkType.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.LockedField.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.FieldCodes.ElementType, 0, 1)
+            new ElementParticle(LinkType.ElementType, 0, 1),
+            new ElementParticle(LockedField.ElementType, 0, 1),
+            new ElementParticle(FieldCodes.ElementType, 0, 1)
         };
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("ovml:ObjectID"), @"_(\d{1,9}|1\d{9}|20\d{8}|21[0-3]\d{7}|214[0-6]\d{6}|2147[0-3]\d{5}|21474[0-7]\d{4}|214748[0-2]\d{3}|2147483[0-5]\d{2}|21474836[0-3]\d|214748364[0-7])"));
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName(":ShapeID"), ".", builder.CreateQName("v:shape"), "v:shape", builder.CreateQName(":id")));
     }
 
-    /// <summary>
-    /// <para>Embedded Object Alternate Image Request.</para>
-    /// <para>Represents the following element tag in the schema: o:LinkType.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.LinkType? LinkType
+    /// <summary>Represents o:LinkType. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public LinkType? LinkType
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.LinkType.ElementType) as OfficeOpenXml.Vml.Office.LinkType;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.LinkType.ElementType);
+        get => GetElement(LinkType.ElementType) as LinkType;
+        set => SetElement(value, LinkType.ElementType);
     }
 
-    /// <summary>
-    /// <para>Embedded Object Cannot Be Refreshed.</para>
-    /// <para>Represents the following element tag in the schema: o:LockedField.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.LockedField? LockedField
+    /// <summary>Represents o:LockedField. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public LockedField? LockedField
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.LockedField.ElementType) as OfficeOpenXml.Vml.Office.LockedField;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.LockedField.ElementType);
+        get => GetElement(LockedField.ElementType) as LockedField;
+        set => SetElement(value, LockedField.ElementType);
     }
 
-    /// <summary>
-    /// <para>WordprocessingML Field Switches.</para>
-    /// <para>Represents the following element tag in the schema: o:FieldCodes.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o = urn:schemas-microsoft-com:office:office
-    /// </remarks>
-    public OfficeOpenXml.Vml.Office.FieldCodes? FieldCodes
+    /// <summary>Represents o:FieldCodes. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
+    public FieldCodes? FieldCodes
     {
-        get => GetElement(OfficeOpenXml.Vml.Office.FieldCodes.ElementType) as OfficeOpenXml.Vml.Office.FieldCodes;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.FieldCodes.ElementType);
+        get => GetElement(FieldCodes.ElementType) as FieldCodes;
+        set => SetElement(value, FieldCodes.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OleObject>(deep);
 }
 
-/// <summary>
-/// <para>Complex.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is o:complex.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is o:complex.</summary>
 public partial class Complex : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "complex");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Complex");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "complex"), new("urn:schemas-microsoft-com:office:office", "CT_Complex"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
@@ -1933,7 +1341,7 @@ public partial class Complex : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Complex>()
-            .AddAttribute("v:ext", a => a.Extension);
+            .AddAttribute("v:ext", _ => _.Extension);
     }
 
     /// <inheritdoc/>
@@ -1942,14 +1350,11 @@ public partial class Complex : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Text Box Left Stroke.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:left.</para>
 /// </summary>
 public partial class LeftStroke : StrokeChildType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "left");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "left"), new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1963,14 +1368,11 @@ public partial class LeftStroke : StrokeChildType
 
 /// <summary>
 /// <para>Text Box Top Stroke.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:top.</para>
 /// </summary>
 public partial class TopStroke : StrokeChildType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "top");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "top"), new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1984,14 +1386,11 @@ public partial class TopStroke : StrokeChildType
 
 /// <summary>
 /// <para>Text Box Right Stroke.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:right.</para>
 /// </summary>
 public partial class RightStroke : StrokeChildType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "right");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "right"), new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2005,14 +1404,11 @@ public partial class RightStroke : StrokeChildType
 
 /// <summary>
 /// <para>Text Box Bottom Stroke.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:bottom.</para>
 /// </summary>
 public partial class BottomStroke : StrokeChildType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "bottom");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "bottom"), new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2028,14 +1424,11 @@ public partial class BottomStroke : StrokeChildType
 
 /// <summary>
 /// <para>Text Box Interior Stroke.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:column.</para>
 /// </summary>
 public partial class ColumnStroke : StrokeChildType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "column");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "column"), new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2048,296 +1441,193 @@ public partial class ColumnStroke : StrokeChildType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnStroke>(deep);
 }
 
-/// <summary>
-/// <para>Defines the StrokeChildType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class StrokeChildType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Toggle</para>
-    /// <para>Represents the following attribute in the schema: on</para>
-    /// </summary>
+    /// <summary>Stroke Toggle</summary>
     public TrueFalseValue? On
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Weight</para>
-    /// <para>Represents the following attribute in the schema: weight</para>
-    /// </summary>
+    /// <summary>Stroke Weight</summary>
     public StringValue? Weight
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Color</para>
-    /// <para>Represents the following attribute in the schema: color</para>
-    /// </summary>
+    /// <summary>Stroke Color</summary>
     public StringValue? Color
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Alternate Pattern Color</para>
-    /// <para>Represents the following attribute in the schema: color2</para>
-    /// </summary>
+    /// <summary>Stroke Alternate Pattern Color</summary>
     public StringValue? Color2
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Opacity</para>
-    /// <para>Represents the following attribute in the schema: opacity</para>
-    /// </summary>
+    /// <summary>Stroke Opacity</summary>
     public StringValue? Opacity
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Line Style</para>
-    /// <para>Represents the following attribute in the schema: linestyle</para>
-    /// </summary>
+    /// <summary>Stroke Line Style. Represents linestyle in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.StrokeLineStyleValues>? LineStyle
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.StrokeLineStyleValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Miter Joint Limit</para>
-    /// <para>Represents the following attribute in the schema: miterlimit</para>
-    /// </summary>
+    /// <summary>Miter Joint Limit. Represents miterlimit in the schema</summary>
     public DecimalValue? MiterLimit
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Line End Join Style)</para>
-    /// <para>Represents the following attribute in the schema: joinstyle</para>
-    /// </summary>
+    /// <summary>Line End Join Style). Represents joinstyle in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.StrokeJoinStyleValues>? JoinStyle
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.StrokeJoinStyleValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Line End Cap</para>
-    /// <para>Represents the following attribute in the schema: endcap</para>
-    /// </summary>
+    /// <summary>Line End Cap. Represents endcap in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.StrokeEndCapValues>? EndCap
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.StrokeEndCapValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Dash Pattern</para>
-    /// <para>Represents the following attribute in the schema: dashstyle</para>
-    /// </summary>
+    /// <summary>Stroke Dash Pattern. Represents dashstyle in the schema</summary>
     public StringValue? DashStyle
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Inset Border From Path</para>
-    /// <para>Represents the following attribute in the schema: insetpen</para>
-    /// </summary>
+    /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
     public TrueFalseValue? InsetPen
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Image Style</para>
-    /// <para>Represents the following attribute in the schema: filltype</para>
-    /// </summary>
+    /// <summary>Stroke Image Style. Represents filltype in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.FillTypeValues>? FillType
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.FillTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Image Location</para>
-    /// <para>Represents the following attribute in the schema: src</para>
-    /// </summary>
+    /// <summary>Stroke Image Location. Represents src in the schema</summary>
     public StringValue? Source
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Image Aspect Ratio</para>
-    /// <para>Represents the following attribute in the schema: imageaspect</para>
-    /// </summary>
+    /// <summary>Stroke Image Aspect Ratio. Represents imageaspect in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.ImageAspectValues>? ImageAspect
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ImageAspectValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Image Size</para>
-    /// <para>Represents the following attribute in the schema: imagesize</para>
-    /// </summary>
+    /// <summary>Stroke Image Size. Represents imagesize in the schema</summary>
     public StringValue? ImageSize
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stoke Image Alignment</para>
-    /// <para>Represents the following attribute in the schema: imagealignshape</para>
-    /// </summary>
+    /// <summary>Stoke Image Alignment. Represents imagealignshape in the schema</summary>
     public TrueFalseValue? ImageAlignShape
     {
         get => GetAttribute<TrueFalseValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Line Start Arrowhead</para>
-    /// <para>Represents the following attribute in the schema: startarrow</para>
-    /// </summary>
+    /// <summary>Line Start Arrowhead. Represents startarrow in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.StrokeArrowValues>? StartArrow
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.StrokeArrowValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Line Start Arrowhead Width</para>
-    /// <para>Represents the following attribute in the schema: startarrowwidth</para>
-    /// </summary>
+    /// <summary>Line Start Arrowhead Width. Represents startarrowwidth in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.StrokeArrowWidthValues>? StartArrowWidth
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.StrokeArrowWidthValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Line Start Arrowhead Length</para>
-    /// <para>Represents the following attribute in the schema: startarrowlength</para>
-    /// </summary>
+    /// <summary>Line Start Arrowhead Length. Represents startarrowlength in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.StrokeArrowLengthValues>? StartArrowLength
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.StrokeArrowLengthValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Line End Arrowhead</para>
-    /// <para>Represents the following attribute in the schema: endarrow</para>
-    /// </summary>
+    /// <summary>Line End Arrowhead. Represents endarrow in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.StrokeArrowValues>? EndArrow
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.StrokeArrowValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Line End Arrowhead Width</para>
-    /// <para>Represents the following attribute in the schema: endarrowwidth</para>
-    /// </summary>
+    /// <summary>Line End Arrowhead Width. Represents endarrowwidth in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.StrokeArrowWidthValues>? EndArrowWidth
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.StrokeArrowWidthValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Line End Arrowhead Length</para>
-    /// <para>Represents the following attribute in the schema: endarrowlength</para>
-    /// </summary>
+    /// <summary>Line End Arrowhead Length. Represents endarrowlength in the schema</summary>
     public EnumValue<OfficeOpenXml.Vml.StrokeArrowLengthValues>? EndArrowLength
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.StrokeArrowLengthValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Original Image Reference</para>
-    /// <para>Represents the following attribute in the schema: o:href</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
+    /// <summary>Original Image Reference. Represents o:href in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
     public StringValue? Href
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Alternate Image Reference</para>
-    /// <para>Represents the following attribute in the schema: o:althref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
+    /// <summary>Represents o:althref in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
     public StringValue? AlternateImageReference
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Stroke Title</para>
-    /// <para>Represents the following attribute in the schema: o:title</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
+    /// <summary>Stroke Title. Represents o:title in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
     public StringValue? Title
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Force Dashed Outline</para>
-    /// <para>Represents the following attribute in the schema: o:forcedash</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
     public TrueFalseValue? ForceDash
     {
         get => GetAttribute<TrueFalseValue>();
@@ -2348,54 +1638,45 @@ public abstract partial class StrokeChildType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<StrokeChildType>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("on", a => a.On)
-            .AddAttribute("weight", a => a.Weight)
-            .AddAttribute("color", a => a.Color)
-            .AddAttribute("color2", a => a.Color2)
-            .AddAttribute("opacity", a => a.Opacity)
-            .AddAttribute("linestyle", a => a.LineStyle)
-            .AddAttribute("miterlimit", a => a.MiterLimit)
-            .AddAttribute("joinstyle", a => a.JoinStyle)
-            .AddAttribute("endcap", a => a.EndCap)
-            .AddAttribute("dashstyle", a => a.DashStyle)
-            .AddAttribute("insetpen", a => a.InsetPen)
-            .AddAttribute("filltype", a => a.FillType)
-            .AddAttribute("src", a => a.Source)
-            .AddAttribute("imageaspect", a => a.ImageAspect)
-            .AddAttribute("imagesize", a => a.ImageSize)
-            .AddAttribute("imagealignshape", a => a.ImageAlignShape)
-            .AddAttribute("startarrow", a => a.StartArrow)
-            .AddAttribute("startarrowwidth", a => a.StartArrowWidth)
-            .AddAttribute("startarrowlength", a => a.StartArrowLength)
-            .AddAttribute("endarrow", a => a.EndArrow)
-            .AddAttribute("endarrowwidth", a => a.EndArrowWidth)
-            .AddAttribute("endarrowlength", a => a.EndArrowLength)
-            .AddAttribute("o:href", a => a.Href)
-            .AddAttribute("o:althref", a => a.AlternateImageReference)
-            .AddAttribute("o:title", a => a.Title)
-            .AddAttribute("o:forcedash", a => a.ForceDash);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("on", _ => _.On)
+            .AddAttribute("weight", _ => _.Weight)
+            .AddAttribute("color", _ => _.Color)
+            .AddAttribute("color2", _ => _.Color2)
+            .AddAttribute("opacity", _ => _.Opacity)
+            .AddAttribute("linestyle", _ => _.LineStyle)
+            .AddAttribute("miterlimit", _ => _.MiterLimit)
+            .AddAttribute("joinstyle", _ => _.JoinStyle)
+            .AddAttribute("endcap", _ => _.EndCap)
+            .AddAttribute("dashstyle", _ => _.DashStyle)
+            .AddAttribute("insetpen", _ => _.InsetPen)
+            .AddAttribute("filltype", _ => _.FillType)
+            .AddAttribute("src", _ => _.Source)
+            .AddAttribute("imageaspect", _ => _.ImageAspect)
+            .AddAttribute("imagesize", _ => _.ImageSize)
+            .AddAttribute("imagealignshape", _ => _.ImageAlignShape)
+            .AddAttribute("startarrow", _ => _.StartArrow)
+            .AddAttribute("startarrowwidth", _ => _.StartArrowWidth)
+            .AddAttribute("startarrowlength", _ => _.StartArrowLength)
+            .AddAttribute("endarrow", _ => _.EndArrow)
+            .AddAttribute("endarrowwidth", _ => _.EndArrowWidth)
+            .AddAttribute("endarrowlength", _ => _.EndArrowLength)
+            .AddAttribute("o:href", _ => _.Href)
+            .AddAttribute("o:althref", _ => _.AlternateImageReference)
+            .AddAttribute("o:title", _ => _.Title)
+            .AddAttribute("o:forcedash", _ => _.ForceDash);
     }
 }
 
 /// <summary>
 /// <para>Shape Clipping Path.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:clippath.</para>
 /// </summary>
 public partial class ClipPath : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "clippath");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_ClipPath");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "clippath"), new("urn:schemas-microsoft-com:office:office", "CT_ClipPath"));
 
-    /// <summary>
-    /// <para>Path Definition</para>
-    /// <para>Represents the following attribute in the schema: o:v</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:o=urn:schemas-microsoft-com:office:office
-    /// </remarks>
+    /// <summary>Path Definition. Represents o:v in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
     public StringValue? Value
     {
         get => GetAttribute<StringValue>();
@@ -2407,10 +1688,7 @@ public partial class ClipPath : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ClipPath>()
-            .AddAttribute("o:v", a => a.Value, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("o:v", _ => _.Value, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -2419,35 +1697,23 @@ public partial class ClipPath : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Shape Fill Extended Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:fill.</para>
 /// </summary>
 public partial class FillExtendedProperties : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "fill");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Fill");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "fill"), new("urn:schemas-microsoft-com:office:office", "CT_Fill"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Fill Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.FillValues>? Type
+    /// <summary>Fill Type</summary>
+    public EnumValue<FillValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.FillValues>>();
+        get => GetAttribute<EnumValue<FillValues>>();
         set => SetAttribute(value);
     }
 
@@ -2456,42 +1722,27 @@ public partial class FillExtendedProperties : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<FillExtendedProperties>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("type", a => a.Type);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("type", _ => _.Type);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FillExtendedProperties>(deep);
 }
 
-/// <summary>
-/// <para>Shape ID Map.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is o:idmap.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is o:idmap.</summary>
 public partial class ShapeIdMap : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "idmap");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_IdMap");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "idmap"), new("urn:schemas-microsoft-com:office:office", "CT_IdMap"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Shape IDs</para>
-    /// <para>Represents the following attribute in the schema: data</para>
-    /// </summary>
+    /// <summary>Shape IDs</summary>
     public StringValue? Data
     {
         get => GetAttribute<StringValue>();
@@ -2503,8 +1754,8 @@ public partial class ShapeIdMap : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ShapeIdMap>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("data", a => a.Data);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("data", _ => _.Data);
     }
 
     /// <inheritdoc/>
@@ -2513,59 +1764,35 @@ public partial class ShapeIdMap : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Shape Grouping History.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:regrouptable.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Entry" /> <c>&lt;o:entry></c></item>
+///   <item><see cref="Entry" /> <c>&lt;o:entry></c></item>
 /// </list>
 /// </remarks>
 public partial class RegroupTable : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "regrouptable");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_RegroupTable");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "regrouptable"), new("urn:schemas-microsoft-com:office:office", "CT_RegroupTable"));
 
-    /// <summary>
-    /// Initializes a new instance of the RegroupTable class.
-    /// </summary>
     public RegroupTable()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RegroupTable class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RegroupTable(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RegroupTable class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RegroupTable(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RegroupTable class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RegroupTable(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
@@ -2576,12 +1803,12 @@ public partial class RegroupTable : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Vml.Office.Entry.ElementType, static () => new OfficeOpenXml.Vml.Office.Entry());
+        builder.AddChild(Entry.ElementType, static () => new Entry());
         builder.AddElement<RegroupTable>()
-            .AddAttribute("v:ext", a => a.Extension);
+            .AddAttribute("v:ext", _ => _.Extension);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Vml.Office.Entry.ElementType, 0, 0)
+            new ElementParticle(Entry.ElementType, 0, 0)
         };
     }
 
@@ -2591,59 +1818,35 @@ public partial class RegroupTable : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Rule Set.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:rules.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Rule" /> <c>&lt;o:r></c></item>
+///   <item><see cref="Rule" /> <c>&lt;o:r></c></item>
 /// </list>
 /// </remarks>
 public partial class Rules : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "rules");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Rules");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "rules"), new("urn:schemas-microsoft-com:office:office", "CT_Rules"));
 
-    /// <summary>
-    /// Initializes a new instance of the Rules class.
-    /// </summary>
     public Rules()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Rules class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Rules(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Rules class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Rules(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Rules class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Rules(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
@@ -2654,12 +1857,12 @@ public partial class Rules : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Vml.Office.Rule.ElementType, static () => new OfficeOpenXml.Vml.Office.Rule());
+        builder.AddChild(Rule.ElementType, static () => new Rule());
         builder.AddElement<Rules>()
-            .AddAttribute("v:ext", a => a.Extension);
+            .AddAttribute("v:ext", _ => _.Extension);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Vml.Office.Rule.ElementType, 0, 0)
+            new ElementParticle(Rule.ElementType, 0, 0)
         };
     }
 
@@ -2669,29 +1872,20 @@ public partial class Rules : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Regroup Entry.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:entry.</para>
 /// </summary>
 public partial class Entry : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "entry");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Entry");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "entry"), new("urn:schemas-microsoft-com:office:office", "CT_Entry"));
 
-    /// <summary>
-    /// <para>New Group ID</para>
-    /// <para>Represents the following attribute in the schema: new</para>
-    /// </summary>
+    /// <summary>New Group ID</summary>
     public Int32Value? New
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Old Group ID</para>
-    /// <para>Represents the following attribute in the schema: old</para>
-    /// </summary>
+    /// <summary>Old Group ID</summary>
     public Int32Value? Old
     {
         get => GetAttribute<Int32Value>();
@@ -2703,96 +1897,63 @@ public partial class Entry : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Entry>()
-            .AddAttribute("new", a => a.New)
-            .AddAttribute("old", a => a.Old);
+            .AddAttribute("new", _ => _.New)
+            .AddAttribute("old", _ => _.Old);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Entry>(deep);
 }
 
-/// <summary>
-/// <para>Rule.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is o:r.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is o:r.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Proxy" /> <c>&lt;o:proxy></c></item>
+///   <item><see cref="Proxy" /> <c>&lt;o:proxy></c></item>
 /// </list>
 /// </remarks>
 public partial class Rule : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "r");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_R");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "r"), new("urn:schemas-microsoft-com:office:office", "CT_R"));
 
-    /// <summary>
-    /// Initializes a new instance of the Rule class.
-    /// </summary>
     public Rule()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Rule class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Rule(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Rule class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Rule(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Rule class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Rule(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Rule ID</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Rule ID</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Rule Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.RuleValues>? Type
+    /// <summary>Rule Type</summary>
+    public EnumValue<RuleValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.RuleValues>>();
+        get => GetAttribute<EnumValue<RuleValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Alignment Rule Type</para>
-    /// <para>Represents the following attribute in the schema: how</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.AlignmentValues>? How
+    /// <summary>Alignment Rule Type</summary>
+    public EnumValue<AlignmentValues>? How
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.AlignmentValues>>();
+        get => GetAttribute<EnumValue<AlignmentValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Rule Shape Reference</para>
-    /// <para>Represents the following attribute in the schema: idref</para>
-    /// </summary>
+    /// <summary>Rule Shape Reference. Represents idref in the schema</summary>
     public StringValue? ShapeReference
     {
         get => GetAttribute<StringValue>();
@@ -2803,21 +1964,15 @@ public partial class Rule : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Vml.Office.Proxy.ElementType, static () => new OfficeOpenXml.Vml.Office.Proxy());
+        builder.AddChild(Proxy.ElementType, static () => new Proxy());
         builder.AddElement<Rule>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("how", a => a.How)
-            .AddAttribute("idref", a => a.ShapeReference, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("how", _ => _.How)
+            .AddAttribute("idref", _ => _.ShapeReference, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Vml.Office.Proxy.ElementType, 0, 0)
+            new ElementParticle(Proxy.ElementType, 0, 0)
         };
     }
 
@@ -2827,59 +1982,35 @@ public partial class Rule : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Diagram Relationship Table.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:relationtable.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Relation" /> <c>&lt;o:rel></c></item>
+///   <item><see cref="Relation" /> <c>&lt;o:rel></c></item>
 /// </list>
 /// </remarks>
 public partial class RelationTable : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "relationtable");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_RelationTable");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "relationtable"), new("urn:schemas-microsoft-com:office:office", "CT_RelationTable"));
 
-    /// <summary>
-    /// Initializes a new instance of the RelationTable class.
-    /// </summary>
     public RelationTable()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelationTable class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RelationTable(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelationTable class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RelationTable(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RelationTable class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RelationTable(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
@@ -2890,12 +2021,12 @@ public partial class RelationTable : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Vml.Office.Relation.ElementType, static () => new OfficeOpenXml.Vml.Office.Relation());
+        builder.AddChild(Relation.ElementType, static () => new Relation());
         builder.AddElement<RelationTable>()
-            .AddAttribute("v:ext", a => a.Extension);
+            .AddAttribute("v:ext", _ => _.Extension);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Vml.Office.Relation.ElementType, 0, 0)
+            new ElementParticle(Relation.ElementType, 0, 0)
         };
     }
 
@@ -2905,52 +2036,34 @@ public partial class RelationTable : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Diagram Relationship.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:rel.</para>
 /// </summary>
 public partial class Relation : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "rel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Relation");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "rel"), new("urn:schemas-microsoft-com:office:office", "CT_Relation"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Relationship Source Shape</para>
-    /// <para>Represents the following attribute in the schema: idsrc</para>
-    /// </summary>
+    /// <summary>Diagram Relationship Source Shape. Represents idsrc in the schema</summary>
     public StringValue? SourceId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Relationship Destination Shape</para>
-    /// <para>Represents the following attribute in the schema: iddest</para>
-    /// </summary>
+    /// <summary>Diagram Relationship Destination Shape. Represents iddest in the schema</summary>
     public StringValue? DestinationId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Diagram Relationship Center Shape</para>
-    /// <para>Represents the following attribute in the schema: idcntr</para>
-    /// </summary>
+    /// <summary>Diagram Relationship Center Shape. Represents idcntr in the schema</summary>
     public StringValue? CenterShapeId
     {
         get => GetAttribute<StringValue>();
@@ -2962,19 +2075,10 @@ public partial class Relation : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Relation>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("idsrc", a => a.SourceId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("iddest", a => a.DestinationId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("idcntr", a => a.CenterShapeId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("idsrc", _ => _.SourceId, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("iddest", _ => _.DestinationId, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("idcntr", _ => _.CenterShapeId, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
     }
 
     /// <inheritdoc/>
@@ -2983,39 +2087,29 @@ public partial class Relation : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Embedded Object Alternate Image Request.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:LinkType.</para>
 /// </summary>
 public partial class LinkType : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "LinkType");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "ST_OLELinkType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "LinkType"), new("urn:schemas-microsoft-com:office:office", "ST_OLELinkType"));
 
-    /// <summary>
-    /// Initializes a new instance of the LinkType class.
-    /// </summary>
     public LinkType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LinkType class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public LinkType(string text) : base(text)
     {
     }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
-        return new EnumValue<OfficeOpenXml.Vml.Office.OleLinkValues> { InnerText = text };
+        return new EnumValue<OleLinkValues> { InnerText = text };
     }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddValidator<EnumValue<OfficeOpenXml.Vml.Office.OleLinkValues>>(EnumValidator.Instance);
+        builder.AddValidator<EnumValue<OleLinkValues>>(EnumValidator.Instance);
         builder.SetSchema(ElementType);
     }
 
@@ -3025,26 +2119,16 @@ public partial class LinkType : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>Embedded Object Cannot Be Refreshed.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:LockedField.</para>
 /// </summary>
 public partial class LockedField : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "LockedField");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "ST_TrueFalseBlank");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "LockedField"), new("urn:schemas-microsoft-com:office:office", "ST_TrueFalseBlank"));
 
-    /// <summary>
-    /// Initializes a new instance of the LockedField class.
-    /// </summary>
     public LockedField()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LockedField class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public LockedField(string text) : base(text)
     {
     }
@@ -3067,26 +2151,16 @@ public partial class LockedField : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>WordprocessingML Field Switches.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:FieldCodes.</para>
 /// </summary>
 public partial class FieldCodes : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "FieldCodes");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "FieldCodes"), new("http://www.w3.org/2001/XMLSchema", "string"));
 
-    /// <summary>
-    /// Initializes a new instance of the FieldCodes class.
-    /// </summary>
     public FieldCodes()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FieldCodes class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public FieldCodes(string text) : base(text)
     {
     }
@@ -3108,49 +2182,34 @@ public partial class FieldCodes : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>Shape Reference.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:proxy.</para>
 /// </summary>
 public partial class Proxy : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "proxy");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Proxy");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "proxy"), new("urn:schemas-microsoft-com:office:office", "CT_Proxy"));
 
-    /// <summary>
-    /// <para>Start Point Connection Flag</para>
-    /// <para>Represents the following attribute in the schema: start</para>
-    /// </summary>
+    /// <summary>Start Point Connection Flag</summary>
     public TrueFalseBlankValue? Start
     {
         get => GetAttribute<TrueFalseBlankValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>End Point Connection Flag</para>
-    /// <para>Represents the following attribute in the schema: end</para>
-    /// </summary>
+    /// <summary>End Point Connection Flag</summary>
     public TrueFalseBlankValue? End
     {
         get => GetAttribute<TrueFalseBlankValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Proxy Shape Reference</para>
-    /// <para>Represents the following attribute in the schema: idref</para>
-    /// </summary>
+    /// <summary>Proxy Shape Reference. Represents idref in the schema</summary>
     public StringValue? ShapeReference
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Connection Location</para>
-    /// <para>Represents the following attribute in the schema: connectloc</para>
-    /// </summary>
+    /// <summary>Represents connectloc in the schema</summary>
     public Int32Value? ConnectionLocation
     {
         get => GetAttribute<Int32Value>();
@@ -3162,17 +2221,14 @@ public partial class Proxy : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Proxy>()
-            .AddAttribute("start", a => a.Start)
-            .AddAttribute("end", a => a.End)
-            .AddAttribute("idref", a => a.ShapeReference, aBuilder =>
+            .AddAttribute("start", _ => _.Start)
+            .AddAttribute("end", _ => _.End)
+            .AddAttribute("idref", _ => _.ShapeReference, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             })
-            .AddAttribute("connectloc", a => a.ConnectionLocation, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("connectloc", _ => _.ConnectionLocation, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -3181,32 +2237,20 @@ public partial class Proxy : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Most Recently Used Colors.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:colormru.</para>
 /// </summary>
 public partial class ColorMostRecentlyUsed : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "colormru");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_ColorMru");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "colormru"), new("urn:schemas-microsoft-com:office:office", "CT_ColorMru"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Recent colors</para>
-    /// <para>Represents the following attribute in the schema: colors</para>
-    /// </summary>
+    /// <summary>Recent colors</summary>
     public StringValue? Colors
     {
         get => GetAttribute<StringValue>();
@@ -3218,8 +2262,8 @@ public partial class ColorMostRecentlyUsed : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ColorMostRecentlyUsed>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("colors", a => a.Colors);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("colors", _ => _.Colors);
     }
 
     /// <inheritdoc/>
@@ -3228,62 +2272,41 @@ public partial class ColorMostRecentlyUsed : OpenXmlLeafElement
 
 /// <summary>
 /// <para>UI Default Colors.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is o:colormenu.</para>
 /// </summary>
 public partial class ColorMenu : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "colormenu");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_ColorMenu");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:office", "colormenu"), new("urn:schemas-microsoft-com:office:office", "CT_ColorMenu"));
 
-    /// <summary>
-    /// <para>VML Extension Handling Behavior</para>
-    /// <para>Represents the following attribute in the schema: v:ext</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:v=urn:schemas-microsoft-com:vml
-    /// </remarks>
+    /// <summary>VML Extension Handling Behavior. Represents v:ext in the schema: xmlns:v=urn:schemas-microsoft-com:vml</summary>
     public EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>? Extension
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Vml.ExtensionHandlingBehaviorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Default stroke color</para>
-    /// <para>Represents the following attribute in the schema: strokecolor</para>
-    /// </summary>
+    /// <summary>Default stroke color. Represents strokecolor in the schema</summary>
     public StringValue? StrokeColor
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Default fill color</para>
-    /// <para>Represents the following attribute in the schema: fillcolor</para>
-    /// </summary>
+    /// <summary>Default fill color. Represents fillcolor in the schema</summary>
     public StringValue? FillColor
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Default shadow color</para>
-    /// <para>Represents the following attribute in the schema: shadowcolor</para>
-    /// </summary>
+    /// <summary>Default shadow color. Represents shadowcolor in the schema</summary>
     public StringValue? ShadowColor
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Default extrusion color</para>
-    /// <para>Represents the following attribute in the schema: extrusioncolor</para>
-    /// </summary>
+    /// <summary>Default extrusion color. Represents extrusioncolor in the schema</summary>
     public StringValue? ExtrusionColor
     {
         get => GetAttribute<StringValue>();
@@ -3295,26 +2318,20 @@ public partial class ColorMenu : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ColorMenu>()
-            .AddAttribute("v:ext", a => a.Extension)
-            .AddAttribute("strokecolor", a => a.StrokeColor)
-            .AddAttribute("fillcolor", a => a.FillColor)
-            .AddAttribute("shadowcolor", a => a.ShadowColor)
-            .AddAttribute("extrusioncolor", a => a.ExtrusionColor);
+            .AddAttribute("v:ext", _ => _.Extension)
+            .AddAttribute("strokecolor", _ => _.StrokeColor)
+            .AddAttribute("fillcolor", _ => _.FillColor)
+            .AddAttribute("shadowcolor", _ => _.ShadowColor)
+            .AddAttribute("extrusioncolor", _ => _.ExtrusionColor);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorMenu>(deep);
 }
 
-/// <summary>
-/// Alignment Type
-/// </summary>
 public readonly record struct AlignmentValues : IEnumValue, IEnumValueFactory<AlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AlignmentValues enum instance
-    /// </summary>
     public AlignmentValues(string value) => _value = value;
     AlignmentValues IEnumValueFactory<AlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3330,48 +2347,25 @@ public readonly record struct AlignmentValues : IEnumValue, IEnumValueFactory<Al
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "top";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Top Alignment.
-    /// <para>When the item is serialized out as xml, its value is "top".</para>
-    /// </summary>
+    /// <summary>Top Alignment</summary>
     public static AlignmentValues Top => new("top");
-    /// <summary>
-    /// Middle Alignment.
-    /// <para>When the item is serialized out as xml, its value is "middle".</para>
-    /// </summary>
+    /// <summary>Middle Alignment</summary>
     public static AlignmentValues Middle => new("middle");
-    /// <summary>
-    /// Bottom Alignment.
-    /// <para>When the item is serialized out as xml, its value is "bottom".</para>
-    /// </summary>
+    /// <summary>Bottom Alignment</summary>
     public static AlignmentValues Bottom => new("bottom");
-    /// <summary>
-    /// Left Alignment.
-    /// <para>When the item is serialized out as xml, its value is "left".</para>
-    /// </summary>
+    /// <summary>Left Alignment</summary>
     public static AlignmentValues Left => new("left");
-    /// <summary>
-    /// Center Alignment.
-    /// <para>When the item is serialized out as xml, its value is "center".</para>
-    /// </summary>
+    /// <summary>Center Alignment</summary>
     public static AlignmentValues Center => new("center");
-    /// <summary>
-    /// Right Alignment.
-    /// <para>When the item is serialized out as xml, its value is "right".</para>
-    /// </summary>
+    /// <summary>Right Alignment</summary>
     public static AlignmentValues Right => new("right");
 
 }
 
-/// <summary>
-/// Screen Sizes Type
-/// </summary>
+/// <summary>Screen Sizes Type</summary>
 public readonly record struct ScreenSizeValues : IEnumValue, IEnumValueFactory<ScreenSizeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ScreenSizeValues enum instance
-    /// </summary>
     public ScreenSizeValues(string value) => _value = value;
     ScreenSizeValues IEnumValueFactory<ScreenSizeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3387,48 +2381,24 @@ public readonly record struct ScreenSizeValues : IEnumValue, IEnumValueFactory<S
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "544,376";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// 544x376 pixels.
-    /// <para>When the item is serialized out as xml, its value is "544,376".</para>
-    /// </summary>
+    /// <summary>544x376 pixels. Represents "544,376" in the schema</summary>
     public static ScreenSizeValues Sz544x376 => new("544,376");
-    /// <summary>
-    /// 640x480 pixels.
-    /// <para>When the item is serialized out as xml, its value is "640,480".</para>
-    /// </summary>
+    /// <summary>640x480 pixels. Represents "640,480" in the schema</summary>
     public static ScreenSizeValues Sz640x480 => new("640,480");
-    /// <summary>
-    /// 720x512 pixels.
-    /// <para>When the item is serialized out as xml, its value is "720,512".</para>
-    /// </summary>
+    /// <summary>720x512 pixels. Represents "720,512" in the schema</summary>
     public static ScreenSizeValues Sz720x512 => new("720,512");
-    /// <summary>
-    /// 800x600 pixels.
-    /// <para>When the item is serialized out as xml, its value is "800,600".</para>
-    /// </summary>
+    /// <summary>800x600 pixels. Represents "800,600" in the schema</summary>
     public static ScreenSizeValues Sz800x600 => new("800,600");
-    /// <summary>
-    /// 1024x768 pixels.
-    /// <para>When the item is serialized out as xml, its value is "1024,768".</para>
-    /// </summary>
+    /// <summary>1024x768 pixels. Represents "1024,768" in the schema</summary>
     public static ScreenSizeValues Sz1024x768 => new("1024,768");
-    /// <summary>
-    /// 1152x862 pixels.
-    /// <para>When the item is serialized out as xml, its value is "1152,862".</para>
-    /// </summary>
+    /// <summary>1152x862 pixels. Represents "1152,862" in the schema</summary>
     public static ScreenSizeValues Sz1152x862 => new("1152,862");
 
 }
 
-/// <summary>
-/// Inset Margin Type
-/// </summary>
 public readonly record struct InsetMarginValues : IEnumValue, IEnumValueFactory<InsetMarginValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new InsetMarginValues enum instance
-    /// </summary>
     public InsetMarginValues(string value) => _value = value;
     InsetMarginValues IEnumValueFactory<InsetMarginValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3440,28 +2410,17 @@ public readonly record struct InsetMarginValues : IEnumValue, IEnumValueFactory<
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "auto";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Automatic Margins.
-    /// <para>When the item is serialized out as xml, its value is "auto".</para>
-    /// </summary>
+    /// <summary>Automatic Margins</summary>
     public static InsetMarginValues Auto => new("auto");
-    /// <summary>
-    /// Custom Margins.
-    /// <para>When the item is serialized out as xml, its value is "custom".</para>
-    /// </summary>
+    /// <summary>Custom Margins</summary>
     public static InsetMarginValues Custom => new("custom");
 
 }
 
-/// <summary>
-/// Extrusion Color Types
-/// </summary>
+/// <summary>Extrusion Color Types</summary>
 public readonly record struct ColorModeValues : IEnumValue, IEnumValueFactory<ColorModeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ColorModeValues enum instance
-    /// </summary>
     public ColorModeValues(string value) => _value = value;
     ColorModeValues IEnumValueFactory<ColorModeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3473,28 +2432,16 @@ public readonly record struct ColorModeValues : IEnumValue, IEnumValueFactory<Co
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "auto";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Use Shape Fill Color.
-    /// <para>When the item is serialized out as xml, its value is "auto".</para>
-    /// </summary>
+    /// <summary>Use Shape Fill Color</summary>
     public static ColorModeValues Auto => new("auto");
-    /// <summary>
-    /// Use Custom Color.
-    /// <para>When the item is serialized out as xml, its value is "custom".</para>
-    /// </summary>
+    /// <summary>Use Custom Color</summary>
     public static ColorModeValues Custom => new("custom");
 
 }
 
-/// <summary>
-/// Extrusion Type
-/// </summary>
 public readonly record struct ExtrusionValues : IEnumValue, IEnumValueFactory<ExtrusionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ExtrusionValues enum instance
-    /// </summary>
     public ExtrusionValues(string value) => _value = value;
     ExtrusionValues IEnumValueFactory<ExtrusionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3506,28 +2453,17 @@ public readonly record struct ExtrusionValues : IEnumValue, IEnumValueFactory<Ex
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "perspective";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Perspective Projection.
-    /// <para>When the item is serialized out as xml, its value is "perspective".</para>
-    /// </summary>
+    /// <summary>Perspective Projection</summary>
     public static ExtrusionValues Perspective => new("perspective");
-    /// <summary>
-    /// Parallel Projection.
-    /// <para>When the item is serialized out as xml, its value is "parallel".</para>
-    /// </summary>
+    /// <summary>Parallel Projection</summary>
     public static ExtrusionValues Parallel => new("parallel");
 
 }
 
-/// <summary>
-/// Extrusion Rendering Types
-/// </summary>
+/// <summary>Extrusion Rendering Types</summary>
 public readonly record struct ExtrusionRenderValues : IEnumValue, IEnumValueFactory<ExtrusionRenderValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ExtrusionRenderValues enum instance
-    /// </summary>
     public ExtrusionRenderValues(string value) => _value = value;
     ExtrusionRenderValues IEnumValueFactory<ExtrusionRenderValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3540,33 +2476,17 @@ public readonly record struct ExtrusionRenderValues : IEnumValue, IEnumValueFact
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "solid";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Solid.
-    /// <para>When the item is serialized out as xml, its value is "solid".</para>
-    /// </summary>
     public static ExtrusionRenderValues Solid => new("solid");
-    /// <summary>
-    /// Wireframe.
-    /// <para>When the item is serialized out as xml, its value is "wireFrame".</para>
-    /// </summary>
+    /// <summary>Wireframe</summary>
     public static ExtrusionRenderValues WireFrame => new("wireFrame");
-    /// <summary>
-    /// Bounding Cube.
-    /// <para>When the item is serialized out as xml, its value is "boundingCube".</para>
-    /// </summary>
     public static ExtrusionRenderValues BoundingCube => new("boundingCube");
 
 }
 
-/// <summary>
-/// Extrusion Planes
-/// </summary>
+/// <summary>Extrusion Planes</summary>
 public readonly record struct ExtrusionPlaneValues : IEnumValue, IEnumValueFactory<ExtrusionPlaneValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ExtrusionPlaneValues enum instance
-    /// </summary>
     public ExtrusionPlaneValues(string value) => _value = value;
     ExtrusionPlaneValues IEnumValueFactory<ExtrusionPlaneValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3579,33 +2499,19 @@ public readonly record struct ExtrusionPlaneValues : IEnumValue, IEnumValueFacto
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "XY";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// XY Plane.
-    /// <para>When the item is serialized out as xml, its value is "XY".</para>
-    /// </summary>
+    /// <summary>XY Plane</summary>
     public static ExtrusionPlaneValues XY => new("XY");
-    /// <summary>
-    /// ZX Plane.
-    /// <para>When the item is serialized out as xml, its value is "ZX".</para>
-    /// </summary>
+    /// <summary>ZX Plane</summary>
     public static ExtrusionPlaneValues ZX => new("ZX");
-    /// <summary>
-    /// YZ Plane.
-    /// <para>When the item is serialized out as xml, its value is "YZ".</para>
-    /// </summary>
+    /// <summary>YZ Plane</summary>
     public static ExtrusionPlaneValues YZ => new("YZ");
 
 }
 
-/// <summary>
-/// Callout Angles
-/// </summary>
+/// <summary>Callout Angles</summary>
 public readonly record struct AngleValues : IEnumValue, IEnumValueFactory<AngleValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AngleValues enum instance
-    /// </summary>
     public AngleValues(string value) => _value = value;
     AngleValues IEnumValueFactory<AngleValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3621,48 +2527,24 @@ public readonly record struct AngleValues : IEnumValue, IEnumValueFactory<AngleV
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "any";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Any Angle.
-    /// <para>When the item is serialized out as xml, its value is "any".</para>
-    /// </summary>
+    /// <summary>Any Angle</summary>
     public static AngleValues Any => new("any");
-    /// <summary>
-    /// 30 degrees.
-    /// <para>When the item is serialized out as xml, its value is "30".</para>
-    /// </summary>
+    /// <summary>30 degrees. Represents "30" in the schema</summary>
     public static AngleValues Degree30 => new("30");
-    /// <summary>
-    /// 45 degrees.
-    /// <para>When the item is serialized out as xml, its value is "45".</para>
-    /// </summary>
+    /// <summary>45 degrees. Represents "45" in the schema</summary>
     public static AngleValues Degree45 => new("45");
-    /// <summary>
-    /// 60 degrees.
-    /// <para>When the item is serialized out as xml, its value is "60".</para>
-    /// </summary>
+    /// <summary>60 degrees. Represents "60" in the schema</summary>
     public static AngleValues Degree60 => new("60");
-    /// <summary>
-    /// 90 degrees.
-    /// <para>When the item is serialized out as xml, its value is "90".</para>
-    /// </summary>
+    /// <summary>90 degrees. Represents "90" in the schema</summary>
     public static AngleValues Degree90 => new("90");
-    /// <summary>
-    /// Automatic Angle.
-    /// <para>When the item is serialized out as xml, its value is "auto".</para>
-    /// </summary>
+    /// <summary>Automatic Angle</summary>
     public static AngleValues Auto => new("auto");
 
 }
 
-/// <summary>
-/// Callout Placement
-/// </summary>
 public readonly record struct CalloutPlacementValues : IEnumValue, IEnumValueFactory<CalloutPlacementValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new CalloutPlacementValues enum instance
-    /// </summary>
     public CalloutPlacementValues(string value) => _value = value;
     CalloutPlacementValues IEnumValueFactory<CalloutPlacementValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3676,38 +2558,20 @@ public readonly record struct CalloutPlacementValues : IEnumValue, IEnumValueFac
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "top";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Top placement.
-    /// <para>When the item is serialized out as xml, its value is "top".</para>
-    /// </summary>
+    /// <summary>Top placement</summary>
     public static CalloutPlacementValues Top => new("top");
-    /// <summary>
-    /// Center placement.
-    /// <para>When the item is serialized out as xml, its value is "center".</para>
-    /// </summary>
+    /// <summary>Center placement</summary>
     public static CalloutPlacementValues Center => new("center");
-    /// <summary>
-    /// Bottom placement.
-    /// <para>When the item is serialized out as xml, its value is "bottom".</para>
-    /// </summary>
+    /// <summary>Bottom placement</summary>
     public static CalloutPlacementValues Bottom => new("bottom");
-    /// <summary>
-    /// User-defined placement.
-    /// <para>When the item is serialized out as xml, its value is "user".</para>
-    /// </summary>
+    /// <summary>User-defined placement</summary>
     public static CalloutPlacementValues User => new("user");
 
 }
 
-/// <summary>
-/// Connector Type
-/// </summary>
 public readonly record struct ConnectorValues : IEnumValue, IEnumValueFactory<ConnectorValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ConnectorValues enum instance
-    /// </summary>
     public ConnectorValues(string value) => _value = value;
     ConnectorValues IEnumValueFactory<ConnectorValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3721,38 +2585,21 @@ public readonly record struct ConnectorValues : IEnumValue, IEnumValueFactory<Co
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// No Connector.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
+    /// <summary>No Connector</summary>
     public static ConnectorValues None => new("none");
-    /// <summary>
-    /// Straight Connector.
-    /// <para>When the item is serialized out as xml, its value is "straight".</para>
-    /// </summary>
+    /// <summary>Straight Connector</summary>
     public static ConnectorValues Straight => new("straight");
-    /// <summary>
-    /// Elbow Connector.
-    /// <para>When the item is serialized out as xml, its value is "elbow".</para>
-    /// </summary>
+    /// <summary>Elbow Connector</summary>
     public static ConnectorValues Elbow => new("elbow");
-    /// <summary>
-    /// Curved Connector.
-    /// <para>When the item is serialized out as xml, its value is "curved".</para>
-    /// </summary>
+    /// <summary>Curved Connector</summary>
     public static ConnectorValues Curved => new("curved");
 
 }
 
-/// <summary>
-/// Alignment Type
-/// </summary>
+/// <summary>Alignment Type</summary>
 public readonly record struct HorizontalRuleAlignmentValues : IEnumValue, IEnumValueFactory<HorizontalRuleAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new HorizontalRuleAlignmentValues enum instance
-    /// </summary>
     public HorizontalRuleAlignmentValues(string value) => _value = value;
     HorizontalRuleAlignmentValues IEnumValueFactory<HorizontalRuleAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3765,33 +2612,19 @@ public readonly record struct HorizontalRuleAlignmentValues : IEnumValue, IEnumV
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "left";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Left Alignment.
-    /// <para>When the item is serialized out as xml, its value is "left".</para>
-    /// </summary>
+    /// <summary>Left Alignment</summary>
     public static HorizontalRuleAlignmentValues Left => new("left");
-    /// <summary>
-    /// Right Alignment.
-    /// <para>When the item is serialized out as xml, its value is "right".</para>
-    /// </summary>
+    /// <summary>Right Alignment</summary>
     public static HorizontalRuleAlignmentValues Right => new("right");
-    /// <summary>
-    /// Center Alignment.
-    /// <para>When the item is serialized out as xml, its value is "center".</para>
-    /// </summary>
+    /// <summary>Center Alignment</summary>
     public static HorizontalRuleAlignmentValues Center => new("center");
 
 }
 
-/// <summary>
-/// Connection Locations Type
-/// </summary>
+/// <summary>Connection Locations Type</summary>
 public readonly record struct ConnectValues : IEnumValue, IEnumValueFactory<ConnectValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ConnectValues enum instance
-    /// </summary>
     public ConnectValues(string value) => _value = value;
     ConnectValues IEnumValueFactory<ConnectValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3805,38 +2638,21 @@ public readonly record struct ConnectValues : IEnumValue, IEnumValueFactory<Conn
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// No.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
+    /// <summary>No</summary>
     public static ConnectValues None => new("none");
-    /// <summary>
-    /// Four Connections.
-    /// <para>When the item is serialized out as xml, its value is "rect".</para>
-    /// </summary>
+    /// <summary>Four Connections. Represents "rect" in the schema</summary>
     public static ConnectValues Rectangle => new("rect");
-    /// <summary>
-    /// Edit Point Connections.
-    /// <para>When the item is serialized out as xml, its value is "segments".</para>
-    /// </summary>
+    /// <summary>Edit Point Connections</summary>
     public static ConnectValues Segments => new("segments");
-    /// <summary>
-    /// Custom Connections.
-    /// <para>When the item is serialized out as xml, its value is "custom".</para>
-    /// </summary>
+    /// <summary>Custom Connections</summary>
     public static ConnectValues Custom => new("custom");
 
 }
 
-/// <summary>
-/// Embedded Object Alternate Image Request Types
-/// </summary>
+/// <summary>Embedded Object Alternate Image Request Types</summary>
 public readonly record struct OleLinkValues : IEnumValue, IEnumValueFactory<OleLinkValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new OleLinkValues enum instance
-    /// </summary>
     public OleLinkValues(string value) => _value = value;
     OleLinkValues IEnumValueFactory<OleLinkValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3849,33 +2665,19 @@ public readonly record struct OleLinkValues : IEnumValue, IEnumValueFactory<OleL
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "Picture";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Other Image.
-    /// <para>When the item is serialized out as xml, its value is "Picture".</para>
-    /// </summary>
+    /// <summary>Other Image</summary>
     public static OleLinkValues Picture => new("Picture");
-    /// <summary>
-    /// Bitmap Image.
-    /// <para>When the item is serialized out as xml, its value is "Bitmap".</para>
-    /// </summary>
+    /// <summary>Bitmap Image</summary>
     public static OleLinkValues Bitmap => new("Bitmap");
-    /// <summary>
-    /// Enhanced Metafile Image.
-    /// <para>When the item is serialized out as xml, its value is "EnhancedMetaFile".</para>
-    /// </summary>
+    /// <summary>Enhanced Metafile Image</summary>
     public static OleLinkValues EnhancedMetaFile => new("EnhancedMetaFile");
 
 }
 
-/// <summary>
-/// OLE Connection Type
-/// </summary>
+/// <summary>OLE Connection Type</summary>
 public readonly record struct OleValues : IEnumValue, IEnumValueFactory<OleValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new OleValues enum instance
-    /// </summary>
     public OleValues(string value) => _value = value;
     OleValues IEnumValueFactory<OleValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3887,28 +2689,17 @@ public readonly record struct OleValues : IEnumValue, IEnumValueFactory<OleValue
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "Embed";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Embedded Object.
-    /// <para>When the item is serialized out as xml, its value is "Embed".</para>
-    /// </summary>
+    /// <summary>Embedded Object</summary>
     public static OleValues Embed => new("Embed");
-    /// <summary>
-    /// Linked Object.
-    /// <para>When the item is serialized out as xml, its value is "Link".</para>
-    /// </summary>
+    /// <summary>Linked Object</summary>
     public static OleValues Link => new("Link");
 
 }
 
-/// <summary>
-/// OLE Object Representations
-/// </summary>
+/// <summary>OLE Object Representations</summary>
 public readonly record struct OleDrawAspectValues : IEnumValue, IEnumValueFactory<OleDrawAspectValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new OleDrawAspectValues enum instance
-    /// </summary>
     public OleDrawAspectValues(string value) => _value = value;
     OleDrawAspectValues IEnumValueFactory<OleDrawAspectValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3920,28 +2711,16 @@ public readonly record struct OleDrawAspectValues : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "Content";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Snapshot.
-    /// <para>When the item is serialized out as xml, its value is "Content".</para>
-    /// </summary>
+    /// <summary>Snapshot</summary>
     public static OleDrawAspectValues Content => new("Content");
-    /// <summary>
-    /// Icon.
-    /// <para>When the item is serialized out as xml, its value is "Icon".</para>
-    /// </summary>
     public static OleDrawAspectValues Icon => new("Icon");
 
 }
 
-/// <summary>
-/// OLE Update Method Type
-/// </summary>
+/// <summary>OLE Update Method Type</summary>
 public readonly record struct OleUpdateModeValues : IEnumValue, IEnumValueFactory<OleUpdateModeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new OleUpdateModeValues enum instance
-    /// </summary>
     public OleUpdateModeValues(string value) => _value = value;
     OleUpdateModeValues IEnumValueFactory<OleUpdateModeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3953,28 +2732,17 @@ public readonly record struct OleUpdateModeValues : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "Always";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Server Application Update.
-    /// <para>When the item is serialized out as xml, its value is "Always".</para>
-    /// </summary>
+    /// <summary>Server Application Update</summary>
     public static OleUpdateModeValues Always => new("Always");
-    /// <summary>
-    /// User Update.
-    /// <para>When the item is serialized out as xml, its value is "OnCall".</para>
-    /// </summary>
+    /// <summary>User Update</summary>
     public static OleUpdateModeValues OnCall => new("OnCall");
 
 }
 
-/// <summary>
-/// Shape Fill Type
-/// </summary>
+/// <summary>Shape Fill Type</summary>
 public readonly record struct FillValues : IEnumValue, IEnumValueFactory<FillValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new FillValues enum instance
-    /// </summary>
     public FillValues(string value) => _value = value;
     FillValues IEnumValueFactory<FillValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3993,63 +2761,28 @@ public readonly record struct FillValues : IEnumValue, IEnumValueFactory<FillVal
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "gradientCenter";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Centered Radial Gradient.
-    /// <para>When the item is serialized out as xml, its value is "gradientCenter".</para>
-    /// </summary>
+    /// <summary>Centered Radial Gradient</summary>
     public static FillValues GradientCenter => new("gradientCenter");
-    /// <summary>
-    /// Solid Fill.
-    /// <para>When the item is serialized out as xml, its value is "solid".</para>
-    /// </summary>
+    /// <summary>Solid Fill</summary>
     public static FillValues Solid => new("solid");
-    /// <summary>
-    /// Image Pattern.
-    /// <para>When the item is serialized out as xml, its value is "pattern".</para>
-    /// </summary>
+    /// <summary>Image Pattern</summary>
     public static FillValues Pattern => new("pattern");
-    /// <summary>
-    /// Tiled Image.
-    /// <para>When the item is serialized out as xml, its value is "tile".</para>
-    /// </summary>
+    /// <summary>Tiled Image</summary>
     public static FillValues Tile => new("tile");
-    /// <summary>
-    /// Stretch Image to Fit.
-    /// <para>When the item is serialized out as xml, its value is "frame".</para>
-    /// </summary>
+    /// <summary>Stretch Image to Fit</summary>
     public static FillValues Frame => new("frame");
-    /// <summary>
-    /// Unscaled Gradient.
-    /// <para>When the item is serialized out as xml, its value is "gradientUnscaled".</para>
-    /// </summary>
     public static FillValues GradientUnscaled => new("gradientUnscaled");
-    /// <summary>
-    /// Radial Gradient.
-    /// <para>When the item is serialized out as xml, its value is "gradientRadial".</para>
-    /// </summary>
     public static FillValues GradientRadial => new("gradientRadial");
-    /// <summary>
-    /// Linear Gradient.
-    /// <para>When the item is serialized out as xml, its value is "gradient".</para>
-    /// </summary>
+    /// <summary>Linear Gradient</summary>
     public static FillValues Gradient => new("gradient");
-    /// <summary>
-    /// Use Background Fill.
-    /// <para>When the item is serialized out as xml, its value is "background".</para>
-    /// </summary>
+    /// <summary>Use Background Fill</summary>
     public static FillValues Background => new("background");
 
 }
 
-/// <summary>
-/// Rule Type
-/// </summary>
 public readonly record struct RuleValues : IEnumValue, IEnumValueFactory<RuleValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new RuleValues enum instance
-    /// </summary>
     public RuleValues(string value) => _value = value;
     RuleValues IEnumValueFactory<RuleValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -4062,33 +2795,19 @@ public readonly record struct RuleValues : IEnumValue, IEnumValueFactory<RuleVal
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "arc";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Arc Rule.
-    /// <para>When the item is serialized out as xml, its value is "arc".</para>
-    /// </summary>
+    /// <summary>Arc Rule</summary>
     public static RuleValues Arc => new("arc");
-    /// <summary>
-    /// Callout Rule.
-    /// <para>When the item is serialized out as xml, its value is "callout".</para>
-    /// </summary>
+    /// <summary>Callout Rule</summary>
     public static RuleValues Callout => new("callout");
-    /// <summary>
-    /// Connector Rule.
-    /// <para>When the item is serialized out as xml, its value is "connector".</para>
-    /// </summary>
+    /// <summary>Connector Rule</summary>
     public static RuleValues Connector => new("connector");
 
 }
 
-/// <summary>
-/// Black And White Modes
-/// </summary>
+/// <summary>Black And White Modes</summary>
 public readonly record struct BlackAndWhiteModeValues : IEnumValue, IEnumValueFactory<BlackAndWhiteModeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new BlackAndWhiteModeValues enum instance
-    /// </summary>
     public BlackAndWhiteModeValues(string value) => _value = value;
     BlackAndWhiteModeValues IEnumValueFactory<BlackAndWhiteModeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -4109,60 +2828,23 @@ public readonly record struct BlackAndWhiteModeValues : IEnumValue, IEnumValueFa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "color";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Color.
-    /// <para>When the item is serialized out as xml, its value is "color".</para>
-    /// </summary>
     public static BlackAndWhiteModeValues Color => new("color");
-    /// <summary>
-    /// Automatic.
-    /// <para>When the item is serialized out as xml, its value is "auto".</para>
-    /// </summary>
+    /// <summary>Automatic</summary>
     public static BlackAndWhiteModeValues Auto => new("auto");
-    /// <summary>
-    /// Grayscale.
-    /// <para>When the item is serialized out as xml, its value is "grayScale".</para>
-    /// </summary>
+    /// <summary>Grayscale</summary>
     public static BlackAndWhiteModeValues GrayScale => new("grayScale");
-    /// <summary>
-    /// Light grayscale.
-    /// <para>When the item is serialized out as xml, its value is "lightGrayScale".</para>
-    /// </summary>
+    /// <summary>Light grayscale</summary>
     public static BlackAndWhiteModeValues LightGrayScale => new("lightGrayScale");
-    /// <summary>
-    /// Inverse Grayscale.
-    /// <para>When the item is serialized out as xml, its value is "inverseGray".</para>
-    /// </summary>
+    /// <summary>Inverse Grayscale</summary>
     public static BlackAndWhiteModeValues InverseGray => new("inverseGray");
-    /// <summary>
-    /// Gray Outlines.
-    /// <para>When the item is serialized out as xml, its value is "grayOutline".</para>
-    /// </summary>
+    /// <summary>Gray Outlines</summary>
     public static BlackAndWhiteModeValues GrayOutline => new("grayOutline");
-    /// <summary>
-    /// Black And White.
-    /// <para>When the item is serialized out as xml, its value is "highContrast".</para>
-    /// </summary>
+    /// <summary>Black And White</summary>
     public static BlackAndWhiteModeValues HighContrast => new("highContrast");
-    /// <summary>
-    /// Black.
-    /// <para>When the item is serialized out as xml, its value is "black".</para>
-    /// </summary>
     public static BlackAndWhiteModeValues Black => new("black");
-    /// <summary>
-    /// White.
-    /// <para>When the item is serialized out as xml, its value is "white".</para>
-    /// </summary>
     public static BlackAndWhiteModeValues White => new("white");
-    /// <summary>
-    /// Do Not Show.
-    /// <para>When the item is serialized out as xml, its value is "undrawn".</para>
-    /// </summary>
+    /// <summary>Do Not Show</summary>
     public static BlackAndWhiteModeValues Undrawn => new("undrawn");
-    /// <summary>
-    /// Black Text And Lines.
-    /// <para>When the item is serialized out as xml, its value is "blackTextAndLines".</para>
-    /// </summary>
     public static BlackAndWhiteModeValues BlackTextAndLines => new("blackTextAndLines");
 
 }

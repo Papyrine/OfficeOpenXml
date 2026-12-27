@@ -16,12 +16,11 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command;
 
 /// <summary>
-/// <para>Defines the CommentV2MonikerList Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is pc2:cmMkLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList" /> <c>&lt;pc:sldMkLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2Moniker" /> <c>&lt;pc2:cmMK></c></item>
@@ -29,37 +28,20 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command;
 /// </remarks>
 public partial class CommentV2MonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentV2MonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmMkLst"), new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentV2MonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the CommentV2MonikerList class.
-    /// </summary>
     public CommentV2MonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentV2MonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CommentV2MonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentV2MonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CommentV2MonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentV2MonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CommentV2MonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -70,38 +52,26 @@ public partial class CommentV2MonikerList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2Moniker.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2Moniker());
+        builder.AddChild(CommentV2Moniker.ElementType, static () => new CommentV2Moniker());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2Moniker.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(CommentV2Moniker.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
-    /// <summary>
-    /// <para>SlideMonikerList.</para>
-    /// <para>Represents the following element tag in the schema: pc:sldMkLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:pc = http://schemas.microsoft.com/office/powerpoint/2013/main/command
-    /// </remarks>
+    /// <summary>Represents pc:sldMkLst. xmlns:pc = http://schemas.microsoft.com/office/powerpoint/2013/main/command</summary>
     public OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList? SlideMonikerList
     {
         get => GetElement(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType) as OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList;
         set => SetElement(value, OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType);
     }
 
-    /// <summary>
-    /// <para>CommentV2Moniker.</para>
-    /// <para>Represents the following element tag in the schema: pc2:cmMK.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:pc2 = http://schemas.microsoft.com/office/powerpoint/2019/9/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2Moniker? CommentV2Moniker
+    /// <summary>Represents pc2:cmMK. xmlns:pc2 = http://schemas.microsoft.com/office/powerpoint/2019/9/main/command</summary>
+    public CommentV2Moniker? CommentV2Moniker
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2Moniker.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2Moniker;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2Moniker.ElementType);
+        get => GetElement(CommentV2Moniker.ElementType) as CommentV2Moniker;
+        set => SetElement(value, CommentV2Moniker.ElementType);
     }
 
     /// <inheritdoc/>
@@ -109,12 +79,11 @@ public partial class CommentV2MonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CommentReplyV2MonikerList Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is pc2:cmRplyMkLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentReplyV2Moniker" /> <c>&lt;pc2:cmRplyMk></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2MonikerList" /> <c>&lt;pc2:cmMkLst></c></item>
@@ -122,37 +91,20 @@ public partial class CommentV2MonikerList : OpenXmlCompositeElement
 /// </remarks>
 public partial class CommentReplyV2MonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmRplyMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentReplyV2MonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmRplyMkLst"), new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentReplyV2MonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the CommentReplyV2MonikerList class.
-    /// </summary>
     public CommentReplyV2MonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentReplyV2MonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CommentReplyV2MonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentReplyV2MonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CommentReplyV2MonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentReplyV2MonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CommentReplyV2MonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -162,39 +114,27 @@ public partial class CommentReplyV2MonikerList : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentReplyV2Moniker.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentReplyV2Moniker());
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2MonikerList.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2MonikerList());
+        builder.AddChild(CommentReplyV2Moniker.ElementType, static () => new CommentReplyV2Moniker());
+        builder.AddChild(CommentV2MonikerList.ElementType, static () => new CommentV2MonikerList());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2MonikerList.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentReplyV2Moniker.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(CommentV2MonikerList.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(CommentReplyV2Moniker.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
-    /// <summary>
-    /// <para>CommentV2MonikerList.</para>
-    /// <para>Represents the following element tag in the schema: pc2:cmMkLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:pc2 = http://schemas.microsoft.com/office/powerpoint/2019/9/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2MonikerList? CommentV2MonikerList
+    /// <summary>Represents pc2:cmMkLst. xmlns:pc2 = http://schemas.microsoft.com/office/powerpoint/2019/9/main/command</summary>
+    public CommentV2MonikerList? CommentV2MonikerList
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2MonikerList.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2MonikerList;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2MonikerList.ElementType);
+        get => GetElement(CommentV2MonikerList.ElementType) as CommentV2MonikerList;
+        set => SetElement(value, CommentV2MonikerList.ElementType);
     }
 
-    /// <summary>
-    /// <para>CommentReplyV2Moniker.</para>
-    /// <para>Represents the following element tag in the schema: pc2:cmRplyMk.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:pc2 = http://schemas.microsoft.com/office/powerpoint/2019/9/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentReplyV2Moniker? CommentReplyV2Moniker
+    /// <summary>Represents pc2:cmRplyMk. xmlns:pc2 = http://schemas.microsoft.com/office/powerpoint/2019/9/main/command</summary>
+    public CommentReplyV2Moniker? CommentReplyV2Moniker
     {
-        get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentReplyV2Moniker.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentReplyV2Moniker;
-        set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentReplyV2Moniker.ElementType);
+        get => GetElement(CommentReplyV2Moniker.ElementType) as CommentReplyV2Moniker;
+        set => SetElement(value, CommentReplyV2Moniker.ElementType);
     }
 
     /// <inheritdoc/>
@@ -202,20 +142,14 @@ public partial class CommentReplyV2MonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CommentV2Moniker Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is pc2:cmMK.</para>
 /// </summary>
 public partial class CommentV2Moniker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmMK");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentV2Moniker");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmMK"), new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentV2Moniker"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -228,10 +162,10 @@ public partial class CommentV2Moniker : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<CommentV2Moniker>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
             });
     }
 
@@ -240,20 +174,14 @@ public partial class CommentV2Moniker : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the CommentReplyV2Moniker Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is pc2:cmRplyMk.</para>
 /// </summary>
 public partial class CommentReplyV2Moniker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmRplyMk");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentReplyV2Moniker");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmRplyMk"), new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentReplyV2Moniker"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -266,10 +194,10 @@ public partial class CommentReplyV2Moniker : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<CommentReplyV2Moniker>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
             });
     }
 

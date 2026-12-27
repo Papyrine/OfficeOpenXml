@@ -196,15 +196,12 @@ public static class DataModelWriterExtensions
     static void WriteTypeDetails(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element, bool endLastLine)
     {
         // Some types don't hide a field of a base class, so their "new" gets CS0109. The start of the file turns that off
-        writer.Write("internal static readonly new OpenXmlQualifiedName ElementQName = ");
+        writer.Write("internal static readonly new OpenXmlSchemaType ElementType = new(");
         writer.WriteQName(services, element.Name.QName);
-        writer.WriteLine(';');
-
-        writer.Write("internal static readonly new OpenXmlQualifiedName ElementTypeName = ");
+        writer.Write(", ");
         writer.WriteQName(services, element.Name.Type);
-        writer.WriteLine(';');
+        writer.Write(");");
 
-        writer.Write("internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);");
         if (endLastLine)
         {
             writer.WriteLine();
@@ -262,7 +259,7 @@ public static class DataModelWriterExtensions
             {
                 writer.WriteLineNoTabs();
 
-                writer.WriteDocumentationComment($"Initializes a new instance of the {className} class.");
+                // The constructors have no comments: they would only say what the signatures do
                 writer.Write(element.GetAccessibility());
                 writer.Write(' ');
                 writer.Write(className);
@@ -285,11 +282,11 @@ public static class DataModelWriterExtensions
                 if (attributeData.TryGetValue(element.Name, out var attrAttributeData) &&
                     attrAttributeData.TryGetValue($":{attribute.Type}/{attribute.QName}", out var attrAttributeStrings))
                 {
-                    writer.WriteAttributeProperty(services, attribute, attrAttributeStrings);
+                    writer.WriteAttributeProperty(services, element, attribute, attrAttributeStrings);
                 }
                 else
                 {
-                    writer.WriteAttributeProperty(services, attribute);
+                    writer.WriteAttributeProperty(services, element, attribute);
                 }
             }
 
@@ -333,7 +330,7 @@ public static class DataModelWriterExtensions
 
             foreach (var child in element.KnownChildren)
             {
-                var name = services.FindClassName(child);
+                var name = services.FindClassName(child, element, inCref: true);
                 list.Add($"""<see cref="{name}" /> <c>&lt;{child.QName}></c>""");
             }
 
@@ -341,18 +338,33 @@ public static class DataModelWriterExtensions
                 ? null
                 : new Paragraphs
                 {
-                    "The following table lists the possible child types:",
+                    "Child types:",
                     list,
                 };
 
+            Paragraphs summary = [];
+
+            if (SaysMoreThanClassName(element.Summary, services.FindClassName(element.Name, fullyQualified: false)))
+            {
+                summary.Add(element.Summary);
+            }
+
+            // Office 2007 is the earliest version there is, so only a later one is worth a line
+            if (element.Version > OfficeVersion.Office2007)
+            {
+                summary.Add($"This class is available in {element.Version.ToFormattedString()} and above.");
+            }
+
+            // A base class that is no element has no name to give
+            if (!element.Name.QName.IsEmpty)
+            {
+                summary.Add($"When the object is serialized out as xml, it's qualified name is {element.Name.QName.Prefix}:{element.Name.QName.Name}.");
+            }
+
             return new()
             {
-                Summary =
-                [
-                    element.Summary,
-                    $"This class is available in {element.Version.ToFormattedString()} and above.",
-                    $"When the object is serialized out as xml, it's qualified name is {element.Name.QName.Prefix}:{element.Name.QName.Name}.",
-                ],
+                Summary = summary,
+                SummaryOnOneLine = true,
                 Remarks = paragraphs,
                 TrailingNewLineTabs = false,
             };
@@ -379,7 +391,7 @@ public static class DataModelWriterExtensions
                 if (v.Type is not null)
                 {
                     writer.Write('<');
-                    writer.Write(services.GetSimpleType(v.Type, v.IsList));
+                    writer.Write(services.ShortenTypeArgument(services.GetSimpleType(v.Type, v.IsList), containingType));
                     writer.Write('>');
                 }
 
@@ -408,7 +420,7 @@ public static class DataModelWriterExtensions
             {
                 foreach (var child in containingType.KnownChildren)
                 {
-                    var className = services.FindClassName(child);
+                    var className = services.FindClassName(child, containingType);
 
                     writer.Write("builder.AddChild(");
                     writer.Write(className);
@@ -441,12 +453,18 @@ public static class DataModelWriterExtensions
 
                         writer.Write(".AddAttribute(");
                         writer.WriteItem(attribute.QName);
-                        writer.Write(", a => a.");
+                        writer.Write(", _ => _.");
                         writer.Write(attribute.PropertyName);
 
-                        if (attribute.Validators.Count > 0)
+                        if (attribute.Validators is [{UnionId: null} single])
                         {
-                            writer.WriteLine(", aBuilder =>");
+                            // One validator fits on the line
+                            writer.Write(", _ => ");
+                            WriteAddValidator(writer, "_", single);
+                        }
+                        else if (attribute.Validators.Count > 0)
+                        {
+                            writer.WriteLine(", _ =>");
 
                             using (writer.AddBlock(new()
                                    {
@@ -459,11 +477,11 @@ public static class DataModelWriterExtensions
                                 {
                                     if (group.Key is null)
                                     {
-                                        WriteUnion(writer, "aBuilder", group);
+                                        WriteUnion(writer, "_", group);
                                     }
                                     else
                                     {
-                                        writer.WriteLine("aBuilder.AddUnion(union =>");
+                                        writer.WriteLine("_.AddUnion(union =>");
                                         using (writer.AddBlock(new()
                                                {
                                                    IncludeTrailingNewline = false
@@ -476,29 +494,35 @@ public static class DataModelWriterExtensions
                                     }
                                 }
                             }
-
-                            void WriteUnion(IndentedTextWriter writer, string name, IEnumerable<Validator> validators)
-                            {
-                                foreach (var validator in validators)
-                                {
-                                    writer.Write(name);
-                                    writer.Write(".AddValidator");
-
-                                    if (validator.Type is not null)
-                                    {
-                                        writer.Write('<');
-                                        writer.Write(services.GetSimpleType(validator.Type, validator.IsList));
-                                        writer.Write('>');
-                                    }
-
-                                    writer.Write('(');
-                                    writer.WriteValidator(validator);
-                                    writer.WriteLine(");");
-                                }
-                            }
                         }
 
                         writer.Write(')');
+
+                        void WriteUnion(IndentedTextWriter writer, string name, IEnumerable<Validator> validators)
+                        {
+                            foreach (var validator in validators)
+                            {
+                                WriteAddValidator(writer, name, validator);
+                                writer.WriteLine(';');
+                            }
+                        }
+
+                        void WriteAddValidator(IndentedTextWriter writer, string name, Validator validator)
+                        {
+                            writer.Write(name);
+                            writer.Write(".AddValidator");
+
+                            if (validator.Type is not null)
+                            {
+                                writer.Write('<');
+                                writer.Write(services.ShortenTypeArgument(services.GetSimpleType(validator.Type, validator.IsList), containingType));
+                                writer.Write('>');
+                            }
+
+                            writer.Write('(');
+                            writer.WriteValidator(validator);
+                            writer.Write(')');
+                        }
                     }
                 }
 
@@ -518,25 +542,15 @@ public static class DataModelWriterExtensions
 
     static void WriteElement(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType parent, SchemaElement element, ref Delimiter delimiter, List<string>? attributeStrings = null)
     {
-        if (string.IsNullOrEmpty(element.PropertyName))
+        if (element.PropertyName is not {Length: > 0} propertyName)
         {
             return;
         }
 
-        var className = services.FindClassName(element.Name);
-        var version = services.FindType(element.Name).Version;
-        var availabilityComments = version.IfAvailable(parent.Version, true);
+        var className = services.FindClassName(element.Name, parent);
 
         delimiter.AddDelimiter();
-        writer.WriteDocumentationComment(new DocumentCommentOptions
-        {
-            Summary =
-            [
-                $"{element.PropertyComments}{availabilityComments}.",
-                $"Represents the following element tag in the schema: {element.Name.QName.Prefix}:{element.Name.QName.Name}.",
-            ],
-            Remarks = $"xmlns:{element.Name.QName.Prefix} = {services.GetNamespaceInfo(element.Name.QName.Prefix).Uri}",
-        });
+        writer.WriteElementComment(services, parent, element, propertyName);
 
         if (attributeStrings is not null)
         {
@@ -586,29 +600,11 @@ public static class DataModelWriterExtensions
         writer.Write(')');
     }
 
-    static void WriteAttributeProperty(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaAttribute attribute, List<string>? attributeStrings = null)
+    static void WriteAttributeProperty(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType parent, SchemaAttribute attribute, List<string>? attributeStrings = null)
     {
-        var remarks = default(string);
-        var info = services.GetNamespaceInfo(attribute.QName.Prefix);
+        var type = services.ShortenTypeArgument(attribute.Type, parent);
 
-        if (!string.IsNullOrEmpty(attribute.QName.Prefix))
-        {
-            remarks = $"xmlns:{attribute.QName.Prefix}={info.Uri}";
-        }
-
-        var availability = attribute.Version > OfficeVersion.Office2007
-            ? $", this property is only available in {attribute.Version.ToFormattedString()} and later."
-            : string.Empty;
-
-        writer.WriteDocumentationComment(new DocumentCommentOptions
-        {
-            Summary =
-            [
-                $"{attribute.PropertyComments}{availability}",
-                $"Represents the following attribute in the schema: {attribute.QName}",
-            ],
-            Remarks = remarks,
-        });
+        writer.WriteAttributeComment(services, attribute);
 
         if (attributeStrings is not null)
         {
@@ -619,7 +615,7 @@ public static class DataModelWriterExtensions
         }
 
         writer.Write("public ");
-        writer.Write(attribute.Type);
+        writer.Write(type);
         writer.Write("? ");
         writer.WriteLine(attribute.PropertyName);
 
@@ -629,45 +625,284 @@ public static class DataModelWriterExtensions
                }))
         {
             writer.Write("get => GetAttribute<");
-            writer.Write(attribute.Type);
+            writer.Write(type);
             writer.WriteLine(">();");
             writer.WriteLine("set => SetAttribute(value);");
         }
     }
 
-    static string? IfAvailable(this OfficeVersion version, OfficeVersion? other = OfficeVersion.Office2007, bool isProperty = false)
+    // Words that a comment can add to a name without saying more: "Linked to Source" for sourceLinked
+    static readonly HashSet<string> fillerWords = new(StringComparer.OrdinalIgnoreCase)
     {
-        if (version is OfficeVersion.None || other is OfficeVersion.None)
+        "a",
+        "an",
+        "and",
+        "as",
+        "at",
+        "by",
+        "for",
+        "from",
+        "in",
+        "is",
+        "of",
+        "on",
+        "or",
+        "the",
+        "to",
+        "with",
+    };
+
+    // The comment of a property for a child element: its tag and namespace, which the name of the property doesn't
+    // give. The description in the data is nearly always the name of the property again, or the summary of the class
+    // of the element, so it is only written when it is neither.
+    static void WriteElementComment(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType parent, SchemaElement element, string propertyName)
+    {
+        List<string> sentences = [];
+        var name = element.Name.QName;
+        var type = services.FindType(element.Name);
+        var comments = element.PropertyComments;
+
+        if (SaysMoreThanNames(comments, name.Name, propertyName) &&
+            !Words(comments).SetEquals(Words(type.Summary)))
+        {
+            sentences.Add(comments.Trim().TrimEnd('.'));
+        }
+
+        if (type.Version.IfNewerThan(parent.Version) is { } version)
+        {
+            sentences.Add($"Only available in {version.ToFormattedString()} and later");
+        }
+
+        sentences.Add($"Represents {name}");
+        sentences.Add($"xmlns:{name.Prefix} = {services.GetNamespaceInfo(name.Prefix).Uri}");
+
+        writer.WriteSummaryLine(string.Join(". ", sentences));
+    }
+
+    // The comment of a property for an attribute: only what the name of the property doesn't say, on one line because
+    // there are thousands of them. Many have no comment at all.
+    static void WriteAttributeComment(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaAttribute attribute)
+    {
+        List<string> sentences = [];
+        var name = attribute.QName;
+        var propertyName = attribute.PropertyName;
+        var comments = attribute.PropertyComments;
+
+        if (SaysMoreThanNames(comments, name.Name, propertyName))
+        {
+            sentences.Add(comments.Trim().TrimEnd('.'));
+        }
+
+        if (attribute.Version.IfNewerThan(OfficeVersion.Office2007) is { } version)
+        {
+            sentences.Add($"Only available in {version.ToFormattedString()} and later");
+        }
+
+        var hasPrefix = !string.IsNullOrEmpty(name.Prefix);
+
+        if (hasPrefix || !IsNamedAfter(propertyName, name.Name))
+        {
+            var represents = $"Represents {name} in the schema";
+
+            // Last, so that nothing follows the address
+            if (hasPrefix)
+            {
+                represents += $": xmlns:{name.Prefix}={services.GetNamespaceInfo(name.Prefix).Uri}";
+            }
+
+            sentences.Add(represents);
+        }
+
+        if (sentences.Count > 0)
+        {
+            writer.WriteSummaryLine(string.Join(". ", sentences));
+        }
+    }
+
+    // The comment in the data is often only the words of a name again: "Drag To Row" for dragToRow, or "Rotation" for
+    // the Rotation property of rot.
+    static bool SaysMoreThanNames([NotNullWhen(true)] string? comments, string name, string propertyName)
+    {
+        if (string.IsNullOrWhiteSpace(comments))
+        {
+            return false;
+        }
+
+        var words = Words(comments!);
+
+        return !words.SetEquals(Words(name)) &&
+               !words.SetEquals(Words(propertyName));
+    }
+
+    // Most summaries of classes in the data are "Defines the X Class.", and many others are the words of the name:
+    // "Layout Node." for LayoutNode.
+    static bool SaysMoreThanClassName(string summary, string className)
+    {
+        if (summary == $"Defines the {className} Class.")
+        {
+            return false;
+        }
+
+        return SaysMoreThanNames(summary, className, className);
+    }
+
+    // Whether the property has the name of the attribute or element, with a capital. Then the name isn't worth
+    // repeating.
+    static bool IsNamedAfter(string property, string name)
+        => name.Length == property.Length &&
+           char.ToUpperInvariant(name[0]) == property[0] &&
+           string.CompareOrdinal(name, 1, property, 1, name.Length - 1) == 0;
+
+    // The version to mention, for something that came later than what it is part of
+    static OfficeVersion? IfNewerThan(this OfficeVersion version, OfficeVersion other)
+    {
+        if (version is OfficeVersion.None || other is OfficeVersion.None || version <= other)
         {
             return null;
         }
 
-        if (version > other)
+        return version;
+    }
+
+    // The words of a name such as flipH or XMLFile, or of a sentence, without the filler words
+    static HashSet<string> Words(string text)
+    {
+        var words = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var start = 0;
+
+        for (var index = 0; index <= text.Length; index++)
         {
-            var result = new StringBuilder();
+            var isEnd = index == text.Length || !char.IsLetterOrDigit(text[index]);
 
-            if (isProperty)
+            if (!isEnd && !StartsWord(text, index))
             {
-                result.Append(", this property");
-            }
-            else
-            {
-                result.Append("This item");
+                continue;
             }
 
-            result.Append(" is only available in ");
-            result.Append(version.ToFormattedString());
-            result.Append(" and later.");
+            if (index > start)
+            {
+                var word = text[start..index];
 
-            return result.ToString();
+                if (!fillerWords.Contains(word))
+                {
+                    words.Add(word);
+                }
+            }
+
+            start = index;
+
+            // A separator isn't part of the next word
+            if (isEnd)
+            {
+                start++;
+            }
         }
 
-        return null;
+        return words;
+    }
+
+    // A capital starts a word after a small letter or a digit, and so does the last capital of several before a small
+    // letter: the F of XMLFile.
+    static bool StartsWord(string text, int index)
+    {
+        if (index == 0 || !char.IsUpper(text[index]))
+        {
+            return false;
+        }
+
+        var previous = text[index - 1];
+
+        if (char.IsLower(previous) || char.IsDigit(previous))
+        {
+            return true;
+        }
+
+        return char.IsUpper(previous) &&
+               index + 1 < text.Length &&
+               char.IsLower(text[index + 1]);
+    }
+
+    // The comment of a member of an enum, by the rule for the properties of attributes: only what the name doesn't say
+    static void WriteEnumMemberComment(this IndentedTextWriter writer, SchemaEnum som, SchemaEnumFacet facet, string name)
+    {
+        List<string> sentences = [];
+        var comments = WithoutEnumName(facet.Comments);
+
+        if (SaysMoreThanNames(comments, facet.Value, name))
+        {
+            sentences.Add(comments.Trim().TrimEnd('.'));
+        }
+
+        if (facet.Version.IfNewerThan(som.Version) is { } version)
+        {
+            sentences.Add($"Only available in {version.ToFormattedString()} and later");
+        }
+
+        if (!IsNamedAfter(name, facet.Value))
+        {
+            sentences.Add($"Represents \"{facet.Value}\" in the schema");
+        }
+
+        if (sentences.Count > 0)
+        {
+            writer.WriteSummaryLine(string.Join(". ", sentences));
+        }
+    }
+
+    // Some descriptions in the data have the name of the enum, and then the member in brackets: "Rectangle Alignment
+    // Enum ( Top Left )". Only what is in the brackets is about the member.
+    static string WithoutEnumName(string comments)
+    {
+        const string marker = " Enum (";
+        var start = comments.IndexOf(marker, StringComparison.Ordinal);
+        var end = comments.LastIndexOf(')');
+
+        if (start < 0 || end < start + marker.Length)
+        {
+            return comments;
+        }
+
+        return comments[(start + marker.Length)..end].Trim();
+    }
+
+    // Words that say what an enum is, and nothing about this one
+    static readonly HashSet<string> enumWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Definition",
+        "Enum",
+        "Enumeration",
+        "Type",
+        "Types",
+        "Value",
+        "Values",
+    };
+
+    // An enum without a summary in the data gets "Defines the X enumeration.", and many of the others have the words
+    // of the name: "Text Wrapping Types" for TextWrappingValues.
+    static bool SaysMoreThanEnumName(SchemaEnum som)
+    {
+        if (string.IsNullOrWhiteSpace(som.Summary) ||
+            som.Summary == $"Defines the {som.Name} enumeration.")
+        {
+            return false;
+        }
+
+        var summary = Words(som.Summary);
+        var name = Words(som.Name);
+
+        summary.ExceptWith(enumWords);
+        name.ExceptWith(enumWords);
+
+        return !summary.SetEquals(name);
     }
 
     static void WriteEnumType(this IndentedTextWriter writer, SchemaEnum som)
     {
-        writer.WriteDocumentationComment(som.Summary);
+        if (SaysMoreThanEnumName(som))
+        {
+            writer.WriteSummaryLine(som.Summary);
+        }
+
         writer.Write("public readonly record struct ");
         writer.Write(som.Name);
         writer.Write(" : IEnumValue, IEnumValueFactory<");
@@ -682,7 +917,6 @@ public static class DataModelWriterExtensions
         {
             writer.WriteLine("private readonly string? _value;");
 
-            writer.WriteDocumentationComment($"Creates a new {som.Name} enum instance");
             writer.Write("public ");
             writer.Write(som.Name);
             writer.WriteLine("(string value) => _value = value;");
@@ -747,28 +981,20 @@ public static class DataModelWriterExtensions
 
             foreach (var f in som.Facets)
             {
-                writer.WriteDocumentationComment(new DocumentCommentOptions
+                var name = f.Name;
+
+                // A member can't have the name of its type
+                if (som.Name == name)
                 {
-                    Summary =
-                    [
-                        with(false),
-                        $"{f.Comments}.",
-                        $"""When the item is serialized out as xml, its value is "{f.Value}".""",
-                        f.Version.IfAvailable(som.Version),
-                    ],
-                });
+                    name += "Value";
+                }
+
+                writer.WriteEnumMemberComment(som, f, name);
 
                 writer.Write("public static ");
                 writer.Write(som.Name);
                 writer.Write(' ');
-
-                writer.Write(f.Name);
-
-                if (som.Name == f.Name)
-                {
-                    writer.Write("Value ");
-                }
-
+                writer.Write(name);
                 writer.Write(" => new(");
                 writer.WriteString(f.Value);
                 writer.WriteLine(");");
@@ -865,16 +1091,6 @@ public static class DataModelWriterExtensions
         if (element.IsLeafText)
         {
             delimiter.AddDelimiter();
-            writer.WriteDocumentationComment(new DocumentCommentOptions
-            {
-                Summary = $"Initializes a new instance of the {className} class with the specified text content.",
-                Parameters = new()
-                {
-                    {
-                        "text", "Specifies the text content of the element."
-                    },
-                },
-            });
             writer.Write(element.GetAccessibility());
             writer.Write(' ');
             writer.Write(className);
@@ -895,26 +1111,14 @@ public static class DataModelWriterExtensions
                    }))
             {
                 writer.Write("return new ");
-                writer.Write(services.GetSimpleType(element.Name.Type, false));
+                writer.Write(services.ShortenTypeArgument(services.GetSimpleType(element.Name.Type, false), element));
                 writer.Write(" { InnerText = text };");
                 writer.WriteLine();
             }
         }
         else if (!element.IsLeafElement)
         {
-            var comments = new DocumentCommentOptions
-            {
-                Summary = $"Initializes a new instance of the {className} class with the specified child elements.",
-                Parameters = new()
-                {
-                    {
-                        "childElements", "Specifies the child elements."
-                    },
-                },
-            };
-
             delimiter.AddDelimiter();
-            writer.WriteDocumentationComment(comments);
             writer.Write(element.GetAccessibility());
             writer.Write(' ');
             writer.Write(className);
@@ -928,7 +1132,6 @@ public static class DataModelWriterExtensions
             }
 
             delimiter.AddDelimiter();
-            writer.WriteDocumentationComment(comments);
             writer.Write(element.GetAccessibility());
             writer.Write(' ');
             writer.Write(className);
@@ -942,16 +1145,6 @@ public static class DataModelWriterExtensions
             }
 
             delimiter.AddDelimiter();
-            writer.WriteDocumentationComment(new DocumentCommentOptions
-            {
-                Summary = $"Initializes a new instance of the {className} class from outer XML.",
-                Parameters = new()
-                {
-                    {
-                        "outerXml", "Specifies the outer XML of the element."
-                    },
-                },
-            });
             writer.Write(element.GetAccessibility());
             writer.Write(' ');
             writer.Write(className);

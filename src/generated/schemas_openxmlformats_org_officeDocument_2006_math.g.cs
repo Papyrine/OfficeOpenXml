@@ -15,27 +15,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Math;
 
-/// <summary>
-/// <para>Script.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:scr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:scr.</summary>
 public partial class Script : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "scr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Script");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "scr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Script"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.ScriptValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<ScriptValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.ScriptValues>>();
+        get => GetAttribute<EnumValue<ScriptValues>>();
         set => SetAttribute(value);
     }
 
@@ -44,37 +32,22 @@ public partial class Script : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Script>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Script>(deep);
 }
 
-/// <summary>
-/// <para>style.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sty.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:sty.</summary>
 public partial class Style : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sty");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Style");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sty"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Style"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.StyleValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<StyleValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.StyleValues>>();
+        get => GetAttribute<EnumValue<StyleValues>>();
         set => SetAttribute(value);
     }
 
@@ -83,26 +56,19 @@ public partial class Style : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Style>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Style>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Run Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:r.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:r.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.RunProperties" /> <c>&lt;m:rPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Text" /> <c>&lt;m:t></c></item>
+///   <item><see cref="Text" /> <c>&lt;m:t></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.Break" /> <c>&lt;w:br></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.Drawing" /> <c>&lt;w:drawing></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.NoBreakHyphen" /> <c>&lt;w:noBreakHyphen></c></item>
@@ -140,37 +106,20 @@ public partial class Style : OpenXmlLeafElement
 /// </remarks>
 public partial class Run : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "r");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_R");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "r"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_R"));
 
-    /// <summary>
-    /// Initializes a new instance of the Run class.
-    /// </summary>
     public Run()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Run class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Run(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Run class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Run(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Run class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Run(string outerXml) : base(outerXml)
     {
     }
@@ -180,7 +129,7 @@ public partial class Run : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Math.RunProperties.ElementType, static () => new OfficeOpenXml.Math.RunProperties());
-        builder.AddChild(OfficeOpenXml.Math.Text.ElementType, static () => new OfficeOpenXml.Math.Text());
+        builder.AddChild(Text.ElementType, static () => new Text());
         builder.AddChild(OfficeOpenXml.Wordprocessing.Break.ElementType, static () => new OfficeOpenXml.Wordprocessing.Break());
         builder.AddChild(OfficeOpenXml.Wordprocessing.Drawing.ElementType, static () => new OfficeOpenXml.Wordprocessing.Drawing());
         builder.AddChild(OfficeOpenXml.Wordprocessing.NoBreakHyphen.ElementType, static () => new OfficeOpenXml.Wordprocessing.NoBreakHyphen());
@@ -264,31 +213,19 @@ public partial class Run : OpenXmlCompositeElement
                         new ElementParticle(OfficeOpenXml.Wordprocessing.LastRenderedPageBreak.ElementType, 0, 1)
                     }
                 },
-                new ElementParticle(OfficeOpenXml.Math.Text.ElementType, 0, 1)
+                new ElementParticle(Text.ElementType, 0, 1)
             }
         };
     }
 
-    /// <summary>
-    /// <para>Run Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:rPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
+    /// <summary>Represents m:rPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
     public OfficeOpenXml.Math.RunProperties? MathRunProperties
     {
         get => GetElement(OfficeOpenXml.Math.RunProperties.ElementType) as OfficeOpenXml.Math.RunProperties;
         set => SetElement(value, OfficeOpenXml.Math.RunProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Run Properties.</para>
-    /// <para>Represents the following element tag in the schema: w:rPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:w = http://schemas.openxmlformats.org/wordprocessingml/2006/main
-    /// </remarks>
+    /// <summary>Represents w:rPr. xmlns:w = http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
     public OfficeOpenXml.Wordprocessing.RunProperties? RunProperties
     {
         get => GetElement(OfficeOpenXml.Wordprocessing.RunProperties.ElementType) as OfficeOpenXml.Wordprocessing.RunProperties;
@@ -299,13 +236,9 @@ public partial class Run : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Run>(deep);
 }
 
-/// <summary>
-/// <para>Accent.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:acc.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:acc.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.AccentProperties" /> <c>&lt;m:accPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
@@ -313,37 +246,20 @@ public partial class Run : OpenXmlCompositeElement
 /// </remarks>
 public partial class Accent : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "acc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Acc");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "acc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Acc"));
 
-    /// <summary>
-    /// Initializes a new instance of the Accent class.
-    /// </summary>
     public Accent()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Accent class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Accent(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Accent class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Accent(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Accent class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Accent(string outerXml) : base(outerXml)
     {
     }
@@ -352,52 +268,36 @@ public partial class Accent : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.AccentProperties.ElementType, static () => new OfficeOpenXml.Math.AccentProperties());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
+        builder.AddChild(AccentProperties.ElementType, static () => new AccentProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.AccentProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1)
+            new ElementParticle(AccentProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Accent Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:accPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.AccentProperties? AccentProperties
+    /// <summary>Represents m:accPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public AccentProperties? AccentProperties
     {
-        get => GetElement(OfficeOpenXml.Math.AccentProperties.ElementType) as OfficeOpenXml.Math.AccentProperties;
-        set => SetElement(value, OfficeOpenXml.Math.AccentProperties.ElementType);
+        get => GetElement(AccentProperties.ElementType) as AccentProperties;
+        set => SetElement(value, AccentProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Accent>(deep);
 }
 
-/// <summary>
-/// <para>Bar.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:bar.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:bar.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.BarProperties" /> <c>&lt;m:barPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
@@ -405,37 +305,20 @@ public partial class Accent : OpenXmlCompositeElement
 /// </remarks>
 public partial class Bar : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "bar");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Bar");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "bar"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Bar"));
 
-    /// <summary>
-    /// Initializes a new instance of the Bar class.
-    /// </summary>
     public Bar()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Bar class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Bar(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Bar class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Bar(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Bar class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Bar(string outerXml) : base(outerXml)
     {
     }
@@ -444,39 +327,27 @@ public partial class Bar : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.BarProperties.ElementType, static () => new OfficeOpenXml.Math.BarProperties());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
+        builder.AddChild(BarProperties.ElementType, static () => new BarProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.BarProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1)
+            new ElementParticle(BarProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Bar Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:barPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.BarProperties? BarProperties
+    /// <summary>Represents m:barPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public BarProperties? BarProperties
     {
-        get => GetElement(OfficeOpenXml.Math.BarProperties.ElementType) as OfficeOpenXml.Math.BarProperties;
-        set => SetElement(value, OfficeOpenXml.Math.BarProperties.ElementType);
+        get => GetElement(BarProperties.ElementType) as BarProperties;
+        set => SetElement(value, BarProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
     /// <inheritdoc/>
@@ -485,11 +356,10 @@ public partial class Bar : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Box Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:box.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.BoxProperties" /> <c>&lt;m:boxPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
@@ -497,37 +367,20 @@ public partial class Bar : OpenXmlCompositeElement
 /// </remarks>
 public partial class Box : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "box");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Box");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "box"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Box"));
 
-    /// <summary>
-    /// Initializes a new instance of the Box class.
-    /// </summary>
     public Box()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Box class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Box(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Box class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Box(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Box class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Box(string outerXml) : base(outerXml)
     {
     }
@@ -536,39 +389,27 @@ public partial class Box : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.BoxProperties.ElementType, static () => new OfficeOpenXml.Math.BoxProperties());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
+        builder.AddChild(BoxProperties.ElementType, static () => new BoxProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.BoxProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1)
+            new ElementParticle(BoxProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Box Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:boxPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.BoxProperties? BoxProperties
+    /// <summary>Represents m:boxPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public BoxProperties? BoxProperties
     {
-        get => GetElement(OfficeOpenXml.Math.BoxProperties.ElementType) as OfficeOpenXml.Math.BoxProperties;
-        set => SetElement(value, OfficeOpenXml.Math.BoxProperties.ElementType);
+        get => GetElement(BoxProperties.ElementType) as BoxProperties;
+        set => SetElement(value, BoxProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
     /// <inheritdoc/>
@@ -577,11 +418,10 @@ public partial class Box : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Border-Box Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:borderBox.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.BorderBoxProperties" /> <c>&lt;m:borderBoxPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
@@ -589,37 +429,20 @@ public partial class Box : OpenXmlCompositeElement
 /// </remarks>
 public partial class BorderBox : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "borderBox");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BorderBox");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "borderBox"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BorderBox"));
 
-    /// <summary>
-    /// Initializes a new instance of the BorderBox class.
-    /// </summary>
     public BorderBox()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BorderBox class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BorderBox(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BorderBox class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BorderBox(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BorderBox class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public BorderBox(string outerXml) : base(outerXml)
     {
     }
@@ -628,39 +451,27 @@ public partial class BorderBox : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.BorderBoxProperties.ElementType, static () => new OfficeOpenXml.Math.BorderBoxProperties());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
+        builder.AddChild(BorderBoxProperties.ElementType, static () => new BorderBoxProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.BorderBoxProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1)
+            new ElementParticle(BorderBoxProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Border Box Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:borderBoxPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.BorderBoxProperties? BorderBoxProperties
+    /// <summary>Represents m:borderBoxPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public BorderBoxProperties? BorderBoxProperties
     {
-        get => GetElement(OfficeOpenXml.Math.BorderBoxProperties.ElementType) as OfficeOpenXml.Math.BorderBoxProperties;
-        set => SetElement(value, OfficeOpenXml.Math.BorderBoxProperties.ElementType);
+        get => GetElement(BorderBoxProperties.ElementType) as BorderBoxProperties;
+        set => SetElement(value, BorderBoxProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
     /// <inheritdoc/>
@@ -669,49 +480,31 @@ public partial class BorderBox : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Delimiter Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:d.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.DelimiterProperties" /> <c>&lt;m:dPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class Delimiter : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "d");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "d"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_D"));
 
-    /// <summary>
-    /// Initializes a new instance of the Delimiter class.
-    /// </summary>
     public Delimiter()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Delimiter class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Delimiter(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Delimiter class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Delimiter(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Delimiter class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Delimiter(string outerXml) : base(outerXml)
     {
     }
@@ -720,26 +513,20 @@ public partial class Delimiter : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.DelimiterProperties.ElementType, static () => new OfficeOpenXml.Math.DelimiterProperties());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
+        builder.AddChild(DelimiterProperties.ElementType, static () => new DelimiterProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.DelimiterProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 64)
+            new ElementParticle(DelimiterProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 64)
         };
     }
 
-    /// <summary>
-    /// <para>Delimiter Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:dPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.DelimiterProperties? DelimiterProperties
+    /// <summary>Represents m:dPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public DelimiterProperties? DelimiterProperties
     {
-        get => GetElement(OfficeOpenXml.Math.DelimiterProperties.ElementType) as OfficeOpenXml.Math.DelimiterProperties;
-        set => SetElement(value, OfficeOpenXml.Math.DelimiterProperties.ElementType);
+        get => GetElement(DelimiterProperties.ElementType) as DelimiterProperties;
+        set => SetElement(value, DelimiterProperties.ElementType);
     }
 
     /// <inheritdoc/>
@@ -748,49 +535,31 @@ public partial class Delimiter : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Equation-Array Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:eqArr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.EquationArrayProperties" /> <c>&lt;m:eqArrPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class EquationArray : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "eqArr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_EqArr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "eqArr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_EqArr"));
 
-    /// <summary>
-    /// Initializes a new instance of the EquationArray class.
-    /// </summary>
     public EquationArray()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EquationArray class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EquationArray(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EquationArray class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EquationArray(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EquationArray class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public EquationArray(string outerXml) : base(outerXml)
     {
     }
@@ -799,26 +568,20 @@ public partial class EquationArray : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.EquationArrayProperties.ElementType, static () => new OfficeOpenXml.Math.EquationArrayProperties());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
+        builder.AddChild(EquationArrayProperties.ElementType, static () => new EquationArrayProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.EquationArrayProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 64)
+            new ElementParticle(EquationArrayProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 64)
         };
     }
 
-    /// <summary>
-    /// <para>Equation Array Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:eqArrPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.EquationArrayProperties? EquationArrayProperties
+    /// <summary>Represents m:eqArrPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EquationArrayProperties? EquationArrayProperties
     {
-        get => GetElement(OfficeOpenXml.Math.EquationArrayProperties.ElementType) as OfficeOpenXml.Math.EquationArrayProperties;
-        set => SetElement(value, OfficeOpenXml.Math.EquationArrayProperties.ElementType);
+        get => GetElement(EquationArrayProperties.ElementType) as EquationArrayProperties;
+        set => SetElement(value, EquationArrayProperties.ElementType);
     }
 
     /// <inheritdoc/>
@@ -827,11 +590,10 @@ public partial class EquationArray : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Fraction Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:f.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.FractionProperties" /> <c>&lt;m:fPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Numerator" /> <c>&lt;m:num></c></item>
@@ -840,37 +602,20 @@ public partial class EquationArray : OpenXmlCompositeElement
 /// </remarks>
 public partial class Fraction : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "f");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_F");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "f"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_F"));
 
-    /// <summary>
-    /// Initializes a new instance of the Fraction class.
-    /// </summary>
     public Fraction()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Fraction class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Fraction(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Fraction class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Fraction(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Fraction class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Fraction(string outerXml) : base(outerXml)
     {
     }
@@ -879,54 +624,36 @@ public partial class Fraction : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.FractionProperties.ElementType, static () => new OfficeOpenXml.Math.FractionProperties());
-        builder.AddChild(OfficeOpenXml.Math.Numerator.ElementType, static () => new OfficeOpenXml.Math.Numerator());
-        builder.AddChild(OfficeOpenXml.Math.Denominator.ElementType, static () => new OfficeOpenXml.Math.Denominator());
+        builder.AddChild(FractionProperties.ElementType, static () => new FractionProperties());
+        builder.AddChild(Numerator.ElementType, static () => new Numerator());
+        builder.AddChild(Denominator.ElementType, static () => new Denominator());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.FractionProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Numerator.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.Denominator.ElementType, 1, 1)
+            new ElementParticle(FractionProperties.ElementType, 0, 1),
+            new ElementParticle(Numerator.ElementType, 1, 1),
+            new ElementParticle(Denominator.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Fraction Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:fPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.FractionProperties? FractionProperties
+    /// <summary>Represents m:fPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public FractionProperties? FractionProperties
     {
-        get => GetElement(OfficeOpenXml.Math.FractionProperties.ElementType) as OfficeOpenXml.Math.FractionProperties;
-        set => SetElement(value, OfficeOpenXml.Math.FractionProperties.ElementType);
+        get => GetElement(FractionProperties.ElementType) as FractionProperties;
+        set => SetElement(value, FractionProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Numerator.</para>
-    /// <para>Represents the following element tag in the schema: m:num.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Numerator? Numerator
+    /// <summary>Represents m:num. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Numerator? Numerator
     {
-        get => GetElement(OfficeOpenXml.Math.Numerator.ElementType) as OfficeOpenXml.Math.Numerator;
-        set => SetElement(value, OfficeOpenXml.Math.Numerator.ElementType);
+        get => GetElement(Numerator.ElementType) as Numerator;
+        set => SetElement(value, Numerator.ElementType);
     }
 
-    /// <summary>
-    /// <para>Denominator.</para>
-    /// <para>Represents the following element tag in the schema: m:den.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Denominator? Denominator
+    /// <summary>Represents m:den. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Denominator? Denominator
     {
-        get => GetElement(OfficeOpenXml.Math.Denominator.ElementType) as OfficeOpenXml.Math.Denominator;
-        set => SetElement(value, OfficeOpenXml.Math.Denominator.ElementType);
+        get => GetElement(Denominator.ElementType) as Denominator;
+        set => SetElement(value, Denominator.ElementType);
     }
 
     /// <inheritdoc/>
@@ -935,11 +662,10 @@ public partial class Fraction : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Function Apply Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:func.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.FunctionProperties" /> <c>&lt;m:funcPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.FunctionName" /> <c>&lt;m:fName></c></item>
@@ -948,37 +674,20 @@ public partial class Fraction : OpenXmlCompositeElement
 /// </remarks>
 public partial class MathFunction : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "func");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Func");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "func"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Func"));
 
-    /// <summary>
-    /// Initializes a new instance of the MathFunction class.
-    /// </summary>
     public MathFunction()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MathFunction class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MathFunction(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MathFunction class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MathFunction(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MathFunction class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MathFunction(string outerXml) : base(outerXml)
     {
     }
@@ -987,54 +696,36 @@ public partial class MathFunction : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.FunctionProperties.ElementType, static () => new OfficeOpenXml.Math.FunctionProperties());
-        builder.AddChild(OfficeOpenXml.Math.FunctionName.ElementType, static () => new OfficeOpenXml.Math.FunctionName());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
+        builder.AddChild(FunctionProperties.ElementType, static () => new FunctionProperties());
+        builder.AddChild(FunctionName.ElementType, static () => new FunctionName());
+        builder.AddChild(Base.ElementType, static () => new Base());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.FunctionProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.FunctionName.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1)
+            new ElementParticle(FunctionProperties.ElementType, 0, 1),
+            new ElementParticle(FunctionName.ElementType, 1, 1),
+            new ElementParticle(Base.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Function Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:funcPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.FunctionProperties? FunctionProperties
+    /// <summary>Represents m:funcPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public FunctionProperties? FunctionProperties
     {
-        get => GetElement(OfficeOpenXml.Math.FunctionProperties.ElementType) as OfficeOpenXml.Math.FunctionProperties;
-        set => SetElement(value, OfficeOpenXml.Math.FunctionProperties.ElementType);
+        get => GetElement(FunctionProperties.ElementType) as FunctionProperties;
+        set => SetElement(value, FunctionProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Function Name.</para>
-    /// <para>Represents the following element tag in the schema: m:fName.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.FunctionName? FunctionName
+    /// <summary>Represents m:fName. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public FunctionName? FunctionName
     {
-        get => GetElement(OfficeOpenXml.Math.FunctionName.ElementType) as OfficeOpenXml.Math.FunctionName;
-        set => SetElement(value, OfficeOpenXml.Math.FunctionName.ElementType);
+        get => GetElement(FunctionName.ElementType) as FunctionName;
+        set => SetElement(value, FunctionName.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base (Argument).</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Base (Argument). Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1043,11 +734,10 @@ public partial class MathFunction : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Group-Character Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:groupChr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.GroupCharProperties" /> <c>&lt;m:groupChrPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
@@ -1055,37 +745,20 @@ public partial class MathFunction : OpenXmlCompositeElement
 /// </remarks>
 public partial class GroupChar : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "groupChr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_GroupChr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "groupChr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_GroupChr"));
 
-    /// <summary>
-    /// Initializes a new instance of the GroupChar class.
-    /// </summary>
     public GroupChar()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupChar class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupChar(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupChar class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupChar(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupChar class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GroupChar(string outerXml) : base(outerXml)
     {
     }
@@ -1094,39 +767,27 @@ public partial class GroupChar : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.GroupCharProperties.ElementType, static () => new OfficeOpenXml.Math.GroupCharProperties());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
+        builder.AddChild(GroupCharProperties.ElementType, static () => new GroupCharProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.GroupCharProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1)
+            new ElementParticle(GroupCharProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Group-Character Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:groupChrPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.GroupCharProperties? GroupCharProperties
+    /// <summary>Represents m:groupChrPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public GroupCharProperties? GroupCharProperties
     {
-        get => GetElement(OfficeOpenXml.Math.GroupCharProperties.ElementType) as OfficeOpenXml.Math.GroupCharProperties;
-        set => SetElement(value, OfficeOpenXml.Math.GroupCharProperties.ElementType);
+        get => GetElement(GroupCharProperties.ElementType) as GroupCharProperties;
+        set => SetElement(value, GroupCharProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1135,11 +796,10 @@ public partial class GroupChar : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Lower-Limit Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:limLow.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.LimitLowerProperties" /> <c>&lt;m:limLowPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
@@ -1148,37 +808,20 @@ public partial class GroupChar : OpenXmlCompositeElement
 /// </remarks>
 public partial class LimitLower : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limLow");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLow");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limLow"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLow"));
 
-    /// <summary>
-    /// Initializes a new instance of the LimitLower class.
-    /// </summary>
     public LimitLower()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitLower class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LimitLower(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitLower class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LimitLower(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitLower class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LimitLower(string outerXml) : base(outerXml)
     {
     }
@@ -1187,54 +830,36 @@ public partial class LimitLower : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.LimitLowerProperties.ElementType, static () => new OfficeOpenXml.Math.LimitLowerProperties());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
-        builder.AddChild(OfficeOpenXml.Math.Limit.ElementType, static () => new OfficeOpenXml.Math.Limit());
+        builder.AddChild(LimitLowerProperties.ElementType, static () => new LimitLowerProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
+        builder.AddChild(Limit.ElementType, static () => new Limit());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.LimitLowerProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.Limit.ElementType, 1, 1)
+            new ElementParticle(LimitLowerProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1),
+            new ElementParticle(Limit.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Lower Limit Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:limLowPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.LimitLowerProperties? LimitLowerProperties
+    /// <summary>Represents m:limLowPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public LimitLowerProperties? LimitLowerProperties
     {
-        get => GetElement(OfficeOpenXml.Math.LimitLowerProperties.ElementType) as OfficeOpenXml.Math.LimitLowerProperties;
-        set => SetElement(value, OfficeOpenXml.Math.LimitLowerProperties.ElementType);
+        get => GetElement(LimitLowerProperties.ElementType) as LimitLowerProperties;
+        set => SetElement(value, LimitLowerProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
-    /// <summary>
-    /// <para>Limit (Lower).</para>
-    /// <para>Represents the following element tag in the schema: m:lim.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Limit? Limit
+    /// <summary>Represents m:lim. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Limit? Limit
     {
-        get => GetElement(OfficeOpenXml.Math.Limit.ElementType) as OfficeOpenXml.Math.Limit;
-        set => SetElement(value, OfficeOpenXml.Math.Limit.ElementType);
+        get => GetElement(Limit.ElementType) as Limit;
+        set => SetElement(value, Limit.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1243,11 +868,10 @@ public partial class LimitLower : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Upper-Limit Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:limUpp.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.LimitUpperProperties" /> <c>&lt;m:limUppPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
@@ -1256,37 +880,20 @@ public partial class LimitLower : OpenXmlCompositeElement
 /// </remarks>
 public partial class LimitUpper : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limUpp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimUpp");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limUpp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimUpp"));
 
-    /// <summary>
-    /// Initializes a new instance of the LimitUpper class.
-    /// </summary>
     public LimitUpper()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitUpper class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LimitUpper(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitUpper class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LimitUpper(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitUpper class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LimitUpper(string outerXml) : base(outerXml)
     {
     }
@@ -1295,54 +902,36 @@ public partial class LimitUpper : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.LimitUpperProperties.ElementType, static () => new OfficeOpenXml.Math.LimitUpperProperties());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
-        builder.AddChild(OfficeOpenXml.Math.Limit.ElementType, static () => new OfficeOpenXml.Math.Limit());
+        builder.AddChild(LimitUpperProperties.ElementType, static () => new LimitUpperProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
+        builder.AddChild(Limit.ElementType, static () => new Limit());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.LimitUpperProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.Limit.ElementType, 1, 1)
+            new ElementParticle(LimitUpperProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1),
+            new ElementParticle(Limit.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Upper Limit Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:limUppPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.LimitUpperProperties? LimitUpperProperties
+    /// <summary>Represents m:limUppPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public LimitUpperProperties? LimitUpperProperties
     {
-        get => GetElement(OfficeOpenXml.Math.LimitUpperProperties.ElementType) as OfficeOpenXml.Math.LimitUpperProperties;
-        set => SetElement(value, OfficeOpenXml.Math.LimitUpperProperties.ElementType);
+        get => GetElement(LimitUpperProperties.ElementType) as LimitUpperProperties;
+        set => SetElement(value, LimitUpperProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
-    /// <summary>
-    /// <para>Limit (Upper).</para>
-    /// <para>Represents the following element tag in the schema: m:lim.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Limit? Limit
+    /// <summary>Limit (Upper). Represents m:lim. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Limit? Limit
     {
-        get => GetElement(OfficeOpenXml.Math.Limit.ElementType) as OfficeOpenXml.Math.Limit;
-        set => SetElement(value, OfficeOpenXml.Math.Limit.ElementType);
+        get => GetElement(Limit.ElementType) as Limit;
+        set => SetElement(value, Limit.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1351,49 +940,31 @@ public partial class LimitUpper : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Matrix Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:m.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.MatrixProperties" /> <c>&lt;m:mPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MatrixRow" /> <c>&lt;m:mr></c></item>
+///   <item><see cref="MatrixRow" /> <c>&lt;m:mr></c></item>
 /// </list>
 /// </remarks>
 public partial class Matrix : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "m");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_M");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "m"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_M"));
 
-    /// <summary>
-    /// Initializes a new instance of the Matrix class.
-    /// </summary>
     public Matrix()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Matrix class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Matrix(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Matrix class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Matrix(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Matrix class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Matrix(string outerXml) : base(outerXml)
     {
     }
@@ -1402,26 +973,20 @@ public partial class Matrix : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.MatrixProperties.ElementType, static () => new OfficeOpenXml.Math.MatrixProperties());
-        builder.AddChild(OfficeOpenXml.Math.MatrixRow.ElementType, static () => new OfficeOpenXml.Math.MatrixRow());
+        builder.AddChild(MatrixProperties.ElementType, static () => new MatrixProperties());
+        builder.AddChild(MatrixRow.ElementType, static () => new MatrixRow());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.MatrixProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.MatrixRow.ElementType, 1, 256)
+            new ElementParticle(MatrixProperties.ElementType, 0, 1),
+            new ElementParticle(MatrixRow.ElementType, 1, 256)
         };
     }
 
-    /// <summary>
-    /// <para>Matrix Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:mPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.MatrixProperties? MatrixProperties
+    /// <summary>Represents m:mPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public MatrixProperties? MatrixProperties
     {
-        get => GetElement(OfficeOpenXml.Math.MatrixProperties.ElementType) as OfficeOpenXml.Math.MatrixProperties;
-        set => SetElement(value, OfficeOpenXml.Math.MatrixProperties.ElementType);
+        get => GetElement(MatrixProperties.ElementType) as MatrixProperties;
+        set => SetElement(value, MatrixProperties.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1430,11 +995,10 @@ public partial class Matrix : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>n-ary Operator Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:nary.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.NaryProperties" /> <c>&lt;m:naryPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.SubArgument" /> <c>&lt;m:sub></c></item>
@@ -1444,37 +1008,20 @@ public partial class Matrix : OpenXmlCompositeElement
 /// </remarks>
 public partial class Nary : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "nary");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Nary");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "nary"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Nary"));
 
-    /// <summary>
-    /// Initializes a new instance of the Nary class.
-    /// </summary>
     public Nary()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Nary class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Nary(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Nary class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Nary(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Nary class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Nary(string outerXml) : base(outerXml)
     {
     }
@@ -1483,69 +1030,45 @@ public partial class Nary : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.NaryProperties.ElementType, static () => new OfficeOpenXml.Math.NaryProperties());
-        builder.AddChild(OfficeOpenXml.Math.SubArgument.ElementType, static () => new OfficeOpenXml.Math.SubArgument());
-        builder.AddChild(OfficeOpenXml.Math.SuperArgument.ElementType, static () => new OfficeOpenXml.Math.SuperArgument());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
+        builder.AddChild(NaryProperties.ElementType, static () => new NaryProperties());
+        builder.AddChild(SubArgument.ElementType, static () => new SubArgument());
+        builder.AddChild(SuperArgument.ElementType, static () => new SuperArgument());
+        builder.AddChild(Base.ElementType, static () => new Base());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.NaryProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.SubArgument.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.SuperArgument.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1)
+            new ElementParticle(NaryProperties.ElementType, 0, 1),
+            new ElementParticle(SubArgument.ElementType, 1, 1),
+            new ElementParticle(SuperArgument.ElementType, 1, 1),
+            new ElementParticle(Base.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>n-ary Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:naryPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.NaryProperties? NaryProperties
+    /// <summary>Represents m:naryPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public NaryProperties? NaryProperties
     {
-        get => GetElement(OfficeOpenXml.Math.NaryProperties.ElementType) as OfficeOpenXml.Math.NaryProperties;
-        set => SetElement(value, OfficeOpenXml.Math.NaryProperties.ElementType);
+        get => GetElement(NaryProperties.ElementType) as NaryProperties;
+        set => SetElement(value, NaryProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Lower limit (n-ary) .</para>
-    /// <para>Represents the following element tag in the schema: m:sub.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SubArgument? SubArgument
+    /// <summary>Represents m:sub. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SubArgument? SubArgument
     {
-        get => GetElement(OfficeOpenXml.Math.SubArgument.ElementType) as OfficeOpenXml.Math.SubArgument;
-        set => SetElement(value, OfficeOpenXml.Math.SubArgument.ElementType);
+        get => GetElement(SubArgument.ElementType) as SubArgument;
+        set => SetElement(value, SubArgument.ElementType);
     }
 
-    /// <summary>
-    /// <para>Upper limit (n-ary).</para>
-    /// <para>Represents the following element tag in the schema: m:sup.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SuperArgument? SuperArgument
+    /// <summary>Represents m:sup. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SuperArgument? SuperArgument
     {
-        get => GetElement(OfficeOpenXml.Math.SuperArgument.ElementType) as OfficeOpenXml.Math.SuperArgument;
-        set => SetElement(value, OfficeOpenXml.Math.SuperArgument.ElementType);
+        get => GetElement(SuperArgument.ElementType) as SuperArgument;
+        set => SetElement(value, SuperArgument.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base (Argument).</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Base (Argument). Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1554,11 +1077,10 @@ public partial class Nary : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Phantom Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:phant.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.PhantomProperties" /> <c>&lt;m:phantPr></c></item>
@@ -1566,37 +1088,20 @@ public partial class Nary : OpenXmlCompositeElement
 /// </remarks>
 public partial class Phantom : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "phant");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Phant");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "phant"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Phant"));
 
-    /// <summary>
-    /// Initializes a new instance of the Phantom class.
-    /// </summary>
     public Phantom()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Phantom class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Phantom(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Phantom class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Phantom(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Phantom class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Phantom(string outerXml) : base(outerXml)
     {
     }
@@ -1605,39 +1110,27 @@ public partial class Phantom : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
-        builder.AddChild(OfficeOpenXml.Math.PhantomProperties.ElementType, static () => new OfficeOpenXml.Math.PhantomProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
+        builder.AddChild(PhantomProperties.ElementType, static () => new PhantomProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.PhantomProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1)
+            new ElementParticle(PhantomProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Phantom Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:phantPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.PhantomProperties? PhantomProperties
+    /// <summary>Represents m:phantPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public PhantomProperties? PhantomProperties
     {
-        get => GetElement(OfficeOpenXml.Math.PhantomProperties.ElementType) as OfficeOpenXml.Math.PhantomProperties;
-        set => SetElement(value, OfficeOpenXml.Math.PhantomProperties.ElementType);
+        get => GetElement(PhantomProperties.ElementType) as PhantomProperties;
+        set => SetElement(value, PhantomProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1646,11 +1139,10 @@ public partial class Phantom : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Radical Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:rad.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.Degree" /> <c>&lt;m:deg></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
@@ -1659,37 +1151,20 @@ public partial class Phantom : OpenXmlCompositeElement
 /// </remarks>
 public partial class Radical : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rad");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Rad");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rad"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Rad"));
 
-    /// <summary>
-    /// Initializes a new instance of the Radical class.
-    /// </summary>
     public Radical()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Radical class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Radical(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Radical class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Radical(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Radical class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Radical(string outerXml) : base(outerXml)
     {
     }
@@ -1698,54 +1173,36 @@ public partial class Radical : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.Degree.ElementType, static () => new OfficeOpenXml.Math.Degree());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
-        builder.AddChild(OfficeOpenXml.Math.RadicalProperties.ElementType, static () => new OfficeOpenXml.Math.RadicalProperties());
+        builder.AddChild(Degree.ElementType, static () => new Degree());
+        builder.AddChild(Base.ElementType, static () => new Base());
+        builder.AddChild(RadicalProperties.ElementType, static () => new RadicalProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.RadicalProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Degree.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1)
+            new ElementParticle(RadicalProperties.ElementType, 0, 1),
+            new ElementParticle(Degree.ElementType, 1, 1),
+            new ElementParticle(Base.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Radical Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:radPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.RadicalProperties? RadicalProperties
+    /// <summary>Represents m:radPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public RadicalProperties? RadicalProperties
     {
-        get => GetElement(OfficeOpenXml.Math.RadicalProperties.ElementType) as OfficeOpenXml.Math.RadicalProperties;
-        set => SetElement(value, OfficeOpenXml.Math.RadicalProperties.ElementType);
+        get => GetElement(RadicalProperties.ElementType) as RadicalProperties;
+        set => SetElement(value, RadicalProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Degree.</para>
-    /// <para>Represents the following element tag in the schema: m:deg.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Degree? Degree
+    /// <summary>Represents m:deg. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Degree? Degree
     {
-        get => GetElement(OfficeOpenXml.Math.Degree.ElementType) as OfficeOpenXml.Math.Degree;
-        set => SetElement(value, OfficeOpenXml.Math.Degree.ElementType);
+        get => GetElement(Degree.ElementType) as Degree;
+        set => SetElement(value, Degree.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1754,11 +1211,10 @@ public partial class Radical : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Pre-Sub-Superscript Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:sPre.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.SubArgument" /> <c>&lt;m:sub></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.SuperArgument" /> <c>&lt;m:sup></c></item>
@@ -1768,37 +1224,20 @@ public partial class Radical : OpenXmlCompositeElement
 /// </remarks>
 public partial class PreSubSuper : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sPre");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SPre");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sPre"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SPre"));
 
-    /// <summary>
-    /// Initializes a new instance of the PreSubSuper class.
-    /// </summary>
     public PreSubSuper()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PreSubSuper class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PreSubSuper(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PreSubSuper class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PreSubSuper(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PreSubSuper class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PreSubSuper(string outerXml) : base(outerXml)
     {
     }
@@ -1807,69 +1246,45 @@ public partial class PreSubSuper : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.SubArgument.ElementType, static () => new OfficeOpenXml.Math.SubArgument());
-        builder.AddChild(OfficeOpenXml.Math.SuperArgument.ElementType, static () => new OfficeOpenXml.Math.SuperArgument());
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
-        builder.AddChild(OfficeOpenXml.Math.PreSubSuperProperties.ElementType, static () => new OfficeOpenXml.Math.PreSubSuperProperties());
+        builder.AddChild(SubArgument.ElementType, static () => new SubArgument());
+        builder.AddChild(SuperArgument.ElementType, static () => new SuperArgument());
+        builder.AddChild(Base.ElementType, static () => new Base());
+        builder.AddChild(PreSubSuperProperties.ElementType, static () => new PreSubSuperProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.PreSubSuperProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.SubArgument.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.SuperArgument.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1)
+            new ElementParticle(PreSubSuperProperties.ElementType, 0, 1),
+            new ElementParticle(SubArgument.ElementType, 1, 1),
+            new ElementParticle(SuperArgument.ElementType, 1, 1),
+            new ElementParticle(Base.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Pre-Sub-Superscript Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:sPrePr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.PreSubSuperProperties? PreSubSuperProperties
+    /// <summary>Represents m:sPrePr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public PreSubSuperProperties? PreSubSuperProperties
     {
-        get => GetElement(OfficeOpenXml.Math.PreSubSuperProperties.ElementType) as OfficeOpenXml.Math.PreSubSuperProperties;
-        set => SetElement(value, OfficeOpenXml.Math.PreSubSuperProperties.ElementType);
+        get => GetElement(PreSubSuperProperties.ElementType) as PreSubSuperProperties;
+        set => SetElement(value, PreSubSuperProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Subscript (Pre-Sub-Superscript).</para>
-    /// <para>Represents the following element tag in the schema: m:sub.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SubArgument? SubArgument
+    /// <summary>Subscript (Pre-Sub-Superscript). Represents m:sub. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SubArgument? SubArgument
     {
-        get => GetElement(OfficeOpenXml.Math.SubArgument.ElementType) as OfficeOpenXml.Math.SubArgument;
-        set => SetElement(value, OfficeOpenXml.Math.SubArgument.ElementType);
+        get => GetElement(SubArgument.ElementType) as SubArgument;
+        set => SetElement(value, SubArgument.ElementType);
     }
 
-    /// <summary>
-    /// <para>Superscript(Pre-Sub-Superscript function).</para>
-    /// <para>Represents the following element tag in the schema: m:sup.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SuperArgument? SuperArgument
+    /// <summary>Superscript(Pre-Sub-Superscript function). Represents m:sup. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SuperArgument? SuperArgument
     {
-        get => GetElement(OfficeOpenXml.Math.SuperArgument.ElementType) as OfficeOpenXml.Math.SuperArgument;
-        set => SetElement(value, OfficeOpenXml.Math.SuperArgument.ElementType);
+        get => GetElement(SuperArgument.ElementType) as SuperArgument;
+        set => SetElement(value, SuperArgument.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1878,11 +1293,10 @@ public partial class PreSubSuper : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Subscript Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:sSub.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.SubArgument" /> <c>&lt;m:sub></c></item>
@@ -1891,37 +1305,20 @@ public partial class PreSubSuper : OpenXmlCompositeElement
 /// </remarks>
 public partial class Subscript : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSub");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSub");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSub"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSub"));
 
-    /// <summary>
-    /// Initializes a new instance of the Subscript class.
-    /// </summary>
     public Subscript()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Subscript class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Subscript(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Subscript class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Subscript(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Subscript class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Subscript(string outerXml) : base(outerXml)
     {
     }
@@ -1930,54 +1327,36 @@ public partial class Subscript : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
-        builder.AddChild(OfficeOpenXml.Math.SubArgument.ElementType, static () => new OfficeOpenXml.Math.SubArgument());
-        builder.AddChild(OfficeOpenXml.Math.SubscriptProperties.ElementType, static () => new OfficeOpenXml.Math.SubscriptProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
+        builder.AddChild(SubArgument.ElementType, static () => new SubArgument());
+        builder.AddChild(SubscriptProperties.ElementType, static () => new SubscriptProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.SubscriptProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.SubArgument.ElementType, 1, 1)
+            new ElementParticle(SubscriptProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1),
+            new ElementParticle(SubArgument.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Subscript Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:sSubPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SubscriptProperties? SubscriptProperties
+    /// <summary>Represents m:sSubPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SubscriptProperties? SubscriptProperties
     {
-        get => GetElement(OfficeOpenXml.Math.SubscriptProperties.ElementType) as OfficeOpenXml.Math.SubscriptProperties;
-        set => SetElement(value, OfficeOpenXml.Math.SubscriptProperties.ElementType);
+        get => GetElement(SubscriptProperties.ElementType) as SubscriptProperties;
+        set => SetElement(value, SubscriptProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
-    /// <summary>
-    /// <para>Subscript (Subscript function).</para>
-    /// <para>Represents the following element tag in the schema: m:sub.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SubArgument? SubArgument
+    /// <summary>Subscript (Subscript function). Represents m:sub. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SubArgument? SubArgument
     {
-        get => GetElement(OfficeOpenXml.Math.SubArgument.ElementType) as OfficeOpenXml.Math.SubArgument;
-        set => SetElement(value, OfficeOpenXml.Math.SubArgument.ElementType);
+        get => GetElement(SubArgument.ElementType) as SubArgument;
+        set => SetElement(value, SubArgument.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1986,11 +1365,10 @@ public partial class Subscript : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Sub-Superscript Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:sSubSup.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.SubArgument" /> <c>&lt;m:sub></c></item>
@@ -2000,37 +1378,20 @@ public partial class Subscript : OpenXmlCompositeElement
 /// </remarks>
 public partial class SubSuperscript : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSubSup");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSubSup");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSubSup"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSubSup"));
 
-    /// <summary>
-    /// Initializes a new instance of the SubSuperscript class.
-    /// </summary>
     public SubSuperscript()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubSuperscript class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SubSuperscript(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubSuperscript class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SubSuperscript(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubSuperscript class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SubSuperscript(string outerXml) : base(outerXml)
     {
     }
@@ -2039,69 +1400,45 @@ public partial class SubSuperscript : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
-        builder.AddChild(OfficeOpenXml.Math.SubArgument.ElementType, static () => new OfficeOpenXml.Math.SubArgument());
-        builder.AddChild(OfficeOpenXml.Math.SuperArgument.ElementType, static () => new OfficeOpenXml.Math.SuperArgument());
-        builder.AddChild(OfficeOpenXml.Math.SubSuperscriptProperties.ElementType, static () => new OfficeOpenXml.Math.SubSuperscriptProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
+        builder.AddChild(SubArgument.ElementType, static () => new SubArgument());
+        builder.AddChild(SuperArgument.ElementType, static () => new SuperArgument());
+        builder.AddChild(SubSuperscriptProperties.ElementType, static () => new SubSuperscriptProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.SubSuperscriptProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.SubArgument.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.SuperArgument.ElementType, 1, 1)
+            new ElementParticle(SubSuperscriptProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1),
+            new ElementParticle(SubArgument.ElementType, 1, 1),
+            new ElementParticle(SuperArgument.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Sub-Superscript Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:sSubSupPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SubSuperscriptProperties? SubSuperscriptProperties
+    /// <summary>Represents m:sSubSupPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SubSuperscriptProperties? SubSuperscriptProperties
     {
-        get => GetElement(OfficeOpenXml.Math.SubSuperscriptProperties.ElementType) as OfficeOpenXml.Math.SubSuperscriptProperties;
-        set => SetElement(value, OfficeOpenXml.Math.SubSuperscriptProperties.ElementType);
+        get => GetElement(SubSuperscriptProperties.ElementType) as SubSuperscriptProperties;
+        set => SetElement(value, SubSuperscriptProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
-    /// <summary>
-    /// <para>Subscript (Sub-Superscript).</para>
-    /// <para>Represents the following element tag in the schema: m:sub.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SubArgument? SubArgument
+    /// <summary>Subscript (Sub-Superscript). Represents m:sub. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SubArgument? SubArgument
     {
-        get => GetElement(OfficeOpenXml.Math.SubArgument.ElementType) as OfficeOpenXml.Math.SubArgument;
-        set => SetElement(value, OfficeOpenXml.Math.SubArgument.ElementType);
+        get => GetElement(SubArgument.ElementType) as SubArgument;
+        set => SetElement(value, SubArgument.ElementType);
     }
 
-    /// <summary>
-    /// <para>Superscript (Sub-Superscript function).</para>
-    /// <para>Represents the following element tag in the schema: m:sup.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SuperArgument? SuperArgument
+    /// <summary>Superscript (Sub-Superscript function). Represents m:sup. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SuperArgument? SuperArgument
     {
-        get => GetElement(OfficeOpenXml.Math.SuperArgument.ElementType) as OfficeOpenXml.Math.SuperArgument;
-        set => SetElement(value, OfficeOpenXml.Math.SuperArgument.ElementType);
+        get => GetElement(SuperArgument.ElementType) as SuperArgument;
+        set => SetElement(value, SuperArgument.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2110,11 +1447,10 @@ public partial class SubSuperscript : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Superscript Function.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:sSup.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.SuperArgument" /> <c>&lt;m:sup></c></item>
@@ -2123,37 +1459,20 @@ public partial class SubSuperscript : OpenXmlCompositeElement
 /// </remarks>
 public partial class Superscript : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSup");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSup");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSup"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSup"));
 
-    /// <summary>
-    /// Initializes a new instance of the Superscript class.
-    /// </summary>
     public Superscript()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Superscript class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Superscript(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Superscript class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Superscript(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Superscript class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Superscript(string outerXml) : base(outerXml)
     {
     }
@@ -2162,71 +1481,49 @@ public partial class Superscript : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
-        builder.AddChild(OfficeOpenXml.Math.SuperArgument.ElementType, static () => new OfficeOpenXml.Math.SuperArgument());
-        builder.AddChild(OfficeOpenXml.Math.SuperscriptProperties.ElementType, static () => new OfficeOpenXml.Math.SuperscriptProperties());
+        builder.AddChild(Base.ElementType, static () => new Base());
+        builder.AddChild(SuperArgument.ElementType, static () => new SuperArgument());
+        builder.AddChild(SuperscriptProperties.ElementType, static () => new SuperscriptProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.SuperscriptProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Math.SuperArgument.ElementType, 1, 1)
+            new ElementParticle(SuperscriptProperties.ElementType, 0, 1),
+            new ElementParticle(Base.ElementType, 1, 1),
+            new ElementParticle(SuperArgument.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Superscript Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:sSupPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SuperscriptProperties? SuperscriptProperties
+    /// <summary>Represents m:sSupPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SuperscriptProperties? SuperscriptProperties
     {
-        get => GetElement(OfficeOpenXml.Math.SuperscriptProperties.ElementType) as OfficeOpenXml.Math.SuperscriptProperties;
-        set => SetElement(value, OfficeOpenXml.Math.SuperscriptProperties.ElementType);
+        get => GetElement(SuperscriptProperties.ElementType) as SuperscriptProperties;
+        set => SetElement(value, SuperscriptProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Base.</para>
-    /// <para>Represents the following element tag in the schema: m:e.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Base? Base
+    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Base? Base
     {
-        get => GetElement(OfficeOpenXml.Math.Base.ElementType) as OfficeOpenXml.Math.Base;
-        set => SetElement(value, OfficeOpenXml.Math.Base.ElementType);
+        get => GetElement(Base.ElementType) as Base;
+        set => SetElement(value, Base.ElementType);
     }
 
-    /// <summary>
-    /// <para>Superscript (Superscript function).</para>
-    /// <para>Represents the following element tag in the schema: m:sup.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SuperArgument? SuperArgument
+    /// <summary>Superscript (Superscript function). Represents m:sup. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SuperArgument? SuperArgument
     {
-        get => GetElement(OfficeOpenXml.Math.SuperArgument.ElementType) as OfficeOpenXml.Math.SuperArgument;
-        set => SetElement(value, OfficeOpenXml.Math.SuperArgument.ElementType);
+        get => GetElement(SuperArgument.ElementType) as SuperArgument;
+        set => SetElement(value, SuperArgument.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Superscript>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Paragraph Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:oMathPara.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:oMathPara.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ParagraphProperties" /> <c>&lt;m:oMathParaPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
@@ -2262,37 +1559,20 @@ public partial class Superscript : OpenXmlCompositeElement
 /// </remarks>
 public partial class Paragraph : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "oMathPara");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathPara");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "oMathPara"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathPara"));
 
-    /// <summary>
-    /// Initializes a new instance of the Paragraph class.
-    /// </summary>
     public Paragraph()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Paragraph class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Paragraph(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Paragraph class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Paragraph(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Paragraph class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Paragraph(string outerXml) : base(outerXml)
     {
     }
@@ -2301,9 +1581,9 @@ public partial class Paragraph : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.OfficeMath.ElementType, static () => new OfficeOpenXml.Math.OfficeMath());
-        builder.AddChild(OfficeOpenXml.Math.ParagraphProperties.ElementType, static () => new OfficeOpenXml.Math.ParagraphProperties());
-        builder.AddChild(OfficeOpenXml.Math.Run.ElementType, static () => new OfficeOpenXml.Math.Run());
+        builder.AddChild(OfficeMath.ElementType, static () => new OfficeMath());
+        builder.AddChild(ParagraphProperties.ElementType, static () => new ParagraphProperties());
+        builder.AddChild(Run.ElementType, static () => new Run());
         builder.AddChild(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.BookmarkStart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, static () => new OfficeOpenXml.Wordprocessing.ContentPart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd());
@@ -2337,10 +1617,10 @@ public partial class Paragraph : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ParagraphProperties.ElementType, 0, 1),
+            new ElementParticle(ParagraphProperties.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
             {
-                new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 0),
+                new ElementParticle(OfficeMath.ElementType, 1, 0),
                 new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                 {
                     new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
@@ -2349,7 +1629,7 @@ public partial class Paragraph : OpenXmlCompositeElement
                         {
                             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                             {
-                                new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                new ElementParticle(Run.ElementType, 1, 1)
                             }
                         },
                         new CompositeParticle.Builder(ParticleType.Group, 1, 1)
@@ -2431,53 +1711,43 @@ public partial class Paragraph : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Office Math Paragraph Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:oMathParaPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ParagraphProperties? ParagraphProperties
+    /// <summary>Represents m:oMathParaPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ParagraphProperties? ParagraphProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ParagraphProperties.ElementType) as OfficeOpenXml.Math.ParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ParagraphProperties.ElementType);
+        get => GetElement(ParagraphProperties.ElementType) as ParagraphProperties;
+        set => SetElement(value, ParagraphProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Paragraph>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OfficeMath Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:oMath.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:oMath.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
@@ -2516,37 +1786,20 @@ public partial class Paragraph : OpenXmlCompositeElement
 /// </remarks>
 public partial class OfficeMath : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "oMath");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMath");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "oMath"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMath"));
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeMath class.
-    /// </summary>
     public OfficeMath()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeMath class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OfficeMath(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeMath class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OfficeMath(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeMath class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OfficeMath(string outerXml) : base(outerXml)
     {
     }
@@ -2555,28 +1808,28 @@ public partial class OfficeMath : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.Accent.ElementType, static () => new OfficeOpenXml.Math.Accent());
-        builder.AddChild(OfficeOpenXml.Math.Bar.ElementType, static () => new OfficeOpenXml.Math.Bar());
-        builder.AddChild(OfficeOpenXml.Math.BorderBox.ElementType, static () => new OfficeOpenXml.Math.BorderBox());
-        builder.AddChild(OfficeOpenXml.Math.Box.ElementType, static () => new OfficeOpenXml.Math.Box());
-        builder.AddChild(OfficeOpenXml.Math.Delimiter.ElementType, static () => new OfficeOpenXml.Math.Delimiter());
-        builder.AddChild(OfficeOpenXml.Math.EquationArray.ElementType, static () => new OfficeOpenXml.Math.EquationArray());
-        builder.AddChild(OfficeOpenXml.Math.Fraction.ElementType, static () => new OfficeOpenXml.Math.Fraction());
-        builder.AddChild(OfficeOpenXml.Math.MathFunction.ElementType, static () => new OfficeOpenXml.Math.MathFunction());
-        builder.AddChild(OfficeOpenXml.Math.GroupChar.ElementType, static () => new OfficeOpenXml.Math.GroupChar());
-        builder.AddChild(OfficeOpenXml.Math.LimitLower.ElementType, static () => new OfficeOpenXml.Math.LimitLower());
-        builder.AddChild(OfficeOpenXml.Math.LimitUpper.ElementType, static () => new OfficeOpenXml.Math.LimitUpper());
-        builder.AddChild(OfficeOpenXml.Math.Matrix.ElementType, static () => new OfficeOpenXml.Math.Matrix());
-        builder.AddChild(OfficeOpenXml.Math.Nary.ElementType, static () => new OfficeOpenXml.Math.Nary());
-        builder.AddChild(OfficeOpenXml.Math.OfficeMath.ElementType, static () => new OfficeOpenXml.Math.OfficeMath());
-        builder.AddChild(OfficeOpenXml.Math.Paragraph.ElementType, static () => new OfficeOpenXml.Math.Paragraph());
-        builder.AddChild(OfficeOpenXml.Math.Phantom.ElementType, static () => new OfficeOpenXml.Math.Phantom());
-        builder.AddChild(OfficeOpenXml.Math.Run.ElementType, static () => new OfficeOpenXml.Math.Run());
-        builder.AddChild(OfficeOpenXml.Math.Radical.ElementType, static () => new OfficeOpenXml.Math.Radical());
-        builder.AddChild(OfficeOpenXml.Math.PreSubSuper.ElementType, static () => new OfficeOpenXml.Math.PreSubSuper());
-        builder.AddChild(OfficeOpenXml.Math.Subscript.ElementType, static () => new OfficeOpenXml.Math.Subscript());
-        builder.AddChild(OfficeOpenXml.Math.SubSuperscript.ElementType, static () => new OfficeOpenXml.Math.SubSuperscript());
-        builder.AddChild(OfficeOpenXml.Math.Superscript.ElementType, static () => new OfficeOpenXml.Math.Superscript());
+        builder.AddChild(Accent.ElementType, static () => new Accent());
+        builder.AddChild(Bar.ElementType, static () => new Bar());
+        builder.AddChild(BorderBox.ElementType, static () => new BorderBox());
+        builder.AddChild(Box.ElementType, static () => new Box());
+        builder.AddChild(Delimiter.ElementType, static () => new Delimiter());
+        builder.AddChild(EquationArray.ElementType, static () => new EquationArray());
+        builder.AddChild(Fraction.ElementType, static () => new Fraction());
+        builder.AddChild(MathFunction.ElementType, static () => new MathFunction());
+        builder.AddChild(GroupChar.ElementType, static () => new GroupChar());
+        builder.AddChild(LimitLower.ElementType, static () => new LimitLower());
+        builder.AddChild(LimitUpper.ElementType, static () => new LimitUpper());
+        builder.AddChild(Matrix.ElementType, static () => new Matrix());
+        builder.AddChild(Nary.ElementType, static () => new Nary());
+        builder.AddChild(OfficeMath.ElementType, static () => new OfficeMath());
+        builder.AddChild(Paragraph.ElementType, static () => new Paragraph());
+        builder.AddChild(Phantom.ElementType, static () => new Phantom());
+        builder.AddChild(Run.ElementType, static () => new Run());
+        builder.AddChild(Radical.ElementType, static () => new Radical());
+        builder.AddChild(PreSubSuper.ElementType, static () => new PreSubSuper());
+        builder.AddChild(Subscript.ElementType, static () => new Subscript());
+        builder.AddChild(SubSuperscript.ElementType, static () => new SubSuperscript());
+        builder.AddChild(Superscript.ElementType, static () => new Superscript());
         builder.AddChild(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.BookmarkStart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, static () => new OfficeOpenXml.Wordprocessing.ContentPart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlRun());
@@ -2621,30 +1874,30 @@ public partial class OfficeMath : OpenXmlCompositeElement
                     {
                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                         {
-                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                            new ElementParticle(Accent.ElementType, 1, 1),
+                            new ElementParticle(Bar.ElementType, 1, 1),
+                            new ElementParticle(Box.ElementType, 1, 1),
+                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                            new ElementParticle(Fraction.ElementType, 1, 1),
+                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                            new ElementParticle(Matrix.ElementType, 1, 1),
+                            new ElementParticle(Nary.ElementType, 1, 1),
+                            new ElementParticle(Phantom.ElementType, 1, 1),
+                            new ElementParticle(Radical.ElementType, 1, 1),
+                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                            new ElementParticle(Subscript.ElementType, 1, 1),
+                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                            new ElementParticle(Superscript.ElementType, 1, 1),
                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                             {
                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                 {
-                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                    new ElementParticle(Run.ElementType, 1, 1)
                                 }
                             }
                         }
@@ -2741,36 +1994,36 @@ public partial class OfficeMath : OpenXmlCompositeElement
                                             {
                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                 {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
+                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
                                                     new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                     {
                                                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                         {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                            new ElementParticle(Accent.ElementType, 1, 1),
+                                                            new ElementParticle(Bar.ElementType, 1, 1),
+                                                            new ElementParticle(Box.ElementType, 1, 1),
+                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                                                            new ElementParticle(Fraction.ElementType, 1, 1),
+                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                                                            new ElementParticle(Matrix.ElementType, 1, 1),
+                                                            new ElementParticle(Nary.ElementType, 1, 1),
+                                                            new ElementParticle(Phantom.ElementType, 1, 1),
+                                                            new ElementParticle(Radical.ElementType, 1, 1),
+                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                                                            new ElementParticle(Subscript.ElementType, 1, 1),
+                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                                                            new ElementParticle(Superscript.ElementType, 1, 1),
                                                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                             {
                                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                                 {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                                    new ElementParticle(Run.ElementType, 1, 1)
                                                                 }
                                                             }
                                                         }
@@ -2792,65 +2045,44 @@ public partial class OfficeMath : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeMath>(deep);
 }
 
-/// <summary>
-/// <para>Math Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:mathPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:mathPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.BreakBinary" /> <c>&lt;m:brkBin></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.BreakBinarySubtraction" /> <c>&lt;m:brkBinSub></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.MathFont" /> <c>&lt;m:mathFont></c></item>
-///   <item><see cref="OfficeOpenXml.Math.IntegralLimitLocation" /> <c>&lt;m:intLim></c></item>
-///   <item><see cref="OfficeOpenXml.Math.NaryLimitLocation" /> <c>&lt;m:naryLim></c></item>
+///   <item><see cref="IntegralLimitLocation" /> <c>&lt;m:intLim></c></item>
+///   <item><see cref="NaryLimitLocation" /> <c>&lt;m:naryLim></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.DefaultJustification" /> <c>&lt;m:defJc></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.SmallFraction" /> <c>&lt;m:smallFrac></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.DisplayDefaults" /> <c>&lt;m:dispDef></c></item>
-///   <item><see cref="OfficeOpenXml.Math.WrapRight" /> <c>&lt;m:wrapRight></c></item>
+///   <item><see cref="WrapRight" /> <c>&lt;m:wrapRight></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.LeftMargin" /> <c>&lt;m:lMargin></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.RightMargin" /> <c>&lt;m:rMargin></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.PreSpacing" /> <c>&lt;m:preSp></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.PostSpacing" /> <c>&lt;m:postSp></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.InterSpacing" /> <c>&lt;m:interSp></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.IntraSpacing" /> <c>&lt;m:intraSp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.WrapIndent" /> <c>&lt;m:wrapIndent></c></item>
+///   <item><see cref="WrapIndent" /> <c>&lt;m:wrapIndent></c></item>
 /// </list>
 /// </remarks>
 public partial class MathProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mathPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MathPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mathPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MathPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the MathProperties class.
-    /// </summary>
     public MathProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MathProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MathProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MathProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MathProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MathProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MathProperties(string outerXml) : base(outerXml)
     {
     }
@@ -2859,216 +2091,138 @@ public partial class MathProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.BreakBinary.ElementType, static () => new OfficeOpenXml.Math.BreakBinary());
-        builder.AddChild(OfficeOpenXml.Math.BreakBinarySubtraction.ElementType, static () => new OfficeOpenXml.Math.BreakBinarySubtraction());
-        builder.AddChild(OfficeOpenXml.Math.MathFont.ElementType, static () => new OfficeOpenXml.Math.MathFont());
-        builder.AddChild(OfficeOpenXml.Math.IntegralLimitLocation.ElementType, static () => new OfficeOpenXml.Math.IntegralLimitLocation());
-        builder.AddChild(OfficeOpenXml.Math.NaryLimitLocation.ElementType, static () => new OfficeOpenXml.Math.NaryLimitLocation());
-        builder.AddChild(OfficeOpenXml.Math.DefaultJustification.ElementType, static () => new OfficeOpenXml.Math.DefaultJustification());
-        builder.AddChild(OfficeOpenXml.Math.SmallFraction.ElementType, static () => new OfficeOpenXml.Math.SmallFraction());
-        builder.AddChild(OfficeOpenXml.Math.DisplayDefaults.ElementType, static () => new OfficeOpenXml.Math.DisplayDefaults());
-        builder.AddChild(OfficeOpenXml.Math.WrapRight.ElementType, static () => new OfficeOpenXml.Math.WrapRight());
-        builder.AddChild(OfficeOpenXml.Math.LeftMargin.ElementType, static () => new OfficeOpenXml.Math.LeftMargin());
-        builder.AddChild(OfficeOpenXml.Math.RightMargin.ElementType, static () => new OfficeOpenXml.Math.RightMargin());
-        builder.AddChild(OfficeOpenXml.Math.PreSpacing.ElementType, static () => new OfficeOpenXml.Math.PreSpacing());
-        builder.AddChild(OfficeOpenXml.Math.PostSpacing.ElementType, static () => new OfficeOpenXml.Math.PostSpacing());
-        builder.AddChild(OfficeOpenXml.Math.InterSpacing.ElementType, static () => new OfficeOpenXml.Math.InterSpacing());
-        builder.AddChild(OfficeOpenXml.Math.IntraSpacing.ElementType, static () => new OfficeOpenXml.Math.IntraSpacing());
-        builder.AddChild(OfficeOpenXml.Math.WrapIndent.ElementType, static () => new OfficeOpenXml.Math.WrapIndent());
+        builder.AddChild(BreakBinary.ElementType, static () => new BreakBinary());
+        builder.AddChild(BreakBinarySubtraction.ElementType, static () => new BreakBinarySubtraction());
+        builder.AddChild(MathFont.ElementType, static () => new MathFont());
+        builder.AddChild(IntegralLimitLocation.ElementType, static () => new IntegralLimitLocation());
+        builder.AddChild(NaryLimitLocation.ElementType, static () => new NaryLimitLocation());
+        builder.AddChild(DefaultJustification.ElementType, static () => new DefaultJustification());
+        builder.AddChild(SmallFraction.ElementType, static () => new SmallFraction());
+        builder.AddChild(DisplayDefaults.ElementType, static () => new DisplayDefaults());
+        builder.AddChild(WrapRight.ElementType, static () => new WrapRight());
+        builder.AddChild(LeftMargin.ElementType, static () => new LeftMargin());
+        builder.AddChild(RightMargin.ElementType, static () => new RightMargin());
+        builder.AddChild(PreSpacing.ElementType, static () => new PreSpacing());
+        builder.AddChild(PostSpacing.ElementType, static () => new PostSpacing());
+        builder.AddChild(InterSpacing.ElementType, static () => new InterSpacing());
+        builder.AddChild(IntraSpacing.ElementType, static () => new IntraSpacing());
+        builder.AddChild(WrapIndent.ElementType, static () => new WrapIndent());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.MathFont.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.BreakBinary.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.BreakBinarySubtraction.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.SmallFraction.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.DisplayDefaults.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.LeftMargin.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.RightMargin.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.DefaultJustification.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.PreSpacing.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.PostSpacing.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.InterSpacing.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.IntraSpacing.ElementType, 0, 1),
+            new ElementParticle(MathFont.ElementType, 0, 1),
+            new ElementParticle(BreakBinary.ElementType, 0, 1),
+            new ElementParticle(BreakBinarySubtraction.ElementType, 0, 1),
+            new ElementParticle(SmallFraction.ElementType, 0, 1),
+            new ElementParticle(DisplayDefaults.ElementType, 0, 1),
+            new ElementParticle(LeftMargin.ElementType, 0, 1),
+            new ElementParticle(RightMargin.ElementType, 0, 1),
+            new ElementParticle(DefaultJustification.ElementType, 0, 1),
+            new ElementParticle(PreSpacing.ElementType, 0, 1),
+            new ElementParticle(PostSpacing.ElementType, 0, 1),
+            new ElementParticle(InterSpacing.ElementType, 0, 1),
+            new ElementParticle(IntraSpacing.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
             {
-                new ElementParticle(OfficeOpenXml.Math.WrapIndent.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Math.WrapRight.ElementType, 1, 1)
+                new ElementParticle(WrapIndent.ElementType, 1, 1),
+                new ElementParticle(WrapRight.ElementType, 1, 1)
             },
-            new ElementParticle(OfficeOpenXml.Math.IntegralLimitLocation.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.NaryLimitLocation.ElementType, 0, 1)
+            new ElementParticle(IntegralLimitLocation.ElementType, 0, 1),
+            new ElementParticle(NaryLimitLocation.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Math Font.</para>
-    /// <para>Represents the following element tag in the schema: m:mathFont.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.MathFont? MathFont
+    /// <summary>Represents m:mathFont. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public MathFont? MathFont
     {
-        get => GetElement(OfficeOpenXml.Math.MathFont.ElementType) as OfficeOpenXml.Math.MathFont;
-        set => SetElement(value, OfficeOpenXml.Math.MathFont.ElementType);
+        get => GetElement(MathFont.ElementType) as MathFont;
+        set => SetElement(value, MathFont.ElementType);
     }
 
-    /// <summary>
-    /// <para>Break on Binary Operators.</para>
-    /// <para>Represents the following element tag in the schema: m:brkBin.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.BreakBinary? BreakBinary
+    /// <summary>Represents m:brkBin. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public BreakBinary? BreakBinary
     {
-        get => GetElement(OfficeOpenXml.Math.BreakBinary.ElementType) as OfficeOpenXml.Math.BreakBinary;
-        set => SetElement(value, OfficeOpenXml.Math.BreakBinary.ElementType);
+        get => GetElement(BreakBinary.ElementType) as BreakBinary;
+        set => SetElement(value, BreakBinary.ElementType);
     }
 
-    /// <summary>
-    /// <para>Break on Binary Subtraction.</para>
-    /// <para>Represents the following element tag in the schema: m:brkBinSub.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.BreakBinarySubtraction? BreakBinarySubtraction
+    /// <summary>Represents m:brkBinSub. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public BreakBinarySubtraction? BreakBinarySubtraction
     {
-        get => GetElement(OfficeOpenXml.Math.BreakBinarySubtraction.ElementType) as OfficeOpenXml.Math.BreakBinarySubtraction;
-        set => SetElement(value, OfficeOpenXml.Math.BreakBinarySubtraction.ElementType);
+        get => GetElement(BreakBinarySubtraction.ElementType) as BreakBinarySubtraction;
+        set => SetElement(value, BreakBinarySubtraction.ElementType);
     }
 
-    /// <summary>
-    /// <para>Small Fraction.</para>
-    /// <para>Represents the following element tag in the schema: m:smallFrac.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SmallFraction? SmallFraction
+    /// <summary>Represents m:smallFrac. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SmallFraction? SmallFraction
     {
-        get => GetElement(OfficeOpenXml.Math.SmallFraction.ElementType) as OfficeOpenXml.Math.SmallFraction;
-        set => SetElement(value, OfficeOpenXml.Math.SmallFraction.ElementType);
+        get => GetElement(SmallFraction.ElementType) as SmallFraction;
+        set => SetElement(value, SmallFraction.ElementType);
     }
 
-    /// <summary>
-    /// <para>Use Display Math Defaults.</para>
-    /// <para>Represents the following element tag in the schema: m:dispDef.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.DisplayDefaults? DisplayDefaults
+    /// <summary>Represents m:dispDef. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public DisplayDefaults? DisplayDefaults
     {
-        get => GetElement(OfficeOpenXml.Math.DisplayDefaults.ElementType) as OfficeOpenXml.Math.DisplayDefaults;
-        set => SetElement(value, OfficeOpenXml.Math.DisplayDefaults.ElementType);
+        get => GetElement(DisplayDefaults.ElementType) as DisplayDefaults;
+        set => SetElement(value, DisplayDefaults.ElementType);
     }
 
-    /// <summary>
-    /// <para>Left Margin.</para>
-    /// <para>Represents the following element tag in the schema: m:lMargin.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.LeftMargin? LeftMargin
+    /// <summary>Represents m:lMargin. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public LeftMargin? LeftMargin
     {
-        get => GetElement(OfficeOpenXml.Math.LeftMargin.ElementType) as OfficeOpenXml.Math.LeftMargin;
-        set => SetElement(value, OfficeOpenXml.Math.LeftMargin.ElementType);
+        get => GetElement(LeftMargin.ElementType) as LeftMargin;
+        set => SetElement(value, LeftMargin.ElementType);
     }
 
-    /// <summary>
-    /// <para>Right Margin.</para>
-    /// <para>Represents the following element tag in the schema: m:rMargin.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.RightMargin? RightMargin
+    /// <summary>Represents m:rMargin. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public RightMargin? RightMargin
     {
-        get => GetElement(OfficeOpenXml.Math.RightMargin.ElementType) as OfficeOpenXml.Math.RightMargin;
-        set => SetElement(value, OfficeOpenXml.Math.RightMargin.ElementType);
+        get => GetElement(RightMargin.ElementType) as RightMargin;
+        set => SetElement(value, RightMargin.ElementType);
     }
 
-    /// <summary>
-    /// <para>Default Justification.</para>
-    /// <para>Represents the following element tag in the schema: m:defJc.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.DefaultJustification? DefaultJustification
+    /// <summary>Represents m:defJc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public DefaultJustification? DefaultJustification
     {
-        get => GetElement(OfficeOpenXml.Math.DefaultJustification.ElementType) as OfficeOpenXml.Math.DefaultJustification;
-        set => SetElement(value, OfficeOpenXml.Math.DefaultJustification.ElementType);
+        get => GetElement(DefaultJustification.ElementType) as DefaultJustification;
+        set => SetElement(value, DefaultJustification.ElementType);
     }
 
-    /// <summary>
-    /// <para>Pre-Equation Spacing.</para>
-    /// <para>Represents the following element tag in the schema: m:preSp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.PreSpacing? PreSpacing
+    /// <summary>Represents m:preSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public PreSpacing? PreSpacing
     {
-        get => GetElement(OfficeOpenXml.Math.PreSpacing.ElementType) as OfficeOpenXml.Math.PreSpacing;
-        set => SetElement(value, OfficeOpenXml.Math.PreSpacing.ElementType);
+        get => GetElement(PreSpacing.ElementType) as PreSpacing;
+        set => SetElement(value, PreSpacing.ElementType);
     }
 
-    /// <summary>
-    /// <para>Post-Equation Spacing.</para>
-    /// <para>Represents the following element tag in the schema: m:postSp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.PostSpacing? PostSpacing
+    /// <summary>Represents m:postSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public PostSpacing? PostSpacing
     {
-        get => GetElement(OfficeOpenXml.Math.PostSpacing.ElementType) as OfficeOpenXml.Math.PostSpacing;
-        set => SetElement(value, OfficeOpenXml.Math.PostSpacing.ElementType);
+        get => GetElement(PostSpacing.ElementType) as PostSpacing;
+        set => SetElement(value, PostSpacing.ElementType);
     }
 
-    /// <summary>
-    /// <para>Inter-Equation Spacing.</para>
-    /// <para>Represents the following element tag in the schema: m:interSp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.InterSpacing? InterSpacing
+    /// <summary>Represents m:interSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public InterSpacing? InterSpacing
     {
-        get => GetElement(OfficeOpenXml.Math.InterSpacing.ElementType) as OfficeOpenXml.Math.InterSpacing;
-        set => SetElement(value, OfficeOpenXml.Math.InterSpacing.ElementType);
+        get => GetElement(InterSpacing.ElementType) as InterSpacing;
+        set => SetElement(value, InterSpacing.ElementType);
     }
 
-    /// <summary>
-    /// <para>Intra-Equation Spacing.</para>
-    /// <para>Represents the following element tag in the schema: m:intraSp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.IntraSpacing? IntraSpacing
+    /// <summary>Represents m:intraSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public IntraSpacing? IntraSpacing
     {
-        get => GetElement(OfficeOpenXml.Math.IntraSpacing.ElementType) as OfficeOpenXml.Math.IntraSpacing;
-        set => SetElement(value, OfficeOpenXml.Math.IntraSpacing.ElementType);
+        get => GetElement(IntraSpacing.ElementType) as IntraSpacing;
+        set => SetElement(value, IntraSpacing.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MathProperties>(deep);
 }
 
-/// <summary>
-/// <para>Literal.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:lit.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:lit.</summary>
 public partial class Literal : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "lit");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "lit"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3080,16 +2234,10 @@ public partial class Literal : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Literal>(deep);
 }
 
-/// <summary>
-/// <para>Normal Text.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:nor.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:nor.</summary>
 public partial class NormalText : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "nor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "nor"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3103,14 +2251,11 @@ public partial class NormalText : OnOffType
 
 /// <summary>
 /// <para>Align.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:aln.</para>
 /// </summary>
 public partial class Alignment : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "aln");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "aln"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3122,16 +2267,10 @@ public partial class Alignment : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Alignment>(deep);
 }
 
-/// <summary>
-/// <para>Operator Emulator.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:opEmu.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:opEmu.</summary>
 public partial class OperatorEmulator : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "opEmu");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "opEmu"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3143,16 +2282,10 @@ public partial class OperatorEmulator : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OperatorEmulator>(deep);
 }
 
-/// <summary>
-/// <para>No Break.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:noBreak.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:noBreak.</summary>
 public partial class NoBreak : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "noBreak");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "noBreak"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3164,16 +2297,10 @@ public partial class NoBreak : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NoBreak>(deep);
 }
 
-/// <summary>
-/// <para>Differential.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:diff.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:diff.</summary>
 public partial class Differential : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "diff");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "diff"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3187,14 +2314,11 @@ public partial class Differential : OnOffType
 
 /// <summary>
 /// <para>Hide Top Edge.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:hideTop.</para>
 /// </summary>
 public partial class HideTop : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideTop");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideTop"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3208,14 +2332,11 @@ public partial class HideTop : OnOffType
 
 /// <summary>
 /// <para>Hide Bottom Edge.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:hideBot.</para>
 /// </summary>
 public partial class HideBottom : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideBot");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideBot"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3229,14 +2350,11 @@ public partial class HideBottom : OnOffType
 
 /// <summary>
 /// <para>Hide Left Edge.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:hideLeft.</para>
 /// </summary>
 public partial class HideLeft : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideLeft");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideLeft"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3250,14 +2368,11 @@ public partial class HideLeft : OnOffType
 
 /// <summary>
 /// <para>Hide Right Edge.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:hideRight.</para>
 /// </summary>
 public partial class HideRight : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideRight");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideRight"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3271,14 +2386,11 @@ public partial class HideRight : OnOffType
 
 /// <summary>
 /// <para>Border Box Strikethrough Horizontal.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:strikeH.</para>
 /// </summary>
 public partial class StrikeHorizontal : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeH");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeH"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3292,14 +2404,11 @@ public partial class StrikeHorizontal : OnOffType
 
 /// <summary>
 /// <para>Border Box Strikethrough Vertical.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:strikeV.</para>
 /// </summary>
 public partial class StrikeVertical : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeV");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeV"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3313,14 +2422,11 @@ public partial class StrikeVertical : OnOffType
 
 /// <summary>
 /// <para>Border Box Strikethrough Bottom-Left to Top-Right.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:strikeBLTR.</para>
 /// </summary>
 public partial class StrikeBottomLeftToTopRight : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeBLTR");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeBLTR"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3334,14 +2440,11 @@ public partial class StrikeBottomLeftToTopRight : OnOffType
 
 /// <summary>
 /// <para>Border Box Strikethrough Top-Left to Bottom-Right.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:strikeTLBR.</para>
 /// </summary>
 public partial class StrikeTopLeftToBottomRight : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeTLBR");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeTLBR"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3355,14 +2458,11 @@ public partial class StrikeTopLeftToBottomRight : OnOffType
 
 /// <summary>
 /// <para>Delimiter Grow.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:grow.</para>
 /// </summary>
 public partial class GrowOperators : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "grow");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "grow"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3376,14 +2476,11 @@ public partial class GrowOperators : OnOffType
 
 /// <summary>
 /// <para>Maximum Distribution.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:maxDist.</para>
 /// </summary>
 public partial class MaxDistribution : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "maxDist");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "maxDist"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3395,16 +2492,10 @@ public partial class MaxDistribution : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MaxDistribution>(deep);
 }
 
-/// <summary>
-/// <para>Object Distribution.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:objDist.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:objDist.</summary>
 public partial class ObjectDistribution : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "objDist");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "objDist"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3418,14 +2509,11 @@ public partial class ObjectDistribution : OnOffType
 
 /// <summary>
 /// <para>Hide Placeholders (Matrix).</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:plcHide.</para>
 /// </summary>
 public partial class HidePlaceholder : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "plcHide");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "plcHide"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3439,14 +2527,11 @@ public partial class HidePlaceholder : OnOffType
 
 /// <summary>
 /// <para>Hide Subscript (n-ary).</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:subHide.</para>
 /// </summary>
 public partial class HideSubArgument : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "subHide");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "subHide"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3460,14 +2545,11 @@ public partial class HideSubArgument : OnOffType
 
 /// <summary>
 /// <para>Hide Superscript (n-ary).</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:supHide.</para>
 /// </summary>
 public partial class HideSuperArgument : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "supHide");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "supHide"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3479,16 +2561,10 @@ public partial class HideSuperArgument : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HideSuperArgument>(deep);
 }
 
-/// <summary>
-/// <para>Phantom Show.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:show.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:show.</summary>
 public partial class ShowPhantom : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "show");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "show"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3502,14 +2578,11 @@ public partial class ShowPhantom : OnOffType
 
 /// <summary>
 /// <para>Phantom Zero Width.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:zeroWid.</para>
 /// </summary>
 public partial class ZeroWidth : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "zeroWid");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "zeroWid"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3523,14 +2596,11 @@ public partial class ZeroWidth : OnOffType
 
 /// <summary>
 /// <para>Phantom Zero Ascent.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:zeroAsc.</para>
 /// </summary>
 public partial class ZeroAscent : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "zeroAsc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "zeroAsc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3544,14 +2614,11 @@ public partial class ZeroAscent : OnOffType
 
 /// <summary>
 /// <para>Phantom Zero Descent.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:zeroDesc.</para>
 /// </summary>
 public partial class ZeroDescent : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "zeroDesc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "zeroDesc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3565,14 +2632,11 @@ public partial class ZeroDescent : OnOffType
 
 /// <summary>
 /// <para>Transparent (Phantom).</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:transp.</para>
 /// </summary>
 public partial class Transparent : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "transp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "transp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3584,16 +2648,10 @@ public partial class Transparent : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Transparent>(deep);
 }
 
-/// <summary>
-/// <para>Hide Degree.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:degHide.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:degHide.</summary>
 public partial class HideDegree : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "degHide");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "degHide"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3605,16 +2663,10 @@ public partial class HideDegree : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HideDegree>(deep);
 }
 
-/// <summary>
-/// <para>Align Scripts.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:alnScr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:alnScr.</summary>
 public partial class AlignScripts : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "alnScr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "alnScr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3626,16 +2678,10 @@ public partial class AlignScripts : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AlignScripts>(deep);
 }
 
-/// <summary>
-/// <para>Small Fraction.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:smallFrac.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:smallFrac.</summary>
 public partial class SmallFraction : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "smallFrac");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "smallFrac"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3649,14 +2695,11 @@ public partial class SmallFraction : OnOffType
 
 /// <summary>
 /// <para>Use Display Math Defaults.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:dispDef.</para>
 /// </summary>
 public partial class DisplayDefaults : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "dispDef");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "dispDef"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3668,16 +2711,10 @@ public partial class DisplayDefaults : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DisplayDefaults>(deep);
 }
 
-/// <summary>
-/// <para>Wrap Right.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:wrapRight.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:wrapRight.</summary>
 public partial class WrapRight : OnOffType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "wrapRight");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "wrapRight"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3689,27 +2726,14 @@ public partial class WrapRight : OnOffType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WrapRight>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OnOffType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class OnOffType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
 
-    /// <summary>
-    /// <para>value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.BooleanValues>? Val
+    /// <summary>value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<BooleanValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.BooleanValues>>();
+        get => GetAttribute<EnumValue<BooleanValues>>();
         set => SetAttribute(value);
     }
 
@@ -3717,41 +2741,23 @@ public abstract partial class OnOffType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<OnOffType>()
-            .AddAttribute("m:val", a => a.Val);
+            .AddAttribute("m:val", _ => _.Val);
     }
 }
 
-/// <summary>
-/// <para>Break.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:brk.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:brk.</summary>
 public partial class Break : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "brk");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_ManualBreak");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "brk"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_ManualBreak"));
 
-    /// <summary>
-    /// <para>Index of Operator to Align To</para>
-    /// <para>Represents the following attribute in the schema: m:alnAt</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
+    /// <summary>Index of Operator to Align To. Represents m:alnAt in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
     public IntegerValue? AlignAt
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Index of Operator to Align To</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
+    /// <summary>Index of Operator to Align To. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
     public IntegerValue? Val
     {
         get => GetAttribute<IntegerValue>();
@@ -3763,69 +2769,42 @@ public partial class Break : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Break>()
-            .AddAttribute("m:alnAt", a => a.AlignAt, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (255L) });
-            })
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (255L) });
-            });
+            .AddAttribute("m:alnAt", _ => _.AlignAt, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (255L) }))
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (255L) }));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Break>(deep);
 }
 
-/// <summary>
-/// <para>Run Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:rPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:rPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Break" /> <c>&lt;m:brk></c></item>
+///   <item><see cref="Break" /> <c>&lt;m:brk></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Literal" /> <c>&lt;m:lit></c></item>
-///   <item><see cref="OfficeOpenXml.Math.NormalText" /> <c>&lt;m:nor></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Alignment" /> <c>&lt;m:aln></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Script" /> <c>&lt;m:scr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Style" /> <c>&lt;m:sty></c></item>
+///   <item><see cref="NormalText" /> <c>&lt;m:nor></c></item>
+///   <item><see cref="Alignment" /> <c>&lt;m:aln></c></item>
+///   <item><see cref="Script" /> <c>&lt;m:scr></c></item>
+///   <item><see cref="Style" /> <c>&lt;m:sty></c></item>
 /// </list>
 /// </remarks>
 public partial class RunProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_RPR");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_RPR"));
 
-    /// <summary>
-    /// Initializes a new instance of the RunProperties class.
-    /// </summary>
     public RunProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RunProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RunProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RunProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RunProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RunProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RunProperties(string outerXml) : base(outerXml)
     {
     }
@@ -3834,74 +2813,55 @@ public partial class RunProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.Break.ElementType, static () => new OfficeOpenXml.Math.Break());
-        builder.AddChild(OfficeOpenXml.Math.Literal.ElementType, static () => new OfficeOpenXml.Math.Literal());
-        builder.AddChild(OfficeOpenXml.Math.NormalText.ElementType, static () => new OfficeOpenXml.Math.NormalText());
-        builder.AddChild(OfficeOpenXml.Math.Alignment.ElementType, static () => new OfficeOpenXml.Math.Alignment());
-        builder.AddChild(OfficeOpenXml.Math.Script.ElementType, static () => new OfficeOpenXml.Math.Script());
-        builder.AddChild(OfficeOpenXml.Math.Style.ElementType, static () => new OfficeOpenXml.Math.Style());
+        builder.AddChild(Break.ElementType, static () => new Break());
+        builder.AddChild(Literal.ElementType, static () => new Literal());
+        builder.AddChild(NormalText.ElementType, static () => new NormalText());
+        builder.AddChild(Alignment.ElementType, static () => new Alignment());
+        builder.AddChild(Script.ElementType, static () => new Script());
+        builder.AddChild(Style.ElementType, static () => new Style());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.Literal.ElementType, 0, 1),
+            new ElementParticle(Literal.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.Math.NormalText.ElementType, 0, 1),
+                new ElementParticle(NormalText.ElementType, 0, 1),
                 new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
                 {
                     new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                     {
                         new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
                         {
-                            new ElementParticle(OfficeOpenXml.Math.Script.ElementType, 0, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Style.ElementType, 0, 1)
+                            new ElementParticle(Script.ElementType, 0, 1),
+                            new ElementParticle(Style.ElementType, 0, 1)
                         }
                     }
                 }
             },
-            new ElementParticle(OfficeOpenXml.Math.Break.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Alignment.ElementType, 0, 1)
+            new ElementParticle(Break.ElementType, 0, 1),
+            new ElementParticle(Alignment.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Literal.</para>
-    /// <para>Represents the following element tag in the schema: m:lit.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Literal? Literal
+    /// <summary>Represents m:lit. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Literal? Literal
     {
-        get => GetElement(OfficeOpenXml.Math.Literal.ElementType) as OfficeOpenXml.Math.Literal;
-        set => SetElement(value, OfficeOpenXml.Math.Literal.ElementType);
+        get => GetElement(Literal.ElementType) as Literal;
+        set => SetElement(value, Literal.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RunProperties>(deep);
 }
 
-/// <summary>
-/// <para>Text.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:t.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:t.</summary>
 public partial class Text : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "t");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Text");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "t"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Text"));
 
-    /// <summary>
-    /// Initializes a new instance of the Text class.
-    /// </summary>
     public Text()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Text class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Text(string text) : base(text)
     {
     }
@@ -3911,13 +2871,7 @@ public partial class Text : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>space</para>
-    /// <para>Represents the following attribute in the schema: xml:space</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:space in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public EnumValue<OfficeOpenXml.SpaceProcessingModeValues>? Space
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.SpaceProcessingModeValues>>();
@@ -3929,7 +2883,7 @@ public partial class Text : OpenXmlLeafTextElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Text>()
-            .AddAttribute("xml:space", a => a.Space);
+            .AddAttribute("xml:space", _ => _.Space);
     }
 
     /// <inheritdoc/>
@@ -3938,14 +2892,11 @@ public partial class Text : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>Accent Character.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:chr.</para>
 /// </summary>
 public partial class AccentChar : CharType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "chr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "chr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3959,14 +2910,11 @@ public partial class AccentChar : CharType
 
 /// <summary>
 /// <para>Delimiter Beginning Character.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:begChr.</para>
 /// </summary>
 public partial class BeginChar : CharType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "begChr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "begChr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3980,14 +2928,11 @@ public partial class BeginChar : CharType
 
 /// <summary>
 /// <para>Delimiter Separator Character.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:sepChr.</para>
 /// </summary>
 public partial class SeparatorChar : CharType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sepChr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sepChr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4001,14 +2946,11 @@ public partial class SeparatorChar : CharType
 
 /// <summary>
 /// <para>Delimiter Ending Character.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:endChr.</para>
 /// </summary>
 public partial class EndChar : CharType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "endChr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "endChr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4020,24 +2962,11 @@ public partial class EndChar : CharType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EndChar>(deep);
 }
 
-/// <summary>
-/// <para>Defines the CharType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class CharType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char"));
 
-    /// <summary>
-    /// <para>value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
+    /// <summary>value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -4048,21 +2977,17 @@ public abstract partial class CharType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<CharType>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
+            .AddAttribute("m:val", _ => _.Val, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { MaxLength = (1L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { MaxLength = (1L) });
             });
     }
 }
 
-/// <summary>
-/// <para>Control Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:ctrlPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:ctrlPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedMathControl" /> <c>&lt;w:del></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedMathControl" /> <c>&lt;w:ins></c></item>
@@ -4073,37 +2998,20 @@ public abstract partial class CharType : OpenXmlLeafElement
 /// </remarks>
 public partial class ControlProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "ctrlPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_CtrlPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "ctrlPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_CtrlPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the ControlProperties class.
-    /// </summary>
     public ControlProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ControlProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ControlProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ControlProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ControlProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ControlProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ControlProperties(string outerXml) : base(outerXml)
     {
     }
@@ -4155,13 +3063,9 @@ public partial class ControlProperties : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ControlProperties>(deep);
 }
 
-/// <summary>
-/// <para>Accent Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:accPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:accPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.AccentChar" /> <c>&lt;m:chr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
@@ -4169,37 +3073,20 @@ public partial class ControlProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class AccentProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "accPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_AccPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "accPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_AccPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the AccentProperties class.
-    /// </summary>
     public AccentProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AccentProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AccentProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AccentProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AccentProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AccentProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public AccentProperties(string outerXml) : base(outerXml)
     {
     }
@@ -4208,77 +3095,61 @@ public partial class AccentProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.AccentChar.ElementType, static () => new OfficeOpenXml.Math.AccentChar());
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
+        builder.AddChild(AccentChar.ElementType, static () => new AccentChar());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.AccentChar.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(AccentChar.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Accent Character.</para>
-    /// <para>Represents the following element tag in the schema: m:chr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.AccentChar? AccentChar
+    /// <summary>Represents m:chr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public AccentChar? AccentChar
     {
-        get => GetElement(OfficeOpenXml.Math.AccentChar.ElementType) as OfficeOpenXml.Math.AccentChar;
-        set => SetElement(value, OfficeOpenXml.Math.AccentChar.ElementType);
+        get => GetElement(AccentChar.ElementType) as AccentChar;
+        set => SetElement(value, AccentChar.ElementType);
     }
 
-    /// <summary>
-    /// <para>Control Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AccentProperties>(deep);
 }
 
-/// <summary>
-/// <para>Base.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:e.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:e.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
@@ -4317,37 +3188,20 @@ public partial class AccentProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class Base : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "e");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "e"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
 
-    /// <summary>
-    /// Initializes a new instance of the Base class.
-    /// </summary>
     public Base()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Base class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Base(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Base class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Base(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Base class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Base(string outerXml) : base(outerXml)
     {
     }
@@ -4358,7 +3212,7 @@ public partial class Base : OfficeMathArgumentType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ArgumentProperties.ElementType, 0, 1),
+            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Group, 0, 0)
             {
                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
@@ -4367,30 +3221,30 @@ public partial class Base : OfficeMathArgumentType
                     {
                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                         {
-                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                            new ElementParticle(Accent.ElementType, 1, 1),
+                            new ElementParticle(Bar.ElementType, 1, 1),
+                            new ElementParticle(Box.ElementType, 1, 1),
+                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                            new ElementParticle(Fraction.ElementType, 1, 1),
+                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                            new ElementParticle(Matrix.ElementType, 1, 1),
+                            new ElementParticle(Nary.ElementType, 1, 1),
+                            new ElementParticle(Phantom.ElementType, 1, 1),
+                            new ElementParticle(Radical.ElementType, 1, 1),
+                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                            new ElementParticle(Subscript.ElementType, 1, 1),
+                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                            new ElementParticle(Superscript.ElementType, 1, 1),
                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                             {
                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                 {
-                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                    new ElementParticle(Run.ElementType, 1, 1)
                                 }
                             }
                         }
@@ -4487,36 +3341,36 @@ public partial class Base : OfficeMathArgumentType
                                             {
                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                 {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
+                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
                                                     new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                     {
                                                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                         {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                            new ElementParticle(Accent.ElementType, 1, 1),
+                                                            new ElementParticle(Bar.ElementType, 1, 1),
+                                                            new ElementParticle(Box.ElementType, 1, 1),
+                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                                                            new ElementParticle(Fraction.ElementType, 1, 1),
+                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                                                            new ElementParticle(Matrix.ElementType, 1, 1),
+                                                            new ElementParticle(Nary.ElementType, 1, 1),
+                                                            new ElementParticle(Phantom.ElementType, 1, 1),
+                                                            new ElementParticle(Radical.ElementType, 1, 1),
+                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                                                            new ElementParticle(Subscript.ElementType, 1, 1),
+                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                                                            new ElementParticle(Superscript.ElementType, 1, 1),
                                                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                             {
                                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                                 {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                                    new ElementParticle(Run.ElementType, 1, 1)
                                                                 }
                                                             }
                                                         }
@@ -4531,7 +3385,7 @@ public partial class Base : OfficeMathArgumentType
                     }
                 }
             },
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
@@ -4539,38 +3393,34 @@ public partial class Base : OfficeMathArgumentType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Base>(deep);
 }
 
-/// <summary>
-/// <para>Numerator.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:num.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:num.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
@@ -4609,37 +3459,20 @@ public partial class Base : OfficeMathArgumentType
 /// </remarks>
 public partial class Numerator : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "num");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "num"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
 
-    /// <summary>
-    /// Initializes a new instance of the Numerator class.
-    /// </summary>
     public Numerator()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Numerator class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Numerator(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Numerator class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Numerator(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Numerator class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Numerator(string outerXml) : base(outerXml)
     {
     }
@@ -4650,7 +3483,7 @@ public partial class Numerator : OfficeMathArgumentType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ArgumentProperties.ElementType, 0, 1),
+            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Group, 0, 0)
             {
                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
@@ -4659,30 +3492,30 @@ public partial class Numerator : OfficeMathArgumentType
                     {
                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                         {
-                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                            new ElementParticle(Accent.ElementType, 1, 1),
+                            new ElementParticle(Bar.ElementType, 1, 1),
+                            new ElementParticle(Box.ElementType, 1, 1),
+                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                            new ElementParticle(Fraction.ElementType, 1, 1),
+                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                            new ElementParticle(Matrix.ElementType, 1, 1),
+                            new ElementParticle(Nary.ElementType, 1, 1),
+                            new ElementParticle(Phantom.ElementType, 1, 1),
+                            new ElementParticle(Radical.ElementType, 1, 1),
+                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                            new ElementParticle(Subscript.ElementType, 1, 1),
+                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                            new ElementParticle(Superscript.ElementType, 1, 1),
                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                             {
                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                 {
-                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                    new ElementParticle(Run.ElementType, 1, 1)
                                 }
                             }
                         }
@@ -4779,36 +3612,36 @@ public partial class Numerator : OfficeMathArgumentType
                                             {
                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                 {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
+                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
                                                     new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                     {
                                                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                         {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                            new ElementParticle(Accent.ElementType, 1, 1),
+                                                            new ElementParticle(Bar.ElementType, 1, 1),
+                                                            new ElementParticle(Box.ElementType, 1, 1),
+                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                                                            new ElementParticle(Fraction.ElementType, 1, 1),
+                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                                                            new ElementParticle(Matrix.ElementType, 1, 1),
+                                                            new ElementParticle(Nary.ElementType, 1, 1),
+                                                            new ElementParticle(Phantom.ElementType, 1, 1),
+                                                            new ElementParticle(Radical.ElementType, 1, 1),
+                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                                                            new ElementParticle(Subscript.ElementType, 1, 1),
+                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                                                            new ElementParticle(Superscript.ElementType, 1, 1),
                                                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                             {
                                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                                 {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                                    new ElementParticle(Run.ElementType, 1, 1)
                                                                 }
                                                             }
                                                         }
@@ -4823,7 +3656,7 @@ public partial class Numerator : OfficeMathArgumentType
                     }
                 }
             },
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
@@ -4831,38 +3664,34 @@ public partial class Numerator : OfficeMathArgumentType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Numerator>(deep);
 }
 
-/// <summary>
-/// <para>Denominator.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:den.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:den.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
@@ -4901,37 +3730,20 @@ public partial class Numerator : OfficeMathArgumentType
 /// </remarks>
 public partial class Denominator : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "den");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "den"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
 
-    /// <summary>
-    /// Initializes a new instance of the Denominator class.
-    /// </summary>
     public Denominator()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Denominator class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Denominator(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Denominator class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Denominator(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Denominator class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Denominator(string outerXml) : base(outerXml)
     {
     }
@@ -4942,7 +3754,7 @@ public partial class Denominator : OfficeMathArgumentType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ArgumentProperties.ElementType, 0, 1),
+            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Group, 0, 0)
             {
                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
@@ -4951,30 +3763,30 @@ public partial class Denominator : OfficeMathArgumentType
                     {
                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                         {
-                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                            new ElementParticle(Accent.ElementType, 1, 1),
+                            new ElementParticle(Bar.ElementType, 1, 1),
+                            new ElementParticle(Box.ElementType, 1, 1),
+                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                            new ElementParticle(Fraction.ElementType, 1, 1),
+                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                            new ElementParticle(Matrix.ElementType, 1, 1),
+                            new ElementParticle(Nary.ElementType, 1, 1),
+                            new ElementParticle(Phantom.ElementType, 1, 1),
+                            new ElementParticle(Radical.ElementType, 1, 1),
+                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                            new ElementParticle(Subscript.ElementType, 1, 1),
+                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                            new ElementParticle(Superscript.ElementType, 1, 1),
                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                             {
                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                 {
-                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                    new ElementParticle(Run.ElementType, 1, 1)
                                 }
                             }
                         }
@@ -5071,36 +3883,36 @@ public partial class Denominator : OfficeMathArgumentType
                                             {
                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                 {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
+                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
                                                     new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                     {
                                                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                         {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                            new ElementParticle(Accent.ElementType, 1, 1),
+                                                            new ElementParticle(Bar.ElementType, 1, 1),
+                                                            new ElementParticle(Box.ElementType, 1, 1),
+                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                                                            new ElementParticle(Fraction.ElementType, 1, 1),
+                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                                                            new ElementParticle(Matrix.ElementType, 1, 1),
+                                                            new ElementParticle(Nary.ElementType, 1, 1),
+                                                            new ElementParticle(Phantom.ElementType, 1, 1),
+                                                            new ElementParticle(Radical.ElementType, 1, 1),
+                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                                                            new ElementParticle(Subscript.ElementType, 1, 1),
+                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                                                            new ElementParticle(Superscript.ElementType, 1, 1),
                                                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                             {
                                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                                 {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                                    new ElementParticle(Run.ElementType, 1, 1)
                                                                 }
                                                             }
                                                         }
@@ -5115,7 +3927,7 @@ public partial class Denominator : OfficeMathArgumentType
                     }
                 }
             },
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
@@ -5123,38 +3935,34 @@ public partial class Denominator : OfficeMathArgumentType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Denominator>(deep);
 }
 
-/// <summary>
-/// <para>Function Name.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:fName.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:fName.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
@@ -5193,37 +4001,20 @@ public partial class Denominator : OfficeMathArgumentType
 /// </remarks>
 public partial class FunctionName : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "fName");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "fName"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
 
-    /// <summary>
-    /// Initializes a new instance of the FunctionName class.
-    /// </summary>
     public FunctionName()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FunctionName class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FunctionName(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FunctionName class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FunctionName(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FunctionName class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FunctionName(string outerXml) : base(outerXml)
     {
     }
@@ -5234,7 +4025,7 @@ public partial class FunctionName : OfficeMathArgumentType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ArgumentProperties.ElementType, 0, 1),
+            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Group, 0, 0)
             {
                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
@@ -5243,30 +4034,30 @@ public partial class FunctionName : OfficeMathArgumentType
                     {
                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                         {
-                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                            new ElementParticle(Accent.ElementType, 1, 1),
+                            new ElementParticle(Bar.ElementType, 1, 1),
+                            new ElementParticle(Box.ElementType, 1, 1),
+                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                            new ElementParticle(Fraction.ElementType, 1, 1),
+                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                            new ElementParticle(Matrix.ElementType, 1, 1),
+                            new ElementParticle(Nary.ElementType, 1, 1),
+                            new ElementParticle(Phantom.ElementType, 1, 1),
+                            new ElementParticle(Radical.ElementType, 1, 1),
+                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                            new ElementParticle(Subscript.ElementType, 1, 1),
+                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                            new ElementParticle(Superscript.ElementType, 1, 1),
                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                             {
                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                 {
-                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                    new ElementParticle(Run.ElementType, 1, 1)
                                 }
                             }
                         }
@@ -5363,36 +4154,36 @@ public partial class FunctionName : OfficeMathArgumentType
                                             {
                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                 {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
+                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
                                                     new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                     {
                                                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                         {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                            new ElementParticle(Accent.ElementType, 1, 1),
+                                                            new ElementParticle(Bar.ElementType, 1, 1),
+                                                            new ElementParticle(Box.ElementType, 1, 1),
+                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                                                            new ElementParticle(Fraction.ElementType, 1, 1),
+                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                                                            new ElementParticle(Matrix.ElementType, 1, 1),
+                                                            new ElementParticle(Nary.ElementType, 1, 1),
+                                                            new ElementParticle(Phantom.ElementType, 1, 1),
+                                                            new ElementParticle(Radical.ElementType, 1, 1),
+                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                                                            new ElementParticle(Subscript.ElementType, 1, 1),
+                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                                                            new ElementParticle(Superscript.ElementType, 1, 1),
                                                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                             {
                                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                                 {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                                    new ElementParticle(Run.ElementType, 1, 1)
                                                                 }
                                                             }
                                                         }
@@ -5407,7 +4198,7 @@ public partial class FunctionName : OfficeMathArgumentType
                     }
                 }
             },
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
@@ -5417,36 +4208,35 @@ public partial class FunctionName : OfficeMathArgumentType
 
 /// <summary>
 /// <para>Limit (Lower).</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:lim.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
@@ -5485,37 +4275,20 @@ public partial class FunctionName : OfficeMathArgumentType
 /// </remarks>
 public partial class Limit : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "lim");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "lim"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
 
-    /// <summary>
-    /// Initializes a new instance of the Limit class.
-    /// </summary>
     public Limit()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Limit class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Limit(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Limit class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Limit(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Limit class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Limit(string outerXml) : base(outerXml)
     {
     }
@@ -5526,7 +4299,7 @@ public partial class Limit : OfficeMathArgumentType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ArgumentProperties.ElementType, 0, 1),
+            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Group, 0, 0)
             {
                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
@@ -5535,30 +4308,30 @@ public partial class Limit : OfficeMathArgumentType
                     {
                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                         {
-                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                            new ElementParticle(Accent.ElementType, 1, 1),
+                            new ElementParticle(Bar.ElementType, 1, 1),
+                            new ElementParticle(Box.ElementType, 1, 1),
+                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                            new ElementParticle(Fraction.ElementType, 1, 1),
+                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                            new ElementParticle(Matrix.ElementType, 1, 1),
+                            new ElementParticle(Nary.ElementType, 1, 1),
+                            new ElementParticle(Phantom.ElementType, 1, 1),
+                            new ElementParticle(Radical.ElementType, 1, 1),
+                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                            new ElementParticle(Subscript.ElementType, 1, 1),
+                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                            new ElementParticle(Superscript.ElementType, 1, 1),
                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                             {
                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                 {
-                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                    new ElementParticle(Run.ElementType, 1, 1)
                                 }
                             }
                         }
@@ -5655,36 +4428,36 @@ public partial class Limit : OfficeMathArgumentType
                                             {
                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                 {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
+                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
                                                     new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                     {
                                                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                         {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                            new ElementParticle(Accent.ElementType, 1, 1),
+                                                            new ElementParticle(Bar.ElementType, 1, 1),
+                                                            new ElementParticle(Box.ElementType, 1, 1),
+                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                                                            new ElementParticle(Fraction.ElementType, 1, 1),
+                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                                                            new ElementParticle(Matrix.ElementType, 1, 1),
+                                                            new ElementParticle(Nary.ElementType, 1, 1),
+                                                            new ElementParticle(Phantom.ElementType, 1, 1),
+                                                            new ElementParticle(Radical.ElementType, 1, 1),
+                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                                                            new ElementParticle(Subscript.ElementType, 1, 1),
+                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                                                            new ElementParticle(Superscript.ElementType, 1, 1),
                                                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                             {
                                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                                 {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                                    new ElementParticle(Run.ElementType, 1, 1)
                                                                 }
                                                             }
                                                         }
@@ -5699,7 +4472,7 @@ public partial class Limit : OfficeMathArgumentType
                     }
                 }
             },
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
@@ -5709,36 +4482,35 @@ public partial class Limit : OfficeMathArgumentType
 
 /// <summary>
 /// <para>Lower limit (n-ary) .</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:sub.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
@@ -5777,37 +4549,20 @@ public partial class Limit : OfficeMathArgumentType
 /// </remarks>
 public partial class SubArgument : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sub");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sub"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
 
-    /// <summary>
-    /// Initializes a new instance of the SubArgument class.
-    /// </summary>
     public SubArgument()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubArgument class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SubArgument(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubArgument class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SubArgument(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubArgument class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SubArgument(string outerXml) : base(outerXml)
     {
     }
@@ -5818,7 +4573,7 @@ public partial class SubArgument : OfficeMathArgumentType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ArgumentProperties.ElementType, 0, 1),
+            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Group, 0, 0)
             {
                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
@@ -5827,30 +4582,30 @@ public partial class SubArgument : OfficeMathArgumentType
                     {
                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                         {
-                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                            new ElementParticle(Accent.ElementType, 1, 1),
+                            new ElementParticle(Bar.ElementType, 1, 1),
+                            new ElementParticle(Box.ElementType, 1, 1),
+                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                            new ElementParticle(Fraction.ElementType, 1, 1),
+                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                            new ElementParticle(Matrix.ElementType, 1, 1),
+                            new ElementParticle(Nary.ElementType, 1, 1),
+                            new ElementParticle(Phantom.ElementType, 1, 1),
+                            new ElementParticle(Radical.ElementType, 1, 1),
+                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                            new ElementParticle(Subscript.ElementType, 1, 1),
+                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                            new ElementParticle(Superscript.ElementType, 1, 1),
                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                             {
                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                 {
-                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                    new ElementParticle(Run.ElementType, 1, 1)
                                 }
                             }
                         }
@@ -5947,36 +4702,36 @@ public partial class SubArgument : OfficeMathArgumentType
                                             {
                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                 {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
+                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
                                                     new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                     {
                                                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                         {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                            new ElementParticle(Accent.ElementType, 1, 1),
+                                                            new ElementParticle(Bar.ElementType, 1, 1),
+                                                            new ElementParticle(Box.ElementType, 1, 1),
+                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                                                            new ElementParticle(Fraction.ElementType, 1, 1),
+                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                                                            new ElementParticle(Matrix.ElementType, 1, 1),
+                                                            new ElementParticle(Nary.ElementType, 1, 1),
+                                                            new ElementParticle(Phantom.ElementType, 1, 1),
+                                                            new ElementParticle(Radical.ElementType, 1, 1),
+                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                                                            new ElementParticle(Subscript.ElementType, 1, 1),
+                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                                                            new ElementParticle(Superscript.ElementType, 1, 1),
                                                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                             {
                                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                                 {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                                    new ElementParticle(Run.ElementType, 1, 1)
                                                                 }
                                                             }
                                                         }
@@ -5991,7 +4746,7 @@ public partial class SubArgument : OfficeMathArgumentType
                     }
                 }
             },
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
@@ -6001,36 +4756,35 @@ public partial class SubArgument : OfficeMathArgumentType
 
 /// <summary>
 /// <para>Upper limit (n-ary).</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:sup.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
@@ -6069,37 +4823,20 @@ public partial class SubArgument : OfficeMathArgumentType
 /// </remarks>
 public partial class SuperArgument : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sup");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sup"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
 
-    /// <summary>
-    /// Initializes a new instance of the SuperArgument class.
-    /// </summary>
     public SuperArgument()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SuperArgument class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SuperArgument(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SuperArgument class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SuperArgument(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SuperArgument class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SuperArgument(string outerXml) : base(outerXml)
     {
     }
@@ -6110,7 +4847,7 @@ public partial class SuperArgument : OfficeMathArgumentType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ArgumentProperties.ElementType, 0, 1),
+            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Group, 0, 0)
             {
                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
@@ -6119,30 +4856,30 @@ public partial class SuperArgument : OfficeMathArgumentType
                     {
                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                         {
-                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                            new ElementParticle(Accent.ElementType, 1, 1),
+                            new ElementParticle(Bar.ElementType, 1, 1),
+                            new ElementParticle(Box.ElementType, 1, 1),
+                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                            new ElementParticle(Fraction.ElementType, 1, 1),
+                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                            new ElementParticle(Matrix.ElementType, 1, 1),
+                            new ElementParticle(Nary.ElementType, 1, 1),
+                            new ElementParticle(Phantom.ElementType, 1, 1),
+                            new ElementParticle(Radical.ElementType, 1, 1),
+                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                            new ElementParticle(Subscript.ElementType, 1, 1),
+                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                            new ElementParticle(Superscript.ElementType, 1, 1),
                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                             {
                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                 {
-                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                    new ElementParticle(Run.ElementType, 1, 1)
                                 }
                             }
                         }
@@ -6239,36 +4976,36 @@ public partial class SuperArgument : OfficeMathArgumentType
                                             {
                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                 {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
+                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
                                                     new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                     {
                                                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                         {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                            new ElementParticle(Accent.ElementType, 1, 1),
+                                                            new ElementParticle(Bar.ElementType, 1, 1),
+                                                            new ElementParticle(Box.ElementType, 1, 1),
+                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                                                            new ElementParticle(Fraction.ElementType, 1, 1),
+                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                                                            new ElementParticle(Matrix.ElementType, 1, 1),
+                                                            new ElementParticle(Nary.ElementType, 1, 1),
+                                                            new ElementParticle(Phantom.ElementType, 1, 1),
+                                                            new ElementParticle(Radical.ElementType, 1, 1),
+                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                                                            new ElementParticle(Subscript.ElementType, 1, 1),
+                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                                                            new ElementParticle(Superscript.ElementType, 1, 1),
                                                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                             {
                                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                                 {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                                    new ElementParticle(Run.ElementType, 1, 1)
                                                                 }
                                                             }
                                                         }
@@ -6283,7 +5020,7 @@ public partial class SuperArgument : OfficeMathArgumentType
                     }
                 }
             },
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
@@ -6291,38 +5028,34 @@ public partial class SuperArgument : OfficeMathArgumentType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SuperArgument>(deep);
 }
 
-/// <summary>
-/// <para>Degree.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:deg.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:deg.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
@@ -6361,37 +5094,20 @@ public partial class SuperArgument : OfficeMathArgumentType
 /// </remarks>
 public partial class Degree : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "deg");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "deg"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
 
-    /// <summary>
-    /// Initializes a new instance of the Degree class.
-    /// </summary>
     public Degree()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Degree class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Degree(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Degree class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Degree(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Degree class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Degree(string outerXml) : base(outerXml)
     {
     }
@@ -6402,7 +5118,7 @@ public partial class Degree : OfficeMathArgumentType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ArgumentProperties.ElementType, 0, 1),
+            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
             new CompositeParticle.Builder(ParticleType.Group, 0, 0)
             {
                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
@@ -6411,30 +5127,30 @@ public partial class Degree : OfficeMathArgumentType
                     {
                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                         {
-                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                            new ElementParticle(Accent.ElementType, 1, 1),
+                            new ElementParticle(Bar.ElementType, 1, 1),
+                            new ElementParticle(Box.ElementType, 1, 1),
+                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                            new ElementParticle(Fraction.ElementType, 1, 1),
+                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                            new ElementParticle(Matrix.ElementType, 1, 1),
+                            new ElementParticle(Nary.ElementType, 1, 1),
+                            new ElementParticle(Phantom.ElementType, 1, 1),
+                            new ElementParticle(Radical.ElementType, 1, 1),
+                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                            new ElementParticle(Subscript.ElementType, 1, 1),
+                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                            new ElementParticle(Superscript.ElementType, 1, 1),
                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                             {
                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                 {
-                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                    new ElementParticle(Run.ElementType, 1, 1)
                                 }
                             }
                         }
@@ -6531,36 +5247,36 @@ public partial class Degree : OfficeMathArgumentType
                                             {
                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                 {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
+                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
                                                     new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                     {
                                                         new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                         {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                            new ElementParticle(Accent.ElementType, 1, 1),
+                                                            new ElementParticle(Bar.ElementType, 1, 1),
+                                                            new ElementParticle(Box.ElementType, 1, 1),
+                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
+                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
+                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
+                                                            new ElementParticle(Fraction.ElementType, 1, 1),
+                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
+                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
+                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
+                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
+                                                            new ElementParticle(Matrix.ElementType, 1, 1),
+                                                            new ElementParticle(Nary.ElementType, 1, 1),
+                                                            new ElementParticle(Phantom.ElementType, 1, 1),
+                                                            new ElementParticle(Radical.ElementType, 1, 1),
+                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
+                                                            new ElementParticle(Subscript.ElementType, 1, 1),
+                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
+                                                            new ElementParticle(Superscript.ElementType, 1, 1),
                                                             new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                                                             {
                                                                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                                                                 {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                                    new ElementParticle(Run.ElementType, 1, 1)
                                                                 }
                                                             }
                                                         }
@@ -6575,7 +5291,7 @@ public partial class Degree : OfficeMathArgumentType
                     }
                 }
             },
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
@@ -6583,38 +5299,33 @@ public partial class Degree : OfficeMathArgumentType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Degree>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OfficeMathArgumentType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
 ///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
@@ -6653,37 +5364,20 @@ public partial class Degree : OfficeMathArgumentType
 /// </remarks>
 public abstract partial class OfficeMathArgumentType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeMathArgumentType class.
-    /// </summary>
     protected OfficeMathArgumentType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeMathArgumentType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OfficeMathArgumentType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeMathArgumentType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OfficeMathArgumentType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeMathArgumentType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected OfficeMathArgumentType(string outerXml) : base(outerXml)
     {
     }
@@ -6691,30 +5385,30 @@ public abstract partial class OfficeMathArgumentType : OpenXmlCompositeElement
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Math.Accent.ElementType, static () => new OfficeOpenXml.Math.Accent());
-        builder.AddChild(OfficeOpenXml.Math.Bar.ElementType, static () => new OfficeOpenXml.Math.Bar());
-        builder.AddChild(OfficeOpenXml.Math.BorderBox.ElementType, static () => new OfficeOpenXml.Math.BorderBox());
-        builder.AddChild(OfficeOpenXml.Math.Box.ElementType, static () => new OfficeOpenXml.Math.Box());
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.Delimiter.ElementType, static () => new OfficeOpenXml.Math.Delimiter());
-        builder.AddChild(OfficeOpenXml.Math.EquationArray.ElementType, static () => new OfficeOpenXml.Math.EquationArray());
-        builder.AddChild(OfficeOpenXml.Math.Fraction.ElementType, static () => new OfficeOpenXml.Math.Fraction());
-        builder.AddChild(OfficeOpenXml.Math.MathFunction.ElementType, static () => new OfficeOpenXml.Math.MathFunction());
-        builder.AddChild(OfficeOpenXml.Math.GroupChar.ElementType, static () => new OfficeOpenXml.Math.GroupChar());
-        builder.AddChild(OfficeOpenXml.Math.LimitLower.ElementType, static () => new OfficeOpenXml.Math.LimitLower());
-        builder.AddChild(OfficeOpenXml.Math.LimitUpper.ElementType, static () => new OfficeOpenXml.Math.LimitUpper());
-        builder.AddChild(OfficeOpenXml.Math.Matrix.ElementType, static () => new OfficeOpenXml.Math.Matrix());
-        builder.AddChild(OfficeOpenXml.Math.Nary.ElementType, static () => new OfficeOpenXml.Math.Nary());
-        builder.AddChild(OfficeOpenXml.Math.OfficeMath.ElementType, static () => new OfficeOpenXml.Math.OfficeMath());
-        builder.AddChild(OfficeOpenXml.Math.ArgumentProperties.ElementType, static () => new OfficeOpenXml.Math.ArgumentProperties());
-        builder.AddChild(OfficeOpenXml.Math.Paragraph.ElementType, static () => new OfficeOpenXml.Math.Paragraph());
-        builder.AddChild(OfficeOpenXml.Math.Phantom.ElementType, static () => new OfficeOpenXml.Math.Phantom());
-        builder.AddChild(OfficeOpenXml.Math.Run.ElementType, static () => new OfficeOpenXml.Math.Run());
-        builder.AddChild(OfficeOpenXml.Math.Radical.ElementType, static () => new OfficeOpenXml.Math.Radical());
-        builder.AddChild(OfficeOpenXml.Math.PreSubSuper.ElementType, static () => new OfficeOpenXml.Math.PreSubSuper());
-        builder.AddChild(OfficeOpenXml.Math.Subscript.ElementType, static () => new OfficeOpenXml.Math.Subscript());
-        builder.AddChild(OfficeOpenXml.Math.SubSuperscript.ElementType, static () => new OfficeOpenXml.Math.SubSuperscript());
-        builder.AddChild(OfficeOpenXml.Math.Superscript.ElementType, static () => new OfficeOpenXml.Math.Superscript());
+        builder.AddChild(Accent.ElementType, static () => new Accent());
+        builder.AddChild(Bar.ElementType, static () => new Bar());
+        builder.AddChild(BorderBox.ElementType, static () => new BorderBox());
+        builder.AddChild(Box.ElementType, static () => new Box());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(Delimiter.ElementType, static () => new Delimiter());
+        builder.AddChild(EquationArray.ElementType, static () => new EquationArray());
+        builder.AddChild(Fraction.ElementType, static () => new Fraction());
+        builder.AddChild(MathFunction.ElementType, static () => new MathFunction());
+        builder.AddChild(GroupChar.ElementType, static () => new GroupChar());
+        builder.AddChild(LimitLower.ElementType, static () => new LimitLower());
+        builder.AddChild(LimitUpper.ElementType, static () => new LimitUpper());
+        builder.AddChild(Matrix.ElementType, static () => new Matrix());
+        builder.AddChild(Nary.ElementType, static () => new Nary());
+        builder.AddChild(OfficeMath.ElementType, static () => new OfficeMath());
+        builder.AddChild(ArgumentProperties.ElementType, static () => new ArgumentProperties());
+        builder.AddChild(Paragraph.ElementType, static () => new Paragraph());
+        builder.AddChild(Phantom.ElementType, static () => new Phantom());
+        builder.AddChild(Run.ElementType, static () => new Run());
+        builder.AddChild(Radical.ElementType, static () => new Radical());
+        builder.AddChild(PreSubSuper.ElementType, static () => new PreSubSuper());
+        builder.AddChild(Subscript.ElementType, static () => new Subscript());
+        builder.AddChild(SubSuperscript.ElementType, static () => new SubSuperscript());
+        builder.AddChild(Superscript.ElementType, static () => new Superscript());
         builder.AddChild(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.BookmarkStart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, static () => new OfficeOpenXml.Wordprocessing.ContentPart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlRun());
@@ -6751,30 +5445,21 @@ public abstract partial class OfficeMathArgumentType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart());
     }
 
-    /// <summary>
-    /// <para>Argument Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:argPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ArgumentProperties? ArgumentProperties
+    /// <summary>Represents m:argPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ArgumentProperties? ArgumentProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ArgumentProperties.ElementType) as OfficeOpenXml.Math.ArgumentProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ArgumentProperties.ElementType);
+        get => GetElement(ArgumentProperties.ElementType) as ArgumentProperties;
+        set => SetElement(value, ArgumentProperties.ElementType);
     }
 }
 
 /// <summary>
 /// <para>Position (Bar).</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:pos.</para>
 /// </summary>
 public partial class Position : TopBottomType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "pos");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TopBot");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "pos"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TopBot"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6786,16 +5471,10 @@ public partial class Position : TopBottomType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Position>(deep);
 }
 
-/// <summary>
-/// <para>Vertical Justification.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:vertJc.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:vertJc.</summary>
 public partial class VerticalJustification : TopBottomType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "vertJc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TopBot");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "vertJc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TopBot"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6807,27 +5486,14 @@ public partial class VerticalJustification : TopBottomType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VerticalJustification>(deep);
 }
 
-/// <summary>
-/// <para>Defines the TopBottomType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class TopBottomType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TopBot");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TopBot"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.VerticalJustificationValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<VerticalJustificationValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.VerticalJustificationValues>>();
+        get => GetAttribute<EnumValue<VerticalJustificationValues>>();
         set => SetAttribute(value);
     }
 
@@ -6835,20 +5501,13 @@ public abstract partial class TopBottomType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<TopBottomType>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 }
 
-/// <summary>
-/// <para>Bar Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:barPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:barPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Position" /> <c>&lt;m:pos></c></item>
@@ -6856,37 +5515,20 @@ public abstract partial class TopBottomType : OpenXmlLeafElement
 /// </remarks>
 public partial class BarProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "barPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BarPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "barPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BarPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the BarProperties class.
-    /// </summary>
     public BarProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BarProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BarProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BarProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BarProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BarProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public BarProperties(string outerXml) : base(outerXml)
     {
     }
@@ -6895,52 +5537,36 @@ public partial class BarProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.Position.ElementType, static () => new OfficeOpenXml.Math.Position());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(Position.ElementType, static () => new Position());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.Position.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(Position.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Position (Bar).</para>
-    /// <para>Represents the following element tag in the schema: m:pos.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Position? Position
+    /// <summary>Represents m:pos. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Position? Position
     {
-        get => GetElement(OfficeOpenXml.Math.Position.ElementType) as OfficeOpenXml.Math.Position;
-        set => SetElement(value, OfficeOpenXml.Math.Position.ElementType);
+        get => GetElement(Position.ElementType) as Position;
+        set => SetElement(value, Position.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BarProperties>(deep);
 }
 
-/// <summary>
-/// <para>Box Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:boxPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:boxPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.Break" /> <c>&lt;m:brk></c></item>
@@ -6952,37 +5578,20 @@ public partial class BarProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class BoxProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "boxPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BoxPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "boxPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BoxPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the BoxProperties class.
-    /// </summary>
     public BoxProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BoxProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BoxProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BoxProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BoxProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BoxProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public BoxProperties(string outerXml) : base(outerXml)
     {
     }
@@ -6991,112 +5600,72 @@ public partial class BoxProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.Break.ElementType, static () => new OfficeOpenXml.Math.Break());
-        builder.AddChild(OfficeOpenXml.Math.OperatorEmulator.ElementType, static () => new OfficeOpenXml.Math.OperatorEmulator());
-        builder.AddChild(OfficeOpenXml.Math.NoBreak.ElementType, static () => new OfficeOpenXml.Math.NoBreak());
-        builder.AddChild(OfficeOpenXml.Math.Differential.ElementType, static () => new OfficeOpenXml.Math.Differential());
-        builder.AddChild(OfficeOpenXml.Math.Alignment.ElementType, static () => new OfficeOpenXml.Math.Alignment());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(Break.ElementType, static () => new Break());
+        builder.AddChild(OperatorEmulator.ElementType, static () => new OperatorEmulator());
+        builder.AddChild(NoBreak.ElementType, static () => new NoBreak());
+        builder.AddChild(Differential.ElementType, static () => new Differential());
+        builder.AddChild(Alignment.ElementType, static () => new Alignment());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.OperatorEmulator.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.NoBreak.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Differential.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Break.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Alignment.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(OperatorEmulator.ElementType, 0, 1),
+            new ElementParticle(NoBreak.ElementType, 0, 1),
+            new ElementParticle(Differential.ElementType, 0, 1),
+            new ElementParticle(Break.ElementType, 0, 1),
+            new ElementParticle(Alignment.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Operator Emulator.</para>
-    /// <para>Represents the following element tag in the schema: m:opEmu.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.OperatorEmulator? OperatorEmulator
+    /// <summary>Represents m:opEmu. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public OperatorEmulator? OperatorEmulator
     {
-        get => GetElement(OfficeOpenXml.Math.OperatorEmulator.ElementType) as OfficeOpenXml.Math.OperatorEmulator;
-        set => SetElement(value, OfficeOpenXml.Math.OperatorEmulator.ElementType);
+        get => GetElement(OperatorEmulator.ElementType) as OperatorEmulator;
+        set => SetElement(value, OperatorEmulator.ElementType);
     }
 
-    /// <summary>
-    /// <para>No Break.</para>
-    /// <para>Represents the following element tag in the schema: m:noBreak.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.NoBreak? NoBreak
+    /// <summary>Represents m:noBreak. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public NoBreak? NoBreak
     {
-        get => GetElement(OfficeOpenXml.Math.NoBreak.ElementType) as OfficeOpenXml.Math.NoBreak;
-        set => SetElement(value, OfficeOpenXml.Math.NoBreak.ElementType);
+        get => GetElement(NoBreak.ElementType) as NoBreak;
+        set => SetElement(value, NoBreak.ElementType);
     }
 
-    /// <summary>
-    /// <para>Differential.</para>
-    /// <para>Represents the following element tag in the schema: m:diff.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Differential? Differential
+    /// <summary>Represents m:diff. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Differential? Differential
     {
-        get => GetElement(OfficeOpenXml.Math.Differential.ElementType) as OfficeOpenXml.Math.Differential;
-        set => SetElement(value, OfficeOpenXml.Math.Differential.ElementType);
+        get => GetElement(Differential.ElementType) as Differential;
+        set => SetElement(value, Differential.ElementType);
     }
 
-    /// <summary>
-    /// <para>Break.</para>
-    /// <para>Represents the following element tag in the schema: m:brk.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Break? Break
+    /// <summary>Represents m:brk. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Break? Break
     {
-        get => GetElement(OfficeOpenXml.Math.Break.ElementType) as OfficeOpenXml.Math.Break;
-        set => SetElement(value, OfficeOpenXml.Math.Break.ElementType);
+        get => GetElement(Break.ElementType) as Break;
+        set => SetElement(value, Break.ElementType);
     }
 
-    /// <summary>
-    /// <para>Alignment.</para>
-    /// <para>Represents the following element tag in the schema: m:aln.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Alignment? Alignment
+    /// <summary>Represents m:aln. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Alignment? Alignment
     {
-        get => GetElement(OfficeOpenXml.Math.Alignment.ElementType) as OfficeOpenXml.Math.Alignment;
-        set => SetElement(value, OfficeOpenXml.Math.Alignment.ElementType);
+        get => GetElement(Alignment.ElementType) as Alignment;
+        set => SetElement(value, Alignment.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BoxProperties>(deep);
 }
 
-/// <summary>
-/// <para>Border Box Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:borderBoxPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:borderBoxPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.HideTop" /> <c>&lt;m:hideTop></c></item>
@@ -7111,37 +5680,20 @@ public partial class BoxProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class BorderBoxProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "borderBoxPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BorderBoxPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "borderBoxPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BorderBoxPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the BorderBoxProperties class.
-    /// </summary>
     public BorderBoxProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BorderBoxProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BorderBoxProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BorderBoxProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BorderBoxProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BorderBoxProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public BorderBoxProperties(string outerXml) : base(outerXml)
     {
     }
@@ -7150,144 +5702,90 @@ public partial class BorderBoxProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.HideTop.ElementType, static () => new OfficeOpenXml.Math.HideTop());
-        builder.AddChild(OfficeOpenXml.Math.HideBottom.ElementType, static () => new OfficeOpenXml.Math.HideBottom());
-        builder.AddChild(OfficeOpenXml.Math.HideLeft.ElementType, static () => new OfficeOpenXml.Math.HideLeft());
-        builder.AddChild(OfficeOpenXml.Math.HideRight.ElementType, static () => new OfficeOpenXml.Math.HideRight());
-        builder.AddChild(OfficeOpenXml.Math.StrikeHorizontal.ElementType, static () => new OfficeOpenXml.Math.StrikeHorizontal());
-        builder.AddChild(OfficeOpenXml.Math.StrikeVertical.ElementType, static () => new OfficeOpenXml.Math.StrikeVertical());
-        builder.AddChild(OfficeOpenXml.Math.StrikeBottomLeftToTopRight.ElementType, static () => new OfficeOpenXml.Math.StrikeBottomLeftToTopRight());
-        builder.AddChild(OfficeOpenXml.Math.StrikeTopLeftToBottomRight.ElementType, static () => new OfficeOpenXml.Math.StrikeTopLeftToBottomRight());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(HideTop.ElementType, static () => new HideTop());
+        builder.AddChild(HideBottom.ElementType, static () => new HideBottom());
+        builder.AddChild(HideLeft.ElementType, static () => new HideLeft());
+        builder.AddChild(HideRight.ElementType, static () => new HideRight());
+        builder.AddChild(StrikeHorizontal.ElementType, static () => new StrikeHorizontal());
+        builder.AddChild(StrikeVertical.ElementType, static () => new StrikeVertical());
+        builder.AddChild(StrikeBottomLeftToTopRight.ElementType, static () => new StrikeBottomLeftToTopRight());
+        builder.AddChild(StrikeTopLeftToBottomRight.ElementType, static () => new StrikeTopLeftToBottomRight());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.HideTop.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.HideBottom.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.HideLeft.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.HideRight.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.StrikeHorizontal.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.StrikeVertical.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.StrikeBottomLeftToTopRight.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.StrikeTopLeftToBottomRight.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(HideTop.ElementType, 0, 1),
+            new ElementParticle(HideBottom.ElementType, 0, 1),
+            new ElementParticle(HideLeft.ElementType, 0, 1),
+            new ElementParticle(HideRight.ElementType, 0, 1),
+            new ElementParticle(StrikeHorizontal.ElementType, 0, 1),
+            new ElementParticle(StrikeVertical.ElementType, 0, 1),
+            new ElementParticle(StrikeBottomLeftToTopRight.ElementType, 0, 1),
+            new ElementParticle(StrikeTopLeftToBottomRight.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Hide Top Edge.</para>
-    /// <para>Represents the following element tag in the schema: m:hideTop.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.HideTop? HideTop
+    /// <summary>Represents m:hideTop. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public HideTop? HideTop
     {
-        get => GetElement(OfficeOpenXml.Math.HideTop.ElementType) as OfficeOpenXml.Math.HideTop;
-        set => SetElement(value, OfficeOpenXml.Math.HideTop.ElementType);
+        get => GetElement(HideTop.ElementType) as HideTop;
+        set => SetElement(value, HideTop.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hide Bottom Edge.</para>
-    /// <para>Represents the following element tag in the schema: m:hideBot.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.HideBottom? HideBottom
+    /// <summary>Represents m:hideBot. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public HideBottom? HideBottom
     {
-        get => GetElement(OfficeOpenXml.Math.HideBottom.ElementType) as OfficeOpenXml.Math.HideBottom;
-        set => SetElement(value, OfficeOpenXml.Math.HideBottom.ElementType);
+        get => GetElement(HideBottom.ElementType) as HideBottom;
+        set => SetElement(value, HideBottom.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hide Left Edge.</para>
-    /// <para>Represents the following element tag in the schema: m:hideLeft.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.HideLeft? HideLeft
+    /// <summary>Represents m:hideLeft. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public HideLeft? HideLeft
     {
-        get => GetElement(OfficeOpenXml.Math.HideLeft.ElementType) as OfficeOpenXml.Math.HideLeft;
-        set => SetElement(value, OfficeOpenXml.Math.HideLeft.ElementType);
+        get => GetElement(HideLeft.ElementType) as HideLeft;
+        set => SetElement(value, HideLeft.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hide Right Edge.</para>
-    /// <para>Represents the following element tag in the schema: m:hideRight.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.HideRight? HideRight
+    /// <summary>Represents m:hideRight. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public HideRight? HideRight
     {
-        get => GetElement(OfficeOpenXml.Math.HideRight.ElementType) as OfficeOpenXml.Math.HideRight;
-        set => SetElement(value, OfficeOpenXml.Math.HideRight.ElementType);
+        get => GetElement(HideRight.ElementType) as HideRight;
+        set => SetElement(value, HideRight.ElementType);
     }
 
-    /// <summary>
-    /// <para>Border Box Strikethrough Horizontal.</para>
-    /// <para>Represents the following element tag in the schema: m:strikeH.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.StrikeHorizontal? StrikeHorizontal
+    /// <summary>Represents m:strikeH. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public StrikeHorizontal? StrikeHorizontal
     {
-        get => GetElement(OfficeOpenXml.Math.StrikeHorizontal.ElementType) as OfficeOpenXml.Math.StrikeHorizontal;
-        set => SetElement(value, OfficeOpenXml.Math.StrikeHorizontal.ElementType);
+        get => GetElement(StrikeHorizontal.ElementType) as StrikeHorizontal;
+        set => SetElement(value, StrikeHorizontal.ElementType);
     }
 
-    /// <summary>
-    /// <para>Border Box Strikethrough Vertical.</para>
-    /// <para>Represents the following element tag in the schema: m:strikeV.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.StrikeVertical? StrikeVertical
+    /// <summary>Represents m:strikeV. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public StrikeVertical? StrikeVertical
     {
-        get => GetElement(OfficeOpenXml.Math.StrikeVertical.ElementType) as OfficeOpenXml.Math.StrikeVertical;
-        set => SetElement(value, OfficeOpenXml.Math.StrikeVertical.ElementType);
+        get => GetElement(StrikeVertical.ElementType) as StrikeVertical;
+        set => SetElement(value, StrikeVertical.ElementType);
     }
 
-    /// <summary>
-    /// <para>Border Box Strikethrough Bottom-Left to Top-Right.</para>
-    /// <para>Represents the following element tag in the schema: m:strikeBLTR.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.StrikeBottomLeftToTopRight? StrikeBottomLeftToTopRight
+    /// <summary>Represents m:strikeBLTR. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public StrikeBottomLeftToTopRight? StrikeBottomLeftToTopRight
     {
-        get => GetElement(OfficeOpenXml.Math.StrikeBottomLeftToTopRight.ElementType) as OfficeOpenXml.Math.StrikeBottomLeftToTopRight;
-        set => SetElement(value, OfficeOpenXml.Math.StrikeBottomLeftToTopRight.ElementType);
+        get => GetElement(StrikeBottomLeftToTopRight.ElementType) as StrikeBottomLeftToTopRight;
+        set => SetElement(value, StrikeBottomLeftToTopRight.ElementType);
     }
 
-    /// <summary>
-    /// <para>Border Box Strikethrough Top-Left to Bottom-Right.</para>
-    /// <para>Represents the following element tag in the schema: m:strikeTLBR.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.StrikeTopLeftToBottomRight? StrikeTopLeftToBottomRight
+    /// <summary>Represents m:strikeTLBR. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public StrikeTopLeftToBottomRight? StrikeTopLeftToBottomRight
     {
-        get => GetElement(OfficeOpenXml.Math.StrikeTopLeftToBottomRight.ElementType) as OfficeOpenXml.Math.StrikeTopLeftToBottomRight;
-        set => SetElement(value, OfficeOpenXml.Math.StrikeTopLeftToBottomRight.ElementType);
+        get => GetElement(StrikeTopLeftToBottomRight.ElementType) as StrikeTopLeftToBottomRight;
+        set => SetElement(value, StrikeTopLeftToBottomRight.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7296,25 +5794,16 @@ public partial class BorderBoxProperties : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Shape (Delimiters).</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:shp.</para>
 /// </summary>
 public partial class Shape : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "shp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Shp");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "shp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Shp"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.ShapeDelimiterValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<ShapeDelimiterValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.ShapeDelimiterValues>>();
+        get => GetAttribute<EnumValue<ShapeDelimiterValues>>();
         set => SetAttribute(value);
     }
 
@@ -7323,23 +5812,16 @@ public partial class Shape : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Shape>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shape>(deep);
 }
 
-/// <summary>
-/// <para>Delimiter Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:dPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:dPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.BeginChar" /> <c>&lt;m:begChr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.SeparatorChar" /> <c>&lt;m:sepChr></c></item>
@@ -7351,37 +5833,20 @@ public partial class Shape : OpenXmlLeafElement
 /// </remarks>
 public partial class DelimiterProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "dPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_DPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "dPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_DPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the DelimiterProperties class.
-    /// </summary>
     public DelimiterProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DelimiterProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DelimiterProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DelimiterProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DelimiterProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DelimiterProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DelimiterProperties(string outerXml) : base(outerXml)
     {
     }
@@ -7390,99 +5855,63 @@ public partial class DelimiterProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.BeginChar.ElementType, static () => new OfficeOpenXml.Math.BeginChar());
-        builder.AddChild(OfficeOpenXml.Math.SeparatorChar.ElementType, static () => new OfficeOpenXml.Math.SeparatorChar());
-        builder.AddChild(OfficeOpenXml.Math.EndChar.ElementType, static () => new OfficeOpenXml.Math.EndChar());
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.GrowOperators.ElementType, static () => new OfficeOpenXml.Math.GrowOperators());
-        builder.AddChild(OfficeOpenXml.Math.Shape.ElementType, static () => new OfficeOpenXml.Math.Shape());
+        builder.AddChild(BeginChar.ElementType, static () => new BeginChar());
+        builder.AddChild(SeparatorChar.ElementType, static () => new SeparatorChar());
+        builder.AddChild(EndChar.ElementType, static () => new EndChar());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(GrowOperators.ElementType, static () => new GrowOperators());
+        builder.AddChild(Shape.ElementType, static () => new Shape());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.BeginChar.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.SeparatorChar.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.EndChar.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.GrowOperators.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Shape.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(BeginChar.ElementType, 0, 1),
+            new ElementParticle(SeparatorChar.ElementType, 0, 1),
+            new ElementParticle(EndChar.ElementType, 0, 1),
+            new ElementParticle(GrowOperators.ElementType, 0, 1),
+            new ElementParticle(Shape.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Delimiter Beginning Character.</para>
-    /// <para>Represents the following element tag in the schema: m:begChr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.BeginChar? BeginChar
+    /// <summary>Represents m:begChr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public BeginChar? BeginChar
     {
-        get => GetElement(OfficeOpenXml.Math.BeginChar.ElementType) as OfficeOpenXml.Math.BeginChar;
-        set => SetElement(value, OfficeOpenXml.Math.BeginChar.ElementType);
+        get => GetElement(BeginChar.ElementType) as BeginChar;
+        set => SetElement(value, BeginChar.ElementType);
     }
 
-    /// <summary>
-    /// <para>Delimiter Separator Character.</para>
-    /// <para>Represents the following element tag in the schema: m:sepChr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.SeparatorChar? SeparatorChar
+    /// <summary>Represents m:sepChr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public SeparatorChar? SeparatorChar
     {
-        get => GetElement(OfficeOpenXml.Math.SeparatorChar.ElementType) as OfficeOpenXml.Math.SeparatorChar;
-        set => SetElement(value, OfficeOpenXml.Math.SeparatorChar.ElementType);
+        get => GetElement(SeparatorChar.ElementType) as SeparatorChar;
+        set => SetElement(value, SeparatorChar.ElementType);
     }
 
-    /// <summary>
-    /// <para>Delimiter Ending Character.</para>
-    /// <para>Represents the following element tag in the schema: m:endChr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.EndChar? EndChar
+    /// <summary>Represents m:endChr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EndChar? EndChar
     {
-        get => GetElement(OfficeOpenXml.Math.EndChar.ElementType) as OfficeOpenXml.Math.EndChar;
-        set => SetElement(value, OfficeOpenXml.Math.EndChar.ElementType);
+        get => GetElement(EndChar.ElementType) as EndChar;
+        set => SetElement(value, EndChar.ElementType);
     }
 
-    /// <summary>
-    /// <para>Delimiter Grow.</para>
-    /// <para>Represents the following element tag in the schema: m:grow.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.GrowOperators? GrowOperators
+    /// <summary>Represents m:grow. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public GrowOperators? GrowOperators
     {
-        get => GetElement(OfficeOpenXml.Math.GrowOperators.ElementType) as OfficeOpenXml.Math.GrowOperators;
-        set => SetElement(value, OfficeOpenXml.Math.GrowOperators.ElementType);
+        get => GetElement(GrowOperators.ElementType) as GrowOperators;
+        set => SetElement(value, GrowOperators.ElementType);
     }
 
-    /// <summary>
-    /// <para>Shape (Delimiters).</para>
-    /// <para>Represents the following element tag in the schema: m:shp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Shape? Shape
+    /// <summary>Represents m:shp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Shape? Shape
     {
-        get => GetElement(OfficeOpenXml.Math.Shape.ElementType) as OfficeOpenXml.Math.Shape;
-        set => SetElement(value, OfficeOpenXml.Math.Shape.ElementType);
+        get => GetElement(Shape.ElementType) as Shape;
+        set => SetElement(value, Shape.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7491,25 +5920,16 @@ public partial class DelimiterProperties : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Equation Array Base Justification.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:baseJc.</para>
 /// </summary>
 public partial class BaseJustification : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "baseJc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_YAlign");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "baseJc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_YAlign"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.VerticalAlignmentValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<VerticalAlignmentValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.VerticalAlignmentValues>>();
+        get => GetAttribute<EnumValue<VerticalAlignmentValues>>();
         set => SetAttribute(value);
     }
 
@@ -7518,26 +5938,17 @@ public partial class BaseJustification : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<BaseJustification>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BaseJustification>(deep);
 }
 
-/// <summary>
-/// <para>Row Spacing Rule.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:rSpRule.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:rSpRule.</summary>
 public partial class RowSpacingRule : SpacingRuleType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rSpRule");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SpacingRule");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rSpRule"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SpacingRule"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7551,14 +5962,11 @@ public partial class RowSpacingRule : SpacingRuleType
 
 /// <summary>
 /// <para>Matrix Column Gap Rule.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:cGpRule.</para>
 /// </summary>
 public partial class ColumnGapRule : SpacingRuleType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "cGpRule");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SpacingRule");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "cGpRule"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SpacingRule"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7570,24 +5978,11 @@ public partial class ColumnGapRule : SpacingRuleType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnGapRule>(deep);
 }
 
-/// <summary>
-/// <para>Defines the SpacingRuleType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class SpacingRuleType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SpacingRule");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SpacingRule"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
     public IntegerValue? Val
     {
         get => GetAttribute<IntegerValue>();
@@ -7598,24 +5993,21 @@ public abstract partial class SpacingRuleType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<SpacingRuleType>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
+            .AddAttribute("m:val", _ => _.Val, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (4L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (4L) });
             });
     }
 }
 
 /// <summary>
 /// <para>Row Spacing (Equation Array).</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:rSp.</para>
 /// </summary>
 public partial class RowSpacing : UnsignedShortType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rSp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_UnSignedShort");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_UnSignedShort"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7629,14 +6021,11 @@ public partial class RowSpacing : UnsignedShortType
 
 /// <summary>
 /// <para>Matrix Column Gap.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:cGp.</para>
 /// </summary>
 public partial class ColumnGap : UnsignedShortType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "cGp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_UnSignedShort");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "cGp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_UnSignedShort"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7648,24 +6037,11 @@ public partial class ColumnGap : UnsignedShortType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnGap>(deep);
 }
 
-/// <summary>
-/// <para>Defines the UnsignedShortType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class UnsignedShortType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_UnSignedShort");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_UnSignedShort"));
 
-    /// <summary>
-    /// <para>val</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
+    /// <summary>Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
     public UInt16Value? Val
     {
         get => GetAttribute<UInt16Value>();
@@ -7676,20 +6052,13 @@ public abstract partial class UnsignedShortType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<UnsignedShortType>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 }
 
-/// <summary>
-/// <para>Equation Array Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:eqArrPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:eqArrPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.MaxDistribution" /> <c>&lt;m:maxDist></c></item>
@@ -7701,37 +6070,20 @@ public abstract partial class UnsignedShortType : OpenXmlLeafElement
 /// </remarks>
 public partial class EquationArrayProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "eqArrPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_EqArrPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "eqArrPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_EqArrPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the EquationArrayProperties class.
-    /// </summary>
     public EquationArrayProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EquationArrayProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EquationArrayProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EquationArrayProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EquationArrayProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EquationArrayProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public EquationArrayProperties(string outerXml) : base(outerXml)
     {
     }
@@ -7740,126 +6092,78 @@ public partial class EquationArrayProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.MaxDistribution.ElementType, static () => new OfficeOpenXml.Math.MaxDistribution());
-        builder.AddChild(OfficeOpenXml.Math.ObjectDistribution.ElementType, static () => new OfficeOpenXml.Math.ObjectDistribution());
-        builder.AddChild(OfficeOpenXml.Math.RowSpacingRule.ElementType, static () => new OfficeOpenXml.Math.RowSpacingRule());
-        builder.AddChild(OfficeOpenXml.Math.RowSpacing.ElementType, static () => new OfficeOpenXml.Math.RowSpacing());
-        builder.AddChild(OfficeOpenXml.Math.BaseJustification.ElementType, static () => new OfficeOpenXml.Math.BaseJustification());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(MaxDistribution.ElementType, static () => new MaxDistribution());
+        builder.AddChild(ObjectDistribution.ElementType, static () => new ObjectDistribution());
+        builder.AddChild(RowSpacingRule.ElementType, static () => new RowSpacingRule());
+        builder.AddChild(RowSpacing.ElementType, static () => new RowSpacing());
+        builder.AddChild(BaseJustification.ElementType, static () => new BaseJustification());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.BaseJustification.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.MaxDistribution.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ObjectDistribution.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.RowSpacingRule.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.RowSpacing.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(BaseJustification.ElementType, 0, 1),
+            new ElementParticle(MaxDistribution.ElementType, 0, 1),
+            new ElementParticle(ObjectDistribution.ElementType, 0, 1),
+            new ElementParticle(RowSpacingRule.ElementType, 0, 1),
+            new ElementParticle(RowSpacing.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Equation Array Base Justification.</para>
-    /// <para>Represents the following element tag in the schema: m:baseJc.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.BaseJustification? BaseJustification
+    /// <summary>Represents m:baseJc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public BaseJustification? BaseJustification
     {
-        get => GetElement(OfficeOpenXml.Math.BaseJustification.ElementType) as OfficeOpenXml.Math.BaseJustification;
-        set => SetElement(value, OfficeOpenXml.Math.BaseJustification.ElementType);
+        get => GetElement(BaseJustification.ElementType) as BaseJustification;
+        set => SetElement(value, BaseJustification.ElementType);
     }
 
-    /// <summary>
-    /// <para>Maximum Distribution.</para>
-    /// <para>Represents the following element tag in the schema: m:maxDist.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.MaxDistribution? MaxDistribution
+    /// <summary>Represents m:maxDist. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public MaxDistribution? MaxDistribution
     {
-        get => GetElement(OfficeOpenXml.Math.MaxDistribution.ElementType) as OfficeOpenXml.Math.MaxDistribution;
-        set => SetElement(value, OfficeOpenXml.Math.MaxDistribution.ElementType);
+        get => GetElement(MaxDistribution.ElementType) as MaxDistribution;
+        set => SetElement(value, MaxDistribution.ElementType);
     }
 
-    /// <summary>
-    /// <para>Object Distribution.</para>
-    /// <para>Represents the following element tag in the schema: m:objDist.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ObjectDistribution? ObjectDistribution
+    /// <summary>Represents m:objDist. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ObjectDistribution? ObjectDistribution
     {
-        get => GetElement(OfficeOpenXml.Math.ObjectDistribution.ElementType) as OfficeOpenXml.Math.ObjectDistribution;
-        set => SetElement(value, OfficeOpenXml.Math.ObjectDistribution.ElementType);
+        get => GetElement(ObjectDistribution.ElementType) as ObjectDistribution;
+        set => SetElement(value, ObjectDistribution.ElementType);
     }
 
-    /// <summary>
-    /// <para>Row Spacing Rule.</para>
-    /// <para>Represents the following element tag in the schema: m:rSpRule.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.RowSpacingRule? RowSpacingRule
+    /// <summary>Represents m:rSpRule. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public RowSpacingRule? RowSpacingRule
     {
-        get => GetElement(OfficeOpenXml.Math.RowSpacingRule.ElementType) as OfficeOpenXml.Math.RowSpacingRule;
-        set => SetElement(value, OfficeOpenXml.Math.RowSpacingRule.ElementType);
+        get => GetElement(RowSpacingRule.ElementType) as RowSpacingRule;
+        set => SetElement(value, RowSpacingRule.ElementType);
     }
 
-    /// <summary>
-    /// <para>Row Spacing (Equation Array).</para>
-    /// <para>Represents the following element tag in the schema: m:rSp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.RowSpacing? RowSpacing
+    /// <summary>Represents m:rSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public RowSpacing? RowSpacing
     {
-        get => GetElement(OfficeOpenXml.Math.RowSpacing.ElementType) as OfficeOpenXml.Math.RowSpacing;
-        set => SetElement(value, OfficeOpenXml.Math.RowSpacing.ElementType);
+        get => GetElement(RowSpacing.ElementType) as RowSpacing;
+        set => SetElement(value, RowSpacing.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EquationArrayProperties>(deep);
 }
 
-/// <summary>
-/// <para>Fraction type.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:type.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:type.</summary>
 public partial class FractionType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "type");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "type"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FType"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.FractionTypeValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<FractionTypeValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.FractionTypeValues>>();
+        get => GetAttribute<EnumValue<FractionTypeValues>>();
         set => SetAttribute(value);
     }
 
@@ -7868,23 +6172,16 @@ public partial class FractionType : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<FractionType>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FractionType>(deep);
 }
 
-/// <summary>
-/// <para>Fraction Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:fPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:fPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.FractionType" /> <c>&lt;m:type></c></item>
@@ -7892,37 +6189,20 @@ public partial class FractionType : OpenXmlLeafElement
 /// </remarks>
 public partial class FractionProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "fPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "fPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the FractionProperties class.
-    /// </summary>
     public FractionProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FractionProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FractionProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FractionProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FractionProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FractionProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FractionProperties(string outerXml) : base(outerXml)
     {
     }
@@ -7931,89 +6211,56 @@ public partial class FractionProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.FractionType.ElementType, static () => new OfficeOpenXml.Math.FractionType());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(FractionType.ElementType, static () => new FractionType());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.FractionType.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(FractionType.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Fraction type.</para>
-    /// <para>Represents the following element tag in the schema: m:type.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.FractionType? FractionType
+    /// <summary>Represents m:type. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public FractionType? FractionType
     {
-        get => GetElement(OfficeOpenXml.Math.FractionType.ElementType) as OfficeOpenXml.Math.FractionType;
-        set => SetElement(value, OfficeOpenXml.Math.FractionType.ElementType);
+        get => GetElement(FractionType.ElementType) as FractionType;
+        set => SetElement(value, FractionType.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FractionProperties>(deep);
 }
 
-/// <summary>
-/// <para>Function Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:funcPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:funcPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class FunctionProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "funcPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FuncPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "funcPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FuncPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the FunctionProperties class.
-    /// </summary>
     public FunctionProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FunctionProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FunctionProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FunctionProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FunctionProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FunctionProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FunctionProperties(string outerXml) : base(outerXml)
     {
     }
@@ -8022,24 +6269,18 @@ public partial class FunctionProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8048,11 +6289,10 @@ public partial class FunctionProperties : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Group-Character Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:groupChrPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.AccentChar" /> <c>&lt;m:chr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
@@ -8062,37 +6302,20 @@ public partial class FunctionProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class GroupCharProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "groupChrPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_GroupChrPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "groupChrPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_GroupChrPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the GroupCharProperties class.
-    /// </summary>
     public GroupCharProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupCharProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupCharProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupCharProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupCharProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupCharProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GroupCharProperties(string outerXml) : base(outerXml)
     {
     }
@@ -8101,119 +6324,74 @@ public partial class GroupCharProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.AccentChar.ElementType, static () => new OfficeOpenXml.Math.AccentChar());
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.Position.ElementType, static () => new OfficeOpenXml.Math.Position());
-        builder.AddChild(OfficeOpenXml.Math.VerticalJustification.ElementType, static () => new OfficeOpenXml.Math.VerticalJustification());
+        builder.AddChild(AccentChar.ElementType, static () => new AccentChar());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(Position.ElementType, static () => new Position());
+        builder.AddChild(VerticalJustification.ElementType, static () => new VerticalJustification());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.AccentChar.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Position.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.VerticalJustification.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(AccentChar.ElementType, 0, 1),
+            new ElementParticle(Position.ElementType, 0, 1),
+            new ElementParticle(VerticalJustification.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Group Character (Grouping Character).</para>
-    /// <para>Represents the following element tag in the schema: m:chr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.AccentChar? AccentChar
+    /// <summary>Group Character (Grouping Character). Represents m:chr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public AccentChar? AccentChar
     {
-        get => GetElement(OfficeOpenXml.Math.AccentChar.ElementType) as OfficeOpenXml.Math.AccentChar;
-        set => SetElement(value, OfficeOpenXml.Math.AccentChar.ElementType);
+        get => GetElement(AccentChar.ElementType) as AccentChar;
+        set => SetElement(value, AccentChar.ElementType);
     }
 
-    /// <summary>
-    /// <para>Position (Group Character).</para>
-    /// <para>Represents the following element tag in the schema: m:pos.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Position? Position
+    /// <summary>Position (Group Character). Represents m:pos. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Position? Position
     {
-        get => GetElement(OfficeOpenXml.Math.Position.ElementType) as OfficeOpenXml.Math.Position;
-        set => SetElement(value, OfficeOpenXml.Math.Position.ElementType);
+        get => GetElement(Position.ElementType) as Position;
+        set => SetElement(value, Position.ElementType);
     }
 
-    /// <summary>
-    /// <para>Vertical Justification.</para>
-    /// <para>Represents the following element tag in the schema: m:vertJc.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.VerticalJustification? VerticalJustification
+    /// <summary>Represents m:vertJc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public VerticalJustification? VerticalJustification
     {
-        get => GetElement(OfficeOpenXml.Math.VerticalJustification.ElementType) as OfficeOpenXml.Math.VerticalJustification;
-        set => SetElement(value, OfficeOpenXml.Math.VerticalJustification.ElementType);
+        get => GetElement(VerticalJustification.ElementType) as VerticalJustification;
+        set => SetElement(value, VerticalJustification.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupCharProperties>(deep);
 }
 
-/// <summary>
-/// <para>Lower Limit Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:limLowPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:limLowPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class LimitLowerProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limLowPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLowPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limLowPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLowPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the LimitLowerProperties class.
-    /// </summary>
     public LimitLowerProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitLowerProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LimitLowerProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitLowerProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LimitLowerProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitLowerProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LimitLowerProperties(string outerXml) : base(outerXml)
     {
     }
@@ -8222,74 +6400,47 @@ public partial class LimitLowerProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LimitLowerProperties>(deep);
 }
 
-/// <summary>
-/// <para>Upper Limit Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:limUppPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:limUppPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class LimitUpperProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limUppPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimUppPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limUppPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimUppPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the LimitUpperProperties class.
-    /// </summary>
     public LimitUpperProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitUpperProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LimitUpperProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitUpperProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LimitUpperProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LimitUpperProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LimitUpperProperties(string outerXml) : base(outerXml)
     {
     }
@@ -8298,48 +6449,30 @@ public partial class LimitUpperProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LimitUpperProperties>(deep);
 }
 
-/// <summary>
-/// <para>Matrix Column Count.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:count.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:count.</summary>
 public partial class MatrixColumnCount : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "count");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Integer64");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "count"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Integer64"));
 
-    /// <summary>
-    /// <para>val</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
+    /// <summary>Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
     public IntegerValue? Val
     {
         get => GetAttribute<IntegerValue>();
@@ -8351,10 +6484,10 @@ public partial class MatrixColumnCount : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<MatrixColumnCount>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
+            .AddAttribute("m:val", _ => _.Val, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (64L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (64L) });
             });
     }
 
@@ -8362,27 +6495,15 @@ public partial class MatrixColumnCount : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixColumnCount>(deep);
 }
 
-/// <summary>
-/// <para>Matrix Column Justification.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:mcJc.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:mcJc.</summary>
 public partial class MatrixColumnJustification : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mcJc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_XAlign");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mcJc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_XAlign"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.HorizontalAlignmentValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<HorizontalAlignmentValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.HorizontalAlignmentValues>>();
+        get => GetAttribute<EnumValue<HorizontalAlignmentValues>>();
         set => SetAttribute(value);
     }
 
@@ -8391,23 +6512,16 @@ public partial class MatrixColumnJustification : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<MatrixColumnJustification>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixColumnJustification>(deep);
 }
 
-/// <summary>
-/// <para>Matrix Column Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:mcPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:mcPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.MatrixColumnCount" /> <c>&lt;m:count></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.MatrixColumnJustification" /> <c>&lt;m:mcJc></c></item>
@@ -8415,37 +6529,20 @@ public partial class MatrixColumnJustification : OpenXmlLeafElement
 /// </remarks>
 public partial class MatrixColumnProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mcPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MCPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mcPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MCPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumnProperties class.
-    /// </summary>
     public MatrixColumnProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumnProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MatrixColumnProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumnProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MatrixColumnProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumnProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MatrixColumnProperties(string outerXml) : base(outerXml)
     {
     }
@@ -8454,89 +6551,56 @@ public partial class MatrixColumnProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.MatrixColumnCount.ElementType, static () => new OfficeOpenXml.Math.MatrixColumnCount());
-        builder.AddChild(OfficeOpenXml.Math.MatrixColumnJustification.ElementType, static () => new OfficeOpenXml.Math.MatrixColumnJustification());
+        builder.AddChild(MatrixColumnCount.ElementType, static () => new MatrixColumnCount());
+        builder.AddChild(MatrixColumnJustification.ElementType, static () => new MatrixColumnJustification());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.MatrixColumnCount.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.MatrixColumnJustification.ElementType, 0, 1)
+            new ElementParticle(MatrixColumnCount.ElementType, 0, 1),
+            new ElementParticle(MatrixColumnJustification.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Matrix Column Count.</para>
-    /// <para>Represents the following element tag in the schema: m:count.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.MatrixColumnCount? MatrixColumnCount
+    /// <summary>Represents m:count. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public MatrixColumnCount? MatrixColumnCount
     {
-        get => GetElement(OfficeOpenXml.Math.MatrixColumnCount.ElementType) as OfficeOpenXml.Math.MatrixColumnCount;
-        set => SetElement(value, OfficeOpenXml.Math.MatrixColumnCount.ElementType);
+        get => GetElement(MatrixColumnCount.ElementType) as MatrixColumnCount;
+        set => SetElement(value, MatrixColumnCount.ElementType);
     }
 
-    /// <summary>
-    /// <para>Matrix Column Justification.</para>
-    /// <para>Represents the following element tag in the schema: m:mcJc.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.MatrixColumnJustification? MatrixColumnJustification
+    /// <summary>Represents m:mcJc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public MatrixColumnJustification? MatrixColumnJustification
     {
-        get => GetElement(OfficeOpenXml.Math.MatrixColumnJustification.ElementType) as OfficeOpenXml.Math.MatrixColumnJustification;
-        set => SetElement(value, OfficeOpenXml.Math.MatrixColumnJustification.ElementType);
+        get => GetElement(MatrixColumnJustification.ElementType) as MatrixColumnJustification;
+        set => SetElement(value, MatrixColumnJustification.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixColumnProperties>(deep);
 }
 
-/// <summary>
-/// <para>Matrix Column.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:mc.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:mc.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.MatrixColumnProperties" /> <c>&lt;m:mcPr></c></item>
 /// </list>
 /// </remarks>
 public partial class MatrixColumn : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MC");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MC"));
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumn class.
-    /// </summary>
     public MatrixColumn()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumn class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MatrixColumn(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumn class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MatrixColumn(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumn class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MatrixColumn(string outerXml) : base(outerXml)
     {
     }
@@ -8545,24 +6609,18 @@ public partial class MatrixColumn : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.MatrixColumnProperties.ElementType, static () => new OfficeOpenXml.Math.MatrixColumnProperties());
+        builder.AddChild(MatrixColumnProperties.ElementType, static () => new MatrixColumnProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.MatrixColumnProperties.ElementType, 0, 1)
+            new ElementParticle(MatrixColumnProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Matrix Column Properties.</para>
-    /// <para>Represents the following element tag in the schema: m:mcPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.MatrixColumnProperties? MatrixColumnProperties
+    /// <summary>Represents m:mcPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public MatrixColumnProperties? MatrixColumnProperties
     {
-        get => GetElement(OfficeOpenXml.Math.MatrixColumnProperties.ElementType) as OfficeOpenXml.Math.MatrixColumnProperties;
-        set => SetElement(value, OfficeOpenXml.Math.MatrixColumnProperties.ElementType);
+        get => GetElement(MatrixColumnProperties.ElementType) as MatrixColumnProperties;
+        set => SetElement(value, MatrixColumnProperties.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8571,14 +6629,11 @@ public partial class MatrixColumn : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Matrix Column Spacing.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:cSp.</para>
 /// </summary>
 public partial class ColumnSpacing : TwipsMeasureType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "cSp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "cSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8590,16 +6645,10 @@ public partial class ColumnSpacing : TwipsMeasureType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnSpacing>(deep);
 }
 
-/// <summary>
-/// <para>Left Margin.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:lMargin.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:lMargin.</summary>
 public partial class LeftMargin : TwipsMeasureType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "lMargin");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "lMargin"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8611,16 +6660,10 @@ public partial class LeftMargin : TwipsMeasureType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LeftMargin>(deep);
 }
 
-/// <summary>
-/// <para>Right Margin.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:rMargin.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:rMargin.</summary>
 public partial class RightMargin : TwipsMeasureType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rMargin");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rMargin"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8634,14 +6677,11 @@ public partial class RightMargin : TwipsMeasureType
 
 /// <summary>
 /// <para>Pre-Equation Spacing.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:preSp.</para>
 /// </summary>
 public partial class PreSpacing : TwipsMeasureType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "preSp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "preSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8655,14 +6695,11 @@ public partial class PreSpacing : TwipsMeasureType
 
 /// <summary>
 /// <para>Post-Equation Spacing.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:postSp.</para>
 /// </summary>
 public partial class PostSpacing : TwipsMeasureType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "postSp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "postSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8676,14 +6713,11 @@ public partial class PostSpacing : TwipsMeasureType
 
 /// <summary>
 /// <para>Inter-Equation Spacing.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:interSp.</para>
 /// </summary>
 public partial class InterSpacing : TwipsMeasureType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "interSp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "interSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8697,14 +6731,11 @@ public partial class InterSpacing : TwipsMeasureType
 
 /// <summary>
 /// <para>Intra-Equation Spacing.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:intraSp.</para>
 /// </summary>
 public partial class IntraSpacing : TwipsMeasureType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "intraSp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "intraSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8716,16 +6747,10 @@ public partial class IntraSpacing : TwipsMeasureType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<IntraSpacing>(deep);
 }
 
-/// <summary>
-/// <para>Wrap Indent.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:wrapIndent.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:wrapIndent.</summary>
 public partial class WrapIndent : TwipsMeasureType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "wrapIndent");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "wrapIndent"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8737,24 +6762,11 @@ public partial class WrapIndent : TwipsMeasureType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WrapIndent>(deep);
 }
 
-/// <summary>
-/// <para>Defines the TwipsMeasureType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class TwipsMeasureType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
     public UInt32Value? Val
     {
         get => GetAttribute<UInt32Value>();
@@ -8765,58 +6777,37 @@ public abstract partial class TwipsMeasureType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<TwipsMeasureType>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
+            .AddAttribute("m:val", _ => _.Val, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MaxInclusive = (31680L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MaxInclusive = (31680L) });
             });
     }
 }
 
-/// <summary>
-/// <para>Matrix Columns.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:mcs.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:mcs.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.MatrixColumn" /> <c>&lt;m:mc></c></item>
+///   <item><see cref="MatrixColumn" /> <c>&lt;m:mc></c></item>
 /// </list>
 /// </remarks>
 public partial class MatrixColumns : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mcs");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MCS");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mcs"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MCS"));
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumns class.
-    /// </summary>
     public MatrixColumns()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumns class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MatrixColumns(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumns class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MatrixColumns(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixColumns class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MatrixColumns(string outerXml) : base(outerXml)
     {
     }
@@ -8825,10 +6816,10 @@ public partial class MatrixColumns : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.MatrixColumn.ElementType, static () => new OfficeOpenXml.Math.MatrixColumn());
+        builder.AddChild(MatrixColumn.ElementType, static () => new MatrixColumn());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.MatrixColumn.ElementType, 1, 64)
+            new ElementParticle(MatrixColumn.ElementType, 1, 64)
         };
     }
 
@@ -8836,13 +6827,9 @@ public partial class MatrixColumns : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixColumns>(deep);
 }
 
-/// <summary>
-/// <para>Matrix Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:mPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:mPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.MatrixColumns" /> <c>&lt;m:mcs></c></item>
@@ -8857,37 +6844,20 @@ public partial class MatrixColumns : OpenXmlCompositeElement
 /// </remarks>
 public partial class MatrixProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixProperties class.
-    /// </summary>
     public MatrixProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MatrixProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MatrixProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MatrixProperties(string outerXml) : base(outerXml)
     {
     }
@@ -8896,194 +6866,119 @@ public partial class MatrixProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.MatrixColumns.ElementType, static () => new OfficeOpenXml.Math.MatrixColumns());
-        builder.AddChild(OfficeOpenXml.Math.HidePlaceholder.ElementType, static () => new OfficeOpenXml.Math.HidePlaceholder());
-        builder.AddChild(OfficeOpenXml.Math.RowSpacingRule.ElementType, static () => new OfficeOpenXml.Math.RowSpacingRule());
-        builder.AddChild(OfficeOpenXml.Math.ColumnGapRule.ElementType, static () => new OfficeOpenXml.Math.ColumnGapRule());
-        builder.AddChild(OfficeOpenXml.Math.ColumnSpacing.ElementType, static () => new OfficeOpenXml.Math.ColumnSpacing());
-        builder.AddChild(OfficeOpenXml.Math.RowSpacing.ElementType, static () => new OfficeOpenXml.Math.RowSpacing());
-        builder.AddChild(OfficeOpenXml.Math.ColumnGap.ElementType, static () => new OfficeOpenXml.Math.ColumnGap());
-        builder.AddChild(OfficeOpenXml.Math.BaseJustification.ElementType, static () => new OfficeOpenXml.Math.BaseJustification());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(MatrixColumns.ElementType, static () => new MatrixColumns());
+        builder.AddChild(HidePlaceholder.ElementType, static () => new HidePlaceholder());
+        builder.AddChild(RowSpacingRule.ElementType, static () => new RowSpacingRule());
+        builder.AddChild(ColumnGapRule.ElementType, static () => new ColumnGapRule());
+        builder.AddChild(ColumnSpacing.ElementType, static () => new ColumnSpacing());
+        builder.AddChild(RowSpacing.ElementType, static () => new RowSpacing());
+        builder.AddChild(ColumnGap.ElementType, static () => new ColumnGap());
+        builder.AddChild(BaseJustification.ElementType, static () => new BaseJustification());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.BaseJustification.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.HidePlaceholder.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.RowSpacingRule.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ColumnGapRule.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.RowSpacing.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ColumnSpacing.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ColumnGap.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.MatrixColumns.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(BaseJustification.ElementType, 0, 1),
+            new ElementParticle(HidePlaceholder.ElementType, 0, 1),
+            new ElementParticle(RowSpacingRule.ElementType, 0, 1),
+            new ElementParticle(ColumnGapRule.ElementType, 0, 1),
+            new ElementParticle(RowSpacing.ElementType, 0, 1),
+            new ElementParticle(ColumnSpacing.ElementType, 0, 1),
+            new ElementParticle(ColumnGap.ElementType, 0, 1),
+            new ElementParticle(MatrixColumns.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Matrix Base Justification.</para>
-    /// <para>Represents the following element tag in the schema: m:baseJc.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.BaseJustification? BaseJustification
+    /// <summary>Matrix Base Justification. Represents m:baseJc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public BaseJustification? BaseJustification
     {
-        get => GetElement(OfficeOpenXml.Math.BaseJustification.ElementType) as OfficeOpenXml.Math.BaseJustification;
-        set => SetElement(value, OfficeOpenXml.Math.BaseJustification.ElementType);
+        get => GetElement(BaseJustification.ElementType) as BaseJustification;
+        set => SetElement(value, BaseJustification.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hide Placeholders (Matrix).</para>
-    /// <para>Represents the following element tag in the schema: m:plcHide.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.HidePlaceholder? HidePlaceholder
+    /// <summary>Represents m:plcHide. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public HidePlaceholder? HidePlaceholder
     {
-        get => GetElement(OfficeOpenXml.Math.HidePlaceholder.ElementType) as OfficeOpenXml.Math.HidePlaceholder;
-        set => SetElement(value, OfficeOpenXml.Math.HidePlaceholder.ElementType);
+        get => GetElement(HidePlaceholder.ElementType) as HidePlaceholder;
+        set => SetElement(value, HidePlaceholder.ElementType);
     }
 
-    /// <summary>
-    /// <para>Row Spacing Rule.</para>
-    /// <para>Represents the following element tag in the schema: m:rSpRule.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.RowSpacingRule? RowSpacingRule
+    /// <summary>Represents m:rSpRule. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public RowSpacingRule? RowSpacingRule
     {
-        get => GetElement(OfficeOpenXml.Math.RowSpacingRule.ElementType) as OfficeOpenXml.Math.RowSpacingRule;
-        set => SetElement(value, OfficeOpenXml.Math.RowSpacingRule.ElementType);
+        get => GetElement(RowSpacingRule.ElementType) as RowSpacingRule;
+        set => SetElement(value, RowSpacingRule.ElementType);
     }
 
-    /// <summary>
-    /// <para>Matrix Column Gap Rule.</para>
-    /// <para>Represents the following element tag in the schema: m:cGpRule.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ColumnGapRule? ColumnGapRule
+    /// <summary>Represents m:cGpRule. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ColumnGapRule? ColumnGapRule
     {
-        get => GetElement(OfficeOpenXml.Math.ColumnGapRule.ElementType) as OfficeOpenXml.Math.ColumnGapRule;
-        set => SetElement(value, OfficeOpenXml.Math.ColumnGapRule.ElementType);
+        get => GetElement(ColumnGapRule.ElementType) as ColumnGapRule;
+        set => SetElement(value, ColumnGapRule.ElementType);
     }
 
-    /// <summary>
-    /// <para>Row Spacing (Matrix).</para>
-    /// <para>Represents the following element tag in the schema: m:rSp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.RowSpacing? RowSpacing
+    /// <summary>Row Spacing (Matrix). Represents m:rSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public RowSpacing? RowSpacing
     {
-        get => GetElement(OfficeOpenXml.Math.RowSpacing.ElementType) as OfficeOpenXml.Math.RowSpacing;
-        set => SetElement(value, OfficeOpenXml.Math.RowSpacing.ElementType);
+        get => GetElement(RowSpacing.ElementType) as RowSpacing;
+        set => SetElement(value, RowSpacing.ElementType);
     }
 
-    /// <summary>
-    /// <para>Matrix Column Spacing.</para>
-    /// <para>Represents the following element tag in the schema: m:cSp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ColumnSpacing? ColumnSpacing
+    /// <summary>Represents m:cSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ColumnSpacing? ColumnSpacing
     {
-        get => GetElement(OfficeOpenXml.Math.ColumnSpacing.ElementType) as OfficeOpenXml.Math.ColumnSpacing;
-        set => SetElement(value, OfficeOpenXml.Math.ColumnSpacing.ElementType);
+        get => GetElement(ColumnSpacing.ElementType) as ColumnSpacing;
+        set => SetElement(value, ColumnSpacing.ElementType);
     }
 
-    /// <summary>
-    /// <para>Matrix Column Gap.</para>
-    /// <para>Represents the following element tag in the schema: m:cGp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ColumnGap? ColumnGap
+    /// <summary>Represents m:cGp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ColumnGap? ColumnGap
     {
-        get => GetElement(OfficeOpenXml.Math.ColumnGap.ElementType) as OfficeOpenXml.Math.ColumnGap;
-        set => SetElement(value, OfficeOpenXml.Math.ColumnGap.ElementType);
+        get => GetElement(ColumnGap.ElementType) as ColumnGap;
+        set => SetElement(value, ColumnGap.ElementType);
     }
 
-    /// <summary>
-    /// <para>Matrix Columns.</para>
-    /// <para>Represents the following element tag in the schema: m:mcs.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.MatrixColumns? MatrixColumns
+    /// <summary>Represents m:mcs. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public MatrixColumns? MatrixColumns
     {
-        get => GetElement(OfficeOpenXml.Math.MatrixColumns.ElementType) as OfficeOpenXml.Math.MatrixColumns;
-        set => SetElement(value, OfficeOpenXml.Math.MatrixColumns.ElementType);
+        get => GetElement(MatrixColumns.ElementType) as MatrixColumns;
+        set => SetElement(value, MatrixColumns.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixProperties>(deep);
 }
 
-/// <summary>
-/// <para>Matrix Row.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:mr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:mr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class MatrixRow : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MR");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MR"));
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixRow class.
-    /// </summary>
     public MatrixRow()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixRow class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MatrixRow(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixRow class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public MatrixRow(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MatrixRow class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public MatrixRow(string outerXml) : base(outerXml)
     {
     }
@@ -9092,10 +6987,10 @@ public partial class MatrixRow : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.Base.ElementType, static () => new OfficeOpenXml.Math.Base());
+        builder.AddChild(Base.ElementType, static () => new Base());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.Base.ElementType, 1, 64)
+            new ElementParticle(Base.ElementType, 1, 64)
         };
     }
 
@@ -9105,14 +7000,11 @@ public partial class MatrixRow : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>n-ary Limit Location.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:limLoc.</para>
 /// </summary>
 public partial class LimitLocation : LimitLocationType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limLoc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limLoc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -9126,14 +7018,11 @@ public partial class LimitLocation : LimitLocationType
 
 /// <summary>
 /// <para>Integral Limit Locations.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:intLim.</para>
 /// </summary>
 public partial class IntegralLimitLocation : LimitLocationType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "intLim");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "intLim"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -9147,14 +7036,11 @@ public partial class IntegralLimitLocation : LimitLocationType
 
 /// <summary>
 /// <para>n-ary Limit Location.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:naryLim.</para>
 /// </summary>
 public partial class NaryLimitLocation : LimitLocationType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "naryLim");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "naryLim"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -9166,27 +7052,14 @@ public partial class NaryLimitLocation : LimitLocationType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NaryLimitLocation>(deep);
 }
 
-/// <summary>
-/// <para>Defines the LimitLocationType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class LimitLocationType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.LimitLocationValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<LimitLocationValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.LimitLocationValues>>();
+        get => GetAttribute<EnumValue<LimitLocationValues>>();
         set => SetAttribute(value);
     }
 
@@ -9194,20 +7067,16 @@ public abstract partial class LimitLocationType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<LimitLocationType>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 }
 
 /// <summary>
 /// <para>n-ary Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:naryPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.AccentChar" /> <c>&lt;m:chr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
@@ -9219,37 +7088,20 @@ public abstract partial class LimitLocationType : OpenXmlLeafElement
 /// </remarks>
 public partial class NaryProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "naryPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_NaryPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "naryPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_NaryPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the NaryProperties class.
-    /// </summary>
     public NaryProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NaryProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NaryProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NaryProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NaryProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NaryProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public NaryProperties(string outerXml) : base(outerXml)
     {
     }
@@ -9258,112 +7110,72 @@ public partial class NaryProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.AccentChar.ElementType, static () => new OfficeOpenXml.Math.AccentChar());
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.LimitLocation.ElementType, static () => new OfficeOpenXml.Math.LimitLocation());
-        builder.AddChild(OfficeOpenXml.Math.GrowOperators.ElementType, static () => new OfficeOpenXml.Math.GrowOperators());
-        builder.AddChild(OfficeOpenXml.Math.HideSubArgument.ElementType, static () => new OfficeOpenXml.Math.HideSubArgument());
-        builder.AddChild(OfficeOpenXml.Math.HideSuperArgument.ElementType, static () => new OfficeOpenXml.Math.HideSuperArgument());
+        builder.AddChild(AccentChar.ElementType, static () => new AccentChar());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(LimitLocation.ElementType, static () => new LimitLocation());
+        builder.AddChild(GrowOperators.ElementType, static () => new GrowOperators());
+        builder.AddChild(HideSubArgument.ElementType, static () => new HideSubArgument());
+        builder.AddChild(HideSuperArgument.ElementType, static () => new HideSuperArgument());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.AccentChar.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.LimitLocation.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.GrowOperators.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.HideSubArgument.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.HideSuperArgument.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(AccentChar.ElementType, 0, 1),
+            new ElementParticle(LimitLocation.ElementType, 0, 1),
+            new ElementParticle(GrowOperators.ElementType, 0, 1),
+            new ElementParticle(HideSubArgument.ElementType, 0, 1),
+            new ElementParticle(HideSuperArgument.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>n-ary Operator Character.</para>
-    /// <para>Represents the following element tag in the schema: m:chr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.AccentChar? AccentChar
+    /// <summary>n-ary Operator Character. Represents m:chr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public AccentChar? AccentChar
     {
-        get => GetElement(OfficeOpenXml.Math.AccentChar.ElementType) as OfficeOpenXml.Math.AccentChar;
-        set => SetElement(value, OfficeOpenXml.Math.AccentChar.ElementType);
+        get => GetElement(AccentChar.ElementType) as AccentChar;
+        set => SetElement(value, AccentChar.ElementType);
     }
 
-    /// <summary>
-    /// <para>n-ary Limit Location.</para>
-    /// <para>Represents the following element tag in the schema: m:limLoc.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.LimitLocation? LimitLocation
+    /// <summary>Represents m:limLoc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public LimitLocation? LimitLocation
     {
-        get => GetElement(OfficeOpenXml.Math.LimitLocation.ElementType) as OfficeOpenXml.Math.LimitLocation;
-        set => SetElement(value, OfficeOpenXml.Math.LimitLocation.ElementType);
+        get => GetElement(LimitLocation.ElementType) as LimitLocation;
+        set => SetElement(value, LimitLocation.ElementType);
     }
 
-    /// <summary>
-    /// <para>n-ary Grow.</para>
-    /// <para>Represents the following element tag in the schema: m:grow.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.GrowOperators? GrowOperators
+    /// <summary>n-ary Grow. Represents m:grow. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public GrowOperators? GrowOperators
     {
-        get => GetElement(OfficeOpenXml.Math.GrowOperators.ElementType) as OfficeOpenXml.Math.GrowOperators;
-        set => SetElement(value, OfficeOpenXml.Math.GrowOperators.ElementType);
+        get => GetElement(GrowOperators.ElementType) as GrowOperators;
+        set => SetElement(value, GrowOperators.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hide Subscript (n-ary).</para>
-    /// <para>Represents the following element tag in the schema: m:subHide.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.HideSubArgument? HideSubArgument
+    /// <summary>Represents m:subHide. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public HideSubArgument? HideSubArgument
     {
-        get => GetElement(OfficeOpenXml.Math.HideSubArgument.ElementType) as OfficeOpenXml.Math.HideSubArgument;
-        set => SetElement(value, OfficeOpenXml.Math.HideSubArgument.ElementType);
+        get => GetElement(HideSubArgument.ElementType) as HideSubArgument;
+        set => SetElement(value, HideSubArgument.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hide Superscript (n-ary).</para>
-    /// <para>Represents the following element tag in the schema: m:supHide.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.HideSuperArgument? HideSuperArgument
+    /// <summary>Represents m:supHide. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public HideSuperArgument? HideSuperArgument
     {
-        get => GetElement(OfficeOpenXml.Math.HideSuperArgument.ElementType) as OfficeOpenXml.Math.HideSuperArgument;
-        set => SetElement(value, OfficeOpenXml.Math.HideSuperArgument.ElementType);
+        get => GetElement(HideSuperArgument.ElementType) as HideSuperArgument;
+        set => SetElement(value, HideSuperArgument.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NaryProperties>(deep);
 }
 
-/// <summary>
-/// <para>Phantom Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:phantPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:phantPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.ShowPhantom" /> <c>&lt;m:show></c></item>
@@ -9375,37 +7187,20 @@ public partial class NaryProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class PhantomProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "phantPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_PhantPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "phantPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_PhantPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the PhantomProperties class.
-    /// </summary>
     public PhantomProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PhantomProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PhantomProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PhantomProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PhantomProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PhantomProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PhantomProperties(string outerXml) : base(outerXml)
     {
     }
@@ -9414,112 +7209,72 @@ public partial class PhantomProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.ShowPhantom.ElementType, static () => new OfficeOpenXml.Math.ShowPhantom());
-        builder.AddChild(OfficeOpenXml.Math.ZeroWidth.ElementType, static () => new OfficeOpenXml.Math.ZeroWidth());
-        builder.AddChild(OfficeOpenXml.Math.ZeroAscent.ElementType, static () => new OfficeOpenXml.Math.ZeroAscent());
-        builder.AddChild(OfficeOpenXml.Math.ZeroDescent.ElementType, static () => new OfficeOpenXml.Math.ZeroDescent());
-        builder.AddChild(OfficeOpenXml.Math.Transparent.ElementType, static () => new OfficeOpenXml.Math.Transparent());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(ShowPhantom.ElementType, static () => new ShowPhantom());
+        builder.AddChild(ZeroWidth.ElementType, static () => new ZeroWidth());
+        builder.AddChild(ZeroAscent.ElementType, static () => new ZeroAscent());
+        builder.AddChild(ZeroDescent.ElementType, static () => new ZeroDescent());
+        builder.AddChild(Transparent.ElementType, static () => new Transparent());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ShowPhantom.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ZeroWidth.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ZeroAscent.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ZeroDescent.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.Transparent.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ShowPhantom.ElementType, 0, 1),
+            new ElementParticle(ZeroWidth.ElementType, 0, 1),
+            new ElementParticle(ZeroAscent.ElementType, 0, 1),
+            new ElementParticle(ZeroDescent.ElementType, 0, 1),
+            new ElementParticle(Transparent.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Phantom Show.</para>
-    /// <para>Represents the following element tag in the schema: m:show.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ShowPhantom? ShowPhantom
+    /// <summary>Represents m:show. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ShowPhantom? ShowPhantom
     {
-        get => GetElement(OfficeOpenXml.Math.ShowPhantom.ElementType) as OfficeOpenXml.Math.ShowPhantom;
-        set => SetElement(value, OfficeOpenXml.Math.ShowPhantom.ElementType);
+        get => GetElement(ShowPhantom.ElementType) as ShowPhantom;
+        set => SetElement(value, ShowPhantom.ElementType);
     }
 
-    /// <summary>
-    /// <para>Phantom Zero Width.</para>
-    /// <para>Represents the following element tag in the schema: m:zeroWid.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ZeroWidth? ZeroWidth
+    /// <summary>Represents m:zeroWid. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ZeroWidth? ZeroWidth
     {
-        get => GetElement(OfficeOpenXml.Math.ZeroWidth.ElementType) as OfficeOpenXml.Math.ZeroWidth;
-        set => SetElement(value, OfficeOpenXml.Math.ZeroWidth.ElementType);
+        get => GetElement(ZeroWidth.ElementType) as ZeroWidth;
+        set => SetElement(value, ZeroWidth.ElementType);
     }
 
-    /// <summary>
-    /// <para>Phantom Zero Ascent.</para>
-    /// <para>Represents the following element tag in the schema: m:zeroAsc.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ZeroAscent? ZeroAscent
+    /// <summary>Represents m:zeroAsc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ZeroAscent? ZeroAscent
     {
-        get => GetElement(OfficeOpenXml.Math.ZeroAscent.ElementType) as OfficeOpenXml.Math.ZeroAscent;
-        set => SetElement(value, OfficeOpenXml.Math.ZeroAscent.ElementType);
+        get => GetElement(ZeroAscent.ElementType) as ZeroAscent;
+        set => SetElement(value, ZeroAscent.ElementType);
     }
 
-    /// <summary>
-    /// <para>Phantom Zero Descent.</para>
-    /// <para>Represents the following element tag in the schema: m:zeroDesc.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ZeroDescent? ZeroDescent
+    /// <summary>Represents m:zeroDesc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ZeroDescent? ZeroDescent
     {
-        get => GetElement(OfficeOpenXml.Math.ZeroDescent.ElementType) as OfficeOpenXml.Math.ZeroDescent;
-        set => SetElement(value, OfficeOpenXml.Math.ZeroDescent.ElementType);
+        get => GetElement(ZeroDescent.ElementType) as ZeroDescent;
+        set => SetElement(value, ZeroDescent.ElementType);
     }
 
-    /// <summary>
-    /// <para>Transparent (Phantom).</para>
-    /// <para>Represents the following element tag in the schema: m:transp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Transparent? Transparent
+    /// <summary>Represents m:transp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Transparent? Transparent
     {
-        get => GetElement(OfficeOpenXml.Math.Transparent.ElementType) as OfficeOpenXml.Math.Transparent;
-        set => SetElement(value, OfficeOpenXml.Math.Transparent.ElementType);
+        get => GetElement(Transparent.ElementType) as Transparent;
+        set => SetElement(value, Transparent.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PhantomProperties>(deep);
 }
 
-/// <summary>
-/// <para>Radical Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:radPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:radPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.HideDegree" /> <c>&lt;m:degHide></c></item>
@@ -9527,37 +7282,20 @@ public partial class PhantomProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class RadicalProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "radPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_RadPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "radPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_RadPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the RadicalProperties class.
-    /// </summary>
     public RadicalProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RadicalProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RadicalProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RadicalProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RadicalProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RadicalProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RadicalProperties(string outerXml) : base(outerXml)
     {
     }
@@ -9566,39 +7304,27 @@ public partial class RadicalProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.HideDegree.ElementType, static () => new OfficeOpenXml.Math.HideDegree());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(HideDegree.ElementType, static () => new HideDegree());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.HideDegree.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(HideDegree.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Hide Degree.</para>
-    /// <para>Represents the following element tag in the schema: m:degHide.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.HideDegree? HideDegree
+    /// <summary>Represents m:degHide. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public HideDegree? HideDegree
     {
-        get => GetElement(OfficeOpenXml.Math.HideDegree.ElementType) as OfficeOpenXml.Math.HideDegree;
-        set => SetElement(value, OfficeOpenXml.Math.HideDegree.ElementType);
+        get => GetElement(HideDegree.ElementType) as HideDegree;
+        set => SetElement(value, HideDegree.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
@@ -9607,48 +7333,30 @@ public partial class RadicalProperties : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Pre-Sub-Superscript Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:sPrePr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class PreSubSuperProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sPrePr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SPrePr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sPrePr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SPrePr"));
 
-    /// <summary>
-    /// Initializes a new instance of the PreSubSuperProperties class.
-    /// </summary>
     public PreSubSuperProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PreSubSuperProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PreSubSuperProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PreSubSuperProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PreSubSuperProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PreSubSuperProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PreSubSuperProperties(string outerXml) : base(outerXml)
     {
     }
@@ -9657,74 +7365,47 @@ public partial class PreSubSuperProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PreSubSuperProperties>(deep);
 }
 
-/// <summary>
-/// <para>Subscript Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sSubPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:sSubPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class SubscriptProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSubPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSubPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSubPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSubPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the SubscriptProperties class.
-    /// </summary>
     public SubscriptProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubscriptProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SubscriptProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubscriptProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SubscriptProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubscriptProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SubscriptProperties(string outerXml) : base(outerXml)
     {
     }
@@ -9733,37 +7414,27 @@ public partial class SubscriptProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SubscriptProperties>(deep);
 }
 
-/// <summary>
-/// <para>Sub-Superscript Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sSubSupPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:sSubSupPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Math.AlignScripts" /> <c>&lt;m:alnScr></c></item>
@@ -9771,37 +7442,20 @@ public partial class SubscriptProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class SubSuperscriptProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSubSupPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSubSupPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSubSupPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSubSupPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the SubSuperscriptProperties class.
-    /// </summary>
     public SubSuperscriptProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubSuperscriptProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SubSuperscriptProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubSuperscriptProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SubSuperscriptProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SubSuperscriptProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SubSuperscriptProperties(string outerXml) : base(outerXml)
     {
     }
@@ -9810,89 +7464,56 @@ public partial class SubSuperscriptProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
-        builder.AddChild(OfficeOpenXml.Math.AlignScripts.ElementType, static () => new OfficeOpenXml.Math.AlignScripts());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
+        builder.AddChild(AlignScripts.ElementType, static () => new AlignScripts());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.AlignScripts.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(AlignScripts.ElementType, 0, 1),
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Align Scripts.</para>
-    /// <para>Represents the following element tag in the schema: m:alnScr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.AlignScripts? AlignScripts
+    /// <summary>Represents m:alnScr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public AlignScripts? AlignScripts
     {
-        get => GetElement(OfficeOpenXml.Math.AlignScripts.ElementType) as OfficeOpenXml.Math.AlignScripts;
-        set => SetElement(value, OfficeOpenXml.Math.AlignScripts.ElementType);
+        get => GetElement(AlignScripts.ElementType) as AlignScripts;
+        set => SetElement(value, AlignScripts.ElementType);
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SubSuperscriptProperties>(deep);
 }
 
-/// <summary>
-/// <para>Superscript Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sSupPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:sSupPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class SuperscriptProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSupPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSupPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSupPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSupPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the SuperscriptProperties class.
-    /// </summary>
     public SuperscriptProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SuperscriptProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SuperscriptProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SuperscriptProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SuperscriptProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SuperscriptProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SuperscriptProperties(string outerXml) : base(outerXml)
     {
     }
@@ -9901,48 +7522,30 @@ public partial class SuperscriptProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ControlProperties.ElementType, static () => new OfficeOpenXml.Math.ControlProperties());
+        builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ControlProperties.ElementType, 0, 1)
+            new ElementParticle(ControlProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>ControlProperties.</para>
-    /// <para>Represents the following element tag in the schema: m:ctrlPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ControlProperties? ControlProperties
+    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ControlProperties? ControlProperties
     {
-        get => GetElement(OfficeOpenXml.Math.ControlProperties.ElementType) as OfficeOpenXml.Math.ControlProperties;
-        set => SetElement(value, OfficeOpenXml.Math.ControlProperties.ElementType);
+        get => GetElement(ControlProperties.ElementType) as ControlProperties;
+        set => SetElement(value, ControlProperties.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SuperscriptProperties>(deep);
 }
 
-/// <summary>
-/// <para>Argument Size.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:argSz.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:argSz.</summary>
 public partial class ArgumentSize : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "argSz");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Integer2");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "argSz"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Integer2"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
     public IntegerValue? Val
     {
         get => GetAttribute<IntegerValue>();
@@ -9954,10 +7557,10 @@ public partial class ArgumentSize : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ArgumentSize>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
+            .AddAttribute("m:val", _ => _.Val, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-2L), MaxInclusive = (2L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-2L), MaxInclusive = (2L) });
             });
     }
 
@@ -9965,50 +7568,29 @@ public partial class ArgumentSize : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArgumentSize>(deep);
 }
 
-/// <summary>
-/// <para>Argument Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:argPr.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:argPr.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.ArgumentSize" /> <c>&lt;m:argSz></c></item>
 /// </list>
 /// </remarks>
 public partial class ArgumentProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "argPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArgPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "argPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArgPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the ArgumentProperties class.
-    /// </summary>
     public ArgumentProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArgumentProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ArgumentProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArgumentProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ArgumentProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArgumentProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ArgumentProperties(string outerXml) : base(outerXml)
     {
     }
@@ -10017,40 +7599,28 @@ public partial class ArgumentProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.ArgumentSize.ElementType, static () => new OfficeOpenXml.Math.ArgumentSize());
+        builder.AddChild(ArgumentSize.ElementType, static () => new ArgumentSize());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.ArgumentSize.ElementType, 0, 1)
+            new ElementParticle(ArgumentSize.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Argument Size.</para>
-    /// <para>Represents the following element tag in the schema: m:argSz.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.ArgumentSize? ArgumentSize
+    /// <summary>Represents m:argSz. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public ArgumentSize? ArgumentSize
     {
-        get => GetElement(OfficeOpenXml.Math.ArgumentSize.ElementType) as OfficeOpenXml.Math.ArgumentSize;
-        set => SetElement(value, OfficeOpenXml.Math.ArgumentSize.ElementType);
+        get => GetElement(ArgumentSize.ElementType) as ArgumentSize;
+        set => SetElement(value, ArgumentSize.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArgumentProperties>(deep);
 }
 
-/// <summary>
-/// <para>Justification.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:jc.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:jc.</summary>
 public partial class Justification : OfficeMathJustificationType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "jc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathJc");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "jc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathJc"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -10062,16 +7632,10 @@ public partial class Justification : OfficeMathJustificationType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Justification>(deep);
 }
 
-/// <summary>
-/// <para>Default Justification.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:defJc.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:defJc.</summary>
 public partial class DefaultJustification : OfficeMathJustificationType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "defJc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathJc");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "defJc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathJc"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -10083,27 +7647,14 @@ public partial class DefaultJustification : OfficeMathJustificationType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DefaultJustification>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OfficeMathJustificationType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class OfficeMathJustificationType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathJc");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathJc"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.JustificationValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<JustificationValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.JustificationValues>>();
+        get => GetAttribute<EnumValue<JustificationValues>>();
         set => SetAttribute(value);
     }
 
@@ -10111,31 +7662,16 @@ public abstract partial class OfficeMathJustificationType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<OfficeMathJustificationType>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 }
 
-/// <summary>
-/// <para>Math Font.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:mathFont.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:mathFont.</summary>
 public partial class MathFont : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mathFont");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FontFace");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mathFont"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FontFace"));
 
-    /// <summary>
-    /// <para>val</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
+    /// <summary>Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -10147,10 +7683,10 @@ public partial class MathFont : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<MathFont>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
+            .AddAttribute("m:val", _ => _.Val, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { MaxLength = (31L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { MaxLength = (31L) });
             });
     }
 
@@ -10160,25 +7696,16 @@ public partial class MathFont : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Break on Binary Operators.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:brkBin.</para>
 /// </summary>
 public partial class BreakBinary : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "brkBin");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BreakBin");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "brkBin"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BreakBin"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.BreakBinaryOperatorValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<BreakBinaryOperatorValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.BreakBinaryOperatorValues>>();
+        get => GetAttribute<EnumValue<BreakBinaryOperatorValues>>();
         set => SetAttribute(value);
     }
 
@@ -10187,34 +7714,22 @@ public partial class BreakBinary : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<BreakBinary>()
-            .AddAttribute("m:val", a => a.Val);
+            .AddAttribute("m:val", _ => _.Val);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BreakBinary>(deep);
 }
 
-/// <summary>
-/// <para>Break on Binary Subtraction.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:brkBinSub.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is m:brkBinSub.</summary>
 public partial class BreakBinarySubtraction : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "brkBinSub");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BreakBinSub");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "brkBinSub"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BreakBinSub"));
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: m:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.Math.BreakBinarySubtractionValues>? Val
+    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public EnumValue<BreakBinarySubtractionValues>? Val
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Math.BreakBinarySubtractionValues>>();
+        get => GetAttribute<EnumValue<BreakBinarySubtractionValues>>();
         set => SetAttribute(value);
     }
 
@@ -10223,10 +7738,10 @@ public partial class BreakBinarySubtraction : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<BreakBinarySubtraction>()
-            .AddAttribute("m:val", a => a.Val, aBuilder =>
+            .AddAttribute("m:val", _ => _.Val, _ =>
             {
-                aBuilder.AddValidator(new RequiredValidator() { Version = (FileFormatVersions.Office2007) });
-                aBuilder.AddValidator(new RequiredValidator() { IsRequired = (false), InitialVersion = (FileFormatVersions.Office2010) });
+                _.AddValidator(new RequiredValidator() { Version = (FileFormatVersions.Office2007) });
+                _.AddValidator(new RequiredValidator() { IsRequired = (false), InitialVersion = (FileFormatVersions.Office2010) });
             });
     }
 
@@ -10236,48 +7751,30 @@ public partial class BreakBinarySubtraction : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Office Math Paragraph Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is m:oMathParaPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Math.Justification" /> <c>&lt;m:jc></c></item>
 /// </list>
 /// </remarks>
 public partial class ParagraphProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "oMathParaPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathParaPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "oMathParaPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathParaPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the ParagraphProperties class.
-    /// </summary>
     public ParagraphProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ParagraphProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ParagraphProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ParagraphProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ParagraphProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ParagraphProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ParagraphProperties(string outerXml) : base(outerXml)
     {
     }
@@ -10286,39 +7783,27 @@ public partial class ParagraphProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Math.Justification.ElementType, static () => new OfficeOpenXml.Math.Justification());
+        builder.AddChild(Justification.ElementType, static () => new Justification());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Math.Justification.ElementType, 0, 1)
+            new ElementParticle(Justification.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Justification.</para>
-    /// <para>Represents the following element tag in the schema: m:jc.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math
-    /// </remarks>
-    public OfficeOpenXml.Math.Justification? Justification
+    /// <summary>Represents m:jc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
+    public Justification? Justification
     {
-        get => GetElement(OfficeOpenXml.Math.Justification.ElementType) as OfficeOpenXml.Math.Justification;
-        set => SetElement(value, OfficeOpenXml.Math.Justification.ElementType);
+        get => GetElement(Justification.ElementType) as Justification;
+        set => SetElement(value, Justification.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ParagraphProperties>(deep);
 }
 
-/// <summary>
-/// Defines the HorizontalAlignmentValues enumeration.
-/// </summary>
 public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValueFactory<HorizontalAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new HorizontalAlignmentValues enum instance
-    /// </summary>
     public HorizontalAlignmentValues(string value) => _value = value;
     HorizontalAlignmentValues IEnumValueFactory<HorizontalAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10331,33 +7816,16 @@ public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValue
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "left";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Left Justification.
-    /// <para>When the item is serialized out as xml, its value is "left".</para>
-    /// </summary>
+    /// <summary>Left Justification</summary>
     public static HorizontalAlignmentValues Left => new("left");
-    /// <summary>
-    /// Center.
-    /// <para>When the item is serialized out as xml, its value is "center".</para>
-    /// </summary>
     public static HorizontalAlignmentValues Center => new("center");
-    /// <summary>
-    /// Right.
-    /// <para>When the item is serialized out as xml, its value is "right".</para>
-    /// </summary>
     public static HorizontalAlignmentValues Right => new("right");
 
 }
 
-/// <summary>
-/// Defines the ShapeDelimiterValues enumeration.
-/// </summary>
 public readonly record struct ShapeDelimiterValues : IEnumValue, IEnumValueFactory<ShapeDelimiterValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ShapeDelimiterValues enum instance
-    /// </summary>
     public ShapeDelimiterValues(string value) => _value = value;
     ShapeDelimiterValues IEnumValueFactory<ShapeDelimiterValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10369,28 +7837,15 @@ public readonly record struct ShapeDelimiterValues : IEnumValue, IEnumValueFacto
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "centered";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Centered (Delimiters).
-    /// <para>When the item is serialized out as xml, its value is "centered".</para>
-    /// </summary>
+    /// <summary>Centered (Delimiters)</summary>
     public static ShapeDelimiterValues Centered => new("centered");
-    /// <summary>
-    /// Match.
-    /// <para>When the item is serialized out as xml, its value is "match".</para>
-    /// </summary>
     public static ShapeDelimiterValues Match => new("match");
 
 }
 
-/// <summary>
-/// Defines the FractionTypeValues enumeration.
-/// </summary>
 public readonly record struct FractionTypeValues : IEnumValue, IEnumValueFactory<FractionTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new FractionTypeValues enum instance
-    /// </summary>
     public FractionTypeValues(string value) => _value = value;
     FractionTypeValues IEnumValueFactory<FractionTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10404,38 +7859,20 @@ public readonly record struct FractionTypeValues : IEnumValue, IEnumValueFactory
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "bar";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Bar Fraction.
-    /// <para>When the item is serialized out as xml, its value is "bar".</para>
-    /// </summary>
+    /// <summary>Bar Fraction</summary>
     public static FractionTypeValues Bar => new("bar");
-    /// <summary>
-    /// Skewed.
-    /// <para>When the item is serialized out as xml, its value is "skw".</para>
-    /// </summary>
+    /// <summary>Represents "skw" in the schema</summary>
     public static FractionTypeValues Skewed => new("skw");
-    /// <summary>
-    /// Linear Fraction.
-    /// <para>When the item is serialized out as xml, its value is "lin".</para>
-    /// </summary>
+    /// <summary>Linear Fraction. Represents "lin" in the schema</summary>
     public static FractionTypeValues Linear => new("lin");
-    /// <summary>
-    /// No-Bar Fraction (Stack).
-    /// <para>When the item is serialized out as xml, its value is "noBar".</para>
-    /// </summary>
+    /// <summary>No-Bar Fraction (Stack)</summary>
     public static FractionTypeValues NoBar => new("noBar");
 
 }
 
-/// <summary>
-/// Defines the LimitLocationValues enumeration.
-/// </summary>
 public readonly record struct LimitLocationValues : IEnumValue, IEnumValueFactory<LimitLocationValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new LimitLocationValues enum instance
-    /// </summary>
     public LimitLocationValues(string value) => _value = value;
     LimitLocationValues IEnumValueFactory<LimitLocationValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10447,28 +7884,16 @@ public readonly record struct LimitLocationValues : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "undOvr";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Under-Over location.
-    /// <para>When the item is serialized out as xml, its value is "undOvr".</para>
-    /// </summary>
+    /// <summary>Under-Over location. Represents "undOvr" in the schema</summary>
     public static LimitLocationValues UnderOver => new("undOvr");
-    /// <summary>
-    /// Subscript-Superscript location.
-    /// <para>When the item is serialized out as xml, its value is "subSup".</para>
-    /// </summary>
+    /// <summary>Subscript-Superscript location. Represents "subSup" in the schema</summary>
     public static LimitLocationValues SubscriptSuperscript => new("subSup");
 
 }
 
-/// <summary>
-/// Defines the VerticalJustificationValues enumeration.
-/// </summary>
 public readonly record struct VerticalJustificationValues : IEnumValue, IEnumValueFactory<VerticalJustificationValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new VerticalJustificationValues enum instance
-    /// </summary>
     public VerticalJustificationValues(string value) => _value = value;
     VerticalJustificationValues IEnumValueFactory<VerticalJustificationValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10480,28 +7905,15 @@ public readonly record struct VerticalJustificationValues : IEnumValue, IEnumVal
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "top";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Top.
-    /// <para>When the item is serialized out as xml, its value is "top".</para>
-    /// </summary>
     public static VerticalJustificationValues Top => new("top");
-    /// <summary>
-    /// Bottom Alignment.
-    /// <para>When the item is serialized out as xml, its value is "bot".</para>
-    /// </summary>
+    /// <summary>Bottom Alignment. Represents "bot" in the schema</summary>
     public static VerticalJustificationValues Bottom => new("bot");
 
 }
 
-/// <summary>
-/// Defines the ScriptValues enumeration.
-/// </summary>
 public readonly record struct ScriptValues : IEnumValue, IEnumValueFactory<ScriptValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ScriptValues enum instance
-    /// </summary>
     public ScriptValues(string value) => _value = value;
     ScriptValues IEnumValueFactory<ScriptValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10517,48 +7929,20 @@ public readonly record struct ScriptValues : IEnumValue, IEnumValueFactory<Scrip
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "roman";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Roman.
-    /// <para>When the item is serialized out as xml, its value is "roman".</para>
-    /// </summary>
     public static ScriptValues Roman => new("roman");
-    /// <summary>
-    /// Script.
-    /// <para>When the item is serialized out as xml, its value is "script".</para>
-    /// </summary>
     public static ScriptValues Script => new("script");
-    /// <summary>
-    /// Fraktur.
-    /// <para>When the item is serialized out as xml, its value is "fraktur".</para>
-    /// </summary>
     public static ScriptValues Fraktur => new("fraktur");
-    /// <summary>
-    /// double-struck.
-    /// <para>When the item is serialized out as xml, its value is "double-struck".</para>
-    /// </summary>
+    /// <summary>Represents "double-struck" in the schema</summary>
     public static ScriptValues DoubleStruck => new("double-struck");
-    /// <summary>
-    /// Sans-Serif.
-    /// <para>When the item is serialized out as xml, its value is "sans-serif".</para>
-    /// </summary>
+    /// <summary>Represents "sans-serif" in the schema</summary>
     public static ScriptValues SansSerif => new("sans-serif");
-    /// <summary>
-    /// Monospace.
-    /// <para>When the item is serialized out as xml, its value is "monospace".</para>
-    /// </summary>
     public static ScriptValues Monospace => new("monospace");
 
 }
 
-/// <summary>
-/// Defines the StyleValues enumeration.
-/// </summary>
 public readonly record struct StyleValues : IEnumValue, IEnumValueFactory<StyleValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StyleValues enum instance
-    /// </summary>
     public StyleValues(string value) => _value = value;
     StyleValues IEnumValueFactory<StyleValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10572,38 +7956,20 @@ public readonly record struct StyleValues : IEnumValue, IEnumValueFactory<StyleV
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "p";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Plain.
-    /// <para>When the item is serialized out as xml, its value is "p".</para>
-    /// </summary>
+    /// <summary>Represents "p" in the schema</summary>
     public static StyleValues Plain => new("p");
-    /// <summary>
-    /// Bold.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
+    /// <summary>Represents "b" in the schema</summary>
     public static StyleValues Bold => new("b");
-    /// <summary>
-    /// Italic.
-    /// <para>When the item is serialized out as xml, its value is "i".</para>
-    /// </summary>
+    /// <summary>Represents "i" in the schema</summary>
     public static StyleValues Italic => new("i");
-    /// <summary>
-    /// Bold-Italic.
-    /// <para>When the item is serialized out as xml, its value is "bi".</para>
-    /// </summary>
+    /// <summary>Represents "bi" in the schema</summary>
     public static StyleValues BoldItalic => new("bi");
 
 }
 
-/// <summary>
-/// Defines the JustificationValues enumeration.
-/// </summary>
 public readonly record struct JustificationValues : IEnumValue, IEnumValueFactory<JustificationValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new JustificationValues enum instance
-    /// </summary>
     public JustificationValues(string value) => _value = value;
     JustificationValues IEnumValueFactory<JustificationValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10617,38 +7983,19 @@ public readonly record struct JustificationValues : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "left";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Left Justification.
-    /// <para>When the item is serialized out as xml, its value is "left".</para>
-    /// </summary>
+    /// <summary>Left Justification</summary>
     public static JustificationValues Left => new("left");
-    /// <summary>
-    /// Right.
-    /// <para>When the item is serialized out as xml, its value is "right".</para>
-    /// </summary>
     public static JustificationValues Right => new("right");
-    /// <summary>
-    /// Center (Equation).
-    /// <para>When the item is serialized out as xml, its value is "center".</para>
-    /// </summary>
+    /// <summary>Center (Equation)</summary>
     public static JustificationValues Center => new("center");
-    /// <summary>
-    /// Centered as Group (Equations).
-    /// <para>When the item is serialized out as xml, its value is "centerGroup".</para>
-    /// </summary>
+    /// <summary>Centered as Group (Equations)</summary>
     public static JustificationValues CenterGroup => new("centerGroup");
 
 }
 
-/// <summary>
-/// Defines the BreakBinaryOperatorValues enumeration.
-/// </summary>
 public readonly record struct BreakBinaryOperatorValues : IEnumValue, IEnumValueFactory<BreakBinaryOperatorValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new BreakBinaryOperatorValues enum instance
-    /// </summary>
     public BreakBinaryOperatorValues(string value) => _value = value;
     BreakBinaryOperatorValues IEnumValueFactory<BreakBinaryOperatorValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10661,33 +8008,15 @@ public readonly record struct BreakBinaryOperatorValues : IEnumValue, IEnumValue
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "before";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Before.
-    /// <para>When the item is serialized out as xml, its value is "before".</para>
-    /// </summary>
     public static BreakBinaryOperatorValues Before => new("before");
-    /// <summary>
-    /// After.
-    /// <para>When the item is serialized out as xml, its value is "after".</para>
-    /// </summary>
     public static BreakBinaryOperatorValues After => new("after");
-    /// <summary>
-    /// Repeat.
-    /// <para>When the item is serialized out as xml, its value is "repeat".</para>
-    /// </summary>
     public static BreakBinaryOperatorValues Repeat => new("repeat");
 
 }
 
-/// <summary>
-/// Defines the BreakBinarySubtractionValues enumeration.
-/// </summary>
 public readonly record struct BreakBinarySubtractionValues : IEnumValue, IEnumValueFactory<BreakBinarySubtractionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new BreakBinarySubtractionValues enum instance
-    /// </summary>
     public BreakBinarySubtractionValues(string value) => _value = value;
     BreakBinarySubtractionValues IEnumValueFactory<BreakBinarySubtractionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10700,33 +8029,18 @@ public readonly record struct BreakBinarySubtractionValues : IEnumValue, IEnumVa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "--";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Minus Minus.
-    /// <para>When the item is serialized out as xml, its value is "--".</para>
-    /// </summary>
+    /// <summary>Represents "--" in the schema</summary>
     public static BreakBinarySubtractionValues MinusMinus => new("--");
-    /// <summary>
-    /// Minus Plus.
-    /// <para>When the item is serialized out as xml, its value is "-+".</para>
-    /// </summary>
+    /// <summary>Represents "-+" in the schema</summary>
     public static BreakBinarySubtractionValues MinusPlus => new("-+");
-    /// <summary>
-    /// Plus Minus.
-    /// <para>When the item is serialized out as xml, its value is "+-".</para>
-    /// </summary>
+    /// <summary>Represents "+-" in the schema</summary>
     public static BreakBinarySubtractionValues PlusMinus => new("+-");
 
 }
 
-/// <summary>
-/// Defines the VerticalAlignmentValues enumeration.
-/// </summary>
 public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFactory<VerticalAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new VerticalAlignmentValues enum instance
-    /// </summary>
     public VerticalAlignmentValues(string value) => _value = value;
     VerticalAlignmentValues IEnumValueFactory<VerticalAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10740,38 +8054,18 @@ public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "top";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Top.
-    /// <para>When the item is serialized out as xml, its value is "top".</para>
-    /// </summary>
     public static VerticalAlignmentValues Top => new("top");
-    /// <summary>
-    /// Center (Function).
-    /// <para>When the item is serialized out as xml, its value is "center".</para>
-    /// </summary>
+    /// <summary>Center (Function)</summary>
     public static VerticalAlignmentValues Center => new("center");
-    /// <summary>
-    /// bottom.
-    /// <para>When the item is serialized out as xml, its value is "bottom".</para>
-    /// </summary>
     public static VerticalAlignmentValues Bottom => new("bottom");
-    /// <summary>
-    /// Bottom Alignment.
-    /// <para>When the item is serialized out as xml, its value is "bot".</para>
-    /// </summary>
+    /// <summary>Bottom Alignment</summary>
     public static VerticalAlignmentValues Bot => new("bot");
 
 }
 
-/// <summary>
-/// Defines the BooleanValues enumeration.
-/// </summary>
 public readonly record struct BooleanValues : IEnumValue, IEnumValueFactory<BooleanValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new BooleanValues enum instance
-    /// </summary>
     public BooleanValues(string value) => _value = value;
     BooleanValues IEnumValueFactory<BooleanValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10787,35 +8081,13 @@ public readonly record struct BooleanValues : IEnumValue, IEnumValueFactory<Bool
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "true";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// true.
-    /// <para>When the item is serialized out as xml, its value is "true".</para>
-    /// </summary>
     public static BooleanValues True => new("true");
-    /// <summary>
-    /// false.
-    /// <para>When the item is serialized out as xml, its value is "false".</para>
-    /// </summary>
     public static BooleanValues False => new("false");
-    /// <summary>
-    /// On.
-    /// <para>When the item is serialized out as xml, its value is "on".</para>
-    /// </summary>
     public static BooleanValues On => new("on");
-    /// <summary>
-    /// Off.
-    /// <para>When the item is serialized out as xml, its value is "off".</para>
-    /// </summary>
     public static BooleanValues Off => new("off");
-    /// <summary>
-    /// 0.
-    /// <para>When the item is serialized out as xml, its value is "0".</para>
-    /// </summary>
+    /// <summary>Represents "0" in the schema</summary>
     public static BooleanValues Zero => new("0");
-    /// <summary>
-    /// 1.
-    /// <para>When the item is serialized out as xml, its value is "1".</para>
-    /// </summary>
+    /// <summary>Represents "1" in the schema</summary>
     public static BooleanValues One => new("1");
 
 }

@@ -18,85 +18,55 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2019.Drawing.Model3D;
 
 /// <summary>
-/// <para>Defines the Model3D Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:model3d.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.ShapeProperties" /> <c>&lt;am3d:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.PictureAttributionSourceURL" /> <c>&lt;am3d:attrSrcUrl></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.AmbientLight" /> <c>&lt;am3d:ambientLight></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.DirectionalLight" /> <c>&lt;am3d:dirLight></c></item>
+///   <item><see cref="AmbientLight" /> <c>&lt;am3d:ambientLight></c></item>
+///   <item><see cref="DirectionalLight" /> <c>&lt;am3d:dirLight></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.Model3DCamera" /> <c>&lt;am3d:camera></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList" /> <c>&lt;am3d:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.Model3DRaster" /> <c>&lt;am3d:raster></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.Model3DTransform" /> <c>&lt;am3d:trans></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.ObjectViewport" /> <c>&lt;am3d:objViewport></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.PointLight" /> <c>&lt;am3d:ptLight></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.SpotLight" /> <c>&lt;am3d:spotLight></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.UnknownLight" /> <c>&lt;am3d:unkLight></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.WindowViewport" /> <c>&lt;am3d:winViewport></c></item>
+///   <item><see cref="ObjectViewport" /> <c>&lt;am3d:objViewport></c></item>
+///   <item><see cref="PointLight" /> <c>&lt;am3d:ptLight></c></item>
+///   <item><see cref="SpotLight" /> <c>&lt;am3d:spotLight></c></item>
+///   <item><see cref="UnknownLight" /> <c>&lt;am3d:unkLight></c></item>
+///   <item><see cref="WindowViewport" /> <c>&lt;am3d:winViewport></c></item>
 /// </list>
 /// </remarks>
 public partial class Model3D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "model3d");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "model3d"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3D"));
 
-    /// <summary>
-    /// Initializes a new instance of the Model3D class.
-    /// </summary>
     public Model3D()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3D class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3D class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3D(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3D class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Model3D(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Embedded Picture Reference</para>
-    /// <para>Represents the following attribute in the schema: r:embed</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Embedded Picture Reference. Represents r:embed in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Embed
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Linked Picture Reference</para>
-    /// <para>Represents the following attribute in the schema: r:link</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Linked Picture Reference. Represents r:link in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Link
     {
         get => GetAttribute<StringValue>();
@@ -108,122 +78,86 @@ public partial class Model3D : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.ShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.PictureAttributionSourceURL.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.PictureAttributionSourceURL());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.AmbientLight.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.AmbientLight());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.DirectionalLight.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.DirectionalLight());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DCamera.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DCamera());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DRaster.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DRaster());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DTransform.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DTransform());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.ObjectViewport.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.ObjectViewport());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.PointLight.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.PointLight());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.SpotLight.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.SpotLight());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.UnknownLight.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.UnknownLight());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.WindowViewport.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.WindowViewport());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
+        builder.AddChild(PictureAttributionSourceURL.ElementType, static () => new PictureAttributionSourceURL());
+        builder.AddChild(AmbientLight.ElementType, static () => new AmbientLight());
+        builder.AddChild(DirectionalLight.ElementType, static () => new DirectionalLight());
+        builder.AddChild(Model3DCamera.ElementType, static () => new Model3DCamera());
+        builder.AddChild(Model3DExtensionList.ElementType, static () => new Model3DExtensionList());
+        builder.AddChild(Model3DRaster.ElementType, static () => new Model3DRaster());
+        builder.AddChild(Model3DTransform.ElementType, static () => new Model3DTransform());
+        builder.AddChild(ObjectViewport.ElementType, static () => new ObjectViewport());
+        builder.AddChild(PointLight.ElementType, static () => new PointLight());
+        builder.AddChild(SpotLight.ElementType, static () => new SpotLight());
+        builder.AddChild(UnknownLight.ElementType, static () => new UnknownLight());
+        builder.AddChild(WindowViewport.ElementType, static () => new WindowViewport());
         builder.AddElement<Model3D>()
-            .AddAttribute("r:embed", a => a.Embed)
-            .AddAttribute("r:link", a => a.Link);
+            .AddAttribute("r:embed", _ => _.Embed)
+            .AddAttribute("r:link", _ => _.Link);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.ShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DCamera.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DTransform.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.PictureAttributionSourceURL.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DRaster.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(ShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(Model3DCamera.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(Model3DTransform.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(PictureAttributionSourceURL.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(Model3DRaster.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(Model3DExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019),
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.ObjectViewport.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-                new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.WindowViewport.ElementType, 1, 1, version: FileFormatVersions.Office2019)
+                new ElementParticle(ObjectViewport.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+                new ElementParticle(WindowViewport.ElementType, 1, 1, version: FileFormatVersions.Office2019)
             },
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.AmbientLight.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(AmbientLight.ElementType, 0, 1, version: FileFormatVersions.Office2019),
             new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
             {
-                new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.PointLight.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-                new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.SpotLight.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-                new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.DirectionalLight.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-                new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.UnknownLight.ElementType, 1, 1, version: FileFormatVersions.Office2019)
+                new ElementParticle(PointLight.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+                new ElementParticle(SpotLight.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+                new ElementParticle(DirectionalLight.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+                new ElementParticle(UnknownLight.ElementType, 1, 1, version: FileFormatVersions.Office2019)
             }
         };
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: am3d:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.ShapeProperties? ShapeProperties
+    /// <summary>Represents am3d:spPr. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.ShapeProperties.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Model3DCamera.</para>
-    /// <para>Represents the following element tag in the schema: am3d:camera.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.Model3DCamera? Model3DCamera
+    /// <summary>Represents am3d:camera. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public Model3DCamera? Model3DCamera
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DCamera.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.Model3DCamera;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.Model3DCamera.ElementType);
+        get => GetElement(Model3DCamera.ElementType) as Model3DCamera;
+        set => SetElement(value, Model3DCamera.ElementType);
     }
 
-    /// <summary>
-    /// <para>Model3DTransform.</para>
-    /// <para>Represents the following element tag in the schema: am3d:trans.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.Model3DTransform? Model3DTransform
+    /// <summary>Represents am3d:trans. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public Model3DTransform? Model3DTransform
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DTransform.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.Model3DTransform;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.Model3DTransform.ElementType);
+        get => GetElement(Model3DTransform.ElementType) as Model3DTransform;
+        set => SetElement(value, Model3DTransform.ElementType);
     }
 
-    /// <summary>
-    /// <para>Optional source attribution URL describes from whence the 3D model came..</para>
-    /// <para>Represents the following element tag in the schema: am3d:attrSrcUrl.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.PictureAttributionSourceURL? PictureAttributionSourceURL
+    /// <summary>Represents am3d:attrSrcUrl. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public PictureAttributionSourceURL? PictureAttributionSourceURL
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.PictureAttributionSourceURL.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.PictureAttributionSourceURL;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.PictureAttributionSourceURL.ElementType);
+        get => GetElement(PictureAttributionSourceURL.ElementType) as PictureAttributionSourceURL;
+        set => SetElement(value, PictureAttributionSourceURL.ElementType);
     }
 
-    /// <summary>
-    /// <para>Model3DRaster.</para>
-    /// <para>Represents the following element tag in the schema: am3d:raster.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.Model3DRaster? Model3DRaster
+    /// <summary>Represents am3d:raster. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public Model3DRaster? Model3DRaster
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DRaster.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.Model3DRaster;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.Model3DRaster.ElementType);
+        get => GetElement(Model3DRaster.ElementType) as Model3DRaster;
+        set => SetElement(value, Model3DRaster.ElementType);
     }
 
-    /// <summary>
-    /// <para>Future Model3D extensions.</para>
-    /// <para>Represents the following element tag in the schema: am3d:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList? Model3DExtensionList
+    /// <summary>Represents am3d:extLst. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public Model3DExtensionList? Model3DExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList.ElementType);
+        get => GetElement(Model3DExtensionList.ElementType) as Model3DExtensionList;
+        set => SetElement(value, Model3DExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -231,15 +165,12 @@ public partial class Model3D : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SxRatio Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:sx.</para>
 /// </summary>
 public partial class SxRatio : RatioType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "sx");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Ratio");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "sx"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Ratio"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -253,15 +184,12 @@ public partial class SxRatio : RatioType
 }
 
 /// <summary>
-/// <para>Defines the SyRatio Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:sy.</para>
 /// </summary>
 public partial class SyRatio : RatioType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "sy");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Ratio");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "sy"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Ratio"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -275,15 +203,12 @@ public partial class SyRatio : RatioType
 }
 
 /// <summary>
-/// <para>Defines the SzRatio Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:sz.</para>
 /// </summary>
 public partial class SzRatio : RatioType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "sz");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Ratio");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "sz"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Ratio"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -296,31 +221,18 @@ public partial class SzRatio : RatioType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SzRatio>(deep);
 }
 
-/// <summary>
-/// <para>Defines the RatioType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class RatioType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Ratio");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Ratio"));
 
-    /// <summary>
-    /// <para>Numerator</para>
-    /// <para>Represents the following attribute in the schema: n</para>
-    /// </summary>
+    /// <summary>Represents n in the schema</summary>
     public Int32Value? Numerator
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Denominator</para>
-    /// <para>Represents the following attribute in the schema: d</para>
-    /// </summary>
+    /// <summary>Represents d in the schema</summary>
     public Int32Value? Denominator
     {
         get => GetAttribute<Int32Value>();
@@ -331,27 +243,18 @@ public abstract partial class RatioType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<RatioType>()
-            .AddAttribute("n", a => a.Numerator, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("d", a => a.Denominator, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("n", _ => _.Numerator, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("d", _ => _.Denominator, _ => _.AddValidator(RequiredValidator.Instance));
     }
 }
 
 /// <summary>
-/// <para>Defines the MeterPerModelUnitPositiveRatio Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:meterPerModelUnit.</para>
 /// </summary>
 public partial class MeterPerModelUnitPositiveRatio : OpenXmlPositiveRatioElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "meterPerModelUnit");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PositiveRatio");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "meterPerModelUnit"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PositiveRatio"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -365,15 +268,12 @@ public partial class MeterPerModelUnitPositiveRatio : OpenXmlPositiveRatioElemen
 }
 
 /// <summary>
-/// <para>Defines the SzPositiveRatio Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:sz.</para>
 /// </summary>
 public partial class SzPositiveRatio : OpenXmlPositiveRatioElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "sz");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PositiveRatio");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "sz"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PositiveRatio"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -387,15 +287,12 @@ public partial class SzPositiveRatio : OpenXmlPositiveRatioElement
 }
 
 /// <summary>
-/// <para>Defines the IlluminancePositiveRatio Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:illuminance.</para>
 /// </summary>
 public partial class IlluminancePositiveRatio : OpenXmlPositiveRatioElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "illuminance");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PositiveRatio");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "illuminance"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PositiveRatio"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -409,15 +306,12 @@ public partial class IlluminancePositiveRatio : OpenXmlPositiveRatioElement
 }
 
 /// <summary>
-/// <para>Defines the IntensityPositiveRatio Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:intensity.</para>
 /// </summary>
 public partial class IntensityPositiveRatio : OpenXmlPositiveRatioElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "intensity");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PositiveRatio");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "intensity"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PositiveRatio"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -430,31 +324,19 @@ public partial class IntensityPositiveRatio : OpenXmlPositiveRatioElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<IntensityPositiveRatio>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlPositiveRatioElement Class.</para>
-/// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2019 and above.</summary>
 public abstract partial class OpenXmlPositiveRatioElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PositiveRatio");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PositiveRatio"));
 
-    /// <summary>
-    /// <para>n, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: n</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt64Value? N
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>d, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: d</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt64Value? D
     {
         get => GetAttribute<UInt64Value>();
@@ -465,27 +347,18 @@ public abstract partial class OpenXmlPositiveRatioElement : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<OpenXmlPositiveRatioElement>()
-            .AddAttribute("n", a => a.N, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("d", a => a.D, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("n", _ => _.N, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("d", _ => _.D, _ => _.AddValidator(RequiredValidator.Instance));
     }
 }
 
 /// <summary>
-/// <para>Defines the PreTransVector3D Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:preTrans.</para>
 /// </summary>
 public partial class PreTransVector3D : Vector3DType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "preTrans");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Vector3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "preTrans"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Vector3D"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -499,15 +372,12 @@ public partial class PreTransVector3D : Vector3DType
 }
 
 /// <summary>
-/// <para>Defines the PostTransVector3D Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:postTrans.</para>
 /// </summary>
 public partial class PostTransVector3D : Vector3DType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "postTrans");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Vector3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "postTrans"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Vector3D"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -521,15 +391,12 @@ public partial class PostTransVector3D : Vector3DType
 }
 
 /// <summary>
-/// <para>Defines the UpVector3D Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:up.</para>
 /// </summary>
 public partial class UpVector3D : Vector3DType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "up");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Vector3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "up"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Vector3D"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -542,41 +409,25 @@ public partial class UpVector3D : Vector3DType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UpVector3D>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Vector3DType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class Vector3DType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Vector3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Vector3D"));
 
-    /// <summary>
-    /// <para>Distance along X-axis in 3D</para>
-    /// <para>Represents the following attribute in the schema: dx</para>
-    /// </summary>
+    /// <summary>Distance along X-axis in 3D</summary>
     public Int64Value? Dx
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Distance along Y-axis in 3D</para>
-    /// <para>Represents the following attribute in the schema: dy</para>
-    /// </summary>
+    /// <summary>Distance along Y-axis in 3D</summary>
     public Int64Value? Dy
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Distance along Z-axis in 3D</para>
-    /// <para>Represents the following attribute in the schema: dz</para>
-    /// </summary>
+    /// <summary>Distance along Z-axis in 3D</summary>
     public Int64Value? Dz
     {
         get => GetAttribute<Int64Value>();
@@ -587,31 +438,30 @@ public abstract partial class Vector3DType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<Vector3DType>()
-            .AddAttribute("dx", a => a.Dx, aBuilder =>
+            .AddAttribute("dx", _ => _.Dx, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             })
-            .AddAttribute("dy", a => a.Dy, aBuilder =>
+            .AddAttribute("dy", _ => _.Dy, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             })
-            .AddAttribute("dz", a => a.Dz, aBuilder =>
+            .AddAttribute("dz", _ => _.Dz, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             });
     }
 }
 
 /// <summary>
-/// <para>Defines the Scale3D Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:scale.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.SxRatio" /> <c>&lt;am3d:sx></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.SyRatio" /> <c>&lt;am3d:sy></c></item>
@@ -620,37 +470,20 @@ public abstract partial class Vector3DType : OpenXmlLeafElement
 /// </remarks>
 public partial class Scale3D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "scale");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Scale3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "scale"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Scale3D"));
 
-    /// <summary>
-    /// Initializes a new instance of the Scale3D class.
-    /// </summary>
     public Scale3D()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Scale3D class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Scale3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Scale3D class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Scale3D(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Scale3D class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Scale3D(string outerXml) : base(outerXml)
     {
     }
@@ -660,54 +493,36 @@ public partial class Scale3D : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.SxRatio.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.SxRatio());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.SyRatio.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.SyRatio());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.SzRatio.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.SzRatio());
+        builder.AddChild(SxRatio.ElementType, static () => new SxRatio());
+        builder.AddChild(SyRatio.ElementType, static () => new SyRatio());
+        builder.AddChild(SzRatio.ElementType, static () => new SzRatio());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.SxRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.SyRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.SzRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(SxRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(SyRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(SzRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>SxRatio.</para>
-    /// <para>Represents the following element tag in the schema: am3d:sx.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.SxRatio? SxRatio
+    /// <summary>Represents am3d:sx. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public SxRatio? SxRatio
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.SxRatio.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.SxRatio;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.SxRatio.ElementType);
+        get => GetElement(SxRatio.ElementType) as SxRatio;
+        set => SetElement(value, SxRatio.ElementType);
     }
 
-    /// <summary>
-    /// <para>SyRatio.</para>
-    /// <para>Represents the following element tag in the schema: am3d:sy.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.SyRatio? SyRatio
+    /// <summary>Represents am3d:sy. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public SyRatio? SyRatio
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.SyRatio.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.SyRatio;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.SyRatio.ElementType);
+        get => GetElement(SyRatio.ElementType) as SyRatio;
+        set => SetElement(value, SyRatio.ElementType);
     }
 
-    /// <summary>
-    /// <para>SzRatio.</para>
-    /// <para>Represents the following element tag in the schema: am3d:sz.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.SzRatio? SzRatio
+    /// <summary>Represents am3d:sz. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public SzRatio? SzRatio
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.SzRatio.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.SzRatio;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.SzRatio.ElementType);
+        get => GetElement(SzRatio.ElementType) as SzRatio;
+        set => SetElement(value, SzRatio.ElementType);
     }
 
     /// <inheritdoc/>
@@ -715,40 +530,28 @@ public partial class Scale3D : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Rotate3D Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:rot.</para>
 /// </summary>
 public partial class Rotate3D : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "rot");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Rotate3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "rot"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Rotate3D"));
 
-    /// <summary>
-    /// <para>ax, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: ax</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public Int32Value? Ax
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>ay, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: ay</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public Int32Value? Ay
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>az, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: az</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public Int32Value? Az
     {
         get => GetAttribute<Int32Value>();
@@ -761,9 +564,9 @@ public partial class Rotate3D : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<Rotate3D>()
-            .AddAttribute("ax", a => a.Ax)
-            .AddAttribute("ay", a => a.Ay)
-            .AddAttribute("az", a => a.Az);
+            .AddAttribute("ax", _ => _.Ax)
+            .AddAttribute("ay", _ => _.Ay)
+            .AddAttribute("az", _ => _.Az);
     }
 
     /// <inheritdoc/>
@@ -771,49 +574,31 @@ public partial class Rotate3D : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the OfficeArtExtensionList Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class.
-    /// </summary>
     public OfficeArtExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OfficeArtExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -841,15 +626,12 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PosPoint3D Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:pos.</para>
 /// </summary>
 public partial class PosPoint3D : OpenXmlPoint3DElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "pos");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "pos"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point3D"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -863,15 +645,12 @@ public partial class PosPoint3D : OpenXmlPoint3DElement
 }
 
 /// <summary>
-/// <para>Defines the LookAtPoint3D Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:lookAt.</para>
 /// </summary>
 public partial class LookAtPoint3D : OpenXmlPoint3DElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "lookAt");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "lookAt"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point3D"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -884,41 +663,25 @@ public partial class LookAtPoint3D : OpenXmlPoint3DElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LookAtPoint3D>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlPoint3DElement Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class OpenXmlPoint3DElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point3D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point3D"));
 
-    /// <summary>
-    /// <para>X-Coordinate in 3D</para>
-    /// <para>Represents the following attribute in the schema: x</para>
-    /// </summary>
+    /// <summary>X-Coordinate in 3D</summary>
     public Int64Value? X
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Y-Coordinate in 3D</para>
-    /// <para>Represents the following attribute in the schema: y</para>
-    /// </summary>
+    /// <summary>Y-Coordinate in 3D</summary>
     public Int64Value? Y
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Z-Coordinate in 3D</para>
-    /// <para>Represents the following attribute in the schema: z</para>
-    /// </summary>
+    /// <summary>Z-Coordinate in 3D</summary>
     public Int64Value? Z
     {
         get => GetAttribute<Int64Value>();
@@ -929,31 +692,30 @@ public abstract partial class OpenXmlPoint3DElement : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<OpenXmlPoint3DElement>()
-            .AddAttribute("x", a => a.X, aBuilder =>
+            .AddAttribute("x", _ => _.X, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             })
-            .AddAttribute("y", a => a.Y, aBuilder =>
+            .AddAttribute("y", _ => _.Y, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             })
-            .AddAttribute("z", a => a.Z, aBuilder =>
+            .AddAttribute("z", _ => _.Z, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             });
     }
 }
 
 /// <summary>
-/// <para>Defines the OrthographicProjection Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:orthographic.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.SzPositiveRatio" /> <c>&lt;am3d:sz></c></item>
@@ -961,37 +723,20 @@ public abstract partial class OpenXmlPoint3DElement : OpenXmlLeafElement
 /// </remarks>
 public partial class OrthographicProjection : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "orthographic");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_OrthographicProjection");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "orthographic"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_OrthographicProjection"));
 
-    /// <summary>
-    /// Initializes a new instance of the OrthographicProjection class.
-    /// </summary>
     public OrthographicProjection()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OrthographicProjection class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OrthographicProjection(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OrthographicProjection class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OrthographicProjection(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OrthographicProjection class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OrthographicProjection(string outerXml) : base(outerXml)
     {
     }
@@ -1001,39 +746,27 @@ public partial class OrthographicProjection : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.SzPositiveRatio.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.SzPositiveRatio());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
+        builder.AddChild(SzPositiveRatio.ElementType, static () => new SzPositiveRatio());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.SzPositiveRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(SzPositiveRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>SzPositiveRatio.</para>
-    /// <para>Represents the following element tag in the schema: am3d:sz.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.SzPositiveRatio? SzPositiveRatio
+    /// <summary>Represents am3d:sz. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public SzPositiveRatio? SzPositiveRatio
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.SzPositiveRatio.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.SzPositiveRatio;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.SzPositiveRatio.ElementType);
+        get => GetElement(SzPositiveRatio.ElementType) as SzPositiveRatio;
+        set => SetElement(value, SzPositiveRatio.ElementType);
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: am3d:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents am3d:extLst. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1041,57 +774,36 @@ public partial class OrthographicProjection : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PerspectiveProjection Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:perspective.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class PerspectiveProjection : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "perspective");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PerspectiveProjection");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "perspective"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PerspectiveProjection"));
 
-    /// <summary>
-    /// Initializes a new instance of the PerspectiveProjection class.
-    /// </summary>
     public PerspectiveProjection()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PerspectiveProjection class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PerspectiveProjection(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PerspectiveProjection class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PerspectiveProjection(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PerspectiveProjection class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PerspectiveProjection(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>fov, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: fov</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public Int32Value? Fov
     {
         get => GetAttribute<Int32Value>();
@@ -1103,30 +815,24 @@ public partial class PerspectiveProjection : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
         builder.AddElement<PerspectiveProjection>()
-            .AddAttribute("fov", a => a.Fov, aBuilder =>
+            .AddAttribute("fov", _ => _.Fov, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10800000L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10800000L) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: am3d:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents am3d:extLst. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1134,12 +840,11 @@ public partial class PerspectiveProjection : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Blip Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:blip.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.AlphaBiLevel" /> <c>&lt;a:alphaBiLevel></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.AlphaCeiling" /> <c>&lt;a:alphaCeiling></c></item>
@@ -1163,71 +868,39 @@ public partial class PerspectiveProjection : OpenXmlCompositeElement
 /// </remarks>
 public partial class Blip : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "blip");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Blip");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "blip"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Blip"));
 
-    /// <summary>
-    /// Initializes a new instance of the Blip class.
-    /// </summary>
     public Blip()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Blip class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Blip(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Blip class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Blip(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Blip class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Blip(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Embedded Picture Reference</para>
-    /// <para>Represents the following attribute in the schema: r:embed</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Embedded Picture Reference. Represents r:embed in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Embed
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Linked Picture Reference</para>
-    /// <para>Represents the following attribute in the schema: r:link</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Linked Picture Reference. Represents r:link in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Link
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Compression state for blips.</para>
-    /// <para>Represents the following attribute in the schema: cstate</para>
-    /// </summary>
+    /// <summary>Compression state for blips. Represents cstate in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlipCompressionValues>? CompressionState
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlipCompressionValues>>();
@@ -1258,12 +931,9 @@ public partial class Blip : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.LuminanceEffect.ElementType, static () => new OfficeOpenXml.Drawing.LuminanceEffect());
         builder.AddChild(OfficeOpenXml.Drawing.TintEffect.ElementType, static () => new OfficeOpenXml.Drawing.TintEffect());
         builder.AddElement<Blip>()
-            .AddAttribute("r:embed", a => a.Embed)
-            .AddAttribute("r:link", a => a.Link)
-            .AddAttribute("cstate", a => a.CompressionState, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("r:embed", _ => _.Embed)
+            .AddAttribute("r:link", _ => _.Link)
+            .AddAttribute("cstate", _ => _.CompressionState, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
@@ -1295,12 +965,11 @@ public partial class Blip : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ColorType Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:clr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -1312,37 +981,20 @@ public partial class Blip : OpenXmlCompositeElement
 /// </remarks>
 public partial class ColorType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "clr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "clr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Color"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorType class.
-    /// </summary>
     public ColorType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColorType(string outerXml) : base(outerXml)
     {
     }
@@ -1375,78 +1027,42 @@ public partial class ColorType : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>RGB Color Model - Percentage Variant.</para>
-    /// <para>Represents the following element tag in the schema: a:scrgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:scrgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.RgbColorModelPercentage? RgbColorModelPercentage
     {
         get => GetElement(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType) as OfficeOpenXml.Drawing.RgbColorModelPercentage;
         set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType);
     }
 
-    /// <summary>
-    /// <para>RGB Color Model - Hex Variant.</para>
-    /// <para>Represents the following element tag in the schema: a:srgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:srgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.RgbColorModelHex? RgbColorModelHex
     {
         get => GetElement(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType) as OfficeOpenXml.Drawing.RgbColorModelHex;
         set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelHex.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hue, Saturation, Luminance Color Model.</para>
-    /// <para>Represents the following element tag in the schema: a:hslClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:hslClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.HslColor? HslColor
     {
         get => GetElement(OfficeOpenXml.Drawing.HslColor.ElementType) as OfficeOpenXml.Drawing.HslColor;
         set => SetElement(value, OfficeOpenXml.Drawing.HslColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>System Color.</para>
-    /// <para>Represents the following element tag in the schema: a:sysClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:sysClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SystemColor? SystemColor
     {
         get => GetElement(OfficeOpenXml.Drawing.SystemColor.ElementType) as OfficeOpenXml.Drawing.SystemColor;
         set => SetElement(value, OfficeOpenXml.Drawing.SystemColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Scheme Color.</para>
-    /// <para>Represents the following element tag in the schema: a:schemeClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:schemeClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SchemeColor? SchemeColor
     {
         get => GetElement(OfficeOpenXml.Drawing.SchemeColor.ElementType) as OfficeOpenXml.Drawing.SchemeColor;
         set => SetElement(value, OfficeOpenXml.Drawing.SchemeColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Preset Color.</para>
-    /// <para>Represents the following element tag in the schema: a:prstClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:prstClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.PresetColor? PresetColor
     {
         get => GetElement(OfficeOpenXml.Drawing.PresetColor.ElementType) as OfficeOpenXml.Drawing.PresetColor;
@@ -1458,12 +1074,11 @@ public partial class ColorType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Model3DExtension Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:ext.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Animation.Model3D.EmbeddedAnimation" /> <c>&lt;a3danim:embedAnim></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Animation.Model3D.PosterFrame" /> <c>&lt;a3danim:posterFrame></c></item>
@@ -1471,45 +1086,25 @@ public partial class ColorType : OpenXmlCompositeElement
 /// </remarks>
 public partial class Model3DExtension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "ext");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3DExtension");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "ext"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3DExtension"));
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DExtension class.
-    /// </summary>
     public Model3DExtension()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DExtension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DExtension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DExtension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DExtension(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DExtension class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Model3DExtension(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>URI, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: uri</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Uri
     {
         get => GetAttribute<StringValue>();
@@ -1524,10 +1119,10 @@ public partial class Model3DExtension : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2019.Drawing.Animation.Model3D.EmbeddedAnimation.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Animation.Model3D.EmbeddedAnimation());
         builder.AddChild(OfficeOpenXml.Office2019.Drawing.Animation.Model3D.PosterFrame.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Animation.Model3D.PosterFrame());
         builder.AddElement<Model3DExtension>()
-            .AddAttribute("uri", a => a.Uri, aBuilder =>
+            .AddAttribute("uri", _ => _.Uri, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
@@ -1542,12 +1137,11 @@ public partial class Model3DExtension : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ShapeProperties Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:spPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.CustomGeometry" /> <c>&lt;a:custGeom></c></item>
@@ -1568,45 +1162,25 @@ public partial class Model3DExtension : OpenXmlCompositeElement
 /// </remarks>
 public partial class ShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "spPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "spPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class.
-    /// </summary>
     public ShapeProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ShapeProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Black and White Mode</para>
-    /// <para>Represents the following attribute in the schema: bwMode</para>
-    /// </summary>
+    /// <summary>Represents bwMode in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
@@ -1634,10 +1208,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
         builder.AddElement<ShapeProperties>()
-            .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
@@ -1676,13 +1247,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>2D Transform for Individual Objects.</para>
-    /// <para>Represents the following element tag in the schema: a:xfrm.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>2D Transform for Individual Objects. Represents a:xfrm. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Transform2D? Transform2D
     {
         get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
@@ -1694,54 +1259,36 @@ public partial class ShapeProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Model3DCamera Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:camera.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
+///   <item><see cref="OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D" /> <c>&lt;am3d:pos></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D" /> <c>&lt;am3d:lookAt></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.UpVector3D" /> <c>&lt;am3d:up></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OrthographicProjection" /> <c>&lt;am3d:orthographic></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.PerspectiveProjection" /> <c>&lt;am3d:perspective></c></item>
+///   <item><see cref="OrthographicProjection" /> <c>&lt;am3d:orthographic></c></item>
+///   <item><see cref="PerspectiveProjection" /> <c>&lt;am3d:perspective></c></item>
 /// </list>
 /// </remarks>
 public partial class Model3DCamera : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "camera");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3DCamera");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "camera"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3DCamera"));
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DCamera class.
-    /// </summary>
     public Model3DCamera()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DCamera class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DCamera(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DCamera class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DCamera(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DCamera class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Model3DCamera(string outerXml) : base(outerXml)
     {
     }
@@ -1751,63 +1298,45 @@ public partial class Model3DCamera : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.UpVector3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.UpVector3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OrthographicProjection.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OrthographicProjection());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.PerspectiveProjection.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.PerspectiveProjection());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
+        builder.AddChild(PosPoint3D.ElementType, static () => new PosPoint3D());
+        builder.AddChild(LookAtPoint3D.ElementType, static () => new LookAtPoint3D());
+        builder.AddChild(UpVector3D.ElementType, static () => new UpVector3D());
+        builder.AddChild(OrthographicProjection.ElementType, static () => new OrthographicProjection());
+        builder.AddChild(PerspectiveProjection.ElementType, static () => new PerspectiveProjection());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.UpVector3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(PosPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(UpVector3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(LookAtPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OrthographicProjection.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-                new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.PerspectiveProjection.ElementType, 1, 1, version: FileFormatVersions.Office2019)
+                new ElementParticle(OrthographicProjection.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+                new ElementParticle(PerspectiveProjection.ElementType, 1, 1, version: FileFormatVersions.Office2019)
             },
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>PosPoint3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:pos.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D? PosPoint3D
+    /// <summary>Represents am3d:pos. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public PosPoint3D? PosPoint3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType);
+        get => GetElement(PosPoint3D.ElementType) as PosPoint3D;
+        set => SetElement(value, PosPoint3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>UpVector3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:up.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.UpVector3D? UpVector3D
+    /// <summary>Represents am3d:up. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public UpVector3D? UpVector3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.UpVector3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.UpVector3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.UpVector3D.ElementType);
+        get => GetElement(UpVector3D.ElementType) as UpVector3D;
+        set => SetElement(value, UpVector3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>LookAtPoint3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:lookAt.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D? LookAtPoint3D
+    /// <summary>Represents am3d:lookAt. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public LookAtPoint3D? LookAtPoint3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType);
+        get => GetElement(LookAtPoint3D.ElementType) as LookAtPoint3D;
+        set => SetElement(value, LookAtPoint3D.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1815,12 +1344,11 @@ public partial class Model3DCamera : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Model3DTransform Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:trans.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.PreTransVector3D" /> <c>&lt;am3d:preTrans></c></item>
@@ -1832,37 +1360,20 @@ public partial class Model3DCamera : OpenXmlCompositeElement
 /// </remarks>
 public partial class Model3DTransform : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "trans");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3DTransform");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "trans"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3DTransform"));
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DTransform class.
-    /// </summary>
     public Model3DTransform()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DTransform class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DTransform(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DTransform class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DTransform(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DTransform class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Model3DTransform(string outerXml) : base(outerXml)
     {
     }
@@ -1872,99 +1383,63 @@ public partial class Model3DTransform : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.PreTransVector3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.PreTransVector3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.PostTransVector3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.PostTransVector3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.MeterPerModelUnitPositiveRatio.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.MeterPerModelUnitPositiveRatio());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.Rotate3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.Rotate3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.Scale3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.Scale3D());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
+        builder.AddChild(PreTransVector3D.ElementType, static () => new PreTransVector3D());
+        builder.AddChild(PostTransVector3D.ElementType, static () => new PostTransVector3D());
+        builder.AddChild(MeterPerModelUnitPositiveRatio.ElementType, static () => new MeterPerModelUnitPositiveRatio());
+        builder.AddChild(Rotate3D.ElementType, static () => new Rotate3D());
+        builder.AddChild(Scale3D.ElementType, static () => new Scale3D());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.MeterPerModelUnitPositiveRatio.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.PreTransVector3D.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.Scale3D.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.Rotate3D.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.PostTransVector3D.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(MeterPerModelUnitPositiveRatio.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(PreTransVector3D.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(Scale3D.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(Rotate3D.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(PostTransVector3D.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>MeterPerModelUnitPositiveRatio.</para>
-    /// <para>Represents the following element tag in the schema: am3d:meterPerModelUnit.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.MeterPerModelUnitPositiveRatio? MeterPerModelUnitPositiveRatio
+    /// <summary>Represents am3d:meterPerModelUnit. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public MeterPerModelUnitPositiveRatio? MeterPerModelUnitPositiveRatio
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.MeterPerModelUnitPositiveRatio.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.MeterPerModelUnitPositiveRatio;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.MeterPerModelUnitPositiveRatio.ElementType);
+        get => GetElement(MeterPerModelUnitPositiveRatio.ElementType) as MeterPerModelUnitPositiveRatio;
+        set => SetElement(value, MeterPerModelUnitPositiveRatio.ElementType);
     }
 
-    /// <summary>
-    /// <para>PreTransVector3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:preTrans.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.PreTransVector3D? PreTransVector3D
+    /// <summary>Represents am3d:preTrans. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public PreTransVector3D? PreTransVector3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.PreTransVector3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.PreTransVector3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.PreTransVector3D.ElementType);
+        get => GetElement(PreTransVector3D.ElementType) as PreTransVector3D;
+        set => SetElement(value, PreTransVector3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>Scale3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:scale.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.Scale3D? Scale3D
+    /// <summary>Represents am3d:scale. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public Scale3D? Scale3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.Scale3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.Scale3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.Scale3D.ElementType);
+        get => GetElement(Scale3D.ElementType) as Scale3D;
+        set => SetElement(value, Scale3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>Rotate3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:rot.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.Rotate3D? Rotate3D
+    /// <summary>Represents am3d:rot. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public Rotate3D? Rotate3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.Rotate3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.Rotate3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.Rotate3D.ElementType);
+        get => GetElement(Rotate3D.ElementType) as Rotate3D;
+        set => SetElement(value, Rotate3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>PostTransVector3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:postTrans.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.PostTransVector3D? PostTransVector3D
+    /// <summary>Represents am3d:postTrans. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public PostTransVector3D? PostTransVector3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.PostTransVector3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.PostTransVector3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.PostTransVector3D.ElementType);
+        get => GetElement(PostTransVector3D.ElementType) as PostTransVector3D;
+        set => SetElement(value, PostTransVector3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: am3d:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents am3d:extLst. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1978,17 +1453,9 @@ public partial class Model3DTransform : OpenXmlCompositeElement
 /// </summary>
 public partial class PictureAttributionSourceURL : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "attrSrcUrl");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2016/11/main", "CT_PictureAttributionSourceURL");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "attrSrcUrl"), new("http://schemas.microsoft.com/office/drawing/2016/11/main", "CT_PictureAttributionSourceURL"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: r:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Only available in Office 2019 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -2001,10 +1468,7 @@ public partial class PictureAttributionSourceURL : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<PictureAttributionSourceURL>()
-            .AddAttribute("r:id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -2012,67 +1476,43 @@ public partial class PictureAttributionSourceURL : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the Model3DRaster Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:raster.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.Blip" /> <c>&lt;am3d:blip></c></item>
 /// </list>
 /// </remarks>
 public partial class Model3DRaster : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "raster");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3DRaster");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "raster"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3DRaster"));
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DRaster class.
-    /// </summary>
     public Model3DRaster()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DRaster class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DRaster(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DRaster class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DRaster(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DRaster class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Model3DRaster(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>rName, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: rName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? RName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>rVer, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: rVer</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? RVer
     {
         get => GetAttribute<StringValue>();
@@ -2084,33 +1524,21 @@ public partial class Model3DRaster : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.Blip.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.Blip());
+        builder.AddChild(Blip.ElementType, static () => new Blip());
         builder.AddElement<Model3DRaster>()
-            .AddAttribute("rName", a => a.RName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("rVer", a => a.RVer, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("rName", _ => _.RName, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("rVer", _ => _.RVer, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.Blip.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(Blip.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>Blip.</para>
-    /// <para>Represents the following element tag in the schema: am3d:blip.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.Blip? Blip
+    /// <summary>Represents am3d:blip. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public Blip? Blip
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.Blip.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.Blip;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.Blip.ElementType);
+        get => GetElement(Blip.ElementType) as Blip;
+        set => SetElement(value, Blip.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2123,44 +1551,27 @@ public partial class Model3DRaster : OpenXmlCompositeElement
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtension" /> <c>&lt;am3d:ext></c></item>
+///   <item><see cref="Model3DExtension" /> <c>&lt;am3d:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class Model3DExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3DExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "extLst"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_Model3DExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DExtensionList class.
-    /// </summary>
     public Model3DExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Model3DExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -2170,10 +1581,10 @@ public partial class Model3DExtensionList : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtension.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtension());
+        builder.AddChild(Model3DExtension.ElementType, static () => new Model3DExtension());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtension.ElementType, 0, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(Model3DExtension.ElementType, 0, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -2182,57 +1593,36 @@ public partial class Model3DExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ObjectViewport Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:objViewport.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class ObjectViewport : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "objViewport");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_ObjectViewport");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "objViewport"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_ObjectViewport"));
 
-    /// <summary>
-    /// Initializes a new instance of the ObjectViewport class.
-    /// </summary>
     public ObjectViewport()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ObjectViewport class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ObjectViewport(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ObjectViewport class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ObjectViewport(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ObjectViewport class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ObjectViewport(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>viewportSz, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: viewportSz</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public Int64Value? ViewportSz
     {
         get => GetAttribute<Int64Value>();
@@ -2244,30 +1634,24 @@ public partial class ObjectViewport : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
         builder.AddElement<ObjectViewport>()
-            .AddAttribute("viewportSz", a => a.ViewportSz, aBuilder =>
+            .AddAttribute("viewportSz", _ => _.ViewportSz, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: am3d:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents am3d:extLst. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2275,49 +1659,31 @@ public partial class ObjectViewport : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the WindowViewport Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:winViewport.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class WindowViewport : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "winViewport");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_WindowViewport");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "winViewport"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_WindowViewport"));
 
-    /// <summary>
-    /// Initializes a new instance of the WindowViewport class.
-    /// </summary>
     public WindowViewport()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WindowViewport class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WindowViewport(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WindowViewport class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WindowViewport(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WindowViewport class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public WindowViewport(string outerXml) : base(outerXml)
     {
     }
@@ -2327,24 +1693,18 @@ public partial class WindowViewport : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: am3d:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents am3d:extLst. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2357,7 +1717,7 @@ public partial class WindowViewport : OpenXmlCompositeElement
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:ambientLight.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.ColorType" /> <c>&lt;am3d:clr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
@@ -2366,45 +1726,25 @@ public partial class WindowViewport : OpenXmlCompositeElement
 /// </remarks>
 public partial class AmbientLight : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "ambientLight");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_AmbientLight");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "ambientLight"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_AmbientLight"));
 
-    /// <summary>
-    /// Initializes a new instance of the AmbientLight class.
-    /// </summary>
     public AmbientLight()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AmbientLight class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AmbientLight(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AmbientLight class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AmbientLight(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AmbientLight class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public AmbientLight(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>enabled, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: enabled</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Enabled
     {
         get => GetAttribute<BooleanValue>();
@@ -2416,56 +1756,38 @@ public partial class AmbientLight : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.ColorType());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio());
+        builder.AddChild(ColorType.ElementType, static () => new ColorType());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
+        builder.AddChild(IlluminancePositiveRatio.ElementType, static () => new IlluminancePositiveRatio());
         builder.AddElement<AmbientLight>()
-            .AddAttribute("enabled", a => a.Enabled);
+            .AddAttribute("enabled", _ => _.Enabled);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(ColorType.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(IlluminancePositiveRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>ColorType.</para>
-    /// <para>Represents the following element tag in the schema: am3d:clr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.ColorType? ColorType
+    /// <summary>Represents am3d:clr. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public ColorType? ColorType
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.ColorType;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType);
+        get => GetElement(ColorType.ElementType) as ColorType;
+        set => SetElement(value, ColorType.ElementType);
     }
 
-    /// <summary>
-    /// <para>IlluminancePositiveRatio.</para>
-    /// <para>Represents the following element tag in the schema: am3d:illuminance.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio? IlluminancePositiveRatio
+    /// <summary>Represents am3d:illuminance. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public IlluminancePositiveRatio? IlluminancePositiveRatio
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio.ElementType);
+        get => GetElement(IlluminancePositiveRatio.ElementType) as IlluminancePositiveRatio;
+        set => SetElement(value, IlluminancePositiveRatio.ElementType);
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: am3d:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents am3d:extLst. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2473,12 +1795,11 @@ public partial class AmbientLight : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PointLight Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:ptLight.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.ColorType" /> <c>&lt;am3d:clr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
@@ -2488,55 +1809,32 @@ public partial class AmbientLight : OpenXmlCompositeElement
 /// </remarks>
 public partial class PointLight : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "ptLight");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PointLight");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "ptLight"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_PointLight"));
 
-    /// <summary>
-    /// Initializes a new instance of the PointLight class.
-    /// </summary>
     public PointLight()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PointLight class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PointLight(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PointLight class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PointLight(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PointLight class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PointLight(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>enabled, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: enabled</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Enabled
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>rad, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: rad</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public Int64Value? Rad
     {
         get => GetAttribute<Int64Value>();
@@ -2548,76 +1846,52 @@ public partial class PointLight : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.ColorType());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio());
+        builder.AddChild(ColorType.ElementType, static () => new ColorType());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
+        builder.AddChild(PosPoint3D.ElementType, static () => new PosPoint3D());
+        builder.AddChild(IntensityPositiveRatio.ElementType, static () => new IntensityPositiveRatio());
         builder.AddElement<PointLight>()
-            .AddAttribute("enabled", a => a.Enabled)
-            .AddAttribute("rad", a => a.Rad, aBuilder =>
+            .AddAttribute("enabled", _ => _.Enabled)
+            .AddAttribute("rad", _ => _.Rad, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(ColorType.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(IntensityPositiveRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(PosPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>ColorType.</para>
-    /// <para>Represents the following element tag in the schema: am3d:clr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.ColorType? ColorType
+    /// <summary>Represents am3d:clr. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public ColorType? ColorType
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.ColorType;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType);
+        get => GetElement(ColorType.ElementType) as ColorType;
+        set => SetElement(value, ColorType.ElementType);
     }
 
-    /// <summary>
-    /// <para>IntensityPositiveRatio.</para>
-    /// <para>Represents the following element tag in the schema: am3d:intensity.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio? IntensityPositiveRatio
+    /// <summary>Represents am3d:intensity. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public IntensityPositiveRatio? IntensityPositiveRatio
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio.ElementType);
+        get => GetElement(IntensityPositiveRatio.ElementType) as IntensityPositiveRatio;
+        set => SetElement(value, IntensityPositiveRatio.ElementType);
     }
 
-    /// <summary>
-    /// <para>PosPoint3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:pos.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D? PosPoint3D
+    /// <summary>Represents am3d:pos. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public PosPoint3D? PosPoint3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType);
+        get => GetElement(PosPoint3D.ElementType) as PosPoint3D;
+        set => SetElement(value, PosPoint3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: am3d:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents am3d:extLst. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2625,12 +1899,11 @@ public partial class PointLight : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SpotLight Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:spotLight.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.ColorType" /> <c>&lt;am3d:clr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
@@ -2641,65 +1914,39 @@ public partial class PointLight : OpenXmlCompositeElement
 /// </remarks>
 public partial class SpotLight : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "spotLight");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_SpotLight");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "spotLight"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_SpotLight"));
 
-    /// <summary>
-    /// Initializes a new instance of the SpotLight class.
-    /// </summary>
     public SpotLight()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SpotLight class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SpotLight(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SpotLight class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SpotLight(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SpotLight class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SpotLight(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>enabled, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: enabled</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Enabled
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>rad, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: rad</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public Int64Value? Rad
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>spotAng, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: spotAng</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public Int32Value? SpotAng
     {
         get => GetAttribute<Int32Value>();
@@ -2711,96 +1958,66 @@ public partial class SpotLight : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.ColorType());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio());
+        builder.AddChild(ColorType.ElementType, static () => new ColorType());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
+        builder.AddChild(PosPoint3D.ElementType, static () => new PosPoint3D());
+        builder.AddChild(LookAtPoint3D.ElementType, static () => new LookAtPoint3D());
+        builder.AddChild(IntensityPositiveRatio.ElementType, static () => new IntensityPositiveRatio());
         builder.AddElement<SpotLight>()
-            .AddAttribute("enabled", a => a.Enabled)
-            .AddAttribute("rad", a => a.Rad, aBuilder =>
+            .AddAttribute("enabled", _ => _.Enabled)
+            .AddAttribute("rad", _ => _.Rad, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
             })
-            .AddAttribute("spotAng", a => a.SpotAng, aBuilder =>
+            .AddAttribute("spotAng", _ => _.SpotAng, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10800000L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10800000L) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(ColorType.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(IntensityPositiveRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(PosPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(LookAtPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>ColorType.</para>
-    /// <para>Represents the following element tag in the schema: am3d:clr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.ColorType? ColorType
+    /// <summary>Represents am3d:clr. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public ColorType? ColorType
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.ColorType;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType);
+        get => GetElement(ColorType.ElementType) as ColorType;
+        set => SetElement(value, ColorType.ElementType);
     }
 
-    /// <summary>
-    /// <para>IntensityPositiveRatio.</para>
-    /// <para>Represents the following element tag in the schema: am3d:intensity.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio? IntensityPositiveRatio
+    /// <summary>Represents am3d:intensity. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public IntensityPositiveRatio? IntensityPositiveRatio
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio.ElementType);
+        get => GetElement(IntensityPositiveRatio.ElementType) as IntensityPositiveRatio;
+        set => SetElement(value, IntensityPositiveRatio.ElementType);
     }
 
-    /// <summary>
-    /// <para>PosPoint3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:pos.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D? PosPoint3D
+    /// <summary>Represents am3d:pos. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public PosPoint3D? PosPoint3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType);
+        get => GetElement(PosPoint3D.ElementType) as PosPoint3D;
+        set => SetElement(value, PosPoint3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>LookAtPoint3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:lookAt.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D? LookAtPoint3D
+    /// <summary>Represents am3d:lookAt. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public LookAtPoint3D? LookAtPoint3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType);
+        get => GetElement(LookAtPoint3D.ElementType) as LookAtPoint3D;
+        set => SetElement(value, LookAtPoint3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: am3d:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents am3d:extLst. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2808,12 +2025,11 @@ public partial class SpotLight : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DirectionalLight Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:dirLight.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.ColorType" /> <c>&lt;am3d:clr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList" /> <c>&lt;am3d:extLst></c></item>
@@ -2824,55 +2040,32 @@ public partial class SpotLight : OpenXmlCompositeElement
 /// </remarks>
 public partial class DirectionalLight : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "dirLight");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_DirectionalLight");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "dirLight"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_DirectionalLight"));
 
-    /// <summary>
-    /// Initializes a new instance of the DirectionalLight class.
-    /// </summary>
     public DirectionalLight()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DirectionalLight class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DirectionalLight(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DirectionalLight class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DirectionalLight(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DirectionalLight class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DirectionalLight(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>enabled, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: enabled</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Enabled
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>angularRad, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: angularRad</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public Int32Value? AngularRad
     {
         get => GetAttribute<Int32Value>();
@@ -2884,91 +2077,61 @@ public partial class DirectionalLight : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.ColorType());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D());
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio());
+        builder.AddChild(ColorType.ElementType, static () => new ColorType());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
+        builder.AddChild(PosPoint3D.ElementType, static () => new PosPoint3D());
+        builder.AddChild(LookAtPoint3D.ElementType, static () => new LookAtPoint3D());
+        builder.AddChild(IlluminancePositiveRatio.ElementType, static () => new IlluminancePositiveRatio());
         builder.AddElement<DirectionalLight>()
-            .AddAttribute("enabled", a => a.Enabled)
-            .AddAttribute("angularRad", a => a.AngularRad, aBuilder =>
+            .AddAttribute("enabled", _ => _.Enabled)
+            .AddAttribute("angularRad", _ => _.AngularRad, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (5400000L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (5400000L) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(ColorType.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(IlluminancePositiveRatio.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(PosPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(LookAtPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>ColorType.</para>
-    /// <para>Represents the following element tag in the schema: am3d:clr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.ColorType? ColorType
+    /// <summary>Represents am3d:clr. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public ColorType? ColorType
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.ColorType;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.ColorType.ElementType);
+        get => GetElement(ColorType.ElementType) as ColorType;
+        set => SetElement(value, ColorType.ElementType);
     }
 
-    /// <summary>
-    /// <para>IlluminancePositiveRatio.</para>
-    /// <para>Represents the following element tag in the schema: am3d:illuminance.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio? IlluminancePositiveRatio
+    /// <summary>Represents am3d:illuminance. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public IlluminancePositiveRatio? IlluminancePositiveRatio
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio.ElementType);
+        get => GetElement(IlluminancePositiveRatio.ElementType) as IlluminancePositiveRatio;
+        set => SetElement(value, IlluminancePositiveRatio.ElementType);
     }
 
-    /// <summary>
-    /// <para>PosPoint3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:pos.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D? PosPoint3D
+    /// <summary>Represents am3d:pos. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public PosPoint3D? PosPoint3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D.ElementType);
+        get => GetElement(PosPoint3D.ElementType) as PosPoint3D;
+        set => SetElement(value, PosPoint3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>LookAtPoint3D.</para>
-    /// <para>Represents the following element tag in the schema: am3d:lookAt.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D? LookAtPoint3D
+    /// <summary>Represents am3d:lookAt. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public LookAtPoint3D? LookAtPoint3D
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D.ElementType);
+        get => GetElement(LookAtPoint3D.ElementType) as LookAtPoint3D;
+        set => SetElement(value, LookAtPoint3D.ElementType);
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: am3d:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents am3d:extLst. xmlns:am3d = http://schemas.microsoft.com/office/drawing/2017/model3d</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Model3D.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2976,15 +2139,12 @@ public partial class DirectionalLight : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the UnknownLight Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is am3d:unkLight.</para>
 /// </summary>
 public partial class UnknownLight : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "unkLight");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_UnknownLight");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/model3d", "unkLight"), new("http://schemas.microsoft.com/office/drawing/2017/model3d", "CT_UnknownLight"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {

@@ -15,27 +15,17 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2010.ExcelAc;
 
 /// <summary>
-/// <para>Defines the List Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x12ac:list.</para>
 /// </summary>
 public partial class List : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac", "list");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Xstring");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac", "list"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Xstring"));
 
-    /// <summary>
-    /// Initializes a new instance of the List class.
-    /// </summary>
     public List()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the List class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public List(string text) : base(text)
     {
     }

@@ -16,12 +16,11 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2019.Excel.RichData2;
 
 /// <summary>
-/// <para>Defines the RichFilterColumn Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:filterColumn.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilters" /> <c>&lt;xlrd2:customFilters></c></item>
@@ -32,37 +31,20 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2;
 /// </remarks>
 public partial class RichFilterColumn : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "filterColumn");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichFilterColumn");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "filterColumn"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichFilterColumn"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichFilterColumn class.
-    /// </summary>
     public RichFilterColumn()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichFilterColumn class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichFilterColumn(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichFilterColumn class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichFilterColumn(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichFilterColumn class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichFilterColumn(string outerXml) : base(outerXml)
     {
     }
@@ -72,84 +54,54 @@ public partial class RichFilterColumn : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilters.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilters());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.DynamicRichFilter.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.DynamicRichFilter());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichFilters.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichFilters());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichTop10.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichTop10());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(CustomRichFilters.ElementType, static () => new CustomRichFilters());
+        builder.AddChild(DynamicRichFilter.ElementType, static () => new DynamicRichFilter());
+        builder.AddChild(RichFilters.ElementType, static () => new RichFilters());
+        builder.AddChild(RichTop10.ElementType, static () => new RichTop10());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichFilters.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichTop10.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilters.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.DynamicRichFilter.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 1, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichFilters.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(RichTop10.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(CustomRichFilters.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(DynamicRichFilter.ElementType, 1, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(ExtensionList.ElementType, 1, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>RichFilters.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:filters.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.RichFilters? RichFilters
+    /// <summary>Represents xlrd2:filters. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public RichFilters? RichFilters
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.RichFilters.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.RichFilters;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.RichFilters.ElementType);
+        get => GetElement(RichFilters.ElementType) as RichFilters;
+        set => SetElement(value, RichFilters.ElementType);
     }
 
-    /// <summary>
-    /// <para>RichTop10.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:top10.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.RichTop10? RichTop10
+    /// <summary>Represents xlrd2:top10. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public RichTop10? RichTop10
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.RichTop10.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.RichTop10;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.RichTop10.ElementType);
+        get => GetElement(RichTop10.ElementType) as RichTop10;
+        set => SetElement(value, RichTop10.ElementType);
     }
 
-    /// <summary>
-    /// <para>CustomRichFilters.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:customFilters.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilters? CustomRichFilters
+    /// <summary>Represents xlrd2:customFilters. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public CustomRichFilters? CustomRichFilters
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilters.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilters;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilters.ElementType);
+        get => GetElement(CustomRichFilters.ElementType) as CustomRichFilters;
+        set => SetElement(value, CustomRichFilters.ElementType);
     }
 
-    /// <summary>
-    /// <para>DynamicRichFilter.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:dynamicFilter.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.DynamicRichFilter? DynamicRichFilter
+    /// <summary>Represents xlrd2:dynamicFilter. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public DynamicRichFilter? DynamicRichFilter
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.DynamicRichFilter.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.DynamicRichFilter;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.DynamicRichFilter.ElementType);
+        get => GetElement(DynamicRichFilter.ElementType) as DynamicRichFilter;
+        set => SetElement(value, DynamicRichFilter.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList? ExtensionList
+    /// <summary>Represents xlrd2:extLst. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -157,90 +109,63 @@ public partial class RichFilterColumn : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichSortCondition Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:richSortCondition.</para>
 /// </summary>
 public partial class RichSortCondition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "richSortCondition");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichSortCondition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "richSortCondition"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichSortCondition"));
 
-    /// <summary>
-    /// <para>richSortKey, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: richSortKey</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? RichSortKey
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>descending, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: descending</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Descending
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sortBy, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: sortBy</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>? SortBy
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>ref, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: ref</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents ref in the schema</summary>
     public StringValue? Reference
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>customList, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: customList</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? CustomList
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dxfId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: dxfId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents dxfId in the schema</summary>
     public UInt32Value? FormatId
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>iconSet, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: iconSet</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>? IconSet
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>iconId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: iconId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? IconId
     {
         get => GetAttribute<UInt32Value>();
@@ -253,17 +178,14 @@ public partial class RichSortCondition : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<RichSortCondition>()
-            .AddAttribute("richSortKey", a => a.RichSortKey)
-            .AddAttribute("descending", a => a.Descending)
-            .AddAttribute("sortBy", a => a.SortBy)
-            .AddAttribute("ref", a => a.Reference, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("customList", a => a.CustomList)
-            .AddAttribute("dxfId", a => a.FormatId)
-            .AddAttribute("iconSet", a => a.IconSet)
-            .AddAttribute("iconId", a => a.IconId);
+            .AddAttribute("richSortKey", _ => _.RichSortKey)
+            .AddAttribute("descending", _ => _.Descending)
+            .AddAttribute("sortBy", _ => _.SortBy)
+            .AddAttribute("ref", _ => _.Reference, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("customList", _ => _.CustomList)
+            .AddAttribute("dxfId", _ => _.FormatId)
+            .AddAttribute("iconSet", _ => _.IconSet)
+            .AddAttribute("iconId", _ => _.IconId);
     }
 
     /// <inheritdoc/>
@@ -271,12 +193,11 @@ public partial class RichSortCondition : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SupportingPropertyBags Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:supportingPropertyBags.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayData" /> <c>&lt;xlrd2:spbArrays></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagData" /> <c>&lt;xlrd2:spbData></c></item>
@@ -284,37 +205,20 @@ public partial class RichSortCondition : OpenXmlLeafElement
 /// </remarks>
 public partial class SupportingPropertyBags : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "supportingPropertyBags");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBags");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "supportingPropertyBags"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBags"));
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBags class.
-    /// </summary>
     public SupportingPropertyBags()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBags class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBags(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBags class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBags(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBags class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SupportingPropertyBags(string outerXml) : base(outerXml)
     {
     }
@@ -324,39 +228,27 @@ public partial class SupportingPropertyBags : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayData.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayData());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagData.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagData());
+        builder.AddChild(SupportingPropertyBagArrayData.ElementType, static () => new SupportingPropertyBagArrayData());
+        builder.AddChild(SupportingPropertyBagData.ElementType, static () => new SupportingPropertyBagData());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayData.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagData.ElementType, 1, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(SupportingPropertyBagArrayData.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(SupportingPropertyBagData.ElementType, 1, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>SupportingPropertyBagArrayData.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:spbArrays.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayData? SupportingPropertyBagArrayData
+    /// <summary>Represents xlrd2:spbArrays. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public SupportingPropertyBagArrayData? SupportingPropertyBagArrayData
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayData.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayData;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayData.ElementType);
+        get => GetElement(SupportingPropertyBagArrayData.ElementType) as SupportingPropertyBagArrayData;
+        set => SetElement(value, SupportingPropertyBagArrayData.ElementType);
     }
 
-    /// <summary>
-    /// <para>SupportingPropertyBagData.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:spbData.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagData? SupportingPropertyBagData
+    /// <summary>Represents xlrd2:spbData. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public SupportingPropertyBagData? SupportingPropertyBagData
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagData.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagData;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagData.ElementType);
+        get => GetElement(SupportingPropertyBagData.ElementType) as SupportingPropertyBagData;
+        set => SetElement(value, SupportingPropertyBagData.ElementType);
     }
 
     /// <inheritdoc/>
@@ -395,58 +287,37 @@ public partial class SupportingPropertyBags : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the SupportingPropertyBagStructures Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:spbStructures.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructure" /> <c>&lt;xlrd2:s></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
+///   <item><see cref="SupportingPropertyBagStructure" /> <c>&lt;xlrd2:s></c></item>
 /// </list>
 /// </remarks>
 public partial class SupportingPropertyBagStructures : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "spbStructures");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagStructures");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "spbStructures"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagStructures"));
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagStructures class.
-    /// </summary>
     public SupportingPropertyBagStructures()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagStructures class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBagStructures(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagStructures class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBagStructures(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagStructures class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SupportingPropertyBagStructures(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -458,17 +329,14 @@ public partial class SupportingPropertyBagStructures : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructure.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructure());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(SupportingPropertyBagStructure.ElementType, static () => new SupportingPropertyBagStructure());
         builder.AddElement<SupportingPropertyBagStructures>()
-            .AddAttribute("count", a => a.Count, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructure.ElementType, 0, 0, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(SupportingPropertyBagStructure.ElementType, 0, 0, version: FileFormatVersions.Office2019),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -508,58 +376,37 @@ public partial class SupportingPropertyBagStructures : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the ArrayData Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:arrayData.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.Array" /> <c>&lt;xlrd2:a></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
+///   <item><see cref="Array" /> <c>&lt;xlrd2:a></c></item>
 /// </list>
 /// </remarks>
 public partial class ArrayData : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "arrayData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_ArrayData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "arrayData"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_ArrayData"));
 
-    /// <summary>
-    /// Initializes a new instance of the ArrayData class.
-    /// </summary>
     public ArrayData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArrayData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ArrayData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArrayData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ArrayData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArrayData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ArrayData(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -571,17 +418,14 @@ public partial class ArrayData : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.Array.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.Array());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Array.ElementType, static () => new Array());
         builder.AddElement<ArrayData>()
-            .AddAttribute("count", a => a.Count, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.Array.ElementType, 0, 0, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(Array.ElementType, 0, 0, version: FileFormatVersions.Office2019),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -621,12 +465,11 @@ public partial class ArrayData : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the RichStylesheet Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:richStyleSheet.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.Dxfs" /> <c>&lt;xlrd2:dxfs></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
@@ -636,37 +479,20 @@ public partial class ArrayData : OpenXmlPartRootElement
 /// </remarks>
 public partial class RichStylesheet : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "richStyleSheet");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichStylesheet");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "richStyleSheet"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichStylesheet"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichStylesheet class.
-    /// </summary>
     public RichStylesheet()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichStylesheet class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichStylesheet(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichStylesheet class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichStylesheet(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichStylesheet class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichStylesheet(string outerXml) : base(outerXml)
     {
     }
@@ -676,69 +502,45 @@ public partial class RichStylesheet : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.Dxfs.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.Dxfs());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperties.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperties());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichStyles.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichStyles());
+        builder.AddChild(Dxfs.ElementType, static () => new Dxfs());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(RichFormatProperties.ElementType, static () => new RichFormatProperties());
+        builder.AddChild(RichStyles.ElementType, static () => new RichStyles());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.Dxfs.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperties.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichStyles.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(Dxfs.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(RichFormatProperties.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(RichStyles.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>Dxfs.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:dxfs.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.Dxfs? Dxfs
+    /// <summary>Represents xlrd2:dxfs. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public Dxfs? Dxfs
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.Dxfs.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.Dxfs;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.Dxfs.ElementType);
+        get => GetElement(Dxfs.ElementType) as Dxfs;
+        set => SetElement(value, Dxfs.ElementType);
     }
 
-    /// <summary>
-    /// <para>RichFormatProperties.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:richProperties.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperties? RichFormatProperties
+    /// <summary>Represents xlrd2:richProperties. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public RichFormatProperties? RichFormatProperties
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperties.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperties;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperties.ElementType);
+        get => GetElement(RichFormatProperties.ElementType) as RichFormatProperties;
+        set => SetElement(value, RichFormatProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>RichStyles.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:richStyles.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.RichStyles? RichStyles
+    /// <summary>Represents xlrd2:richStyles. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public RichStyles? RichStyles
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.RichStyles.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.RichStyles;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.RichStyles.ElementType);
+        get => GetElement(RichStyles.ElementType) as RichStyles;
+        set => SetElement(value, RichStyles.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList? ExtensionList
+    /// <summary>Represents xlrd2:extLst. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -777,12 +579,11 @@ public partial class RichStylesheet : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the RichValueTypesInfo Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:rvTypesInfo.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueGlobalType" /> <c>&lt;xlrd2:global></c></item>
@@ -791,37 +592,20 @@ public partial class RichStylesheet : OpenXmlPartRootElement
 /// </remarks>
 public partial class RichValueTypesInfo : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "rvTypesInfo");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueTypesInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "rvTypesInfo"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueTypesInfo"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypesInfo class.
-    /// </summary>
     public RichValueTypesInfo()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypesInfo class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueTypesInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypesInfo class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueTypesInfo(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypesInfo class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichValueTypesInfo(string outerXml) : base(outerXml)
     {
     }
@@ -831,54 +615,36 @@ public partial class RichValueTypesInfo : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichValueGlobalType.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichValueGlobalType());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypes.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypes());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(RichValueGlobalType.ElementType, static () => new RichValueGlobalType());
+        builder.AddChild(RichValueTypes.ElementType, static () => new RichValueTypes());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichValueGlobalType.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypes.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichValueGlobalType.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(RichValueTypes.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>RichValueGlobalType.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:global.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.RichValueGlobalType? RichValueGlobalType
+    /// <summary>Represents xlrd2:global. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public RichValueGlobalType? RichValueGlobalType
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.RichValueGlobalType.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.RichValueGlobalType;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.RichValueGlobalType.ElementType);
+        get => GetElement(RichValueGlobalType.ElementType) as RichValueGlobalType;
+        set => SetElement(value, RichValueGlobalType.ElementType);
     }
 
-    /// <summary>
-    /// <para>RichValueTypes.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:types.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypes? RichValueTypes
+    /// <summary>Represents xlrd2:types. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public RichValueTypes? RichValueTypes
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypes.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypes;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypes.ElementType);
+        get => GetElement(RichValueTypes.ElementType) as RichValueTypes;
+        set => SetElement(value, RichValueTypes.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList? ExtensionList
+    /// <summary>Represents xlrd2:extLst. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -917,51 +683,33 @@ public partial class RichValueTypesInfo : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the RichFilters Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:filters.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichDateGroupItem" /> <c>&lt;xlrd2:dateGroupItem></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichFilter" /> <c>&lt;xlrd2:filter></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
+///   <item><see cref="RichDateGroupItem" /> <c>&lt;xlrd2:dateGroupItem></c></item>
+///   <item><see cref="RichFilter" /> <c>&lt;xlrd2:filter></c></item>
 /// </list>
 /// </remarks>
 public partial class RichFilters : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "filters");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichFilters");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "filters"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichFilters"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichFilters class.
-    /// </summary>
     public RichFilters()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichFilters class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichFilters(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichFilters class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichFilters(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichFilters class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichFilters(string outerXml) : base(outerXml)
     {
     }
@@ -971,14 +719,14 @@ public partial class RichFilters : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichDateGroupItem.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichDateGroupItem());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichFilter.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichFilter());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(RichDateGroupItem.ElementType, static () => new RichDateGroupItem());
+        builder.AddChild(RichFilter.ElementType, static () => new RichFilter());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichFilter.ElementType, 0, 0, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichDateGroupItem.ElementType, 0, 0, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichFilter.ElementType, 0, 0, version: FileFormatVersions.Office2019),
+            new ElementParticle(RichDateGroupItem.ElementType, 0, 0, version: FileFormatVersions.Office2019),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -987,60 +735,41 @@ public partial class RichFilters : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichTop10 Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:top10.</para>
 /// </summary>
 public partial class RichTop10 : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "top10");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichTop10");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "top10"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichTop10"));
 
-    /// <summary>
-    /// <para>key, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: key</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Key
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Top</para>
-    /// <para>Represents the following attribute in the schema: top</para>
-    /// </summary>
     public BooleanValue? Top
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Filter by Percent</para>
-    /// <para>Represents the following attribute in the schema: percent</para>
-    /// </summary>
+    /// <summary>Filter by Percent</summary>
     public BooleanValue? Percent
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Top or Bottom Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Top or Bottom Value</summary>
     public DoubleValue? Val
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Filter Value</para>
-    /// <para>Represents the following attribute in the schema: filterVal</para>
-    /// </summary>
+    /// <summary>Represents filterVal in the schema</summary>
     public DoubleValue? FilterValue
     {
         get => GetAttribute<DoubleValue>();
@@ -1053,14 +782,11 @@ public partial class RichTop10 : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<RichTop10>()
-            .AddAttribute("key", a => a.Key)
-            .AddAttribute("top", a => a.Top)
-            .AddAttribute("percent", a => a.Percent)
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("filterVal", a => a.FilterValue);
+            .AddAttribute("key", _ => _.Key)
+            .AddAttribute("top", _ => _.Top)
+            .AddAttribute("percent", _ => _.Percent)
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("filterVal", _ => _.FilterValue);
     }
 
     /// <inheritdoc/>
@@ -1068,58 +794,37 @@ public partial class RichTop10 : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the CustomRichFilters Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:customFilters.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilter" /> <c>&lt;xlrd2:customFilter></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
+///   <item><see cref="CustomRichFilter" /> <c>&lt;xlrd2:customFilter></c></item>
 /// </list>
 /// </remarks>
 public partial class CustomRichFilters : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "customFilters");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_CustomRichFilters");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "customFilters"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_CustomRichFilters"));
 
-    /// <summary>
-    /// Initializes a new instance of the CustomRichFilters class.
-    /// </summary>
     public CustomRichFilters()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CustomRichFilters class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CustomRichFilters(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CustomRichFilters class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CustomRichFilters(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CustomRichFilters class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CustomRichFilters(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>and, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: and</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? And
     {
         get => GetAttribute<BooleanValue>();
@@ -1131,16 +836,16 @@ public partial class CustomRichFilters : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilter.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilter());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(CustomRichFilter.ElementType, static () => new CustomRichFilter());
         builder.AddElement<CustomRichFilters>()
-            .AddAttribute("and", a => a.And);
+            .AddAttribute("and", _ => _.And);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 1, 2)
             {
-                new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.CustomRichFilter.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-                new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+                new ElementParticle(CustomRichFilter.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+                new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
             }
         };
     }
@@ -1150,70 +855,49 @@ public partial class CustomRichFilters : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DynamicRichFilter Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:dynamicFilter.</para>
 /// </summary>
 public partial class DynamicRichFilter : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "dynamicFilter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_DynamicRichFilter");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "dynamicFilter"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_DynamicRichFilter"));
 
-    /// <summary>
-    /// <para>key, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: key</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Key
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Dynamic filter type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Dynamic filter type</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.DynamicFilterValues>? Type
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DynamicFilterValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Value</summary>
     public DoubleValue? Val
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Max Value</para>
-    /// <para>Represents the following attribute in the schema: maxVal</para>
-    /// </summary>
+    /// <summary>Max Value</summary>
     public DoubleValue? MaxVal
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>valIso, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: valIso</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public DateTimeValue? ValIso
     {
         get => GetAttribute<DateTimeValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>maxValIso, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: maxValIso</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public DateTimeValue? MaxValIso
     {
         get => GetAttribute<DateTimeValue>();
@@ -1226,21 +910,12 @@ public partial class DynamicRichFilter : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<DynamicRichFilter>()
-            .AddAttribute("key", a => a.Key)
-            .AddAttribute("type", a => a.Type, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("val", a => a.Val)
-            .AddAttribute("maxVal", a => a.MaxVal)
-            .AddAttribute("valIso", a => a.ValIso, aBuilder =>
-            {
-                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-            })
-            .AddAttribute("maxValIso", a => a.MaxValIso, aBuilder =>
-            {
-                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-            });
+            .AddAttribute("key", _ => _.Key)
+            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("val", _ => _.Val)
+            .AddAttribute("maxVal", _ => _.MaxVal)
+            .AddAttribute("valIso", _ => _.ValIso, _ => _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010)))
+            .AddAttribute("maxValIso", _ => _.MaxValIso, _ => _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010)));
     }
 
     /// <inheritdoc/>
@@ -1248,49 +923,31 @@ public partial class DynamicRichFilter : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ExtensionList Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -1318,50 +975,35 @@ public partial class ExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichFilter Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:filter.</para>
 /// </summary>
 public partial class RichFilter : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "filter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichFilter");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "filter"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichFilter"));
 
-    /// <summary>
-    /// <para>key, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: key</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Key
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>blank, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: blank</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Blank
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>nodata, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: nodata</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Nodata
     {
         get => GetAttribute<BooleanValue>();
@@ -1374,10 +1016,10 @@ public partial class RichFilter : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<RichFilter>()
-            .AddAttribute("key", a => a.Key)
-            .AddAttribute("val", a => a.Val)
-            .AddAttribute("blank", a => a.Blank)
-            .AddAttribute("nodata", a => a.Nodata);
+            .AddAttribute("key", _ => _.Key)
+            .AddAttribute("val", _ => _.Val)
+            .AddAttribute("blank", _ => _.Blank)
+            .AddAttribute("nodata", _ => _.Nodata);
     }
 
     /// <inheritdoc/>
@@ -1385,90 +1027,56 @@ public partial class RichFilter : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the RichDateGroupItem Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:dateGroupItem.</para>
 /// </summary>
 public partial class RichDateGroupItem : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "dateGroupItem");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichDateGroupItem");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "dateGroupItem"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichDateGroupItem"));
 
-    /// <summary>
-    /// <para>key, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: key</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Key
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Year</para>
-    /// <para>Represents the following attribute in the schema: year</para>
-    /// </summary>
     public UInt16Value? Year
     {
         get => GetAttribute<UInt16Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Month</para>
-    /// <para>Represents the following attribute in the schema: month</para>
-    /// </summary>
     public UInt16Value? Month
     {
         get => GetAttribute<UInt16Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Day</para>
-    /// <para>Represents the following attribute in the schema: day</para>
-    /// </summary>
     public UInt16Value? Day
     {
         get => GetAttribute<UInt16Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Hour</para>
-    /// <para>Represents the following attribute in the schema: hour</para>
-    /// </summary>
     public UInt16Value? Hour
     {
         get => GetAttribute<UInt16Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Minute</para>
-    /// <para>Represents the following attribute in the schema: minute</para>
-    /// </summary>
     public UInt16Value? Minute
     {
         get => GetAttribute<UInt16Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Second</para>
-    /// <para>Represents the following attribute in the schema: second</para>
-    /// </summary>
     public UInt16Value? Second
     {
         get => GetAttribute<UInt16Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Date Time Grouping</para>
-    /// <para>Represents the following attribute in the schema: dateTimeGrouping</para>
-    /// </summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.DateTimeGroupingValues>? DateTimeGrouping
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DateTimeGroupingValues>>();
@@ -1481,20 +1089,14 @@ public partial class RichDateGroupItem : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<RichDateGroupItem>()
-            .AddAttribute("key", a => a.Key)
-            .AddAttribute("year", a => a.Year, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("month", a => a.Month)
-            .AddAttribute("day", a => a.Day)
-            .AddAttribute("hour", a => a.Hour)
-            .AddAttribute("minute", a => a.Minute)
-            .AddAttribute("second", a => a.Second)
-            .AddAttribute("dateTimeGrouping", a => a.DateTimeGrouping, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("key", _ => _.Key)
+            .AddAttribute("year", _ => _.Year, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("month", _ => _.Month)
+            .AddAttribute("day", _ => _.Day)
+            .AddAttribute("hour", _ => _.Hour)
+            .AddAttribute("minute", _ => _.Minute)
+            .AddAttribute("second", _ => _.Second)
+            .AddAttribute("dateTimeGrouping", _ => _.DateTimeGrouping, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1502,40 +1104,28 @@ public partial class RichDateGroupItem : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the CustomRichFilter Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:customFilter.</para>
 /// </summary>
 public partial class CustomRichFilter : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "customFilter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_CustomRichFilter");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "customFilter"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_CustomRichFilter"));
 
-    /// <summary>
-    /// <para>key, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: key</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Key
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Filter Comparison Operator</para>
-    /// <para>Represents the following attribute in the schema: operator</para>
-    /// </summary>
+    /// <summary>Filter Comparison Operator</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.FilterOperatorValues>? Operator
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.FilterOperatorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Top or Bottom Value</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Top or Bottom Value</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -1548,9 +1138,9 @@ public partial class CustomRichFilter : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<CustomRichFilter>()
-            .AddAttribute("key", a => a.Key)
-            .AddAttribute("operator", a => a.Operator)
-            .AddAttribute("val", a => a.Val);
+            .AddAttribute("key", _ => _.Key)
+            .AddAttribute("operator", _ => _.Operator)
+            .AddAttribute("val", _ => _.Val);
     }
 
     /// <inheritdoc/>
@@ -1558,58 +1148,37 @@ public partial class CustomRichFilter : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SupportingPropertyBagArrayData Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:spbArrays.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArray" /> <c>&lt;xlrd2:a></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
+///   <item><see cref="SupportingPropertyBagArray" /> <c>&lt;xlrd2:a></c></item>
 /// </list>
 /// </remarks>
 public partial class SupportingPropertyBagArrayData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "spbArrays");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagArrayData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "spbArrays"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagArrayData"));
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagArrayData class.
-    /// </summary>
     public SupportingPropertyBagArrayData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagArrayData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBagArrayData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagArrayData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBagArrayData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagArrayData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SupportingPropertyBagArrayData(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -1621,17 +1190,14 @@ public partial class SupportingPropertyBagArrayData : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArray.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArray());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(SupportingPropertyBagArray.ElementType, static () => new SupportingPropertyBagArray());
         builder.AddElement<SupportingPropertyBagArrayData>()
-            .AddAttribute("count", a => a.Count, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArray.ElementType, 0, 0, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(SupportingPropertyBagArray.ElementType, 0, 0, version: FileFormatVersions.Office2019),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -1640,58 +1206,37 @@ public partial class SupportingPropertyBagArrayData : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SupportingPropertyBagData Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:spbData.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBag" /> <c>&lt;xlrd2:spb></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
+///   <item><see cref="SupportingPropertyBag" /> <c>&lt;xlrd2:spb></c></item>
 /// </list>
 /// </remarks>
 public partial class SupportingPropertyBagData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "spbData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "spbData"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagData"));
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagData class.
-    /// </summary>
     public SupportingPropertyBagData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBagData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBagData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SupportingPropertyBagData(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -1703,17 +1248,14 @@ public partial class SupportingPropertyBagData : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBag.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBag());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(SupportingPropertyBag.ElementType, static () => new SupportingPropertyBag());
         builder.AddElement<SupportingPropertyBagData>()
-            .AddAttribute("count", a => a.Count, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBag.ElementType, 0, 0, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(SupportingPropertyBag.ElementType, 0, 0, version: FileFormatVersions.Office2019),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -1722,57 +1264,36 @@ public partial class SupportingPropertyBagData : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SupportingPropertyBag Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:spb.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagValue" /> <c>&lt;xlrd2:v></c></item>
+///   <item><see cref="SupportingPropertyBagValue" /> <c>&lt;xlrd2:v></c></item>
 /// </list>
 /// </remarks>
 public partial class SupportingPropertyBag : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "spb");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBag");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "spb"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBag"));
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBag class.
-    /// </summary>
     public SupportingPropertyBag()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBag class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBag(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBag class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBag(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBag class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SupportingPropertyBag(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>s, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: s</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? S
     {
         get => GetAttribute<UInt32Value>();
@@ -1784,15 +1305,12 @@ public partial class SupportingPropertyBag : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagValue.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagValue());
+        builder.AddChild(SupportingPropertyBagValue.ElementType, static () => new SupportingPropertyBagValue());
         builder.AddElement<SupportingPropertyBag>()
-            .AddAttribute("s", a => a.S, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("s", _ => _.S, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagValue.ElementType, 1, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(SupportingPropertyBagValue.ElementType, 1, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -1801,27 +1319,17 @@ public partial class SupportingPropertyBag : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SupportingPropertyBagValue Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:v.</para>
 /// </summary>
 public partial class SupportingPropertyBagValue : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "v");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagValue");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "v"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagValue"));
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagValue class.
-    /// </summary>
     public SupportingPropertyBagValue()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagValue class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public SupportingPropertyBagValue(string text) : base(text)
     {
     }
@@ -1843,49 +1351,31 @@ public partial class SupportingPropertyBagValue : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the SupportingPropertyBagStructure Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:s.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagKey" /> <c>&lt;xlrd2:k></c></item>
+///   <item><see cref="SupportingPropertyBagKey" /> <c>&lt;xlrd2:k></c></item>
 /// </list>
 /// </remarks>
 public partial class SupportingPropertyBagStructure : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "s");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagStructure");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "s"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagStructure"));
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagStructure class.
-    /// </summary>
     public SupportingPropertyBagStructure()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagStructure class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBagStructure(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagStructure class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBagStructure(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagStructure class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SupportingPropertyBagStructure(string outerXml) : base(outerXml)
     {
     }
@@ -1895,10 +1385,10 @@ public partial class SupportingPropertyBagStructure : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagKey.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagKey());
+        builder.AddChild(SupportingPropertyBagKey.ElementType, static () => new SupportingPropertyBagKey());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagKey.ElementType, 1, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(SupportingPropertyBagKey.ElementType, 1, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -1907,33 +1397,24 @@ public partial class SupportingPropertyBagStructure : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SupportingPropertyBagKey Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:k.</para>
 /// </summary>
 public partial class SupportingPropertyBagKey : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "k");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagKey");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "k"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagKey"));
 
-    /// <summary>
-    /// <para>n, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: n</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? N
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>t, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: t</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagValueType>? T
+    /// <summary>Only available in Office 2019 and later</summary>
+    public EnumValue<SupportingPropertyBagValueType>? T
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagValueType>>();
+        get => GetAttribute<EnumValue<SupportingPropertyBagValueType>>();
         set => SetAttribute(value);
     }
 
@@ -1943,11 +1424,8 @@ public partial class SupportingPropertyBagKey : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<SupportingPropertyBagKey>()
-            .AddAttribute("n", a => a.N, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("t", a => a.T);
+            .AddAttribute("n", _ => _.N, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("t", _ => _.T);
     }
 
     /// <inheritdoc/>
@@ -1955,57 +1433,36 @@ public partial class SupportingPropertyBagKey : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SupportingPropertyBagArray Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:a.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayValue" /> <c>&lt;xlrd2:v></c></item>
+///   <item><see cref="SupportingPropertyBagArrayValue" /> <c>&lt;xlrd2:v></c></item>
 /// </list>
 /// </remarks>
 public partial class SupportingPropertyBagArray : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "a");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagArray");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "a"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagArray"));
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagArray class.
-    /// </summary>
     public SupportingPropertyBagArray()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagArray class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBagArray(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagArray class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SupportingPropertyBagArray(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagArray class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SupportingPropertyBagArray(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -2017,15 +1474,12 @@ public partial class SupportingPropertyBagArray : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayValue.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayValue());
+        builder.AddChild(SupportingPropertyBagArrayValue.ElementType, static () => new SupportingPropertyBagArrayValue());
         builder.AddElement<SupportingPropertyBagArray>()
-            .AddAttribute("count", a => a.Count, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayValue.ElementType, 1, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(SupportingPropertyBagArrayValue.ElementType, 1, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -2034,27 +1488,17 @@ public partial class SupportingPropertyBagArray : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SupportingPropertyBagArrayValue Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:v.</para>
 /// </summary>
 public partial class SupportingPropertyBagArrayValue : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "v");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagArrayValue");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "v"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_SupportingPropertyBagArrayValue"));
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagArrayValue class.
-    /// </summary>
     public SupportingPropertyBagArrayValue()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SupportingPropertyBagArrayValue class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public SupportingPropertyBagArrayValue(string text) : base(text)
     {
     }
@@ -2064,13 +1508,10 @@ public partial class SupportingPropertyBagArrayValue : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>t, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: t</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayValueType>? T
+    /// <summary>Only available in Office 2019 and later</summary>
+    public EnumValue<SupportingPropertyBagArrayValueType>? T
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayValueType>>();
+        get => GetAttribute<EnumValue<SupportingPropertyBagArrayValueType>>();
         set => SetAttribute(value);
     }
 
@@ -2080,7 +1521,7 @@ public partial class SupportingPropertyBagArrayValue : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<SupportingPropertyBagArrayValue>()
-            .AddAttribute("t", a => a.T);
+            .AddAttribute("t", _ => _.T);
     }
 
     /// <inheritdoc/>
@@ -2088,67 +1529,43 @@ public partial class SupportingPropertyBagArrayValue : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Array Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:a.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ArrayValue" /> <c>&lt;xlrd2:v></c></item>
+///   <item><see cref="ArrayValue" /> <c>&lt;xlrd2:v></c></item>
 /// </list>
 /// </remarks>
 public partial class Array : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "a");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_Array");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "a"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_Array"));
 
-    /// <summary>
-    /// Initializes a new instance of the Array class.
-    /// </summary>
     public Array()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Array class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Array(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Array class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Array(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Array class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Array(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>r, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: r</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? R
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>c, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: c</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? C
     {
         get => GetAttribute<UInt32Value>();
@@ -2160,16 +1577,13 @@ public partial class Array : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ArrayValue.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ArrayValue());
+        builder.AddChild(ArrayValue.ElementType, static () => new ArrayValue());
         builder.AddElement<Array>()
-            .AddAttribute("r", a => a.R, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("c", a => a.C);
+            .AddAttribute("r", _ => _.R, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("c", _ => _.C);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ArrayValue.ElementType, 1, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(ArrayValue.ElementType, 1, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -2178,27 +1592,17 @@ public partial class Array : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ArrayValue Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:v.</para>
 /// </summary>
 public partial class ArrayValue : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "v");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_ArrayValue");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "v"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_ArrayValue"));
 
-    /// <summary>
-    /// Initializes a new instance of the ArrayValue class.
-    /// </summary>
     public ArrayValue()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArrayValue class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ArrayValue(string text) : base(text)
     {
     }
@@ -2208,13 +1612,10 @@ public partial class ArrayValue : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>t, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: t</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2019.Excel.RichData2.ArrayValueType>? T
+    /// <summary>Only available in Office 2019 and later</summary>
+    public EnumValue<ArrayValueType>? T
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2019.Excel.RichData2.ArrayValueType>>();
+        get => GetAttribute<EnumValue<ArrayValueType>>();
         set => SetAttribute(value);
     }
 
@@ -2224,7 +1625,7 @@ public partial class ArrayValue : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<ArrayValue>()
-            .AddAttribute("t", a => a.T);
+            .AddAttribute("t", _ => _.T);
     }
 
     /// <inheritdoc/>
@@ -2232,57 +1633,36 @@ public partial class ArrayValue : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Dxfs Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:dxfs.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.DifferentialFormat" /> <c>&lt;x:dxf></c></item>
 /// </list>
 /// </remarks>
 public partial class Dxfs : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "dxfs");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxfs");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "dxfs"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxfs"));
 
-    /// <summary>
-    /// Initializes a new instance of the Dxfs class.
-    /// </summary>
     public Dxfs()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Dxfs class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Dxfs(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Dxfs class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Dxfs(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Dxfs class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Dxfs(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Format Count</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Format Count</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -2296,7 +1676,7 @@ public partial class Dxfs : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(OfficeOpenXml.Spreadsheet.DifferentialFormat.ElementType, static () => new OfficeOpenXml.Spreadsheet.DifferentialFormat());
         builder.AddElement<Dxfs>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.DifferentialFormat.ElementType, 0, 0)
@@ -2308,49 +1688,31 @@ public partial class Dxfs : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichFormatProperties Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:richProperties.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperty" /> <c>&lt;xlrd2:rPr></c></item>
+///   <item><see cref="RichFormatProperty" /> <c>&lt;xlrd2:rPr></c></item>
 /// </list>
 /// </remarks>
 public partial class RichFormatProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "richProperties");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichFormatProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "richProperties"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichFormatProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichFormatProperties class.
-    /// </summary>
     public RichFormatProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichFormatProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichFormatProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichFormatProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichFormatProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichFormatProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichFormatProperties(string outerXml) : base(outerXml)
     {
     }
@@ -2360,10 +1722,10 @@ public partial class RichFormatProperties : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperty.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperty());
+        builder.AddChild(RichFormatProperty.ElementType, static () => new RichFormatProperty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperty.ElementType, 1, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichFormatProperty.ElementType, 1, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -2372,49 +1734,31 @@ public partial class RichFormatProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichStyles Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:richStyles.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichStyle" /> <c>&lt;xlrd2:rSty></c></item>
+///   <item><see cref="RichStyle" /> <c>&lt;xlrd2:rSty></c></item>
 /// </list>
 /// </remarks>
 public partial class RichStyles : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "richStyles");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichStyles");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "richStyles"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichStyles"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichStyles class.
-    /// </summary>
     public RichStyles()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichStyles class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichStyles(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichStyles class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichStyles(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichStyles class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichStyles(string outerXml) : base(outerXml)
     {
     }
@@ -2424,10 +1768,10 @@ public partial class RichStyles : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichStyle.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichStyle());
+        builder.AddChild(RichStyle.ElementType, static () => new RichStyle());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichStyle.ElementType, 1, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichStyle.ElementType, 1, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -2436,33 +1780,24 @@ public partial class RichStyles : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichFormatProperty Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:rPr.</para>
 /// </summary>
 public partial class RichFormatProperty : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "rPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichFormatProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "rPr"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichFormatProperty"));
 
-    /// <summary>
-    /// <para>n, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: n</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? N
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>t, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: t</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2019.Excel.RichData2.RichFormatPropertyType>? T
+    /// <summary>Only available in Office 2019 and later</summary>
+    public EnumValue<RichFormatPropertyType>? T
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2019.Excel.RichData2.RichFormatPropertyType>>();
+        get => GetAttribute<EnumValue<RichFormatPropertyType>>();
         set => SetAttribute(value);
     }
 
@@ -2472,14 +1807,8 @@ public partial class RichFormatProperty : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<RichFormatProperty>()
-            .AddAttribute("n", a => a.N, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("t", a => a.T, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("n", _ => _.N, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("t", _ => _.T, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -2487,57 +1816,36 @@ public partial class RichFormatProperty : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the RichStyle Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:rSty.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichStylePropertyValue" /> <c>&lt;xlrd2:rpv></c></item>
+///   <item><see cref="RichStylePropertyValue" /> <c>&lt;xlrd2:rpv></c></item>
 /// </list>
 /// </remarks>
 public partial class RichStyle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "rSty");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichStyle");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "rSty"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichStyle"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichStyle class.
-    /// </summary>
     public RichStyle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichStyle class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichStyle class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichStyle(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichStyle class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichStyle(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>dxfid, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: dxfid</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? Dxfid
     {
         get => GetAttribute<UInt32Value>();
@@ -2549,12 +1857,12 @@ public partial class RichStyle : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichStylePropertyValue.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichStylePropertyValue());
+        builder.AddChild(RichStylePropertyValue.ElementType, static () => new RichStylePropertyValue());
         builder.AddElement<RichStyle>()
-            .AddAttribute("dxfid", a => a.Dxfid);
+            .AddAttribute("dxfid", _ => _.Dxfid);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichStylePropertyValue.ElementType, 0, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichStylePropertyValue.ElementType, 0, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -2563,27 +1871,17 @@ public partial class RichStyle : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichStylePropertyValue Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:rpv.</para>
 /// </summary>
 public partial class RichStylePropertyValue : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "rpv");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichStylePropertyValue");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "rpv"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichStylePropertyValue"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichStylePropertyValue class.
-    /// </summary>
     public RichStylePropertyValue()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichStylePropertyValue class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public RichStylePropertyValue(string text) : base(text)
     {
     }
@@ -2593,10 +1891,7 @@ public partial class RichStylePropertyValue : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>i, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: i</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public UInt32Value? I
     {
         get => GetAttribute<UInt32Value>();
@@ -2609,10 +1904,7 @@ public partial class RichStylePropertyValue : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<RichStylePropertyValue>()
-            .AddAttribute("i", a => a.I, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("i", _ => _.I, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -2620,12 +1912,11 @@ public partial class RichStylePropertyValue : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the RichValueGlobalType Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:global.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags" /> <c>&lt;xlrd2:keyFlags></c></item>
@@ -2633,37 +1924,20 @@ public partial class RichStylePropertyValue : OpenXmlLeafTextElement
 /// </remarks>
 public partial class RichValueGlobalType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "global");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueGlobalType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "global"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueGlobalType"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueGlobalType class.
-    /// </summary>
     public RichValueGlobalType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueGlobalType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueGlobalType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueGlobalType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueGlobalType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueGlobalType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichValueGlobalType(string outerXml) : base(outerXml)
     {
     }
@@ -2673,39 +1947,27 @@ public partial class RichValueGlobalType : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(RichValueTypeKeyFlags.ElementType, static () => new RichValueTypeKeyFlags());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichValueTypeKeyFlags.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>RichValueTypeKeyFlags.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:keyFlags.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags? RichValueTypeKeyFlags
+    /// <summary>Represents xlrd2:keyFlags. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public RichValueTypeKeyFlags? RichValueTypeKeyFlags
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags.ElementType);
+        get => GetElement(RichValueTypeKeyFlags.ElementType) as RichValueTypeKeyFlags;
+        set => SetElement(value, RichValueTypeKeyFlags.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList? ExtensionList
+    /// <summary>Represents xlrd2:extLst. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2713,49 +1975,31 @@ public partial class RichValueGlobalType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichValueTypes Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:types.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueType" /> <c>&lt;xlrd2:type></c></item>
+///   <item><see cref="RichValueType" /> <c>&lt;xlrd2:type></c></item>
 /// </list>
 /// </remarks>
 public partial class RichValueTypes : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "types");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueTypes");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "types"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueTypes"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypes class.
-    /// </summary>
     public RichValueTypes()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypes class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueTypes(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypes class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueTypes(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypes class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichValueTypes(string outerXml) : base(outerXml)
     {
     }
@@ -2765,10 +2009,10 @@ public partial class RichValueTypes : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichValueType.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichValueType());
+        builder.AddChild(RichValueType.ElementType, static () => new RichValueType());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichValueType.ElementType, 0, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichValueType.ElementType, 0, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -2777,12 +2021,11 @@ public partial class RichValueTypes : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichValueType Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:type.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" /> <c>&lt;xlrd2:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags" /> <c>&lt;xlrd2:keyFlags></c></item>
@@ -2790,45 +2033,25 @@ public partial class RichValueTypes : OpenXmlCompositeElement
 /// </remarks>
 public partial class RichValueType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "type");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "type"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueType"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueType class.
-    /// </summary>
     public RichValueType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichValueType(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -2840,44 +2063,29 @@ public partial class RichValueType : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(RichValueTypeKeyFlags.ElementType, static () => new RichValueTypeKeyFlags());
         builder.AddElement<RichValueType>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichValueTypeKeyFlags.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>RichValueTypeKeyFlags.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:keyFlags.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags? RichValueTypeKeyFlags
+    /// <summary>Represents xlrd2:keyFlags. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public RichValueTypeKeyFlags? RichValueTypeKeyFlags
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags.ElementType);
+        get => GetElement(RichValueTypeKeyFlags.ElementType) as RichValueTypeKeyFlags;
+        set => SetElement(value, RichValueTypeKeyFlags.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: xlrd2:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList? ExtensionList
+    /// <summary>Represents xlrd2:extLst. xmlns:xlrd2 = http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType) as OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2885,49 +2093,31 @@ public partial class RichValueType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichValueTypeKeyFlags Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:keyFlags.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeReservedKey" /> <c>&lt;xlrd2:key></c></item>
+///   <item><see cref="RichValueTypeReservedKey" /> <c>&lt;xlrd2:key></c></item>
 /// </list>
 /// </remarks>
 public partial class RichValueTypeKeyFlags : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "keyFlags");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueTypeKeyFlags");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "keyFlags"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueTypeKeyFlags"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypeKeyFlags class.
-    /// </summary>
     public RichValueTypeKeyFlags()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypeKeyFlags class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueTypeKeyFlags(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypeKeyFlags class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueTypeKeyFlags(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypeKeyFlags class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichValueTypeKeyFlags(string outerXml) : base(outerXml)
     {
     }
@@ -2937,10 +2127,10 @@ public partial class RichValueTypeKeyFlags : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeReservedKey.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeReservedKey());
+        builder.AddChild(RichValueTypeReservedKey.ElementType, static () => new RichValueTypeReservedKey());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeReservedKey.ElementType, 1, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichValueTypeReservedKey.ElementType, 1, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -2949,57 +2139,36 @@ public partial class RichValueTypeKeyFlags : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichValueTypeReservedKey Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:key.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeReservedKeyFlag" /> <c>&lt;xlrd2:flag></c></item>
+///   <item><see cref="RichValueTypeReservedKeyFlag" /> <c>&lt;xlrd2:flag></c></item>
 /// </list>
 /// </remarks>
 public partial class RichValueTypeReservedKey : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "key");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueTypeReservedKey");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "key"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueTypeReservedKey"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypeReservedKey class.
-    /// </summary>
     public RichValueTypeReservedKey()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypeReservedKey class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueTypeReservedKey(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypeReservedKey class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueTypeReservedKey(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueTypeReservedKey class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichValueTypeReservedKey(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -3011,15 +2180,12 @@ public partial class RichValueTypeReservedKey : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeReservedKeyFlag.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeReservedKeyFlag());
+        builder.AddChild(RichValueTypeReservedKeyFlag.ElementType, static () => new RichValueTypeReservedKeyFlag());
         builder.AddElement<RichValueTypeReservedKey>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeReservedKeyFlag.ElementType, 1, 0, version: FileFormatVersions.Office2019)
+            new ElementParticle(RichValueTypeReservedKeyFlag.ElementType, 1, 0, version: FileFormatVersions.Office2019)
         };
     }
 
@@ -3028,30 +2194,21 @@ public partial class RichValueTypeReservedKey : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichValueTypeReservedKeyFlag Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrd2:flag.</para>
 /// </summary>
 public partial class RichValueTypeReservedKeyFlag : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "flag");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueTypeReservedKeyFlag");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "flag"), new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichValueTypeReservedKeyFlag"));
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>value, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: value</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Value
     {
         get => GetAttribute<BooleanValue>();
@@ -3064,29 +2221,17 @@ public partial class RichValueTypeReservedKeyFlag : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<RichValueTypeReservedKeyFlag>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("value", a => a.Value, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("value", _ => _.Value, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RichValueTypeReservedKeyFlag>(deep);
 }
 
-/// <summary>
-/// Defines the SupportingPropertyBagValueType enumeration.
-/// </summary>
 public readonly record struct SupportingPropertyBagValueType : IEnumValue, IEnumValueFactory<SupportingPropertyBagValueType>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SupportingPropertyBagValueType enum instance
-    /// </summary>
     public SupportingPropertyBagValueType(string value) => _value = value;
     SupportingPropertyBagValueType IEnumValueFactory<SupportingPropertyBagValueType>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3102,48 +2247,18 @@ public readonly record struct SupportingPropertyBagValueType : IEnumValue, IEnum
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "d";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
-    /// <summary>
-    /// d.
-    /// <para>When the item is serialized out as xml, its value is "d".</para>
-    /// </summary>
     public static SupportingPropertyBagValueType D => new("d");
-    /// <summary>
-    /// i.
-    /// <para>When the item is serialized out as xml, its value is "i".</para>
-    /// </summary>
     public static SupportingPropertyBagValueType I => new("i");
-    /// <summary>
-    /// b.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
     public static SupportingPropertyBagValueType B => new("b");
-    /// <summary>
-    /// s.
-    /// <para>When the item is serialized out as xml, its value is "s".</para>
-    /// </summary>
     public static SupportingPropertyBagValueType S => new("s");
-    /// <summary>
-    /// spb.
-    /// <para>When the item is serialized out as xml, its value is "spb".</para>
-    /// </summary>
     public static SupportingPropertyBagValueType Spb => new("spb");
-    /// <summary>
-    /// spba.
-    /// <para>When the item is serialized out as xml, its value is "spba".</para>
-    /// </summary>
     public static SupportingPropertyBagValueType Spba => new("spba");
 
 }
 
-/// <summary>
-/// Defines the SupportingPropertyBagArrayValueType enumeration.
-/// </summary>
 public readonly record struct SupportingPropertyBagArrayValueType : IEnumValue, IEnumValueFactory<SupportingPropertyBagArrayValueType>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SupportingPropertyBagArrayValueType enum instance
-    /// </summary>
     public SupportingPropertyBagArrayValueType(string value) => _value = value;
     SupportingPropertyBagArrayValueType IEnumValueFactory<SupportingPropertyBagArrayValueType>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3158,43 +2273,17 @@ public readonly record struct SupportingPropertyBagArrayValueType : IEnumValue, 
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "d";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
-    /// <summary>
-    /// d.
-    /// <para>When the item is serialized out as xml, its value is "d".</para>
-    /// </summary>
     public static SupportingPropertyBagArrayValueType D => new("d");
-    /// <summary>
-    /// i.
-    /// <para>When the item is serialized out as xml, its value is "i".</para>
-    /// </summary>
     public static SupportingPropertyBagArrayValueType I => new("i");
-    /// <summary>
-    /// b.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
     public static SupportingPropertyBagArrayValueType B => new("b");
-    /// <summary>
-    /// s.
-    /// <para>When the item is serialized out as xml, its value is "s".</para>
-    /// </summary>
     public static SupportingPropertyBagArrayValueType S => new("s");
-    /// <summary>
-    /// spb.
-    /// <para>When the item is serialized out as xml, its value is "spb".</para>
-    /// </summary>
     public static SupportingPropertyBagArrayValueType Spb => new("spb");
 
 }
 
-/// <summary>
-/// Defines the ArrayValueType enumeration.
-/// </summary>
 public readonly record struct ArrayValueType : IEnumValue, IEnumValueFactory<ArrayValueType>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ArrayValueType enum instance
-    /// </summary>
     public ArrayValueType(string value) => _value = value;
     ArrayValueType IEnumValueFactory<ArrayValueType>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3211,53 +2300,19 @@ public readonly record struct ArrayValueType : IEnumValue, IEnumValueFactory<Arr
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "d";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
-    /// <summary>
-    /// d.
-    /// <para>When the item is serialized out as xml, its value is "d".</para>
-    /// </summary>
     public static ArrayValueType D => new("d");
-    /// <summary>
-    /// i.
-    /// <para>When the item is serialized out as xml, its value is "i".</para>
-    /// </summary>
     public static ArrayValueType I => new("i");
-    /// <summary>
-    /// b.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
     public static ArrayValueType B => new("b");
-    /// <summary>
-    /// e.
-    /// <para>When the item is serialized out as xml, its value is "e".</para>
-    /// </summary>
     public static ArrayValueType E => new("e");
-    /// <summary>
-    /// s.
-    /// <para>When the item is serialized out as xml, its value is "s".</para>
-    /// </summary>
     public static ArrayValueType S => new("s");
-    /// <summary>
-    /// r.
-    /// <para>When the item is serialized out as xml, its value is "r".</para>
-    /// </summary>
     public static ArrayValueType R => new("r");
-    /// <summary>
-    /// a.
-    /// <para>When the item is serialized out as xml, its value is "a".</para>
-    /// </summary>
     public static ArrayValueType A => new("a");
 
 }
 
-/// <summary>
-/// Defines the RichFormatPropertyType enumeration.
-/// </summary>
 public readonly record struct RichFormatPropertyType : IEnumValue, IEnumValueFactory<RichFormatPropertyType>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new RichFormatPropertyType enum instance
-    /// </summary>
     public RichFormatPropertyType(string value) => _value = value;
     RichFormatPropertyType IEnumValueFactory<RichFormatPropertyType>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3271,25 +2326,9 @@ public readonly record struct RichFormatPropertyType : IEnumValue, IEnumValueFac
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "b";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
-    /// <summary>
-    /// b.
-    /// <para>When the item is serialized out as xml, its value is "b".</para>
-    /// </summary>
     public static RichFormatPropertyType B => new("b");
-    /// <summary>
-    /// n.
-    /// <para>When the item is serialized out as xml, its value is "n".</para>
-    /// </summary>
     public static RichFormatPropertyType N => new("n");
-    /// <summary>
-    /// i.
-    /// <para>When the item is serialized out as xml, its value is "i".</para>
-    /// </summary>
     public static RichFormatPropertyType I => new("i");
-    /// <summary>
-    /// s.
-    /// <para>When the item is serialized out as xml, its value is "s".</para>
-    /// </summary>
     public static RichFormatPropertyType S => new("s");
 
 }

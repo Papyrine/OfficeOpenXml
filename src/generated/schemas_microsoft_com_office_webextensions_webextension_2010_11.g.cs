@@ -16,12 +16,11 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2013.WebExtension;
 
 /// <summary>
-/// <para>Defines the WebExtension Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is we:webextension.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2013.WebExtension.Snapshot" /> <c>&lt;we:snapshot></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList" /> <c>&lt;we:extLst></c></item>
@@ -33,55 +32,32 @@ namespace OfficeOpenXml.Office2013.WebExtension;
 /// </remarks>
 public partial class WebExtension : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "webextension");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtension");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "webextension"), new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtension"));
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtension class.
-    /// </summary>
     public WebExtension()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtension(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtension class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public WebExtension(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>frozen, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: frozen</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? Frozen
     {
         get => GetAttribute<BooleanValue>();
@@ -93,106 +69,67 @@ public partial class WebExtension : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.Snapshot.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.Snapshot());
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.WebExtensionBindingList.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.WebExtensionBindingList());
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.WebExtensionPropertyBag.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.WebExtensionPropertyBag());
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference());
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.WebExtensionReferenceList.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.WebExtensionReferenceList());
+        builder.AddChild(Snapshot.ElementType, static () => new Snapshot());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
+        builder.AddChild(WebExtensionBindingList.ElementType, static () => new WebExtensionBindingList());
+        builder.AddChild(WebExtensionPropertyBag.ElementType, static () => new WebExtensionPropertyBag());
+        builder.AddChild(WebExtensionStoreReference.ElementType, static () => new WebExtensionStoreReference());
+        builder.AddChild(WebExtensionReferenceList.ElementType, static () => new WebExtensionReferenceList());
         builder.AddElement<WebExtension>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("frozen", a => a.Frozen);
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("frozen", _ => _.Frozen);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.WebExtensionReferenceList.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.WebExtensionPropertyBag.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.WebExtensionBindingList.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.Snapshot.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
+            new ElementParticle(WebExtensionStoreReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
+            new ElementParticle(WebExtensionReferenceList.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            new ElementParticle(WebExtensionPropertyBag.ElementType, 1, 1, version: FileFormatVersions.Office2013),
+            new ElementParticle(WebExtensionBindingList.ElementType, 1, 1, version: FileFormatVersions.Office2013),
+            new ElementParticle(Snapshot.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("we:id"), 1, 1000) { Application = ApplicationType.Word | ApplicationType.Excel, Version = FileFormatVersions.Office2013 });
     }
 
-    /// <summary>
-    /// <para>WebExtensionStoreReference.</para>
-    /// <para>Represents the following element tag in the schema: we:reference.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11
-    /// </remarks>
-    public OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference? WebExtensionStoreReference
+    /// <summary>Represents we:reference. xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11</summary>
+    public WebExtensionStoreReference? WebExtensionStoreReference
     {
-        get => GetElement(OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference.ElementType) as OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference;
-        set => SetElement(value, OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference.ElementType);
+        get => GetElement(WebExtensionStoreReference.ElementType) as WebExtensionStoreReference;
+        set => SetElement(value, WebExtensionStoreReference.ElementType);
     }
 
-    /// <summary>
-    /// <para>WebExtensionReferenceList.</para>
-    /// <para>Represents the following element tag in the schema: we:alternateReferences.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11
-    /// </remarks>
-    public OfficeOpenXml.Office2013.WebExtension.WebExtensionReferenceList? WebExtensionReferenceList
+    /// <summary>Represents we:alternateReferences. xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11</summary>
+    public WebExtensionReferenceList? WebExtensionReferenceList
     {
-        get => GetElement(OfficeOpenXml.Office2013.WebExtension.WebExtensionReferenceList.ElementType) as OfficeOpenXml.Office2013.WebExtension.WebExtensionReferenceList;
-        set => SetElement(value, OfficeOpenXml.Office2013.WebExtension.WebExtensionReferenceList.ElementType);
+        get => GetElement(WebExtensionReferenceList.ElementType) as WebExtensionReferenceList;
+        set => SetElement(value, WebExtensionReferenceList.ElementType);
     }
 
-    /// <summary>
-    /// <para>WebExtensionPropertyBag.</para>
-    /// <para>Represents the following element tag in the schema: we:properties.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11
-    /// </remarks>
-    public OfficeOpenXml.Office2013.WebExtension.WebExtensionPropertyBag? WebExtensionPropertyBag
+    /// <summary>Represents we:properties. xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11</summary>
+    public WebExtensionPropertyBag? WebExtensionPropertyBag
     {
-        get => GetElement(OfficeOpenXml.Office2013.WebExtension.WebExtensionPropertyBag.ElementType) as OfficeOpenXml.Office2013.WebExtension.WebExtensionPropertyBag;
-        set => SetElement(value, OfficeOpenXml.Office2013.WebExtension.WebExtensionPropertyBag.ElementType);
+        get => GetElement(WebExtensionPropertyBag.ElementType) as WebExtensionPropertyBag;
+        set => SetElement(value, WebExtensionPropertyBag.ElementType);
     }
 
-    /// <summary>
-    /// <para>WebExtensionBindingList.</para>
-    /// <para>Represents the following element tag in the schema: we:bindings.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11
-    /// </remarks>
-    public OfficeOpenXml.Office2013.WebExtension.WebExtensionBindingList? WebExtensionBindingList
+    /// <summary>Represents we:bindings. xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11</summary>
+    public WebExtensionBindingList? WebExtensionBindingList
     {
-        get => GetElement(OfficeOpenXml.Office2013.WebExtension.WebExtensionBindingList.ElementType) as OfficeOpenXml.Office2013.WebExtension.WebExtensionBindingList;
-        set => SetElement(value, OfficeOpenXml.Office2013.WebExtension.WebExtensionBindingList.ElementType);
+        get => GetElement(WebExtensionBindingList.ElementType) as WebExtensionBindingList;
+        set => SetElement(value, WebExtensionBindingList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Snapshot.</para>
-    /// <para>Represents the following element tag in the schema: we:snapshot.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11
-    /// </remarks>
-    public OfficeOpenXml.Office2013.WebExtension.Snapshot? Snapshot
+    /// <summary>Represents we:snapshot. xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11</summary>
+    public Snapshot? Snapshot
     {
-        get => GetElement(OfficeOpenXml.Office2013.WebExtension.Snapshot.ElementType) as OfficeOpenXml.Office2013.WebExtension.Snapshot;
-        set => SetElement(value, OfficeOpenXml.Office2013.WebExtension.Snapshot.ElementType);
+        get => GetElement(Snapshot.ElementType) as Snapshot;
+        set => SetElement(value, Snapshot.ElementType);
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: we:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11
-    /// </remarks>
-    public OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents we:extLst. xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -231,23 +168,14 @@ public partial class WebExtension : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the WebExtensionReference Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is we:webextensionref.</para>
 /// </summary>
 public partial class WebExtensionReference : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "webextensionref");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_WebExtensionPartRef");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "webextensionref"), new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_WebExtensionPartRef"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: r:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Only available in Office 2013 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -260,10 +188,7 @@ public partial class WebExtensionReference : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<WebExtensionReference>()
-            .AddAttribute("r:id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -271,30 +196,21 @@ public partial class WebExtensionReference : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the WebExtensionProperty Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is we:property.</para>
 /// </summary>
 public partial class WebExtensionProperty : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "property");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "property"), new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionProperty"));
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>value, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: value</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Value
     {
         get => GetAttribute<StringValue>();
@@ -307,14 +223,8 @@ public partial class WebExtensionProperty : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<WebExtensionProperty>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("value", a => a.Value, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("value", _ => _.Value, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -322,49 +232,31 @@ public partial class WebExtensionProperty : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the OfficeArtExtensionList Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is we:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class.
-    /// </summary>
     public OfficeArtExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OfficeArtExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OfficeArtExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -392,77 +284,50 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the WebExtensionBinding Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is we:binding.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList" /> <c>&lt;we:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class WebExtensionBinding : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "binding");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionBinding");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "binding"), new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionBinding"));
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionBinding class.
-    /// </summary>
     public WebExtensionBinding()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionBinding class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionBinding(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionBinding class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionBinding(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionBinding class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public WebExtensionBinding(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>type, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Type
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>appref, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: appref</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents appref in the schema</summary>
     public StringValue? AppReference
     {
         get => GetAttribute<StringValue>();
@@ -474,37 +339,22 @@ public partial class WebExtensionBinding : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
         builder.AddElement<WebExtensionBinding>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("type", a => a.Type, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("appref", a => a.AppReference, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("appref", _ => _.AppReference, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
         };
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: we:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11
-    /// </remarks>
-    public OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents we:extLst. xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -512,87 +362,57 @@ public partial class WebExtensionBinding : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the WebExtensionStoreReference Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is we:reference.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList" /> <c>&lt;we:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class WebExtensionStoreReference : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "reference");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionReference");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "reference"), new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionReference"));
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionStoreReference class.
-    /// </summary>
     public WebExtensionStoreReference()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionStoreReference class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionStoreReference(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionStoreReference class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionStoreReference(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionStoreReference class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public WebExtensionStoreReference(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>version, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: version</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Version
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>store, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: store</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Store
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>storeType, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: storeType</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? StoreType
     {
         get => GetAttribute<StringValue>();
@@ -604,36 +424,24 @@ public partial class WebExtensionStoreReference : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList());
+        builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
         builder.AddElement<WebExtensionStoreReference>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("version", a => a.Version, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("store", a => a.Store)
-            .AddAttribute("storeType", a => a.StoreType);
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("version", _ => _.Version, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("store", _ => _.Store)
+            .AddAttribute("storeType", _ => _.StoreType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
+            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("we:id"), 1, 1000) { Application = ApplicationType.Word | ApplicationType.Excel, Version = FileFormatVersions.Office2013 });
     }
 
-    /// <summary>
-    /// <para>OfficeArtExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: we:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11
-    /// </remarks>
-    public OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList? OfficeArtExtensionList
+    /// <summary>Represents we:extLst. xmlns:we = http://schemas.microsoft.com/office/webextensions/webextension/2010/11</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList.ElementType);
+        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
+        set => SetElement(value, OfficeArtExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -641,49 +449,31 @@ public partial class WebExtensionStoreReference : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the WebExtensionReferenceList Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is we:alternateReferences.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference" /> <c>&lt;we:reference></c></item>
+///   <item><see cref="WebExtensionStoreReference" /> <c>&lt;we:reference></c></item>
 /// </list>
 /// </remarks>
 public partial class WebExtensionReferenceList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "alternateReferences");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionReferenceList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "alternateReferences"), new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionReferenceList"));
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionReferenceList class.
-    /// </summary>
     public WebExtensionReferenceList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionReferenceList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionReferenceList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionReferenceList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionReferenceList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionReferenceList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public WebExtensionReferenceList(string outerXml) : base(outerXml)
     {
     }
@@ -693,10 +483,10 @@ public partial class WebExtensionReferenceList : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference());
+        builder.AddChild(WebExtensionStoreReference.ElementType, static () => new WebExtensionStoreReference());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference.ElementType, 0, 0, version: FileFormatVersions.Office2013)
+            new ElementParticle(WebExtensionStoreReference.ElementType, 0, 0, version: FileFormatVersions.Office2013)
         };
     }
 
@@ -705,49 +495,31 @@ public partial class WebExtensionReferenceList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the WebExtensionPropertyBag Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is we:properties.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.WebExtension.WebExtensionProperty" /> <c>&lt;we:property></c></item>
+///   <item><see cref="WebExtensionProperty" /> <c>&lt;we:property></c></item>
 /// </list>
 /// </remarks>
 public partial class WebExtensionPropertyBag : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "properties");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionPropertyBag");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "properties"), new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionPropertyBag"));
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionPropertyBag class.
-    /// </summary>
     public WebExtensionPropertyBag()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionPropertyBag class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionPropertyBag(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionPropertyBag class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionPropertyBag(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionPropertyBag class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public WebExtensionPropertyBag(string outerXml) : base(outerXml)
     {
     }
@@ -757,10 +529,10 @@ public partial class WebExtensionPropertyBag : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.WebExtensionProperty.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.WebExtensionProperty());
+        builder.AddChild(WebExtensionProperty.ElementType, static () => new WebExtensionProperty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.WebExtensionProperty.ElementType, 0, 0, version: FileFormatVersions.Office2013)
+            new ElementParticle(WebExtensionProperty.ElementType, 0, 0, version: FileFormatVersions.Office2013)
         };
     }
 
@@ -769,49 +541,31 @@ public partial class WebExtensionPropertyBag : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the WebExtensionBindingList Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is we:bindings.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.WebExtension.WebExtensionBinding" /> <c>&lt;we:binding></c></item>
+///   <item><see cref="WebExtensionBinding" /> <c>&lt;we:binding></c></item>
 /// </list>
 /// </remarks>
 public partial class WebExtensionBindingList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "bindings");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionBindingList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "bindings"), new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "CT_OsfWebExtensionBindingList"));
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionBindingList class.
-    /// </summary>
     public WebExtensionBindingList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionBindingList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionBindingList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionBindingList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WebExtensionBindingList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WebExtensionBindingList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public WebExtensionBindingList(string outerXml) : base(outerXml)
     {
     }
@@ -821,10 +575,10 @@ public partial class WebExtensionBindingList : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddChild(OfficeOpenXml.Office2013.WebExtension.WebExtensionBinding.ElementType, static () => new OfficeOpenXml.Office2013.WebExtension.WebExtensionBinding());
+        builder.AddChild(WebExtensionBinding.ElementType, static () => new WebExtensionBinding());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.WebExtension.WebExtensionBinding.ElementType, 0, 0, version: FileFormatVersions.Office2013)
+            new ElementParticle(WebExtensionBinding.ElementType, 0, 0, version: FileFormatVersions.Office2013)
         };
     }
 
@@ -833,12 +587,11 @@ public partial class WebExtensionBindingList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Snapshot Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is we:snapshot.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.AlphaBiLevel" /> <c>&lt;a:alphaBiLevel></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.AlphaCeiling" /> <c>&lt;a:alphaCeiling></c></item>
@@ -862,71 +615,39 @@ public partial class WebExtensionBindingList : OpenXmlCompositeElement
 /// </remarks>
 public partial class Snapshot : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "snapshot");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Blip");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/webextensions/webextension/2010/11", "snapshot"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Blip"));
 
-    /// <summary>
-    /// Initializes a new instance of the Snapshot class.
-    /// </summary>
     public Snapshot()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Snapshot class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Snapshot(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Snapshot class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Snapshot(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Snapshot class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Snapshot(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Embedded Picture Reference</para>
-    /// <para>Represents the following attribute in the schema: r:embed</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Embedded Picture Reference. Represents r:embed in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Embed
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Linked Picture Reference</para>
-    /// <para>Represents the following attribute in the schema: r:link</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Linked Picture Reference. Represents r:link in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Link
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Compression state for blips.</para>
-    /// <para>Represents the following attribute in the schema: cstate</para>
-    /// </summary>
+    /// <summary>Compression state for blips. Represents cstate in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlipCompressionValues>? CompressionState
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlipCompressionValues>>();
@@ -957,12 +678,9 @@ public partial class Snapshot : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.LuminanceEffect.ElementType, static () => new OfficeOpenXml.Drawing.LuminanceEffect());
         builder.AddChild(OfficeOpenXml.Drawing.TintEffect.ElementType, static () => new OfficeOpenXml.Drawing.TintEffect());
         builder.AddElement<Snapshot>()
-            .AddAttribute("r:embed", a => a.Embed)
-            .AddAttribute("r:link", a => a.Link)
-            .AddAttribute("cstate", a => a.CompressionState, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("r:embed", _ => _.Embed)
+            .AddAttribute("r:link", _ => _.Link)
+            .AddAttribute("cstate", _ => _.CompressionState, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 0, 0)

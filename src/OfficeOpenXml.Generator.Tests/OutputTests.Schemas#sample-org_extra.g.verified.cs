@@ -22,9 +22,7 @@ namespace Sample.Extra;
 /// </summary>
 public partial class Effect : ShapeType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:sample-org:extra", "effect");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:sample-org:extra", "CT_Effect");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:sample-org:extra", "effect"), new("urn:sample-org:extra", "CT_Effect"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {

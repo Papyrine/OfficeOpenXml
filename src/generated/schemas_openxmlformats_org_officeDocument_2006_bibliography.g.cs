@@ -14,78 +14,47 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Bibliography;
 
-/// <summary>
-/// <para>Sources.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Sources.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Sources.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Bibliography.Source" /> <c>&lt;b:Source></c></item>
+///   <item><see cref="Source" /> <c>&lt;b:Source></c></item>
 /// </list>
 /// </remarks>
 public partial class Sources : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Sources");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_Sources");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Sources"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_Sources"));
 
-    /// <summary>
-    /// Initializes a new instance of the Sources class.
-    /// </summary>
     public Sources()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sources class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Sources(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sources class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Sources(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sources class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Sources(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Selected Style</para>
-    /// <para>Represents the following attribute in the schema: SelectedStyle</para>
-    /// </summary>
     public StringValue? SelectedStyle
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Documentation Style Name</para>
-    /// <para>Represents the following attribute in the schema: StyleName</para>
-    /// </summary>
+    /// <summary>Documentation Style Name</summary>
     public StringValue? StyleName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Uniform Resource Identifier</para>
-    /// <para>Represents the following attribute in the schema: URI</para>
-    /// </summary>
+    /// <summary>Uniform Resource Identifier. Represents URI in the schema</summary>
     public StringValue? Uri
     {
         get => GetAttribute<StringValue>();
@@ -96,23 +65,14 @@ public partial class Sources : OpenXmlPartRootElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Bibliography.Source.ElementType, static () => new OfficeOpenXml.Bibliography.Source());
+        builder.AddChild(Source.ElementType, static () => new Source());
         builder.AddElement<Sources>()
-            .AddAttribute("SelectedStyle", a => a.SelectedStyle, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { MinLength = (0L), MaxLength = (255L) });
-            })
-            .AddAttribute("StyleName", a => a.StyleName, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { MinLength = (0L), MaxLength = (255L) });
-            })
-            .AddAttribute("URI", a => a.Uri, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { MinLength = (0L), MaxLength = (255L) });
-            });
+            .AddAttribute("SelectedStyle", _ => _.SelectedStyle, _ => _.AddValidator(new StringValidator() { MinLength = (0L), MaxLength = (255L) }))
+            .AddAttribute("StyleName", _ => _.StyleName, _ => _.AddValidator(new StringValidator() { MinLength = (0L), MaxLength = (255L) }))
+            .AddAttribute("URI", _ => _.Uri, _ => _.AddValidator(new StringValidator() { MinLength = (0L), MaxLength = (255L) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.Source.ElementType, 0, 0)
+            new ElementParticle(Source.ElementType, 0, 0)
         };
     }
 
@@ -120,52 +80,31 @@ public partial class Sources : OpenXmlPartRootElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Sources>(deep);
 }
 
-/// <summary>
-/// <para>Person.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Person.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Person.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Bibliography.Last" /> <c>&lt;b:Last></c></item>
-///   <item><see cref="OfficeOpenXml.Bibliography.First" /> <c>&lt;b:First></c></item>
-///   <item><see cref="OfficeOpenXml.Bibliography.Middle" /> <c>&lt;b:Middle></c></item>
+///   <item><see cref="Last" /> <c>&lt;b:Last></c></item>
+///   <item><see cref="First" /> <c>&lt;b:First></c></item>
+///   <item><see cref="Middle" /> <c>&lt;b:Middle></c></item>
 /// </list>
 /// </remarks>
 public partial class Person : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Person");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_PersonType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Person"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_PersonType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Person class.
-    /// </summary>
     public Person()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Person class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Person(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Person class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Person(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Person class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Person(string outerXml) : base(outerXml)
     {
     }
@@ -174,14 +113,14 @@ public partial class Person : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Bibliography.Last.ElementType, static () => new OfficeOpenXml.Bibliography.Last());
-        builder.AddChild(OfficeOpenXml.Bibliography.First.ElementType, static () => new OfficeOpenXml.Bibliography.First());
-        builder.AddChild(OfficeOpenXml.Bibliography.Middle.ElementType, static () => new OfficeOpenXml.Bibliography.Middle());
+        builder.AddChild(Last.ElementType, static () => new Last());
+        builder.AddChild(First.ElementType, static () => new First());
+        builder.AddChild(Middle.ElementType, static () => new Middle());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.Last.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Bibliography.First.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Bibliography.Middle.ElementType, 0, 0)
+            new ElementParticle(Last.ElementType, 0, 0),
+            new ElementParticle(First.ElementType, 0, 0),
+            new ElementParticle(Middle.ElementType, 0, 0)
         };
     }
 
@@ -191,26 +130,16 @@ public partial class Person : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Person's Last, or Family, Name.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:Last.</para>
 /// </summary>
 public partial class Last : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Last");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Last"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Last class.
-    /// </summary>
     public Last()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Last class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Last(string text) : base(text)
     {
     }
@@ -233,26 +162,16 @@ public partial class Last : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>Person's First, or Given, Name.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:First.</para>
 /// </summary>
 public partial class First : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "First");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "First"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the First class.
-    /// </summary>
     public First()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the First class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public First(string text) : base(text)
     {
     }
@@ -275,26 +194,16 @@ public partial class First : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>Person's Middle, or Other, Name.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:Middle.</para>
 /// </summary>
 public partial class Middle : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Middle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Middle"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Middle class.
-    /// </summary>
     public Middle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Middle class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Middle(string text) : base(text)
     {
     }
@@ -317,26 +226,16 @@ public partial class Middle : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>Corporate Author.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:Corporate.</para>
 /// </summary>
 public partial class Corporate : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Corporate");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Corporate"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Corporate class.
-    /// </summary>
     public Corporate()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Corporate class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Corporate(string text) : base(text)
     {
     }
@@ -357,28 +256,15 @@ public partial class Corporate : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Corporate>(deep);
 }
 
-/// <summary>
-/// <para>Abbreviated Case Number.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:AbbreviatedCaseNumber.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:AbbreviatedCaseNumber.</summary>
 public partial class AbbreviatedCaseNumber : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "AbbreviatedCaseNumber");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "AbbreviatedCaseNumber"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the AbbreviatedCaseNumber class.
-    /// </summary>
     public AbbreviatedCaseNumber()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AbbreviatedCaseNumber class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public AbbreviatedCaseNumber(string text) : base(text)
     {
     }
@@ -399,28 +285,15 @@ public partial class AbbreviatedCaseNumber : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AbbreviatedCaseNumber>(deep);
 }
 
-/// <summary>
-/// <para>Album Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:AlbumTitle.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:AlbumTitle.</summary>
 public partial class AlbumTitle : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "AlbumTitle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "AlbumTitle"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the AlbumTitle class.
-    /// </summary>
     public AlbumTitle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AlbumTitle class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public AlbumTitle(string text) : base(text)
     {
     }
@@ -441,28 +314,15 @@ public partial class AlbumTitle : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AlbumTitle>(deep);
 }
 
-/// <summary>
-/// <para>Book Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:BookTitle.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:BookTitle.</summary>
 public partial class BookTitle : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "BookTitle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "BookTitle"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the BookTitle class.
-    /// </summary>
     public BookTitle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BookTitle class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public BookTitle(string text) : base(text)
     {
     }
@@ -483,28 +343,15 @@ public partial class BookTitle : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BookTitle>(deep);
 }
 
-/// <summary>
-/// <para>Broadcaster.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Broadcaster.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Broadcaster.</summary>
 public partial class Broadcaster : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Broadcaster");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Broadcaster"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Broadcaster class.
-    /// </summary>
     public Broadcaster()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Broadcaster class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Broadcaster(string text) : base(text)
     {
     }
@@ -525,28 +372,15 @@ public partial class Broadcaster : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Broadcaster>(deep);
 }
 
-/// <summary>
-/// <para>Broadcast Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:BroadcastTitle.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:BroadcastTitle.</summary>
 public partial class BroadcastTitle : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "BroadcastTitle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "BroadcastTitle"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the BroadcastTitle class.
-    /// </summary>
     public BroadcastTitle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BroadcastTitle class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public BroadcastTitle(string text) : base(text)
     {
     }
@@ -567,28 +401,15 @@ public partial class BroadcastTitle : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BroadcastTitle>(deep);
 }
 
-/// <summary>
-/// <para>Case Number.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:CaseNumber.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:CaseNumber.</summary>
 public partial class CaseNumber : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CaseNumber");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CaseNumber"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the CaseNumber class.
-    /// </summary>
     public CaseNumber()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CaseNumber class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public CaseNumber(string text) : base(text)
     {
     }
@@ -609,28 +430,15 @@ public partial class CaseNumber : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CaseNumber>(deep);
 }
 
-/// <summary>
-/// <para>Chapter Number.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:ChapterNumber.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:ChapterNumber.</summary>
 public partial class ChapterNumber : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ChapterNumber");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ChapterNumber"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the ChapterNumber class.
-    /// </summary>
     public ChapterNumber()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChapterNumber class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ChapterNumber(string text) : base(text)
     {
     }
@@ -651,28 +459,15 @@ public partial class ChapterNumber : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ChapterNumber>(deep);
 }
 
-/// <summary>
-/// <para>City.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:City.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:City.</summary>
 public partial class City : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "City");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "City"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the City class.
-    /// </summary>
     public City()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the City class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public City(string text) : base(text)
     {
     }
@@ -693,28 +488,15 @@ public partial class City : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<City>(deep);
 }
 
-/// <summary>
-/// <para>Comments.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Comments.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Comments.</summary>
 public partial class Comments : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Comments");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Comments"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Comments class.
-    /// </summary>
     public Comments()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Comments class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Comments(string text) : base(text)
     {
     }
@@ -737,26 +519,16 @@ public partial class Comments : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>Conference or Proceedings Name.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:ConferenceName.</para>
 /// </summary>
 public partial class ConferenceName : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ConferenceName");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ConferenceName"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the ConferenceName class.
-    /// </summary>
     public ConferenceName()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConferenceName class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ConferenceName(string text) : base(text)
     {
     }
@@ -777,28 +549,15 @@ public partial class ConferenceName : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ConferenceName>(deep);
 }
 
-/// <summary>
-/// <para>Country or Region.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:CountryRegion.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:CountryRegion.</summary>
 public partial class CountryRegion : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CountryRegion");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CountryRegion"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the CountryRegion class.
-    /// </summary>
     public CountryRegion()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CountryRegion class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public CountryRegion(string text) : base(text)
     {
     }
@@ -819,28 +578,15 @@ public partial class CountryRegion : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CountryRegion>(deep);
 }
 
-/// <summary>
-/// <para>Court.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Court.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Court.</summary>
 public partial class Court : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Court");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Court"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Court class.
-    /// </summary>
     public Court()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Court class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Court(string text) : base(text)
     {
     }
@@ -861,28 +607,15 @@ public partial class Court : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Court>(deep);
 }
 
-/// <summary>
-/// <para>Day.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Day.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Day.</summary>
 public partial class Day : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Day");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Day"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Day class.
-    /// </summary>
     public Day()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Day class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Day(string text) : base(text)
     {
     }
@@ -903,28 +636,15 @@ public partial class Day : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Day>(deep);
 }
 
-/// <summary>
-/// <para>Day Accessed.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:DayAccessed.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:DayAccessed.</summary>
 public partial class DayAccessed : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "DayAccessed");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "DayAccessed"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the DayAccessed class.
-    /// </summary>
     public DayAccessed()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DayAccessed class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public DayAccessed(string text) : base(text)
     {
     }
@@ -945,28 +665,15 @@ public partial class DayAccessed : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DayAccessed>(deep);
 }
 
-/// <summary>
-/// <para>Department.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Department.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Department.</summary>
 public partial class Department : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Department");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Department"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Department class.
-    /// </summary>
     public Department()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Department class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Department(string text) : base(text)
     {
     }
@@ -987,28 +694,15 @@ public partial class Department : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Department>(deep);
 }
 
-/// <summary>
-/// <para>Distributor.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Distributor.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Distributor.</summary>
 public partial class Distributor : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Distributor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Distributor"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Distributor class.
-    /// </summary>
     public Distributor()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Distributor class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Distributor(string text) : base(text)
     {
     }
@@ -1031,26 +725,16 @@ public partial class Distributor : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>Editor.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:Edition.</para>
 /// </summary>
 public partial class Edition : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Edition");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Edition"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Edition class.
-    /// </summary>
     public Edition()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Edition class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Edition(string text) : base(text)
     {
     }
@@ -1073,26 +757,16 @@ public partial class Edition : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>GUID.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:Guid.</para>
 /// </summary>
 public partial class GuidString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Guid");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Guid"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the GuidString class.
-    /// </summary>
     public GuidString()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GuidString class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public GuidString(string text) : base(text)
     {
     }
@@ -1113,28 +787,15 @@ public partial class GuidString : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GuidString>(deep);
 }
 
-/// <summary>
-/// <para>Institution.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Institution.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Institution.</summary>
 public partial class Institution : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Institution");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Institution"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Institution class.
-    /// </summary>
     public Institution()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Institution class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Institution(string text) : base(text)
     {
     }
@@ -1155,28 +816,15 @@ public partial class Institution : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Institution>(deep);
 }
 
-/// <summary>
-/// <para>Internet Site Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:InternetSiteTitle.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:InternetSiteTitle.</summary>
 public partial class InternetSiteTitle : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "InternetSiteTitle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "InternetSiteTitle"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the InternetSiteTitle class.
-    /// </summary>
     public InternetSiteTitle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the InternetSiteTitle class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public InternetSiteTitle(string text) : base(text)
     {
     }
@@ -1197,28 +845,15 @@ public partial class InternetSiteTitle : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<InternetSiteTitle>(deep);
 }
 
-/// <summary>
-/// <para>Issue.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Issue.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Issue.</summary>
 public partial class Issue : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Issue");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Issue"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Issue class.
-    /// </summary>
     public Issue()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Issue class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Issue(string text) : base(text)
     {
     }
@@ -1239,28 +874,15 @@ public partial class Issue : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Issue>(deep);
 }
 
-/// <summary>
-/// <para>Journal Name.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:JournalName.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:JournalName.</summary>
 public partial class JournalName : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "JournalName");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "JournalName"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the JournalName class.
-    /// </summary>
     public JournalName()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the JournalName class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public JournalName(string text) : base(text)
     {
     }
@@ -1283,26 +905,16 @@ public partial class JournalName : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>Locale ID.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:LCID.</para>
 /// </summary>
 public partial class LcId : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "LCID");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "LCID"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the LcId class.
-    /// </summary>
     public LcId()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LcId class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public LcId(string text) : base(text)
     {
     }
@@ -1323,28 +935,15 @@ public partial class LcId : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LcId>(deep);
 }
 
-/// <summary>
-/// <para>Medium.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Medium.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Medium.</summary>
 public partial class Medium : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Medium");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Medium"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Medium class.
-    /// </summary>
     public Medium()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Medium class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Medium(string text) : base(text)
     {
     }
@@ -1365,28 +964,15 @@ public partial class Medium : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Medium>(deep);
 }
 
-/// <summary>
-/// <para>Month.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Month.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Month.</summary>
 public partial class Month : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Month");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Month"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Month class.
-    /// </summary>
     public Month()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Month class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Month(string text) : base(text)
     {
     }
@@ -1407,28 +993,15 @@ public partial class Month : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Month>(deep);
 }
 
-/// <summary>
-/// <para>Month Accessed.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:MonthAccessed.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:MonthAccessed.</summary>
 public partial class MonthAccessed : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "MonthAccessed");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "MonthAccessed"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the MonthAccessed class.
-    /// </summary>
     public MonthAccessed()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the MonthAccessed class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public MonthAccessed(string text) : base(text)
     {
     }
@@ -1449,28 +1022,15 @@ public partial class MonthAccessed : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MonthAccessed>(deep);
 }
 
-/// <summary>
-/// <para>Number of Volumes.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:NumberVolumes.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:NumberVolumes.</summary>
 public partial class NumberVolumes : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "NumberVolumes");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "NumberVolumes"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the NumberVolumes class.
-    /// </summary>
     public NumberVolumes()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NumberVolumes class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public NumberVolumes(string text) : base(text)
     {
     }
@@ -1491,28 +1051,15 @@ public partial class NumberVolumes : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NumberVolumes>(deep);
 }
 
-/// <summary>
-/// <para>Pages.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Pages.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Pages.</summary>
 public partial class Pages : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Pages");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Pages"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Pages class.
-    /// </summary>
     public Pages()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Pages class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Pages(string text) : base(text)
     {
     }
@@ -1533,28 +1080,15 @@ public partial class Pages : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Pages>(deep);
 }
 
-/// <summary>
-/// <para>Patent Number.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:PatentNumber.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:PatentNumber.</summary>
 public partial class PatentNumber : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "PatentNumber");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "PatentNumber"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the PatentNumber class.
-    /// </summary>
     public PatentNumber()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PatentNumber class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public PatentNumber(string text) : base(text)
     {
     }
@@ -1575,28 +1109,15 @@ public partial class PatentNumber : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PatentNumber>(deep);
 }
 
-/// <summary>
-/// <para>Periodical Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:PeriodicalTitle.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:PeriodicalTitle.</summary>
 public partial class PeriodicalTitle : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "PeriodicalTitle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "PeriodicalTitle"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the PeriodicalTitle class.
-    /// </summary>
     public PeriodicalTitle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PeriodicalTitle class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public PeriodicalTitle(string text) : base(text)
     {
     }
@@ -1617,28 +1138,15 @@ public partial class PeriodicalTitle : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PeriodicalTitle>(deep);
 }
 
-/// <summary>
-/// <para>Production Company.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:ProductionCompany.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:ProductionCompany.</summary>
 public partial class ProductionCompany : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ProductionCompany");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ProductionCompany"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the ProductionCompany class.
-    /// </summary>
     public ProductionCompany()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ProductionCompany class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ProductionCompany(string text) : base(text)
     {
     }
@@ -1659,28 +1167,15 @@ public partial class ProductionCompany : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ProductionCompany>(deep);
 }
 
-/// <summary>
-/// <para>Publication Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:PublicationTitle.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:PublicationTitle.</summary>
 public partial class PublicationTitle : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "PublicationTitle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "PublicationTitle"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the PublicationTitle class.
-    /// </summary>
     public PublicationTitle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PublicationTitle class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public PublicationTitle(string text) : base(text)
     {
     }
@@ -1701,28 +1196,15 @@ public partial class PublicationTitle : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PublicationTitle>(deep);
 }
 
-/// <summary>
-/// <para>Publisher.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Publisher.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Publisher.</summary>
 public partial class Publisher : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Publisher");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Publisher"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Publisher class.
-    /// </summary>
     public Publisher()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Publisher class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Publisher(string text) : base(text)
     {
     }
@@ -1743,28 +1225,15 @@ public partial class Publisher : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Publisher>(deep);
 }
 
-/// <summary>
-/// <para>Recording Number.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:RecordingNumber.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:RecordingNumber.</summary>
 public partial class RecordingNumber : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "RecordingNumber");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "RecordingNumber"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the RecordingNumber class.
-    /// </summary>
     public RecordingNumber()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RecordingNumber class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public RecordingNumber(string text) : base(text)
     {
     }
@@ -1785,28 +1254,15 @@ public partial class RecordingNumber : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RecordingNumber>(deep);
 }
 
-/// <summary>
-/// <para>Reference Order.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:RefOrder.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:RefOrder.</summary>
 public partial class ReferenceOrder : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "RefOrder");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "RefOrder"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the ReferenceOrder class.
-    /// </summary>
     public ReferenceOrder()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ReferenceOrder class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ReferenceOrder(string text) : base(text)
     {
     }
@@ -1827,28 +1283,15 @@ public partial class ReferenceOrder : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ReferenceOrder>(deep);
 }
 
-/// <summary>
-/// <para>Reporter.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Reporter.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Reporter.</summary>
 public partial class Reporter : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Reporter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Reporter"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Reporter class.
-    /// </summary>
     public Reporter()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Reporter class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Reporter(string text) : base(text)
     {
     }
@@ -1869,28 +1312,15 @@ public partial class Reporter : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Reporter>(deep);
 }
 
-/// <summary>
-/// <para>Short Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:ShortTitle.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:ShortTitle.</summary>
 public partial class ShortTitle : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ShortTitle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ShortTitle"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShortTitle class.
-    /// </summary>
     public ShortTitle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShortTitle class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ShortTitle(string text) : base(text)
     {
     }
@@ -1911,28 +1341,15 @@ public partial class ShortTitle : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShortTitle>(deep);
 }
 
-/// <summary>
-/// <para>Standard Number.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:StandardNumber.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:StandardNumber.</summary>
 public partial class StandardNumber : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "StandardNumber");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "StandardNumber"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the StandardNumber class.
-    /// </summary>
     public StandardNumber()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StandardNumber class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public StandardNumber(string text) : base(text)
     {
     }
@@ -1953,28 +1370,15 @@ public partial class StandardNumber : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StandardNumber>(deep);
 }
 
-/// <summary>
-/// <para>State or Province.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:StateProvince.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:StateProvince.</summary>
 public partial class StateProvince : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "StateProvince");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "StateProvince"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the StateProvince class.
-    /// </summary>
     public StateProvince()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StateProvince class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public StateProvince(string text) : base(text)
     {
     }
@@ -1995,28 +1399,15 @@ public partial class StateProvince : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StateProvince>(deep);
 }
 
-/// <summary>
-/// <para>Station.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Station.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Station.</summary>
 public partial class Station : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Station");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Station"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Station class.
-    /// </summary>
     public Station()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Station class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Station(string text) : base(text)
     {
     }
@@ -2037,28 +1428,15 @@ public partial class Station : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Station>(deep);
 }
 
-/// <summary>
-/// <para>Tag.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Tag.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Tag.</summary>
 public partial class Tag : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Tag");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Tag"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Tag class.
-    /// </summary>
     public Tag()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Tag class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Tag(string text) : base(text)
     {
     }
@@ -2079,28 +1457,15 @@ public partial class Tag : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Tag>(deep);
 }
 
-/// <summary>
-/// <para>Theater.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Theater.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Theater.</summary>
 public partial class Theater : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Theater");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Theater"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Theater class.
-    /// </summary>
     public Theater()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Theater class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Theater(string text) : base(text)
     {
     }
@@ -2121,28 +1486,15 @@ public partial class Theater : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Theater>(deep);
 }
 
-/// <summary>
-/// <para>Thesis Type.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:ThesisType.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:ThesisType.</summary>
 public partial class ThesisType : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ThesisType");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ThesisType"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the ThesisType class.
-    /// </summary>
     public ThesisType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ThesisType class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ThesisType(string text) : base(text)
     {
     }
@@ -2163,28 +1515,15 @@ public partial class ThesisType : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ThesisType>(deep);
 }
 
-/// <summary>
-/// <para>Title.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Title.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Title.</summary>
 public partial class Title : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Title");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Title"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Title class.
-    /// </summary>
     public Title()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Title class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Title(string text) : base(text)
     {
     }
@@ -2207,26 +1546,16 @@ public partial class Title : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>Type.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:Type.</para>
 /// </summary>
 public partial class PatentType : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Type");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Type"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the PatentType class.
-    /// </summary>
     public PatentType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PatentType class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public PatentType(string text) : base(text)
     {
     }
@@ -2249,26 +1578,16 @@ public partial class PatentType : OpenXmlLeafTextElement
 
 /// <summary>
 /// <para>URL.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:URL.</para>
 /// </summary>
 public partial class UrlString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "URL");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "URL"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the UrlString class.
-    /// </summary>
     public UrlString()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the UrlString class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public UrlString(string text) : base(text)
     {
     }
@@ -2289,28 +1608,15 @@ public partial class UrlString : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UrlString>(deep);
 }
 
-/// <summary>
-/// <para>Version.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Version.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Version.</summary>
 public partial class Version : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Version");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Version"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Version class.
-    /// </summary>
     public Version()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Version class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Version(string text) : base(text)
     {
     }
@@ -2331,28 +1637,15 @@ public partial class Version : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Version>(deep);
 }
 
-/// <summary>
-/// <para>Volume.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Volume.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Volume.</summary>
 public partial class Volume : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Volume");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Volume"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Volume class.
-    /// </summary>
     public Volume()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Volume class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Volume(string text) : base(text)
     {
     }
@@ -2373,28 +1666,15 @@ public partial class Volume : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Volume>(deep);
 }
 
-/// <summary>
-/// <para>Year.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Year.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Year.</summary>
 public partial class Year : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Year");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Year"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the Year class.
-    /// </summary>
     public Year()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Year class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Year(string text) : base(text)
     {
     }
@@ -2415,28 +1695,15 @@ public partial class Year : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Year>(deep);
 }
 
-/// <summary>
-/// <para>Year Accessed.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:YearAccessed.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:YearAccessed.</summary>
 public partial class YearAccessed : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "YearAccessed");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "YearAccessed"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_String255"));
 
-    /// <summary>
-    /// Initializes a new instance of the YearAccessed class.
-    /// </summary>
     public YearAccessed()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the YearAccessed class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public YearAccessed(string text) : base(text)
     {
     }
@@ -2457,50 +1724,29 @@ public partial class YearAccessed : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<YearAccessed>(deep);
 }
 
-/// <summary>
-/// <para>Name List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:NameList.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:NameList.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Bibliography.Person" /> <c>&lt;b:Person></c></item>
+///   <item><see cref="Person" /> <c>&lt;b:Person></c></item>
 /// </list>
 /// </remarks>
 public partial class NameList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "NameList");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameListType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "NameList"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameListType"));
 
-    /// <summary>
-    /// Initializes a new instance of the NameList class.
-    /// </summary>
     public NameList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NameList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NameList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NameList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NameList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NameList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public NameList(string outerXml) : base(outerXml)
     {
     }
@@ -2509,10 +1755,10 @@ public partial class NameList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Bibliography.Person.ElementType, static () => new OfficeOpenXml.Bibliography.Person());
+        builder.AddChild(Person.ElementType, static () => new Person());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.Person.ElementType, 1, 0)
+            new ElementParticle(Person.ElementType, 1, 0)
         };
     }
 
@@ -2520,50 +1766,29 @@ public partial class NameList : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NameList>(deep);
 }
 
-/// <summary>
-/// <para>Artist.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Artist.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Artist.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Artist : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Artist");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Artist"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Artist class.
-    /// </summary>
     public Artist()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Artist class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Artist(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Artist class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Artist(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Artist class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Artist(string outerXml) : base(outerXml)
     {
     }
@@ -2574,7 +1799,7 @@ public partial class Artist : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -2582,50 +1807,29 @@ public partial class Artist : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Artist>(deep);
 }
 
-/// <summary>
-/// <para>Book Author.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:BookAuthor.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:BookAuthor.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class BookAuthor : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "BookAuthor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "BookAuthor"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the BookAuthor class.
-    /// </summary>
     public BookAuthor()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BookAuthor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BookAuthor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BookAuthor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BookAuthor(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BookAuthor class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public BookAuthor(string outerXml) : base(outerXml)
     {
     }
@@ -2636,7 +1840,7 @@ public partial class BookAuthor : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -2644,50 +1848,29 @@ public partial class BookAuthor : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BookAuthor>(deep);
 }
 
-/// <summary>
-/// <para>Compiler.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Compiler.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Compiler.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Compiler : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Compiler");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Compiler"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Compiler class.
-    /// </summary>
     public Compiler()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Compiler class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Compiler(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Compiler class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Compiler(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Compiler class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Compiler(string outerXml) : base(outerXml)
     {
     }
@@ -2698,7 +1881,7 @@ public partial class Compiler : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -2706,50 +1889,29 @@ public partial class Compiler : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Compiler>(deep);
 }
 
-/// <summary>
-/// <para>Composer.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Composer.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Composer.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Composer : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Composer");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Composer"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Composer class.
-    /// </summary>
     public Composer()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Composer class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Composer(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Composer class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Composer(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Composer class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Composer(string outerXml) : base(outerXml)
     {
     }
@@ -2760,7 +1922,7 @@ public partial class Composer : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -2768,50 +1930,29 @@ public partial class Composer : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Composer>(deep);
 }
 
-/// <summary>
-/// <para>Conductor.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Conductor.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Conductor.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Conductor : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Conductor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Conductor"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Conductor class.
-    /// </summary>
     public Conductor()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Conductor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Conductor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Conductor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Conductor(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Conductor class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Conductor(string outerXml) : base(outerXml)
     {
     }
@@ -2822,7 +1963,7 @@ public partial class Conductor : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -2830,50 +1971,29 @@ public partial class Conductor : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Conductor>(deep);
 }
 
-/// <summary>
-/// <para>Counsel.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Counsel.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Counsel.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Counsel : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Counsel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Counsel"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Counsel class.
-    /// </summary>
     public Counsel()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Counsel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Counsel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Counsel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Counsel(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Counsel class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Counsel(string outerXml) : base(outerXml)
     {
     }
@@ -2884,7 +2004,7 @@ public partial class Counsel : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -2892,50 +2012,29 @@ public partial class Counsel : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Counsel>(deep);
 }
 
-/// <summary>
-/// <para>Director.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Director.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Director.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Director : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Director");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Director"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Director class.
-    /// </summary>
     public Director()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Director class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Director(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Director class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Director(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Director class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Director(string outerXml) : base(outerXml)
     {
     }
@@ -2946,7 +2045,7 @@ public partial class Director : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -2954,50 +2053,29 @@ public partial class Director : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Director>(deep);
 }
 
-/// <summary>
-/// <para>Editor.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Editor.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Editor.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Editor : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Editor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Editor"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Editor class.
-    /// </summary>
     public Editor()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Editor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Editor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Editor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Editor(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Editor class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Editor(string outerXml) : base(outerXml)
     {
     }
@@ -3008,7 +2086,7 @@ public partial class Editor : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -3016,50 +2094,29 @@ public partial class Editor : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Editor>(deep);
 }
 
-/// <summary>
-/// <para>Interviewee.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Interviewee.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Interviewee.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Interviewee : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Interviewee");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Interviewee"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Interviewee class.
-    /// </summary>
     public Interviewee()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Interviewee class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Interviewee(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Interviewee class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Interviewee(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Interviewee class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Interviewee(string outerXml) : base(outerXml)
     {
     }
@@ -3070,7 +2127,7 @@ public partial class Interviewee : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -3078,50 +2135,29 @@ public partial class Interviewee : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Interviewee>(deep);
 }
 
-/// <summary>
-/// <para>Interviewer.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Interviewer.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Interviewer.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Interviewer : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Interviewer");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Interviewer"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Interviewer class.
-    /// </summary>
     public Interviewer()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Interviewer class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Interviewer(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Interviewer class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Interviewer(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Interviewer class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Interviewer(string outerXml) : base(outerXml)
     {
     }
@@ -3132,7 +2168,7 @@ public partial class Interviewer : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -3140,50 +2176,29 @@ public partial class Interviewer : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Interviewer>(deep);
 }
 
-/// <summary>
-/// <para>Inventor.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Inventor.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Inventor.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Inventor : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Inventor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Inventor"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Inventor class.
-    /// </summary>
     public Inventor()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Inventor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Inventor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Inventor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Inventor(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Inventor class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Inventor(string outerXml) : base(outerXml)
     {
     }
@@ -3194,7 +2209,7 @@ public partial class Inventor : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -3202,50 +2217,29 @@ public partial class Inventor : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Inventor>(deep);
 }
 
-/// <summary>
-/// <para>Producer Name.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:ProducerName.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:ProducerName.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class ProducerName : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ProducerName");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ProducerName"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the ProducerName class.
-    /// </summary>
     public ProducerName()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ProducerName class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ProducerName(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ProducerName class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ProducerName(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ProducerName class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ProducerName(string outerXml) : base(outerXml)
     {
     }
@@ -3256,7 +2250,7 @@ public partial class ProducerName : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -3264,50 +2258,29 @@ public partial class ProducerName : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ProducerName>(deep);
 }
 
-/// <summary>
-/// <para>Translator.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Translator.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Translator.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Translator : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Translator");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Translator"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Translator class.
-    /// </summary>
     public Translator()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Translator class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Translator(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Translator class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Translator(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Translator class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Translator(string outerXml) : base(outerXml)
     {
     }
@@ -3318,7 +2291,7 @@ public partial class Translator : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -3326,50 +2299,29 @@ public partial class Translator : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Translator>(deep);
 }
 
-/// <summary>
-/// <para>Writer.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Writer.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Writer.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public partial class Writer : NameType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Writer");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Writer"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Writer class.
-    /// </summary>
     public Writer()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Writer class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Writer(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Writer class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Writer(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Writer class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Writer(string outerXml) : base(outerXml)
     {
     }
@@ -3380,7 +2332,7 @@ public partial class Writer : NameType
         builder.SetSchema(ElementType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1)
+            new ElementParticle(NameList.ElementType, 1, 1)
         };
     }
 
@@ -3388,50 +2340,28 @@ public partial class Writer : NameType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Writer>(deep);
 }
 
-/// <summary>
-/// <para>Defines the NameType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class NameType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameType"));
 
-    /// <summary>
-    /// Initializes a new instance of the NameType class.
-    /// </summary>
     protected NameType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NameType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected NameType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NameType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected NameType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NameType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected NameType(string outerXml) : base(outerXml)
     {
     }
@@ -3439,30 +2369,20 @@ public abstract partial class NameType : OpenXmlCompositeElement
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Bibliography.NameList.ElementType, static () => new OfficeOpenXml.Bibliography.NameList());
+        builder.AddChild(NameList.ElementType, static () => new NameList());
     }
 
-    /// <summary>
-    /// <para>Name List.</para>
-    /// <para>Represents the following element tag in the schema: b:NameList.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.NameList? NameList
+    /// <summary>Represents b:NameList. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public NameList? NameList
     {
-        get => GetElement(OfficeOpenXml.Bibliography.NameList.ElementType) as OfficeOpenXml.Bibliography.NameList;
-        set => SetElement(value, OfficeOpenXml.Bibliography.NameList.ElementType);
+        get => GetElement(NameList.ElementType) as NameList;
+        set => SetElement(value, NameList.ElementType);
     }
 }
 
-/// <summary>
-/// <para>Author.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Author.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Author.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 ///   <item><see cref="OfficeOpenXml.Bibliography.Corporate" /> <c>&lt;b:Corporate></c></item>
@@ -3470,37 +2390,20 @@ public abstract partial class NameType : OpenXmlCompositeElement
 /// </remarks>
 public partial class Author : NameOrCorporateType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Author");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameOrCorporateType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Author"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameOrCorporateType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Author class.
-    /// </summary>
     public Author()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Author class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Author(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Author class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Author(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Author class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Author(string outerXml) : base(outerXml)
     {
     }
@@ -3513,8 +2416,8 @@ public partial class Author : NameOrCorporateType
         {
             new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
             {
-                new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Corporate.ElementType, 1, 1)
+                new ElementParticle(NameList.ElementType, 1, 1),
+                new ElementParticle(Corporate.ElementType, 1, 1)
             }
         };
     }
@@ -3523,13 +2426,9 @@ public partial class Author : NameOrCorporateType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Author>(deep);
 }
 
-/// <summary>
-/// <para>Performer.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Performer.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Performer.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 ///   <item><see cref="OfficeOpenXml.Bibliography.Corporate" /> <c>&lt;b:Corporate></c></item>
@@ -3537,37 +2436,20 @@ public partial class Author : NameOrCorporateType
 /// </remarks>
 public partial class Performer : NameOrCorporateType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Performer");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameOrCorporateType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Performer"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameOrCorporateType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Performer class.
-    /// </summary>
     public Performer()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Performer class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Performer(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Performer class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Performer(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Performer class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Performer(string outerXml) : base(outerXml)
     {
     }
@@ -3580,8 +2462,8 @@ public partial class Performer : NameOrCorporateType
         {
             new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
             {
-                new ElementParticle(OfficeOpenXml.Bibliography.NameList.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Corporate.ElementType, 1, 1)
+                new ElementParticle(NameList.ElementType, 1, 1),
+                new ElementParticle(Corporate.ElementType, 1, 1)
             }
         };
     }
@@ -3590,13 +2472,8 @@ public partial class Performer : NameOrCorporateType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Performer>(deep);
 }
 
-/// <summary>
-/// <para>Defines the NameOrCorporateType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.NameList" /> <c>&lt;b:NameList></c></item>
 ///   <item><see cref="OfficeOpenXml.Bibliography.Corporate" /> <c>&lt;b:Corporate></c></item>
@@ -3604,37 +2481,20 @@ public partial class Performer : NameOrCorporateType
 /// </remarks>
 public abstract partial class NameOrCorporateType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameOrCorporateType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_NameOrCorporateType"));
 
-    /// <summary>
-    /// Initializes a new instance of the NameOrCorporateType class.
-    /// </summary>
     protected NameOrCorporateType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NameOrCorporateType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected NameOrCorporateType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NameOrCorporateType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected NameOrCorporateType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NameOrCorporateType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected NameOrCorporateType(string outerXml) : base(outerXml)
     {
     }
@@ -3642,44 +2502,31 @@ public abstract partial class NameOrCorporateType : OpenXmlCompositeElement
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Bibliography.NameList.ElementType, static () => new OfficeOpenXml.Bibliography.NameList());
-        builder.AddChild(OfficeOpenXml.Bibliography.Corporate.ElementType, static () => new OfficeOpenXml.Bibliography.Corporate());
+        builder.AddChild(NameList.ElementType, static () => new NameList());
+        builder.AddChild(Corporate.ElementType, static () => new Corporate());
     }
 
-    /// <summary>
-    /// <para>NameList.</para>
-    /// <para>Represents the following element tag in the schema: b:NameList.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.NameList? NameList
+    /// <summary>Represents b:NameList. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public NameList? NameList
     {
-        get => GetElement(OfficeOpenXml.Bibliography.NameList.ElementType) as OfficeOpenXml.Bibliography.NameList;
-        set => SetElement(value, OfficeOpenXml.Bibliography.NameList.ElementType);
+        get => GetElement(NameList.ElementType) as NameList;
+        set => SetElement(value, NameList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Corporate Author.</para>
-    /// <para>Represents the following element tag in the schema: b:Corporate.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Corporate? Corporate
+    /// <summary>Represents b:Corporate. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Corporate? Corporate
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Corporate.ElementType) as OfficeOpenXml.Bibliography.Corporate;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Corporate.ElementType);
+        get => GetElement(Corporate.ElementType) as Corporate;
+        set => SetElement(value, Corporate.ElementType);
     }
 }
 
 /// <summary>
 /// <para>Contributors List.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is b:Author.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.Author" /> <c>&lt;b:Author></c></item>
 ///   <item><see cref="OfficeOpenXml.Bibliography.Performer" /> <c>&lt;b:Performer></c></item>
@@ -3701,37 +2548,20 @@ public abstract partial class NameOrCorporateType : OpenXmlCompositeElement
 /// </remarks>
 public partial class AuthorList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Author");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_AuthorType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Author"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_AuthorType"));
 
-    /// <summary>
-    /// Initializes a new instance of the AuthorList class.
-    /// </summary>
     public AuthorList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AuthorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AuthorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AuthorList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AuthorList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AuthorList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public AuthorList(string outerXml) : base(outerXml)
     {
     }
@@ -3740,293 +2570,184 @@ public partial class AuthorList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Bibliography.Author.ElementType, static () => new OfficeOpenXml.Bibliography.Author());
-        builder.AddChild(OfficeOpenXml.Bibliography.Performer.ElementType, static () => new OfficeOpenXml.Bibliography.Performer());
-        builder.AddChild(OfficeOpenXml.Bibliography.Artist.ElementType, static () => new OfficeOpenXml.Bibliography.Artist());
-        builder.AddChild(OfficeOpenXml.Bibliography.BookAuthor.ElementType, static () => new OfficeOpenXml.Bibliography.BookAuthor());
-        builder.AddChild(OfficeOpenXml.Bibliography.Compiler.ElementType, static () => new OfficeOpenXml.Bibliography.Compiler());
-        builder.AddChild(OfficeOpenXml.Bibliography.Composer.ElementType, static () => new OfficeOpenXml.Bibliography.Composer());
-        builder.AddChild(OfficeOpenXml.Bibliography.Conductor.ElementType, static () => new OfficeOpenXml.Bibliography.Conductor());
-        builder.AddChild(OfficeOpenXml.Bibliography.Counsel.ElementType, static () => new OfficeOpenXml.Bibliography.Counsel());
-        builder.AddChild(OfficeOpenXml.Bibliography.Director.ElementType, static () => new OfficeOpenXml.Bibliography.Director());
-        builder.AddChild(OfficeOpenXml.Bibliography.Editor.ElementType, static () => new OfficeOpenXml.Bibliography.Editor());
-        builder.AddChild(OfficeOpenXml.Bibliography.Interviewee.ElementType, static () => new OfficeOpenXml.Bibliography.Interviewee());
-        builder.AddChild(OfficeOpenXml.Bibliography.Interviewer.ElementType, static () => new OfficeOpenXml.Bibliography.Interviewer());
-        builder.AddChild(OfficeOpenXml.Bibliography.Inventor.ElementType, static () => new OfficeOpenXml.Bibliography.Inventor());
-        builder.AddChild(OfficeOpenXml.Bibliography.ProducerName.ElementType, static () => new OfficeOpenXml.Bibliography.ProducerName());
-        builder.AddChild(OfficeOpenXml.Bibliography.Translator.ElementType, static () => new OfficeOpenXml.Bibliography.Translator());
-        builder.AddChild(OfficeOpenXml.Bibliography.Writer.ElementType, static () => new OfficeOpenXml.Bibliography.Writer());
+        builder.AddChild(Author.ElementType, static () => new Author());
+        builder.AddChild(Performer.ElementType, static () => new Performer());
+        builder.AddChild(Artist.ElementType, static () => new Artist());
+        builder.AddChild(BookAuthor.ElementType, static () => new BookAuthor());
+        builder.AddChild(Compiler.ElementType, static () => new Compiler());
+        builder.AddChild(Composer.ElementType, static () => new Composer());
+        builder.AddChild(Conductor.ElementType, static () => new Conductor());
+        builder.AddChild(Counsel.ElementType, static () => new Counsel());
+        builder.AddChild(Director.ElementType, static () => new Director());
+        builder.AddChild(Editor.ElementType, static () => new Editor());
+        builder.AddChild(Interviewee.ElementType, static () => new Interviewee());
+        builder.AddChild(Interviewer.ElementType, static () => new Interviewer());
+        builder.AddChild(Inventor.ElementType, static () => new Inventor());
+        builder.AddChild(ProducerName.ElementType, static () => new ProducerName());
+        builder.AddChild(Translator.ElementType, static () => new Translator());
+        builder.AddChild(Writer.ElementType, static () => new Writer());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
             {
-                new ElementParticle(OfficeOpenXml.Bibliography.Artist.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Author.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.BookAuthor.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Compiler.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Composer.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Conductor.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Counsel.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Director.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Editor.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Interviewee.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Interviewer.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Inventor.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Performer.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.ProducerName.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Translator.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Writer.ElementType, 1, 1)
+                new ElementParticle(Artist.ElementType, 1, 1),
+                new ElementParticle(Author.ElementType, 1, 1),
+                new ElementParticle(BookAuthor.ElementType, 1, 1),
+                new ElementParticle(Compiler.ElementType, 1, 1),
+                new ElementParticle(Composer.ElementType, 1, 1),
+                new ElementParticle(Conductor.ElementType, 1, 1),
+                new ElementParticle(Counsel.ElementType, 1, 1),
+                new ElementParticle(Director.ElementType, 1, 1),
+                new ElementParticle(Editor.ElementType, 1, 1),
+                new ElementParticle(Interviewee.ElementType, 1, 1),
+                new ElementParticle(Interviewer.ElementType, 1, 1),
+                new ElementParticle(Inventor.ElementType, 1, 1),
+                new ElementParticle(Performer.ElementType, 1, 1),
+                new ElementParticle(ProducerName.ElementType, 1, 1),
+                new ElementParticle(Translator.ElementType, 1, 1),
+                new ElementParticle(Writer.ElementType, 1, 1)
             }
         };
     }
 
-    /// <summary>
-    /// <para>Artist.</para>
-    /// <para>Represents the following element tag in the schema: b:Artist.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Artist? Artist
+    /// <summary>Represents b:Artist. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Artist? Artist
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Artist.ElementType) as OfficeOpenXml.Bibliography.Artist;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Artist.ElementType);
+        get => GetElement(Artist.ElementType) as Artist;
+        set => SetElement(value, Artist.ElementType);
     }
 
-    /// <summary>
-    /// <para>Author.</para>
-    /// <para>Represents the following element tag in the schema: b:Author.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Author? Author
+    /// <summary>Represents b:Author. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Author? Author
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Author.ElementType) as OfficeOpenXml.Bibliography.Author;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Author.ElementType);
+        get => GetElement(Author.ElementType) as Author;
+        set => SetElement(value, Author.ElementType);
     }
 
-    /// <summary>
-    /// <para>Book Author.</para>
-    /// <para>Represents the following element tag in the schema: b:BookAuthor.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.BookAuthor? BookAuthor
+    /// <summary>Represents b:BookAuthor. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public BookAuthor? BookAuthor
     {
-        get => GetElement(OfficeOpenXml.Bibliography.BookAuthor.ElementType) as OfficeOpenXml.Bibliography.BookAuthor;
-        set => SetElement(value, OfficeOpenXml.Bibliography.BookAuthor.ElementType);
+        get => GetElement(BookAuthor.ElementType) as BookAuthor;
+        set => SetElement(value, BookAuthor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Compiler.</para>
-    /// <para>Represents the following element tag in the schema: b:Compiler.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Compiler? Compiler
+    /// <summary>Represents b:Compiler. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Compiler? Compiler
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Compiler.ElementType) as OfficeOpenXml.Bibliography.Compiler;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Compiler.ElementType);
+        get => GetElement(Compiler.ElementType) as Compiler;
+        set => SetElement(value, Compiler.ElementType);
     }
 
-    /// <summary>
-    /// <para>Composer.</para>
-    /// <para>Represents the following element tag in the schema: b:Composer.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Composer? Composer
+    /// <summary>Represents b:Composer. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Composer? Composer
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Composer.ElementType) as OfficeOpenXml.Bibliography.Composer;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Composer.ElementType);
+        get => GetElement(Composer.ElementType) as Composer;
+        set => SetElement(value, Composer.ElementType);
     }
 
-    /// <summary>
-    /// <para>Conductor.</para>
-    /// <para>Represents the following element tag in the schema: b:Conductor.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Conductor? Conductor
+    /// <summary>Represents b:Conductor. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Conductor? Conductor
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Conductor.ElementType) as OfficeOpenXml.Bibliography.Conductor;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Conductor.ElementType);
+        get => GetElement(Conductor.ElementType) as Conductor;
+        set => SetElement(value, Conductor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Counsel.</para>
-    /// <para>Represents the following element tag in the schema: b:Counsel.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Counsel? Counsel
+    /// <summary>Represents b:Counsel. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Counsel? Counsel
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Counsel.ElementType) as OfficeOpenXml.Bibliography.Counsel;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Counsel.ElementType);
+        get => GetElement(Counsel.ElementType) as Counsel;
+        set => SetElement(value, Counsel.ElementType);
     }
 
-    /// <summary>
-    /// <para>Director.</para>
-    /// <para>Represents the following element tag in the schema: b:Director.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Director? Director
+    /// <summary>Represents b:Director. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Director? Director
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Director.ElementType) as OfficeOpenXml.Bibliography.Director;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Director.ElementType);
+        get => GetElement(Director.ElementType) as Director;
+        set => SetElement(value, Director.ElementType);
     }
 
-    /// <summary>
-    /// <para>Editor.</para>
-    /// <para>Represents the following element tag in the schema: b:Editor.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Editor? Editor
+    /// <summary>Represents b:Editor. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Editor? Editor
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Editor.ElementType) as OfficeOpenXml.Bibliography.Editor;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Editor.ElementType);
+        get => GetElement(Editor.ElementType) as Editor;
+        set => SetElement(value, Editor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Interviewee.</para>
-    /// <para>Represents the following element tag in the schema: b:Interviewee.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Interviewee? Interviewee
+    /// <summary>Represents b:Interviewee. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Interviewee? Interviewee
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Interviewee.ElementType) as OfficeOpenXml.Bibliography.Interviewee;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Interviewee.ElementType);
+        get => GetElement(Interviewee.ElementType) as Interviewee;
+        set => SetElement(value, Interviewee.ElementType);
     }
 
-    /// <summary>
-    /// <para>Interviewer.</para>
-    /// <para>Represents the following element tag in the schema: b:Interviewer.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Interviewer? Interviewer
+    /// <summary>Represents b:Interviewer. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Interviewer? Interviewer
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Interviewer.ElementType) as OfficeOpenXml.Bibliography.Interviewer;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Interviewer.ElementType);
+        get => GetElement(Interviewer.ElementType) as Interviewer;
+        set => SetElement(value, Interviewer.ElementType);
     }
 
-    /// <summary>
-    /// <para>Inventor.</para>
-    /// <para>Represents the following element tag in the schema: b:Inventor.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Inventor? Inventor
+    /// <summary>Represents b:Inventor. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Inventor? Inventor
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Inventor.ElementType) as OfficeOpenXml.Bibliography.Inventor;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Inventor.ElementType);
+        get => GetElement(Inventor.ElementType) as Inventor;
+        set => SetElement(value, Inventor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Performer.</para>
-    /// <para>Represents the following element tag in the schema: b:Performer.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Performer? Performer
+    /// <summary>Represents b:Performer. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Performer? Performer
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Performer.ElementType) as OfficeOpenXml.Bibliography.Performer;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Performer.ElementType);
+        get => GetElement(Performer.ElementType) as Performer;
+        set => SetElement(value, Performer.ElementType);
     }
 
-    /// <summary>
-    /// <para>Producer Name.</para>
-    /// <para>Represents the following element tag in the schema: b:ProducerName.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.ProducerName? ProducerName
+    /// <summary>Represents b:ProducerName. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public ProducerName? ProducerName
     {
-        get => GetElement(OfficeOpenXml.Bibliography.ProducerName.ElementType) as OfficeOpenXml.Bibliography.ProducerName;
-        set => SetElement(value, OfficeOpenXml.Bibliography.ProducerName.ElementType);
+        get => GetElement(ProducerName.ElementType) as ProducerName;
+        set => SetElement(value, ProducerName.ElementType);
     }
 
-    /// <summary>
-    /// <para>Translator.</para>
-    /// <para>Represents the following element tag in the schema: b:Translator.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Translator? Translator
+    /// <summary>Represents b:Translator. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Translator? Translator
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Translator.ElementType) as OfficeOpenXml.Bibliography.Translator;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Translator.ElementType);
+        get => GetElement(Translator.ElementType) as Translator;
+        set => SetElement(value, Translator.ElementType);
     }
 
-    /// <summary>
-    /// <para>Writer.</para>
-    /// <para>Represents the following element tag in the schema: b:Writer.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Writer? Writer
+    /// <summary>Represents b:Writer. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Writer? Writer
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Writer.ElementType) as OfficeOpenXml.Bibliography.Writer;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Writer.ElementType);
+        get => GetElement(Writer.ElementType) as Writer;
+        set => SetElement(value, Writer.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AuthorList>(deep);
 }
 
-/// <summary>
-/// <para>Source Type.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:SourceType.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:SourceType.</summary>
 public partial class SourceType : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "SourceType");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_SourceType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "SourceType"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "ST_SourceType"));
 
-    /// <summary>
-    /// Initializes a new instance of the SourceType class.
-    /// </summary>
     public SourceType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SourceType class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public SourceType(string text) : base(text)
     {
     }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
-        return new EnumValue<OfficeOpenXml.Bibliography.DataSourceValues> { InnerText = text };
+        return new EnumValue<DataSourceValues> { InnerText = text };
     }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddValidator<EnumValue<OfficeOpenXml.Bibliography.DataSourceValues>>(EnumValidator.Instance);
+        builder.AddValidator<EnumValue<DataSourceValues>>(EnumValidator.Instance);
         builder.SetSchema(ElementType);
     }
 
@@ -4034,13 +2755,9 @@ public partial class SourceType : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SourceType>(deep);
 }
 
-/// <summary>
-/// <para>Source.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is b:Source.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is b:Source.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Bibliography.AuthorList" /> <c>&lt;b:Author></c></item>
 ///   <item><see cref="OfficeOpenXml.Bibliography.SourceType" /> <c>&lt;b:SourceType></c></item>
@@ -4098,37 +2815,20 @@ public partial class SourceType : OpenXmlLeafTextElement
 /// </remarks>
 public partial class Source : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Source");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_SourceType");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "Source"), new("http://schemas.openxmlformats.org/officeDocument/2006/bibliography", "CT_SourceType"));
 
-    /// <summary>
-    /// Initializes a new instance of the Source class.
-    /// </summary>
     public Source()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Source class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Source(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Source class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Source(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Source class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Source(string outerXml) : base(outerXml)
     {
     }
@@ -4137,807 +2837,490 @@ public partial class Source : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Bibliography.AuthorList.ElementType, static () => new OfficeOpenXml.Bibliography.AuthorList());
-        builder.AddChild(OfficeOpenXml.Bibliography.SourceType.ElementType, static () => new OfficeOpenXml.Bibliography.SourceType());
-        builder.AddChild(OfficeOpenXml.Bibliography.AbbreviatedCaseNumber.ElementType, static () => new OfficeOpenXml.Bibliography.AbbreviatedCaseNumber());
-        builder.AddChild(OfficeOpenXml.Bibliography.AlbumTitle.ElementType, static () => new OfficeOpenXml.Bibliography.AlbumTitle());
-        builder.AddChild(OfficeOpenXml.Bibliography.BookTitle.ElementType, static () => new OfficeOpenXml.Bibliography.BookTitle());
-        builder.AddChild(OfficeOpenXml.Bibliography.Broadcaster.ElementType, static () => new OfficeOpenXml.Bibliography.Broadcaster());
-        builder.AddChild(OfficeOpenXml.Bibliography.BroadcastTitle.ElementType, static () => new OfficeOpenXml.Bibliography.BroadcastTitle());
-        builder.AddChild(OfficeOpenXml.Bibliography.CaseNumber.ElementType, static () => new OfficeOpenXml.Bibliography.CaseNumber());
-        builder.AddChild(OfficeOpenXml.Bibliography.ChapterNumber.ElementType, static () => new OfficeOpenXml.Bibliography.ChapterNumber());
-        builder.AddChild(OfficeOpenXml.Bibliography.City.ElementType, static () => new OfficeOpenXml.Bibliography.City());
-        builder.AddChild(OfficeOpenXml.Bibliography.Comments.ElementType, static () => new OfficeOpenXml.Bibliography.Comments());
-        builder.AddChild(OfficeOpenXml.Bibliography.ConferenceName.ElementType, static () => new OfficeOpenXml.Bibliography.ConferenceName());
-        builder.AddChild(OfficeOpenXml.Bibliography.CountryRegion.ElementType, static () => new OfficeOpenXml.Bibliography.CountryRegion());
-        builder.AddChild(OfficeOpenXml.Bibliography.Court.ElementType, static () => new OfficeOpenXml.Bibliography.Court());
-        builder.AddChild(OfficeOpenXml.Bibliography.Day.ElementType, static () => new OfficeOpenXml.Bibliography.Day());
-        builder.AddChild(OfficeOpenXml.Bibliography.DayAccessed.ElementType, static () => new OfficeOpenXml.Bibliography.DayAccessed());
-        builder.AddChild(OfficeOpenXml.Bibliography.Department.ElementType, static () => new OfficeOpenXml.Bibliography.Department());
-        builder.AddChild(OfficeOpenXml.Bibliography.Distributor.ElementType, static () => new OfficeOpenXml.Bibliography.Distributor());
-        builder.AddChild(OfficeOpenXml.Bibliography.Edition.ElementType, static () => new OfficeOpenXml.Bibliography.Edition());
-        builder.AddChild(OfficeOpenXml.Bibliography.GuidString.ElementType, static () => new OfficeOpenXml.Bibliography.GuidString());
-        builder.AddChild(OfficeOpenXml.Bibliography.Institution.ElementType, static () => new OfficeOpenXml.Bibliography.Institution());
-        builder.AddChild(OfficeOpenXml.Bibliography.InternetSiteTitle.ElementType, static () => new OfficeOpenXml.Bibliography.InternetSiteTitle());
-        builder.AddChild(OfficeOpenXml.Bibliography.Issue.ElementType, static () => new OfficeOpenXml.Bibliography.Issue());
-        builder.AddChild(OfficeOpenXml.Bibliography.JournalName.ElementType, static () => new OfficeOpenXml.Bibliography.JournalName());
-        builder.AddChild(OfficeOpenXml.Bibliography.LcId.ElementType, static () => new OfficeOpenXml.Bibliography.LcId());
-        builder.AddChild(OfficeOpenXml.Bibliography.Medium.ElementType, static () => new OfficeOpenXml.Bibliography.Medium());
-        builder.AddChild(OfficeOpenXml.Bibliography.Month.ElementType, static () => new OfficeOpenXml.Bibliography.Month());
-        builder.AddChild(OfficeOpenXml.Bibliography.MonthAccessed.ElementType, static () => new OfficeOpenXml.Bibliography.MonthAccessed());
-        builder.AddChild(OfficeOpenXml.Bibliography.NumberVolumes.ElementType, static () => new OfficeOpenXml.Bibliography.NumberVolumes());
-        builder.AddChild(OfficeOpenXml.Bibliography.Pages.ElementType, static () => new OfficeOpenXml.Bibliography.Pages());
-        builder.AddChild(OfficeOpenXml.Bibliography.PatentNumber.ElementType, static () => new OfficeOpenXml.Bibliography.PatentNumber());
-        builder.AddChild(OfficeOpenXml.Bibliography.PeriodicalTitle.ElementType, static () => new OfficeOpenXml.Bibliography.PeriodicalTitle());
-        builder.AddChild(OfficeOpenXml.Bibliography.ProductionCompany.ElementType, static () => new OfficeOpenXml.Bibliography.ProductionCompany());
-        builder.AddChild(OfficeOpenXml.Bibliography.PublicationTitle.ElementType, static () => new OfficeOpenXml.Bibliography.PublicationTitle());
-        builder.AddChild(OfficeOpenXml.Bibliography.Publisher.ElementType, static () => new OfficeOpenXml.Bibliography.Publisher());
-        builder.AddChild(OfficeOpenXml.Bibliography.RecordingNumber.ElementType, static () => new OfficeOpenXml.Bibliography.RecordingNumber());
-        builder.AddChild(OfficeOpenXml.Bibliography.ReferenceOrder.ElementType, static () => new OfficeOpenXml.Bibliography.ReferenceOrder());
-        builder.AddChild(OfficeOpenXml.Bibliography.Reporter.ElementType, static () => new OfficeOpenXml.Bibliography.Reporter());
-        builder.AddChild(OfficeOpenXml.Bibliography.ShortTitle.ElementType, static () => new OfficeOpenXml.Bibliography.ShortTitle());
-        builder.AddChild(OfficeOpenXml.Bibliography.StandardNumber.ElementType, static () => new OfficeOpenXml.Bibliography.StandardNumber());
-        builder.AddChild(OfficeOpenXml.Bibliography.StateProvince.ElementType, static () => new OfficeOpenXml.Bibliography.StateProvince());
-        builder.AddChild(OfficeOpenXml.Bibliography.Station.ElementType, static () => new OfficeOpenXml.Bibliography.Station());
-        builder.AddChild(OfficeOpenXml.Bibliography.Tag.ElementType, static () => new OfficeOpenXml.Bibliography.Tag());
-        builder.AddChild(OfficeOpenXml.Bibliography.Theater.ElementType, static () => new OfficeOpenXml.Bibliography.Theater());
-        builder.AddChild(OfficeOpenXml.Bibliography.ThesisType.ElementType, static () => new OfficeOpenXml.Bibliography.ThesisType());
-        builder.AddChild(OfficeOpenXml.Bibliography.Title.ElementType, static () => new OfficeOpenXml.Bibliography.Title());
-        builder.AddChild(OfficeOpenXml.Bibliography.PatentType.ElementType, static () => new OfficeOpenXml.Bibliography.PatentType());
-        builder.AddChild(OfficeOpenXml.Bibliography.UrlString.ElementType, static () => new OfficeOpenXml.Bibliography.UrlString());
-        builder.AddChild(OfficeOpenXml.Bibliography.Version.ElementType, static () => new OfficeOpenXml.Bibliography.Version());
-        builder.AddChild(OfficeOpenXml.Bibliography.Volume.ElementType, static () => new OfficeOpenXml.Bibliography.Volume());
-        builder.AddChild(OfficeOpenXml.Bibliography.Year.ElementType, static () => new OfficeOpenXml.Bibliography.Year());
-        builder.AddChild(OfficeOpenXml.Bibliography.YearAccessed.ElementType, static () => new OfficeOpenXml.Bibliography.YearAccessed());
+        builder.AddChild(AuthorList.ElementType, static () => new AuthorList());
+        builder.AddChild(SourceType.ElementType, static () => new SourceType());
+        builder.AddChild(AbbreviatedCaseNumber.ElementType, static () => new AbbreviatedCaseNumber());
+        builder.AddChild(AlbumTitle.ElementType, static () => new AlbumTitle());
+        builder.AddChild(BookTitle.ElementType, static () => new BookTitle());
+        builder.AddChild(Broadcaster.ElementType, static () => new Broadcaster());
+        builder.AddChild(BroadcastTitle.ElementType, static () => new BroadcastTitle());
+        builder.AddChild(CaseNumber.ElementType, static () => new CaseNumber());
+        builder.AddChild(ChapterNumber.ElementType, static () => new ChapterNumber());
+        builder.AddChild(City.ElementType, static () => new City());
+        builder.AddChild(Comments.ElementType, static () => new Comments());
+        builder.AddChild(ConferenceName.ElementType, static () => new ConferenceName());
+        builder.AddChild(CountryRegion.ElementType, static () => new CountryRegion());
+        builder.AddChild(Court.ElementType, static () => new Court());
+        builder.AddChild(Day.ElementType, static () => new Day());
+        builder.AddChild(DayAccessed.ElementType, static () => new DayAccessed());
+        builder.AddChild(Department.ElementType, static () => new Department());
+        builder.AddChild(Distributor.ElementType, static () => new Distributor());
+        builder.AddChild(Edition.ElementType, static () => new Edition());
+        builder.AddChild(GuidString.ElementType, static () => new GuidString());
+        builder.AddChild(Institution.ElementType, static () => new Institution());
+        builder.AddChild(InternetSiteTitle.ElementType, static () => new InternetSiteTitle());
+        builder.AddChild(Issue.ElementType, static () => new Issue());
+        builder.AddChild(JournalName.ElementType, static () => new JournalName());
+        builder.AddChild(LcId.ElementType, static () => new LcId());
+        builder.AddChild(Medium.ElementType, static () => new Medium());
+        builder.AddChild(Month.ElementType, static () => new Month());
+        builder.AddChild(MonthAccessed.ElementType, static () => new MonthAccessed());
+        builder.AddChild(NumberVolumes.ElementType, static () => new NumberVolumes());
+        builder.AddChild(Pages.ElementType, static () => new Pages());
+        builder.AddChild(PatentNumber.ElementType, static () => new PatentNumber());
+        builder.AddChild(PeriodicalTitle.ElementType, static () => new PeriodicalTitle());
+        builder.AddChild(ProductionCompany.ElementType, static () => new ProductionCompany());
+        builder.AddChild(PublicationTitle.ElementType, static () => new PublicationTitle());
+        builder.AddChild(Publisher.ElementType, static () => new Publisher());
+        builder.AddChild(RecordingNumber.ElementType, static () => new RecordingNumber());
+        builder.AddChild(ReferenceOrder.ElementType, static () => new ReferenceOrder());
+        builder.AddChild(Reporter.ElementType, static () => new Reporter());
+        builder.AddChild(ShortTitle.ElementType, static () => new ShortTitle());
+        builder.AddChild(StandardNumber.ElementType, static () => new StandardNumber());
+        builder.AddChild(StateProvince.ElementType, static () => new StateProvince());
+        builder.AddChild(Station.ElementType, static () => new Station());
+        builder.AddChild(Tag.ElementType, static () => new Tag());
+        builder.AddChild(Theater.ElementType, static () => new Theater());
+        builder.AddChild(ThesisType.ElementType, static () => new ThesisType());
+        builder.AddChild(Title.ElementType, static () => new Title());
+        builder.AddChild(PatentType.ElementType, static () => new PatentType());
+        builder.AddChild(UrlString.ElementType, static () => new UrlString());
+        builder.AddChild(Version.ElementType, static () => new Version());
+        builder.AddChild(Volume.ElementType, static () => new Volume());
+        builder.AddChild(Year.ElementType, static () => new Year());
+        builder.AddChild(YearAccessed.ElementType, static () => new YearAccessed());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
             {
-                new ElementParticle(OfficeOpenXml.Bibliography.AbbreviatedCaseNumber.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.AlbumTitle.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.AuthorList.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.BookTitle.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Broadcaster.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.BroadcastTitle.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.CaseNumber.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.ChapterNumber.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.City.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Comments.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.ConferenceName.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.CountryRegion.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Court.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Day.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.DayAccessed.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Department.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Distributor.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Edition.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.GuidString.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Institution.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.InternetSiteTitle.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Issue.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.JournalName.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.LcId.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Medium.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Month.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.MonthAccessed.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.NumberVolumes.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Pages.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.PatentNumber.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.PeriodicalTitle.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.ProductionCompany.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.PublicationTitle.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Publisher.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.RecordingNumber.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.ReferenceOrder.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Reporter.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.SourceType.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.ShortTitle.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.StandardNumber.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.StateProvince.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Station.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Tag.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Theater.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.ThesisType.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Title.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.PatentType.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.UrlString.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Version.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Volume.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.Year.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Bibliography.YearAccessed.ElementType, 1, 1)
+                new ElementParticle(AbbreviatedCaseNumber.ElementType, 1, 1),
+                new ElementParticle(AlbumTitle.ElementType, 1, 1),
+                new ElementParticle(AuthorList.ElementType, 1, 1),
+                new ElementParticle(BookTitle.ElementType, 1, 1),
+                new ElementParticle(Broadcaster.ElementType, 1, 1),
+                new ElementParticle(BroadcastTitle.ElementType, 1, 1),
+                new ElementParticle(CaseNumber.ElementType, 1, 1),
+                new ElementParticle(ChapterNumber.ElementType, 1, 1),
+                new ElementParticle(City.ElementType, 1, 1),
+                new ElementParticle(Comments.ElementType, 1, 1),
+                new ElementParticle(ConferenceName.ElementType, 1, 1),
+                new ElementParticle(CountryRegion.ElementType, 1, 1),
+                new ElementParticle(Court.ElementType, 1, 1),
+                new ElementParticle(Day.ElementType, 1, 1),
+                new ElementParticle(DayAccessed.ElementType, 1, 1),
+                new ElementParticle(Department.ElementType, 1, 1),
+                new ElementParticle(Distributor.ElementType, 1, 1),
+                new ElementParticle(Edition.ElementType, 1, 1),
+                new ElementParticle(GuidString.ElementType, 1, 1),
+                new ElementParticle(Institution.ElementType, 1, 1),
+                new ElementParticle(InternetSiteTitle.ElementType, 1, 1),
+                new ElementParticle(Issue.ElementType, 1, 1),
+                new ElementParticle(JournalName.ElementType, 1, 1),
+                new ElementParticle(LcId.ElementType, 1, 1),
+                new ElementParticle(Medium.ElementType, 1, 1),
+                new ElementParticle(Month.ElementType, 1, 1),
+                new ElementParticle(MonthAccessed.ElementType, 1, 1),
+                new ElementParticle(NumberVolumes.ElementType, 1, 1),
+                new ElementParticle(Pages.ElementType, 1, 1),
+                new ElementParticle(PatentNumber.ElementType, 1, 1),
+                new ElementParticle(PeriodicalTitle.ElementType, 1, 1),
+                new ElementParticle(ProductionCompany.ElementType, 1, 1),
+                new ElementParticle(PublicationTitle.ElementType, 1, 1),
+                new ElementParticle(Publisher.ElementType, 1, 1),
+                new ElementParticle(RecordingNumber.ElementType, 1, 1),
+                new ElementParticle(ReferenceOrder.ElementType, 1, 1),
+                new ElementParticle(Reporter.ElementType, 1, 1),
+                new ElementParticle(SourceType.ElementType, 1, 1),
+                new ElementParticle(ShortTitle.ElementType, 1, 1),
+                new ElementParticle(StandardNumber.ElementType, 1, 1),
+                new ElementParticle(StateProvince.ElementType, 1, 1),
+                new ElementParticle(Station.ElementType, 1, 1),
+                new ElementParticle(Tag.ElementType, 1, 1),
+                new ElementParticle(Theater.ElementType, 1, 1),
+                new ElementParticle(ThesisType.ElementType, 1, 1),
+                new ElementParticle(Title.ElementType, 1, 1),
+                new ElementParticle(PatentType.ElementType, 1, 1),
+                new ElementParticle(UrlString.ElementType, 1, 1),
+                new ElementParticle(Version.ElementType, 1, 1),
+                new ElementParticle(Volume.ElementType, 1, 1),
+                new ElementParticle(Year.ElementType, 1, 1),
+                new ElementParticle(YearAccessed.ElementType, 1, 1)
             }
         };
     }
 
-    /// <summary>
-    /// <para>Abbreviated Case Number.</para>
-    /// <para>Represents the following element tag in the schema: b:AbbreviatedCaseNumber.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.AbbreviatedCaseNumber? AbbreviatedCaseNumber
+    /// <summary>Represents b:AbbreviatedCaseNumber. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public AbbreviatedCaseNumber? AbbreviatedCaseNumber
     {
-        get => GetElement(OfficeOpenXml.Bibliography.AbbreviatedCaseNumber.ElementType) as OfficeOpenXml.Bibliography.AbbreviatedCaseNumber;
-        set => SetElement(value, OfficeOpenXml.Bibliography.AbbreviatedCaseNumber.ElementType);
+        get => GetElement(AbbreviatedCaseNumber.ElementType) as AbbreviatedCaseNumber;
+        set => SetElement(value, AbbreviatedCaseNumber.ElementType);
     }
 
-    /// <summary>
-    /// <para>Album Title.</para>
-    /// <para>Represents the following element tag in the schema: b:AlbumTitle.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.AlbumTitle? AlbumTitle
+    /// <summary>Represents b:AlbumTitle. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public AlbumTitle? AlbumTitle
     {
-        get => GetElement(OfficeOpenXml.Bibliography.AlbumTitle.ElementType) as OfficeOpenXml.Bibliography.AlbumTitle;
-        set => SetElement(value, OfficeOpenXml.Bibliography.AlbumTitle.ElementType);
+        get => GetElement(AlbumTitle.ElementType) as AlbumTitle;
+        set => SetElement(value, AlbumTitle.ElementType);
     }
 
-    /// <summary>
-    /// <para>Contributors List.</para>
-    /// <para>Represents the following element tag in the schema: b:Author.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.AuthorList? AuthorList
+    /// <summary>Represents b:Author. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public AuthorList? AuthorList
     {
-        get => GetElement(OfficeOpenXml.Bibliography.AuthorList.ElementType) as OfficeOpenXml.Bibliography.AuthorList;
-        set => SetElement(value, OfficeOpenXml.Bibliography.AuthorList.ElementType);
+        get => GetElement(AuthorList.ElementType) as AuthorList;
+        set => SetElement(value, AuthorList.ElementType);
     }
 
-    /// <summary>
-    /// <para>Book Title.</para>
-    /// <para>Represents the following element tag in the schema: b:BookTitle.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.BookTitle? BookTitle
+    /// <summary>Represents b:BookTitle. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public BookTitle? BookTitle
     {
-        get => GetElement(OfficeOpenXml.Bibliography.BookTitle.ElementType) as OfficeOpenXml.Bibliography.BookTitle;
-        set => SetElement(value, OfficeOpenXml.Bibliography.BookTitle.ElementType);
+        get => GetElement(BookTitle.ElementType) as BookTitle;
+        set => SetElement(value, BookTitle.ElementType);
     }
 
-    /// <summary>
-    /// <para>Broadcaster.</para>
-    /// <para>Represents the following element tag in the schema: b:Broadcaster.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Broadcaster? Broadcaster
+    /// <summary>Represents b:Broadcaster. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Broadcaster? Broadcaster
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Broadcaster.ElementType) as OfficeOpenXml.Bibliography.Broadcaster;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Broadcaster.ElementType);
+        get => GetElement(Broadcaster.ElementType) as Broadcaster;
+        set => SetElement(value, Broadcaster.ElementType);
     }
 
-    /// <summary>
-    /// <para>Broadcast Title.</para>
-    /// <para>Represents the following element tag in the schema: b:BroadcastTitle.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.BroadcastTitle? BroadcastTitle
+    /// <summary>Represents b:BroadcastTitle. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public BroadcastTitle? BroadcastTitle
     {
-        get => GetElement(OfficeOpenXml.Bibliography.BroadcastTitle.ElementType) as OfficeOpenXml.Bibliography.BroadcastTitle;
-        set => SetElement(value, OfficeOpenXml.Bibliography.BroadcastTitle.ElementType);
+        get => GetElement(BroadcastTitle.ElementType) as BroadcastTitle;
+        set => SetElement(value, BroadcastTitle.ElementType);
     }
 
-    /// <summary>
-    /// <para>Case Number.</para>
-    /// <para>Represents the following element tag in the schema: b:CaseNumber.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.CaseNumber? CaseNumber
+    /// <summary>Represents b:CaseNumber. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public CaseNumber? CaseNumber
     {
-        get => GetElement(OfficeOpenXml.Bibliography.CaseNumber.ElementType) as OfficeOpenXml.Bibliography.CaseNumber;
-        set => SetElement(value, OfficeOpenXml.Bibliography.CaseNumber.ElementType);
+        get => GetElement(CaseNumber.ElementType) as CaseNumber;
+        set => SetElement(value, CaseNumber.ElementType);
     }
 
-    /// <summary>
-    /// <para>Chapter Number.</para>
-    /// <para>Represents the following element tag in the schema: b:ChapterNumber.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.ChapterNumber? ChapterNumber
+    /// <summary>Represents b:ChapterNumber. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public ChapterNumber? ChapterNumber
     {
-        get => GetElement(OfficeOpenXml.Bibliography.ChapterNumber.ElementType) as OfficeOpenXml.Bibliography.ChapterNumber;
-        set => SetElement(value, OfficeOpenXml.Bibliography.ChapterNumber.ElementType);
+        get => GetElement(ChapterNumber.ElementType) as ChapterNumber;
+        set => SetElement(value, ChapterNumber.ElementType);
     }
 
-    /// <summary>
-    /// <para>City.</para>
-    /// <para>Represents the following element tag in the schema: b:City.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.City? City
+    /// <summary>Represents b:City. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public City? City
     {
-        get => GetElement(OfficeOpenXml.Bibliography.City.ElementType) as OfficeOpenXml.Bibliography.City;
-        set => SetElement(value, OfficeOpenXml.Bibliography.City.ElementType);
+        get => GetElement(City.ElementType) as City;
+        set => SetElement(value, City.ElementType);
     }
 
-    /// <summary>
-    /// <para>Comments.</para>
-    /// <para>Represents the following element tag in the schema: b:Comments.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Comments? Comments
+    /// <summary>Represents b:Comments. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Comments? Comments
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Comments.ElementType) as OfficeOpenXml.Bibliography.Comments;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Comments.ElementType);
+        get => GetElement(Comments.ElementType) as Comments;
+        set => SetElement(value, Comments.ElementType);
     }
 
-    /// <summary>
-    /// <para>Conference or Proceedings Name.</para>
-    /// <para>Represents the following element tag in the schema: b:ConferenceName.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.ConferenceName? ConferenceName
+    /// <summary>Represents b:ConferenceName. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public ConferenceName? ConferenceName
     {
-        get => GetElement(OfficeOpenXml.Bibliography.ConferenceName.ElementType) as OfficeOpenXml.Bibliography.ConferenceName;
-        set => SetElement(value, OfficeOpenXml.Bibliography.ConferenceName.ElementType);
+        get => GetElement(ConferenceName.ElementType) as ConferenceName;
+        set => SetElement(value, ConferenceName.ElementType);
     }
 
-    /// <summary>
-    /// <para>Country or Region.</para>
-    /// <para>Represents the following element tag in the schema: b:CountryRegion.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.CountryRegion? CountryRegion
+    /// <summary>Represents b:CountryRegion. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public CountryRegion? CountryRegion
     {
-        get => GetElement(OfficeOpenXml.Bibliography.CountryRegion.ElementType) as OfficeOpenXml.Bibliography.CountryRegion;
-        set => SetElement(value, OfficeOpenXml.Bibliography.CountryRegion.ElementType);
+        get => GetElement(CountryRegion.ElementType) as CountryRegion;
+        set => SetElement(value, CountryRegion.ElementType);
     }
 
-    /// <summary>
-    /// <para>Court.</para>
-    /// <para>Represents the following element tag in the schema: b:Court.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Court? Court
+    /// <summary>Represents b:Court. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Court? Court
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Court.ElementType) as OfficeOpenXml.Bibliography.Court;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Court.ElementType);
+        get => GetElement(Court.ElementType) as Court;
+        set => SetElement(value, Court.ElementType);
     }
 
-    /// <summary>
-    /// <para>Day.</para>
-    /// <para>Represents the following element tag in the schema: b:Day.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Day? Day
+    /// <summary>Represents b:Day. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Day? Day
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Day.ElementType) as OfficeOpenXml.Bibliography.Day;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Day.ElementType);
+        get => GetElement(Day.ElementType) as Day;
+        set => SetElement(value, Day.ElementType);
     }
 
-    /// <summary>
-    /// <para>Day Accessed.</para>
-    /// <para>Represents the following element tag in the schema: b:DayAccessed.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.DayAccessed? DayAccessed
+    /// <summary>Represents b:DayAccessed. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public DayAccessed? DayAccessed
     {
-        get => GetElement(OfficeOpenXml.Bibliography.DayAccessed.ElementType) as OfficeOpenXml.Bibliography.DayAccessed;
-        set => SetElement(value, OfficeOpenXml.Bibliography.DayAccessed.ElementType);
+        get => GetElement(DayAccessed.ElementType) as DayAccessed;
+        set => SetElement(value, DayAccessed.ElementType);
     }
 
-    /// <summary>
-    /// <para>Department.</para>
-    /// <para>Represents the following element tag in the schema: b:Department.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Department? Department
+    /// <summary>Represents b:Department. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Department? Department
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Department.ElementType) as OfficeOpenXml.Bibliography.Department;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Department.ElementType);
+        get => GetElement(Department.ElementType) as Department;
+        set => SetElement(value, Department.ElementType);
     }
 
-    /// <summary>
-    /// <para>Distributor.</para>
-    /// <para>Represents the following element tag in the schema: b:Distributor.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Distributor? Distributor
+    /// <summary>Represents b:Distributor. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Distributor? Distributor
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Distributor.ElementType) as OfficeOpenXml.Bibliography.Distributor;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Distributor.ElementType);
+        get => GetElement(Distributor.ElementType) as Distributor;
+        set => SetElement(value, Distributor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Editor.</para>
-    /// <para>Represents the following element tag in the schema: b:Edition.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Edition? Edition
+    /// <summary>Represents b:Edition. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Edition? Edition
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Edition.ElementType) as OfficeOpenXml.Bibliography.Edition;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Edition.ElementType);
+        get => GetElement(Edition.ElementType) as Edition;
+        set => SetElement(value, Edition.ElementType);
     }
 
-    /// <summary>
-    /// <para>GUID.</para>
-    /// <para>Represents the following element tag in the schema: b:Guid.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.GuidString? GuidString
+    /// <summary>Represents b:Guid. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public GuidString? GuidString
     {
-        get => GetElement(OfficeOpenXml.Bibliography.GuidString.ElementType) as OfficeOpenXml.Bibliography.GuidString;
-        set => SetElement(value, OfficeOpenXml.Bibliography.GuidString.ElementType);
+        get => GetElement(GuidString.ElementType) as GuidString;
+        set => SetElement(value, GuidString.ElementType);
     }
 
-    /// <summary>
-    /// <para>Institution.</para>
-    /// <para>Represents the following element tag in the schema: b:Institution.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Institution? Institution
+    /// <summary>Represents b:Institution. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Institution? Institution
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Institution.ElementType) as OfficeOpenXml.Bibliography.Institution;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Institution.ElementType);
+        get => GetElement(Institution.ElementType) as Institution;
+        set => SetElement(value, Institution.ElementType);
     }
 
-    /// <summary>
-    /// <para>Internet Site Title.</para>
-    /// <para>Represents the following element tag in the schema: b:InternetSiteTitle.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.InternetSiteTitle? InternetSiteTitle
+    /// <summary>Represents b:InternetSiteTitle. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public InternetSiteTitle? InternetSiteTitle
     {
-        get => GetElement(OfficeOpenXml.Bibliography.InternetSiteTitle.ElementType) as OfficeOpenXml.Bibliography.InternetSiteTitle;
-        set => SetElement(value, OfficeOpenXml.Bibliography.InternetSiteTitle.ElementType);
+        get => GetElement(InternetSiteTitle.ElementType) as InternetSiteTitle;
+        set => SetElement(value, InternetSiteTitle.ElementType);
     }
 
-    /// <summary>
-    /// <para>Issue.</para>
-    /// <para>Represents the following element tag in the schema: b:Issue.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Issue? Issue
+    /// <summary>Represents b:Issue. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Issue? Issue
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Issue.ElementType) as OfficeOpenXml.Bibliography.Issue;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Issue.ElementType);
+        get => GetElement(Issue.ElementType) as Issue;
+        set => SetElement(value, Issue.ElementType);
     }
 
-    /// <summary>
-    /// <para>Journal Name.</para>
-    /// <para>Represents the following element tag in the schema: b:JournalName.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.JournalName? JournalName
+    /// <summary>Represents b:JournalName. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public JournalName? JournalName
     {
-        get => GetElement(OfficeOpenXml.Bibliography.JournalName.ElementType) as OfficeOpenXml.Bibliography.JournalName;
-        set => SetElement(value, OfficeOpenXml.Bibliography.JournalName.ElementType);
+        get => GetElement(JournalName.ElementType) as JournalName;
+        set => SetElement(value, JournalName.ElementType);
     }
 
-    /// <summary>
-    /// <para>Locale ID.</para>
-    /// <para>Represents the following element tag in the schema: b:LCID.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.LcId? LcId
+    /// <summary>Represents b:LCID. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public LcId? LcId
     {
-        get => GetElement(OfficeOpenXml.Bibliography.LcId.ElementType) as OfficeOpenXml.Bibliography.LcId;
-        set => SetElement(value, OfficeOpenXml.Bibliography.LcId.ElementType);
+        get => GetElement(LcId.ElementType) as LcId;
+        set => SetElement(value, LcId.ElementType);
     }
 
-    /// <summary>
-    /// <para>Medium.</para>
-    /// <para>Represents the following element tag in the schema: b:Medium.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Medium? Medium
+    /// <summary>Represents b:Medium. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Medium? Medium
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Medium.ElementType) as OfficeOpenXml.Bibliography.Medium;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Medium.ElementType);
+        get => GetElement(Medium.ElementType) as Medium;
+        set => SetElement(value, Medium.ElementType);
     }
 
-    /// <summary>
-    /// <para>Month.</para>
-    /// <para>Represents the following element tag in the schema: b:Month.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Month? Month
+    /// <summary>Represents b:Month. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Month? Month
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Month.ElementType) as OfficeOpenXml.Bibliography.Month;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Month.ElementType);
+        get => GetElement(Month.ElementType) as Month;
+        set => SetElement(value, Month.ElementType);
     }
 
-    /// <summary>
-    /// <para>Month Accessed.</para>
-    /// <para>Represents the following element tag in the schema: b:MonthAccessed.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.MonthAccessed? MonthAccessed
+    /// <summary>Represents b:MonthAccessed. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public MonthAccessed? MonthAccessed
     {
-        get => GetElement(OfficeOpenXml.Bibliography.MonthAccessed.ElementType) as OfficeOpenXml.Bibliography.MonthAccessed;
-        set => SetElement(value, OfficeOpenXml.Bibliography.MonthAccessed.ElementType);
+        get => GetElement(MonthAccessed.ElementType) as MonthAccessed;
+        set => SetElement(value, MonthAccessed.ElementType);
     }
 
-    /// <summary>
-    /// <para>Number of Volumes.</para>
-    /// <para>Represents the following element tag in the schema: b:NumberVolumes.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.NumberVolumes? NumberVolumes
+    /// <summary>Represents b:NumberVolumes. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public NumberVolumes? NumberVolumes
     {
-        get => GetElement(OfficeOpenXml.Bibliography.NumberVolumes.ElementType) as OfficeOpenXml.Bibliography.NumberVolumes;
-        set => SetElement(value, OfficeOpenXml.Bibliography.NumberVolumes.ElementType);
+        get => GetElement(NumberVolumes.ElementType) as NumberVolumes;
+        set => SetElement(value, NumberVolumes.ElementType);
     }
 
-    /// <summary>
-    /// <para>Pages.</para>
-    /// <para>Represents the following element tag in the schema: b:Pages.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Pages? Pages
+    /// <summary>Represents b:Pages. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Pages? Pages
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Pages.ElementType) as OfficeOpenXml.Bibliography.Pages;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Pages.ElementType);
+        get => GetElement(Pages.ElementType) as Pages;
+        set => SetElement(value, Pages.ElementType);
     }
 
-    /// <summary>
-    /// <para>Patent Number.</para>
-    /// <para>Represents the following element tag in the schema: b:PatentNumber.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.PatentNumber? PatentNumber
+    /// <summary>Represents b:PatentNumber. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public PatentNumber? PatentNumber
     {
-        get => GetElement(OfficeOpenXml.Bibliography.PatentNumber.ElementType) as OfficeOpenXml.Bibliography.PatentNumber;
-        set => SetElement(value, OfficeOpenXml.Bibliography.PatentNumber.ElementType);
+        get => GetElement(PatentNumber.ElementType) as PatentNumber;
+        set => SetElement(value, PatentNumber.ElementType);
     }
 
-    /// <summary>
-    /// <para>Periodical Title.</para>
-    /// <para>Represents the following element tag in the schema: b:PeriodicalTitle.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.PeriodicalTitle? PeriodicalTitle
+    /// <summary>Represents b:PeriodicalTitle. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public PeriodicalTitle? PeriodicalTitle
     {
-        get => GetElement(OfficeOpenXml.Bibliography.PeriodicalTitle.ElementType) as OfficeOpenXml.Bibliography.PeriodicalTitle;
-        set => SetElement(value, OfficeOpenXml.Bibliography.PeriodicalTitle.ElementType);
+        get => GetElement(PeriodicalTitle.ElementType) as PeriodicalTitle;
+        set => SetElement(value, PeriodicalTitle.ElementType);
     }
 
-    /// <summary>
-    /// <para>Production Company.</para>
-    /// <para>Represents the following element tag in the schema: b:ProductionCompany.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.ProductionCompany? ProductionCompany
+    /// <summary>Represents b:ProductionCompany. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public ProductionCompany? ProductionCompany
     {
-        get => GetElement(OfficeOpenXml.Bibliography.ProductionCompany.ElementType) as OfficeOpenXml.Bibliography.ProductionCompany;
-        set => SetElement(value, OfficeOpenXml.Bibliography.ProductionCompany.ElementType);
+        get => GetElement(ProductionCompany.ElementType) as ProductionCompany;
+        set => SetElement(value, ProductionCompany.ElementType);
     }
 
-    /// <summary>
-    /// <para>Publication Title.</para>
-    /// <para>Represents the following element tag in the schema: b:PublicationTitle.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.PublicationTitle? PublicationTitle
+    /// <summary>Represents b:PublicationTitle. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public PublicationTitle? PublicationTitle
     {
-        get => GetElement(OfficeOpenXml.Bibliography.PublicationTitle.ElementType) as OfficeOpenXml.Bibliography.PublicationTitle;
-        set => SetElement(value, OfficeOpenXml.Bibliography.PublicationTitle.ElementType);
+        get => GetElement(PublicationTitle.ElementType) as PublicationTitle;
+        set => SetElement(value, PublicationTitle.ElementType);
     }
 
-    /// <summary>
-    /// <para>Publisher.</para>
-    /// <para>Represents the following element tag in the schema: b:Publisher.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Publisher? Publisher
+    /// <summary>Represents b:Publisher. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Publisher? Publisher
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Publisher.ElementType) as OfficeOpenXml.Bibliography.Publisher;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Publisher.ElementType);
+        get => GetElement(Publisher.ElementType) as Publisher;
+        set => SetElement(value, Publisher.ElementType);
     }
 
-    /// <summary>
-    /// <para>Recording Number.</para>
-    /// <para>Represents the following element tag in the schema: b:RecordingNumber.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.RecordingNumber? RecordingNumber
+    /// <summary>Represents b:RecordingNumber. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public RecordingNumber? RecordingNumber
     {
-        get => GetElement(OfficeOpenXml.Bibliography.RecordingNumber.ElementType) as OfficeOpenXml.Bibliography.RecordingNumber;
-        set => SetElement(value, OfficeOpenXml.Bibliography.RecordingNumber.ElementType);
+        get => GetElement(RecordingNumber.ElementType) as RecordingNumber;
+        set => SetElement(value, RecordingNumber.ElementType);
     }
 
-    /// <summary>
-    /// <para>Reference Order.</para>
-    /// <para>Represents the following element tag in the schema: b:RefOrder.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.ReferenceOrder? ReferenceOrder
+    /// <summary>Represents b:RefOrder. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public ReferenceOrder? ReferenceOrder
     {
-        get => GetElement(OfficeOpenXml.Bibliography.ReferenceOrder.ElementType) as OfficeOpenXml.Bibliography.ReferenceOrder;
-        set => SetElement(value, OfficeOpenXml.Bibliography.ReferenceOrder.ElementType);
+        get => GetElement(ReferenceOrder.ElementType) as ReferenceOrder;
+        set => SetElement(value, ReferenceOrder.ElementType);
     }
 
-    /// <summary>
-    /// <para>Reporter.</para>
-    /// <para>Represents the following element tag in the schema: b:Reporter.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Reporter? Reporter
+    /// <summary>Represents b:Reporter. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Reporter? Reporter
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Reporter.ElementType) as OfficeOpenXml.Bibliography.Reporter;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Reporter.ElementType);
+        get => GetElement(Reporter.ElementType) as Reporter;
+        set => SetElement(value, Reporter.ElementType);
     }
 
-    /// <summary>
-    /// <para>Source Type.</para>
-    /// <para>Represents the following element tag in the schema: b:SourceType.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.SourceType? SourceType
+    /// <summary>Represents b:SourceType. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public SourceType? SourceType
     {
-        get => GetElement(OfficeOpenXml.Bibliography.SourceType.ElementType) as OfficeOpenXml.Bibliography.SourceType;
-        set => SetElement(value, OfficeOpenXml.Bibliography.SourceType.ElementType);
+        get => GetElement(SourceType.ElementType) as SourceType;
+        set => SetElement(value, SourceType.ElementType);
     }
 
-    /// <summary>
-    /// <para>Short Title.</para>
-    /// <para>Represents the following element tag in the schema: b:ShortTitle.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.ShortTitle? ShortTitle
+    /// <summary>Represents b:ShortTitle. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public ShortTitle? ShortTitle
     {
-        get => GetElement(OfficeOpenXml.Bibliography.ShortTitle.ElementType) as OfficeOpenXml.Bibliography.ShortTitle;
-        set => SetElement(value, OfficeOpenXml.Bibliography.ShortTitle.ElementType);
+        get => GetElement(ShortTitle.ElementType) as ShortTitle;
+        set => SetElement(value, ShortTitle.ElementType);
     }
 
-    /// <summary>
-    /// <para>Standard Number.</para>
-    /// <para>Represents the following element tag in the schema: b:StandardNumber.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.StandardNumber? StandardNumber
+    /// <summary>Represents b:StandardNumber. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public StandardNumber? StandardNumber
     {
-        get => GetElement(OfficeOpenXml.Bibliography.StandardNumber.ElementType) as OfficeOpenXml.Bibliography.StandardNumber;
-        set => SetElement(value, OfficeOpenXml.Bibliography.StandardNumber.ElementType);
+        get => GetElement(StandardNumber.ElementType) as StandardNumber;
+        set => SetElement(value, StandardNumber.ElementType);
     }
 
-    /// <summary>
-    /// <para>State or Province.</para>
-    /// <para>Represents the following element tag in the schema: b:StateProvince.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.StateProvince? StateProvince
+    /// <summary>Represents b:StateProvince. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public StateProvince? StateProvince
     {
-        get => GetElement(OfficeOpenXml.Bibliography.StateProvince.ElementType) as OfficeOpenXml.Bibliography.StateProvince;
-        set => SetElement(value, OfficeOpenXml.Bibliography.StateProvince.ElementType);
+        get => GetElement(StateProvince.ElementType) as StateProvince;
+        set => SetElement(value, StateProvince.ElementType);
     }
 
-    /// <summary>
-    /// <para>Station.</para>
-    /// <para>Represents the following element tag in the schema: b:Station.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Station? Station
+    /// <summary>Represents b:Station. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Station? Station
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Station.ElementType) as OfficeOpenXml.Bibliography.Station;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Station.ElementType);
+        get => GetElement(Station.ElementType) as Station;
+        set => SetElement(value, Station.ElementType);
     }
 
-    /// <summary>
-    /// <para>Tag.</para>
-    /// <para>Represents the following element tag in the schema: b:Tag.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Tag? Tag
+    /// <summary>Represents b:Tag. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Tag? Tag
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Tag.ElementType) as OfficeOpenXml.Bibliography.Tag;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Tag.ElementType);
+        get => GetElement(Tag.ElementType) as Tag;
+        set => SetElement(value, Tag.ElementType);
     }
 
-    /// <summary>
-    /// <para>Theater.</para>
-    /// <para>Represents the following element tag in the schema: b:Theater.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Theater? Theater
+    /// <summary>Represents b:Theater. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Theater? Theater
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Theater.ElementType) as OfficeOpenXml.Bibliography.Theater;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Theater.ElementType);
+        get => GetElement(Theater.ElementType) as Theater;
+        set => SetElement(value, Theater.ElementType);
     }
 
-    /// <summary>
-    /// <para>Thesis Type.</para>
-    /// <para>Represents the following element tag in the schema: b:ThesisType.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.ThesisType? ThesisType
+    /// <summary>Represents b:ThesisType. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public ThesisType? ThesisType
     {
-        get => GetElement(OfficeOpenXml.Bibliography.ThesisType.ElementType) as OfficeOpenXml.Bibliography.ThesisType;
-        set => SetElement(value, OfficeOpenXml.Bibliography.ThesisType.ElementType);
+        get => GetElement(ThesisType.ElementType) as ThesisType;
+        set => SetElement(value, ThesisType.ElementType);
     }
 
-    /// <summary>
-    /// <para>Title.</para>
-    /// <para>Represents the following element tag in the schema: b:Title.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Title? Title
+    /// <summary>Represents b:Title. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Title? Title
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Title.ElementType) as OfficeOpenXml.Bibliography.Title;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Title.ElementType);
+        get => GetElement(Title.ElementType) as Title;
+        set => SetElement(value, Title.ElementType);
     }
 
-    /// <summary>
-    /// <para>Type.</para>
-    /// <para>Represents the following element tag in the schema: b:Type.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.PatentType? PatentType
+    /// <summary>Represents b:Type. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public PatentType? PatentType
     {
-        get => GetElement(OfficeOpenXml.Bibliography.PatentType.ElementType) as OfficeOpenXml.Bibliography.PatentType;
-        set => SetElement(value, OfficeOpenXml.Bibliography.PatentType.ElementType);
+        get => GetElement(PatentType.ElementType) as PatentType;
+        set => SetElement(value, PatentType.ElementType);
     }
 
-    /// <summary>
-    /// <para>URL.</para>
-    /// <para>Represents the following element tag in the schema: b:URL.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.UrlString? UrlString
+    /// <summary>Represents b:URL. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public UrlString? UrlString
     {
-        get => GetElement(OfficeOpenXml.Bibliography.UrlString.ElementType) as OfficeOpenXml.Bibliography.UrlString;
-        set => SetElement(value, OfficeOpenXml.Bibliography.UrlString.ElementType);
+        get => GetElement(UrlString.ElementType) as UrlString;
+        set => SetElement(value, UrlString.ElementType);
     }
 
-    /// <summary>
-    /// <para>Version.</para>
-    /// <para>Represents the following element tag in the schema: b:Version.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Version? Version
+    /// <summary>Represents b:Version. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Version? Version
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Version.ElementType) as OfficeOpenXml.Bibliography.Version;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Version.ElementType);
+        get => GetElement(Version.ElementType) as Version;
+        set => SetElement(value, Version.ElementType);
     }
 
-    /// <summary>
-    /// <para>Volume.</para>
-    /// <para>Represents the following element tag in the schema: b:Volume.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Volume? Volume
+    /// <summary>Represents b:Volume. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Volume? Volume
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Volume.ElementType) as OfficeOpenXml.Bibliography.Volume;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Volume.ElementType);
+        get => GetElement(Volume.ElementType) as Volume;
+        set => SetElement(value, Volume.ElementType);
     }
 
-    /// <summary>
-    /// <para>Year.</para>
-    /// <para>Represents the following element tag in the schema: b:Year.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.Year? Year
+    /// <summary>Represents b:Year. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public Year? Year
     {
-        get => GetElement(OfficeOpenXml.Bibliography.Year.ElementType) as OfficeOpenXml.Bibliography.Year;
-        set => SetElement(value, OfficeOpenXml.Bibliography.Year.ElementType);
+        get => GetElement(Year.ElementType) as Year;
+        set => SetElement(value, Year.ElementType);
     }
 
-    /// <summary>
-    /// <para>Year Accessed.</para>
-    /// <para>Represents the following element tag in the schema: b:YearAccessed.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography
-    /// </remarks>
-    public OfficeOpenXml.Bibliography.YearAccessed? YearAccessed
+    /// <summary>Represents b:YearAccessed. xmlns:b = http://schemas.openxmlformats.org/officeDocument/2006/bibliography</summary>
+    public YearAccessed? YearAccessed
     {
-        get => GetElement(OfficeOpenXml.Bibliography.YearAccessed.ElementType) as OfficeOpenXml.Bibliography.YearAccessed;
-        set => SetElement(value, OfficeOpenXml.Bibliography.YearAccessed.ElementType);
+        get => GetElement(YearAccessed.ElementType) as YearAccessed;
+        set => SetElement(value, YearAccessed.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Source>(deep);
 }
 
-/// <summary>
-/// Bibliographic Data Source Types
-/// </summary>
+/// <summary>Bibliographic Data Source Types</summary>
 public readonly record struct DataSourceValues : IEnumValue, IEnumValueFactory<DataSourceValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new DataSourceValues enum instance
-    /// </summary>
     public DataSourceValues(string value) => _value = value;
     DataSourceValues IEnumValueFactory<DataSourceValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -4964,90 +3347,24 @@ public readonly record struct DataSourceValues : IEnumValue, IEnumValueFactory<D
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "ArticleInAPeriodical";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Article in a Periodical.
-    /// <para>When the item is serialized out as xml, its value is "ArticleInAPeriodical".</para>
-    /// </summary>
     public static DataSourceValues ArticleInAPeriodical => new("ArticleInAPeriodical");
-    /// <summary>
-    /// Book.
-    /// <para>When the item is serialized out as xml, its value is "Book".</para>
-    /// </summary>
     public static DataSourceValues Book => new("Book");
-    /// <summary>
-    /// Book Section.
-    /// <para>When the item is serialized out as xml, its value is "BookSection".</para>
-    /// </summary>
     public static DataSourceValues BookSection => new("BookSection");
-    /// <summary>
-    /// Journal Article.
-    /// <para>When the item is serialized out as xml, its value is "JournalArticle".</para>
-    /// </summary>
     public static DataSourceValues JournalArticle => new("JournalArticle");
-    /// <summary>
-    /// Conference Proceedings.
-    /// <para>When the item is serialized out as xml, its value is "ConferenceProceedings".</para>
-    /// </summary>
     public static DataSourceValues ConferenceProceedings => new("ConferenceProceedings");
-    /// <summary>
-    /// Reporter.
-    /// <para>When the item is serialized out as xml, its value is "Report".</para>
-    /// </summary>
+    /// <summary>Reporter</summary>
     public static DataSourceValues Report => new("Report");
-    /// <summary>
-    /// Sound Recording.
-    /// <para>When the item is serialized out as xml, its value is "SoundRecording".</para>
-    /// </summary>
     public static DataSourceValues SoundRecording => new("SoundRecording");
-    /// <summary>
-    /// Performance.
-    /// <para>When the item is serialized out as xml, its value is "Performance".</para>
-    /// </summary>
     public static DataSourceValues Performance => new("Performance");
-    /// <summary>
-    /// Art.
-    /// <para>When the item is serialized out as xml, its value is "Art".</para>
-    /// </summary>
     public static DataSourceValues Art => new("Art");
-    /// <summary>
-    /// Document from Internet Site.
-    /// <para>When the item is serialized out as xml, its value is "DocumentFromInternetSite".</para>
-    /// </summary>
     public static DataSourceValues DocumentFromInternetSite => new("DocumentFromInternetSite");
-    /// <summary>
-    /// Internet Site.
-    /// <para>When the item is serialized out as xml, its value is "InternetSite".</para>
-    /// </summary>
     public static DataSourceValues InternetSite => new("InternetSite");
-    /// <summary>
-    /// Film.
-    /// <para>When the item is serialized out as xml, its value is "Film".</para>
-    /// </summary>
     public static DataSourceValues Film => new("Film");
-    /// <summary>
-    /// Interview.
-    /// <para>When the item is serialized out as xml, its value is "Interview".</para>
-    /// </summary>
     public static DataSourceValues Interview => new("Interview");
-    /// <summary>
-    /// Patent.
-    /// <para>When the item is serialized out as xml, its value is "Patent".</para>
-    /// </summary>
     public static DataSourceValues Patent => new("Patent");
-    /// <summary>
-    /// Electronic Source.
-    /// <para>When the item is serialized out as xml, its value is "ElectronicSource".</para>
-    /// </summary>
     public static DataSourceValues ElectronicSource => new("ElectronicSource");
-    /// <summary>
-    /// Case.
-    /// <para>When the item is serialized out as xml, its value is "Case".</para>
-    /// </summary>
     public static DataSourceValues Case => new("Case");
-    /// <summary>
-    /// Miscellaneous.
-    /// <para>When the item is serialized out as xml, its value is "Misc".</para>
-    /// </summary>
+    /// <summary>Represents "Misc" in the schema</summary>
     public static DataSourceValues Miscellaneous => new("Misc");
 
 }

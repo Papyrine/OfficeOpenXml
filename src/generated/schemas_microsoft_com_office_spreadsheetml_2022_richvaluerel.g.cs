@@ -16,50 +16,32 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.Y2022.RichValueRel;
 
 /// <summary>
-/// <para>Defines the RichValueRels Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrvrel:richValueRels.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Y2022.RichValueRel.ExtensionList" /> <c>&lt;xlrvrel:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Y2022.RichValueRel.RichValueRelRelationship" /> <c>&lt;xlrvrel:rel></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;xlrvrel:extLst></c></item>
+///   <item><see cref="RichValueRelRelationship" /> <c>&lt;xlrvrel:rel></c></item>
 /// </list>
 /// </remarks>
 public partial class RichValueRels : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "richValueRels");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "CT_RichValueRels");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "richValueRels"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "CT_RichValueRels"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueRels class.
-    /// </summary>
     public RichValueRels()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueRels class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueRels(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueRels class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueRels(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueRels class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichValueRels(string outerXml) : base(outerXml)
     {
     }
@@ -69,12 +51,12 @@ public partial class RichValueRels : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.Y2022.RichValueRel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office.Y2022.RichValueRel.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office.Y2022.RichValueRel.RichValueRelRelationship.ElementType, static () => new OfficeOpenXml.Office.Y2022.RichValueRel.RichValueRelRelationship());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(RichValueRelRelationship.ElementType, static () => new RichValueRelRelationship());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Y2022.RichValueRel.RichValueRelRelationship.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(OfficeOpenXml.Office.Y2022.RichValueRel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
+            new ElementParticle(RichValueRelRelationship.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
         };
     }
 
@@ -83,23 +65,14 @@ public partial class RichValueRels : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichValueRelRelationship Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrvrel:rel.</para>
 /// </summary>
 public partial class RichValueRelRelationship : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "rel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "CT_RichValueRelRelationship");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "rel"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "CT_RichValueRelRelationship"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: r:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Only available in Microsoft365 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -112,10 +85,7 @@ public partial class RichValueRelRelationship : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<RichValueRelRelationship>()
-            .AddAttribute("r:id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -123,49 +93,31 @@ public partial class RichValueRelRelationship : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ExtensionList Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrvrel:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }

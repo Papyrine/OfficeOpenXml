@@ -16,27 +16,17 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2021.Excel.ThreadedComments2;
 
 /// <summary>
-/// <para>Defines the XsdunsignedInt Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xltc2:checksum.</para>
 /// </summary>
 public partial class XsdunsignedInt : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "checksum");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedInt");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "checksum"), new("http://www.w3.org/2001/XMLSchema", "unsignedInt"));
 
-    /// <summary>
-    /// Initializes a new instance of the XsdunsignedInt class.
-    /// </summary>
     public XsdunsignedInt()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the XsdunsignedInt class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public XsdunsignedInt(string text) : base(text)
     {
     }
@@ -59,77 +49,50 @@ public partial class XsdunsignedInt : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the CommentHyperlink Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xltc2:hyperlink.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2021.Excel.ThreadedComments2.ExtensionList" /> <c>&lt;xltc2:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class CommentHyperlink : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "hyperlink");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "CT_CommentHyperlink");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "hyperlink"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "CT_CommentHyperlink"));
 
-    /// <summary>
-    /// Initializes a new instance of the CommentHyperlink class.
-    /// </summary>
     public CommentHyperlink()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentHyperlink class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CommentHyperlink(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentHyperlink class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CommentHyperlink(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CommentHyperlink class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CommentHyperlink(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>startIndex, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: startIndex</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public UInt32Value? StartIndex
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>length, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: length</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public UInt32Value? Length
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>url, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: url</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Url
     {
         get => GetAttribute<StringValue>();
@@ -141,37 +104,22 @@ public partial class CommentHyperlink : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.Excel.ThreadedComments2.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.ThreadedComments2.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<CommentHyperlink>()
-            .AddAttribute("startIndex", a => a.StartIndex, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("length", a => a.Length, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("url", a => a.Url, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("startIndex", _ => _.StartIndex, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("length", _ => _.Length, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("url", _ => _.Url, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.Excel.ThreadedComments2.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
         };
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: xltc2:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xltc2 = http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2
-    /// </remarks>
-    public OfficeOpenXml.Office2021.Excel.ThreadedComments2.ExtensionList? ExtensionList
+    /// <summary>Represents xltc2:extLst. xmlns:xltc2 = http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2021.Excel.ThreadedComments2.ExtensionList.ElementType) as OfficeOpenXml.Office2021.Excel.ThreadedComments2.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2021.Excel.ThreadedComments2.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -179,49 +127,31 @@ public partial class CommentHyperlink : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ExtensionList Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xltc2:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }

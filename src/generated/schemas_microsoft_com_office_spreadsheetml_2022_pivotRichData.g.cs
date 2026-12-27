@@ -15,7 +15,6 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotRichData;
 
 /// <summary>
-/// <para>Defines the PivotCacheRichInfo Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xprd:richInfo.</para>
 /// </summary>
@@ -23,37 +22,23 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotRichData;
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
 public partial class PivotCacheRichInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData", "richInfo");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData", "CT_PivotCacheRichInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData", "richInfo"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData", "CT_PivotCacheRichInfo"));
 
-    /// <summary>
-    /// <para>pivotCacheGuid, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: pivotCacheGuid</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? PivotCacheGuid
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>pivotIgnoreInvalidCache, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: pivotIgnoreInvalidCache</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public BooleanValue? PivotIgnoreInvalidCache
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: r:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Only available in Microsoft365 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -66,13 +51,13 @@ public partial class PivotCacheRichInfo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<PivotCacheRichInfo>()
-            .AddAttribute("pivotCacheGuid", a => a.PivotCacheGuid, aBuilder =>
+            .AddAttribute("pivotCacheGuid", _ => _.PivotCacheGuid, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
             })
-            .AddAttribute("pivotIgnoreInvalidCache", a => a.PivotIgnoreInvalidCache)
-            .AddAttribute("r:id", a => a.Id);
+            .AddAttribute("pivotIgnoreInvalidCache", _ => _.PivotIgnoreInvalidCache)
+            .AddAttribute("r:id", _ => _.Id);
     }
 
     /// <inheritdoc/>

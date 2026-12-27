@@ -17,49 +17,31 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2010.Excel;
 
 /// <summary>
-/// <para>Defines the ConditionalFormattings Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:conditionalFormattings.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ConditionalFormatting" /> <c>&lt;x14:conditionalFormatting></c></item>
+///   <item><see cref="ConditionalFormatting" /> <c>&lt;x14:conditionalFormatting></c></item>
 /// </list>
 /// </remarks>
 public partial class ConditionalFormattings : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "conditionalFormattings");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ConditionalFormattings");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "conditionalFormattings"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ConditionalFormattings"));
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattings class.
-    /// </summary>
     public ConditionalFormattings()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattings class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormattings(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattings class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormattings(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattings class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ConditionalFormattings(string outerXml) : base(outerXml)
     {
     }
@@ -69,10 +51,10 @@ public partial class ConditionalFormattings : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ConditionalFormatting.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ConditionalFormatting());
+        builder.AddChild(ConditionalFormatting.ElementType, static () => new ConditionalFormatting());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ConditionalFormatting.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(ConditionalFormatting.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -81,87 +63,57 @@ public partial class ConditionalFormattings : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DataValidations Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:dataValidations.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.DataValidation" /> <c>&lt;x14:dataValidation></c></item>
+///   <item><see cref="DataValidation" /> <c>&lt;x14:dataValidation></c></item>
 /// </list>
 /// </remarks>
 public partial class DataValidations : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dataValidations");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataValidations");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dataValidations"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataValidations"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidations class.
-    /// </summary>
     public DataValidations()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidations class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataValidations(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidations class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataValidations(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidations class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataValidations(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>disablePrompts, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: disablePrompts</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? DisablePrompts
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>xWindow, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: xWindow</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? XWindow
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>yWindow, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: yWindow</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? YWindow
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -173,15 +125,15 @@ public partial class DataValidations : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.DataValidation.ElementType, static () => new OfficeOpenXml.Office2010.Excel.DataValidation());
+        builder.AddChild(DataValidation.ElementType, static () => new DataValidation());
         builder.AddElement<DataValidations>()
-            .AddAttribute("disablePrompts", a => a.DisablePrompts)
-            .AddAttribute("xWindow", a => a.XWindow)
-            .AddAttribute("yWindow", a => a.YWindow)
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("disablePrompts", _ => _.DisablePrompts)
+            .AddAttribute("xWindow", _ => _.XWindow)
+            .AddAttribute("yWindow", _ => _.YWindow)
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.DataValidation.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(DataValidation.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:xWindow"), double.NegativeInfinity, true, 65535, true) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:yWindow"), double.NegativeInfinity, true, 65535, true) { Application = ApplicationType.Excel, Version = FileFormatVersions.Office2010 });
@@ -192,49 +144,31 @@ public partial class DataValidations : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SparklineGroups Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:sparklineGroups.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.SparklineGroup" /> <c>&lt;x14:sparklineGroup></c></item>
+///   <item><see cref="SparklineGroup" /> <c>&lt;x14:sparklineGroup></c></item>
 /// </list>
 /// </remarks>
 public partial class SparklineGroups : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sparklineGroups");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SparklineGroups");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sparklineGroups"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SparklineGroups"));
 
-    /// <summary>
-    /// Initializes a new instance of the SparklineGroups class.
-    /// </summary>
     public SparklineGroups()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SparklineGroups class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SparklineGroups(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SparklineGroups class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SparklineGroups(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SparklineGroups class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SparklineGroups(string outerXml) : base(outerXml)
     {
     }
@@ -244,10 +178,10 @@ public partial class SparklineGroups : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SparklineGroup.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SparklineGroup());
+        builder.AddChild(SparklineGroup.ElementType, static () => new SparklineGroup());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SparklineGroup.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(SparklineGroup.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -256,49 +190,31 @@ public partial class SparklineGroups : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerList Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicerList.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.SlicerRef" /> <c>&lt;x14:slicer></c></item>
+///   <item><see cref="SlicerRef" /> <c>&lt;x14:slicer></c></item>
 /// </list>
 /// </remarks>
 public partial class SlicerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerList");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerRefs");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerList"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerRefs"));
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerList class.
-    /// </summary>
     public SlicerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SlicerList(string outerXml) : base(outerXml)
     {
     }
@@ -308,10 +224,10 @@ public partial class SlicerList : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SlicerRef.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SlicerRef());
+        builder.AddChild(SlicerRef.ElementType, static () => new SlicerRef());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SlicerRef.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(SlicerRef.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -320,49 +236,31 @@ public partial class SlicerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ProtectedRanges Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:protectedRanges.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ProtectedRange" /> <c>&lt;x14:protectedRange></c></item>
+///   <item><see cref="ProtectedRange" /> <c>&lt;x14:protectedRange></c></item>
 /// </list>
 /// </remarks>
 public partial class ProtectedRanges : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "protectedRanges");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ProtectedRanges");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "protectedRanges"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ProtectedRanges"));
 
-    /// <summary>
-    /// Initializes a new instance of the ProtectedRanges class.
-    /// </summary>
     public ProtectedRanges()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ProtectedRanges class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ProtectedRanges(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ProtectedRanges class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ProtectedRanges(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ProtectedRanges class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ProtectedRanges(string outerXml) : base(outerXml)
     {
     }
@@ -372,10 +270,10 @@ public partial class ProtectedRanges : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ProtectedRange.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ProtectedRange());
+        builder.AddChild(ProtectedRange.ElementType, static () => new ProtectedRange());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ProtectedRange.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(ProtectedRange.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -384,50 +282,32 @@ public partial class ProtectedRanges : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the IgnoredErrors Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:ignoredErrors.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.IgnoredError" /> <c>&lt;x14:ignoredError></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;x14:extLst></c></item>
+///   <item><see cref="IgnoredError" /> <c>&lt;x14:ignoredError></c></item>
 /// </list>
 /// </remarks>
 public partial class IgnoredErrors : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "ignoredErrors");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_IgnoredErrors");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "ignoredErrors"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_IgnoredErrors"));
 
-    /// <summary>
-    /// Initializes a new instance of the IgnoredErrors class.
-    /// </summary>
     public IgnoredErrors()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IgnoredErrors class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public IgnoredErrors(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IgnoredErrors class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public IgnoredErrors(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IgnoredErrors class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public IgnoredErrors(string outerXml) : base(outerXml)
     {
     }
@@ -437,12 +317,12 @@ public partial class IgnoredErrors : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.IgnoredError.ElementType, static () => new OfficeOpenXml.Office2010.Excel.IgnoredError());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(IgnoredError.ElementType, static () => new IgnoredError());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.IgnoredError.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(IgnoredError.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -451,49 +331,31 @@ public partial class IgnoredErrors : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DefinedNames Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:definedNames.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.DefinedName" /> <c>&lt;x14:definedName></c></item>
+///   <item><see cref="DefinedName" /> <c>&lt;x14:definedName></c></item>
 /// </list>
 /// </remarks>
 public partial class DefinedNames : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "definedNames");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DefinedNames");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "definedNames"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DefinedNames"));
 
-    /// <summary>
-    /// Initializes a new instance of the DefinedNames class.
-    /// </summary>
     public DefinedNames()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DefinedNames class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DefinedNames(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DefinedNames class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DefinedNames(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DefinedNames class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DefinedNames(string outerXml) : base(outerXml)
     {
     }
@@ -503,10 +365,10 @@ public partial class DefinedNames : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.DefinedName.ElementType, static () => new OfficeOpenXml.Office2010.Excel.DefinedName());
+        builder.AddChild(DefinedName.ElementType, static () => new DefinedName());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.DefinedName.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(DefinedName.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -515,49 +377,31 @@ public partial class DefinedNames : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotCaches Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotCaches.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.PivotCache" /> <c>&lt;x:pivotCache></c></item>
 /// </list>
 /// </remarks>
 public partial class PivotCaches : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotCaches");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_PivotCaches");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotCaches"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_PivotCaches"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotCaches class.
-    /// </summary>
     public PivotCaches()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotCaches class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotCaches(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotCaches class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotCaches(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotCaches class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotCaches(string outerXml) : base(outerXml)
     {
     }
@@ -579,49 +423,31 @@ public partial class PivotCaches : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerCaches Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicerCaches.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.SlicerCache" /> <c>&lt;x14:slicerCache></c></item>
+///   <item><see cref="SlicerCache" /> <c>&lt;x14:slicerCache></c></item>
 /// </list>
 /// </remarks>
 public partial class SlicerCaches : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerCaches");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCaches");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerCaches"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCaches"));
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCaches class.
-    /// </summary>
     public SlicerCaches()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCaches class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerCaches(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCaches class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerCaches(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCaches class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SlicerCaches(string outerXml) : base(outerXml)
     {
     }
@@ -631,10 +457,10 @@ public partial class SlicerCaches : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SlicerCache.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SlicerCache());
+        builder.AddChild(SlicerCache.ElementType, static () => new SlicerCache());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SlicerCache.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(SlicerCache.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -643,40 +469,28 @@ public partial class SlicerCaches : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the WorkbookProperties Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:workbookPr.</para>
 /// </summary>
 public partial class WorkbookProperties : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "workbookPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_WorkbookPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "workbookPr"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_WorkbookPr"));
 
-    /// <summary>
-    /// <para>defaultImageDpi, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: defaultImageDpi</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? DefaultImageDpi
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>discardImageEditData, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: discardImageEditData</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? DiscardImageEditData
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>accuracyVersion, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: accuracyVersion</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? AccuracyVersion
     {
         get => GetAttribute<UInt32Value>();
@@ -689,9 +503,9 @@ public partial class WorkbookProperties : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<WorkbookProperties>()
-            .AddAttribute("defaultImageDpi", a => a.DefaultImageDpi)
-            .AddAttribute("discardImageEditData", a => a.DiscardImageEditData)
-            .AddAttribute("accuracyVersion", a => a.AccuracyVersion);
+            .AddAttribute("defaultImageDpi", _ => _.DefaultImageDpi)
+            .AddAttribute("discardImageEditData", _ => _.DiscardImageEditData)
+            .AddAttribute("accuracyVersion", _ => _.AccuracyVersion);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x14:defaultImageDpi"), true, new string[] { "96", "150", "220" }) { Version = FileFormatVersions.Office2010 });
     }
 
@@ -700,97 +514,64 @@ public partial class WorkbookProperties : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the CalculatedMember Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:calculatedMember.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.TupleSet" /> <c>&lt;x14:tupleSet></c></item>
 /// </list>
 /// </remarks>
 public partial class CalculatedMember : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "calculatedMember");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CalculatedMember");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "calculatedMember"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CalculatedMember"));
 
-    /// <summary>
-    /// Initializes a new instance of the CalculatedMember class.
-    /// </summary>
     public CalculatedMember()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CalculatedMember class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CalculatedMember(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CalculatedMember class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CalculatedMember(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CalculatedMember class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CalculatedMember(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>displayFolder, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: displayFolder</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? DisplayFolder
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>flattenHierarchies, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: flattenHierarchies</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? FlattenHierarchies
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dynamicSet, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: dynamicSet</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? DynamicSet
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>hierarchizeDistinct, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: hierarchizeDistinct</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? HierarchizeDistinct
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>mdxLong, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: mdxLong</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? MdxLong
     {
         get => GetAttribute<StringValue>();
@@ -802,32 +583,26 @@ public partial class CalculatedMember : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TupleSet.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TupleSet());
+        builder.AddChild(TupleSet.ElementType, static () => new TupleSet());
         builder.AddElement<CalculatedMember>()
-            .AddAttribute("displayFolder", a => a.DisplayFolder)
-            .AddAttribute("flattenHierarchies", a => a.FlattenHierarchies)
-            .AddAttribute("dynamicSet", a => a.DynamicSet)
-            .AddAttribute("hierarchizeDistinct", a => a.HierarchizeDistinct)
-            .AddAttribute("mdxLong", a => a.MdxLong);
+            .AddAttribute("displayFolder", _ => _.DisplayFolder)
+            .AddAttribute("flattenHierarchies", _ => _.FlattenHierarchies)
+            .AddAttribute("dynamicSet", _ => _.DynamicSet)
+            .AddAttribute("hierarchizeDistinct", _ => _.HierarchizeDistinct)
+            .AddAttribute("mdxLong", _ => _.MdxLong);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TupleSet.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(TupleSet.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:displayFolder"), 0, 65535) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:mdxLong"), 32766, 1073741822) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>TupleSet.</para>
-    /// <para>Represents the following element tag in the schema: x14:tupleSet.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.TupleSet? TupleSet
+    /// <summary>Represents x14:tupleSet. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public TupleSet? TupleSet
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.TupleSet.ElementType) as OfficeOpenXml.Office2010.Excel.TupleSet;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.TupleSet.ElementType);
+        get => GetElement(TupleSet.ElementType) as TupleSet;
+        set => SetElement(value, TupleSet.ElementType);
     }
 
     /// <inheritdoc/>
@@ -835,87 +610,57 @@ public partial class CalculatedMember : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CacheHierarchy Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:cacheHierarchy.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.SetLevels" /> <c>&lt;x14:setLevels></c></item>
 /// </list>
 /// </remarks>
 public partial class CacheHierarchy : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "cacheHierarchy");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CacheHierarchy");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "cacheHierarchy"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CacheHierarchy"));
 
-    /// <summary>
-    /// Initializes a new instance of the CacheHierarchy class.
-    /// </summary>
     public CacheHierarchy()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CacheHierarchy class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CacheHierarchy(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CacheHierarchy class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CacheHierarchy(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CacheHierarchy class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CacheHierarchy(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>flattenHierarchies, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: flattenHierarchies</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? FlattenHierarchies
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>measuresSet, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: measuresSet</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? MeasuresSet
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>hierarchizeDistinct, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: hierarchizeDistinct</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? HierarchizeDistinct
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>ignore, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: ignore</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Ignore
     {
         get => GetAttribute<BooleanValue>();
@@ -927,32 +672,26 @@ public partial class CacheHierarchy : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SetLevels.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SetLevels());
+        builder.AddChild(SetLevels.ElementType, static () => new SetLevels());
         builder.AddElement<CacheHierarchy>()
-            .AddAttribute("flattenHierarchies", a => a.FlattenHierarchies)
-            .AddAttribute("measuresSet", a => a.MeasuresSet)
-            .AddAttribute("hierarchizeDistinct", a => a.HierarchizeDistinct)
-            .AddAttribute("ignore", a => a.Ignore);
+            .AddAttribute("flattenHierarchies", _ => _.FlattenHierarchies)
+            .AddAttribute("measuresSet", _ => _.MeasuresSet)
+            .AddAttribute("hierarchizeDistinct", _ => _.HierarchizeDistinct)
+            .AddAttribute("ignore", _ => _.Ignore);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SetLevels.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(SetLevels.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueConditionToAnother(builder.CreateQName("x14:flattenHierarchies"), builder.CreateQName("x14:ignore"), new string[] { "false" }, new string[] { "true" }) { Application = ApplicationType.Excel, Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueConditionToAnother(builder.CreateQName("x14:measuresSet"), builder.CreateQName("x14:ignore"), new string[] { "false" }, new string[] { "true" }) { Application = ApplicationType.Excel, Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueConditionToAnother(builder.CreateQName("x14:hierarchizeDistinct"), builder.CreateQName("x14:ignore"), new string[] { "false" }, new string[] { "true" }) { Application = ApplicationType.Excel, Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>SetLevels.</para>
-    /// <para>Represents the following element tag in the schema: x14:setLevels.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.SetLevels? SetLevels
+    /// <summary>Represents x14:setLevels. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public SetLevels? SetLevels
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.SetLevels.ElementType) as OfficeOpenXml.Office2010.Excel.SetLevels;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.SetLevels.ElementType);
+        get => GetElement(SetLevels.ElementType) as SetLevels;
+        set => SetElement(value, SetLevels.ElementType);
     }
 
     /// <inheritdoc/>
@@ -960,40 +699,28 @@ public partial class CacheHierarchy : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DataField Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:dataField.</para>
 /// </summary>
 public partial class DataField : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dataField");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataField");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dataField"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataField"));
 
-    /// <summary>
-    /// <para>pivotShowAs, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: pivotShowAs</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.PivotShowAsValues>? PivotShowAs
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<PivotShowAsValues>? PivotShowAs
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.PivotShowAsValues>>();
+        get => GetAttribute<EnumValue<PivotShowAsValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sourceField, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: sourceField</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? SourceField
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>uniqueName, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: uniqueName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? UniqueName
     {
         get => GetAttribute<StringValue>();
@@ -1006,9 +733,9 @@ public partial class DataField : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<DataField>()
-            .AddAttribute("pivotShowAs", a => a.PivotShowAs)
-            .AddAttribute("sourceField", a => a.SourceField)
-            .AddAttribute("uniqueName", a => a.UniqueName);
+            .AddAttribute("pivotShowAs", _ => _.PivotShowAs)
+            .AddAttribute("sourceField", _ => _.SourceField)
+            .AddAttribute("uniqueName", _ => _.UniqueName);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:uniqueName"), true, null) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:uniqueName"), 0, 65535) { Version = FileFormatVersions.Office2010 });
     }
@@ -1018,30 +745,21 @@ public partial class DataField : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the PivotField Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotField.</para>
 /// </summary>
 public partial class PivotField : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotField");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotField");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotField"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotField"));
 
-    /// <summary>
-    /// <para>fillDownLabels, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: fillDownLabels</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? FillDownLabels
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>ignore, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: ignore</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Ignore
     {
         get => GetAttribute<BooleanValue>();
@@ -1054,8 +772,8 @@ public partial class PivotField : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<PivotField>()
-            .AddAttribute("fillDownLabels", a => a.FillDownLabels)
-            .AddAttribute("ignore", a => a.Ignore);
+            .AddAttribute("fillDownLabels", _ => _.FillDownLabels)
+            .AddAttribute("ignore", _ => _.Ignore);
     }
 
     /// <inheritdoc/>
@@ -1063,12 +781,11 @@ public partial class PivotField : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the PivotTableDefinition Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotTableDefinition.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ConditionalFormats" /> <c>&lt;x14:conditionalFormats></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.PivotChanges" /> <c>&lt;x14:pivotChanges></c></item>
@@ -1077,135 +794,88 @@ public partial class PivotField : OpenXmlLeafElement
 /// </remarks>
 public partial class PivotTableDefinition : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotTableDefinition");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotTableDefinition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotTableDefinition"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotTableDefinition"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotTableDefinition class.
-    /// </summary>
     public PivotTableDefinition()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotTableDefinition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotTableDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotTableDefinition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotTableDefinition(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotTableDefinition class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotTableDefinition(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>fillDownLabelsDefault, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: fillDownLabelsDefault</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? FillDownLabelsDefault
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>visualTotalsForSets, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: visualTotalsForSets</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? VisualTotalsForSets
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>calculatedMembersInFilters, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: calculatedMembersInFilters</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? CalculatedMembersInFilters
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>altText, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: altText</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? AltText
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>altTextSummary, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: altTextSummary</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? AltTextSummary
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>enableEdit, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: enableEdit</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? EnableEdit
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>autoApply, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: autoApply</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? AutoApply
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>allocationMethod, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: allocationMethod</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.AllocationMethodValues>? AllocationMethod
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<AllocationMethodValues>? AllocationMethod
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.AllocationMethodValues>>();
+        get => GetAttribute<EnumValue<AllocationMethodValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>weightExpression, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: weightExpression</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? WeightExpression
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>hideValuesRow, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: hideValuesRow</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? HideValuesRow
     {
         get => GetAttribute<BooleanValue>();
@@ -1217,68 +887,50 @@ public partial class PivotTableDefinition : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ConditionalFormats.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ConditionalFormats());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotChanges.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotChanges());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotEdits.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotEdits());
+        builder.AddChild(ConditionalFormats.ElementType, static () => new ConditionalFormats());
+        builder.AddChild(PivotChanges.ElementType, static () => new PivotChanges());
+        builder.AddChild(PivotEdits.ElementType, static () => new PivotEdits());
         builder.AddElement<PivotTableDefinition>()
-            .AddAttribute("fillDownLabelsDefault", a => a.FillDownLabelsDefault)
-            .AddAttribute("visualTotalsForSets", a => a.VisualTotalsForSets)
-            .AddAttribute("calculatedMembersInFilters", a => a.CalculatedMembersInFilters)
-            .AddAttribute("altText", a => a.AltText)
-            .AddAttribute("altTextSummary", a => a.AltTextSummary)
-            .AddAttribute("enableEdit", a => a.EnableEdit)
-            .AddAttribute("autoApply", a => a.AutoApply)
-            .AddAttribute("allocationMethod", a => a.AllocationMethod)
-            .AddAttribute("weightExpression", a => a.WeightExpression)
-            .AddAttribute("hideValuesRow", a => a.HideValuesRow);
+            .AddAttribute("fillDownLabelsDefault", _ => _.FillDownLabelsDefault)
+            .AddAttribute("visualTotalsForSets", _ => _.VisualTotalsForSets)
+            .AddAttribute("calculatedMembersInFilters", _ => _.CalculatedMembersInFilters)
+            .AddAttribute("altText", _ => _.AltText)
+            .AddAttribute("altTextSummary", _ => _.AltTextSummary)
+            .AddAttribute("enableEdit", _ => _.EnableEdit)
+            .AddAttribute("autoApply", _ => _.AutoApply)
+            .AddAttribute("allocationMethod", _ => _.AllocationMethod)
+            .AddAttribute("weightExpression", _ => _.WeightExpression)
+            .AddAttribute("hideValuesRow", _ => _.HideValuesRow);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.PivotEdits.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.PivotChanges.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ConditionalFormats.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(PivotEdits.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(PivotChanges.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(ConditionalFormats.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:altText"), 0, 2000) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:altTextSummary"), 0, 2000) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:weightExpression"), 0, 65535) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>PivotEdits.</para>
-    /// <para>Represents the following element tag in the schema: x14:pivotEdits.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.PivotEdits? PivotEdits
+    /// <summary>Represents x14:pivotEdits. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public PivotEdits? PivotEdits
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.PivotEdits.ElementType) as OfficeOpenXml.Office2010.Excel.PivotEdits;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.PivotEdits.ElementType);
+        get => GetElement(PivotEdits.ElementType) as PivotEdits;
+        set => SetElement(value, PivotEdits.ElementType);
     }
 
-    /// <summary>
-    /// <para>PivotChanges.</para>
-    /// <para>Represents the following element tag in the schema: x14:pivotChanges.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.PivotChanges? PivotChanges
+    /// <summary>Represents x14:pivotChanges. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public PivotChanges? PivotChanges
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.PivotChanges.ElementType) as OfficeOpenXml.Office2010.Excel.PivotChanges;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.PivotChanges.ElementType);
+        get => GetElement(PivotChanges.ElementType) as PivotChanges;
+        set => SetElement(value, PivotChanges.ElementType);
     }
 
-    /// <summary>
-    /// <para>ConditionalFormats.</para>
-    /// <para>Represents the following element tag in the schema: x14:conditionalFormats.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ConditionalFormats? ConditionalFormats
+    /// <summary>Represents x14:conditionalFormats. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ConditionalFormats? ConditionalFormats
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ConditionalFormats.ElementType) as OfficeOpenXml.Office2010.Excel.ConditionalFormats;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ConditionalFormats.ElementType);
+        get => GetElement(ConditionalFormats.ElementType) as ConditionalFormats;
+        set => SetElement(value, ConditionalFormats.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1286,60 +938,42 @@ public partial class PivotTableDefinition : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotCacheDefinition Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotCacheDefinition.</para>
 /// </summary>
 public partial class PivotCacheDefinition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotCacheDefinition");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotCacheDefinition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotCacheDefinition"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotCacheDefinition"));
 
-    /// <summary>
-    /// <para>slicerData, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: slicerData</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? SlicerData
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>pivotCacheId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: pivotCacheId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? PivotCacheId
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>supportSubqueryNonVisual, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: supportSubqueryNonVisual</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? SupportSubqueryNonVisual
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>supportSubqueryCalcMem, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: supportSubqueryCalcMem</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? SupportSubqueryCalcMem
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>supportAddCalcMems, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: supportAddCalcMems</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? SupportAddCalcMems
     {
         get => GetAttribute<BooleanValue>();
@@ -1352,11 +986,11 @@ public partial class PivotCacheDefinition : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<PivotCacheDefinition>()
-            .AddAttribute("slicerData", a => a.SlicerData)
-            .AddAttribute("pivotCacheId", a => a.PivotCacheId)
-            .AddAttribute("supportSubqueryNonVisual", a => a.SupportSubqueryNonVisual)
-            .AddAttribute("supportSubqueryCalcMem", a => a.SupportSubqueryCalcMem)
-            .AddAttribute("supportAddCalcMems", a => a.SupportAddCalcMems);
+            .AddAttribute("slicerData", _ => _.SlicerData)
+            .AddAttribute("pivotCacheId", _ => _.PivotCacheId)
+            .AddAttribute("supportSubqueryNonVisual", _ => _.SupportSubqueryNonVisual)
+            .AddAttribute("supportSubqueryCalcMem", _ => _.SupportSubqueryCalcMem)
+            .AddAttribute("supportAddCalcMems", _ => _.SupportAddCalcMems);
     }
 
     /// <inheritdoc/>
@@ -1364,67 +998,43 @@ public partial class PivotCacheDefinition : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the Connection Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:connection.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.CalculatedMembers" /> <c>&lt;x14:calculatedMembers></c></item>
 /// </list>
 /// </remarks>
 public partial class Connection : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "connection");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Connection");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "connection"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Connection"));
 
-    /// <summary>
-    /// Initializes a new instance of the Connection class.
-    /// </summary>
     public Connection()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Connection class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Connection(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Connection class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Connection(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Connection class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Connection(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>culture, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: culture</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Culture
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>embeddedDataId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: embeddedDataId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? EmbeddedDataId
     {
         get => GetAttribute<StringValue>();
@@ -1436,29 +1046,23 @@ public partial class Connection : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.CalculatedMembers.ElementType, static () => new OfficeOpenXml.Office2010.Excel.CalculatedMembers());
+        builder.AddChild(CalculatedMembers.ElementType, static () => new CalculatedMembers());
         builder.AddElement<Connection>()
-            .AddAttribute("culture", a => a.Culture)
-            .AddAttribute("embeddedDataId", a => a.EmbeddedDataId);
+            .AddAttribute("culture", _ => _.Culture)
+            .AddAttribute("embeddedDataId", _ => _.EmbeddedDataId);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.CalculatedMembers.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(CalculatedMembers.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:culture"), 0, 84) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:embeddedDataId"), 0, 65535) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>CalculatedMembers.</para>
-    /// <para>Represents the following element tag in the schema: x14:calculatedMembers.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.CalculatedMembers? CalculatedMembers
+    /// <summary>Represents x14:calculatedMembers. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public CalculatedMembers? CalculatedMembers
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.CalculatedMembers.ElementType) as OfficeOpenXml.Office2010.Excel.CalculatedMembers;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.CalculatedMembers.ElementType);
+        get => GetElement(CalculatedMembers.ElementType) as CalculatedMembers;
+        set => SetElement(value, CalculatedMembers.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1466,30 +1070,21 @@ public partial class Connection : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Table Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:table.</para>
 /// </summary>
 public partial class Table : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "table");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Table");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "table"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Table"));
 
-    /// <summary>
-    /// <para>altText, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: altText</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? AltText
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>altTextSummary, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: altTextSummary</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? AltTextSummary
     {
         get => GetAttribute<StringValue>();
@@ -1502,8 +1097,8 @@ public partial class Table : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<Table>()
-            .AddAttribute("altText", a => a.AltText)
-            .AddAttribute("altTextSummary", a => a.AltTextSummary);
+            .AddAttribute("altText", _ => _.AltText)
+            .AddAttribute("altTextSummary", _ => _.AltTextSummary);
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:altText"), 0, 25000) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:altTextSummary"), 0, 50000) { Version = FileFormatVersions.Office2010 });
     }
@@ -1513,57 +1108,36 @@ public partial class Table : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerStyles Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicerStyles.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.SlicerStyle" /> <c>&lt;x14:slicerStyle></c></item>
+///   <item><see cref="SlicerStyle" /> <c>&lt;x14:slicerStyle></c></item>
 /// </list>
 /// </remarks>
 public partial class SlicerStyles : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerStyles");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerStyles");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerStyles"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerStyles"));
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyles class.
-    /// </summary>
     public SlicerStyles()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyles class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerStyles(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyles class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerStyles(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyles class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SlicerStyles(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>defaultSlicerStyle, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: defaultSlicerStyle</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? DefaultSlicerStyle
     {
         get => GetAttribute<StringValue>();
@@ -1575,15 +1149,12 @@ public partial class SlicerStyles : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SlicerStyle.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SlicerStyle());
+        builder.AddChild(SlicerStyle.ElementType, static () => new SlicerStyle());
         builder.AddElement<SlicerStyles>()
-            .AddAttribute("defaultSlicerStyle", a => a.DefaultSlicerStyle, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("defaultSlicerStyle", _ => _.DefaultSlicerStyle, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SlicerStyle.ElementType, 0, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(SlicerStyle.ElementType, 0, 0, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:defaultSlicerStyle"), 1, 255) { Version = FileFormatVersions.Office2010 });
     }
@@ -1593,57 +1164,36 @@ public partial class SlicerStyles : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DifferentialFormats Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:dxfs.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.DifferentialFormat" /> <c>&lt;x:dxf></c></item>
 /// </list>
 /// </remarks>
 public partial class DifferentialFormats : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dxfs");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxfs");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dxfs"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxfs"));
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialFormats class.
-    /// </summary>
     public DifferentialFormats()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialFormats class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DifferentialFormats(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialFormats class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DifferentialFormats(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialFormats class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DifferentialFormats(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Format Count</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Format Count</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -1657,7 +1207,7 @@ public partial class DifferentialFormats : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Spreadsheet.DifferentialFormat.ElementType, static () => new OfficeOpenXml.Spreadsheet.DifferentialFormat());
         builder.AddElement<DifferentialFormats>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.DifferentialFormat.ElementType, 0, 0)
@@ -1669,87 +1219,57 @@ public partial class DifferentialFormats : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the OleItem Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:oleItem.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.DdeValues" /> <c>&lt;x14:values></c></item>
 /// </list>
 /// </remarks>
 public partial class OleItem : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "oleItem");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OleItem");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "oleItem"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OleItem"));
 
-    /// <summary>
-    /// Initializes a new instance of the OleItem class.
-    /// </summary>
     public OleItem()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OleItem class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OleItem(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OleItem class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OleItem(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OleItem class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OleItem(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>icon, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: icon</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Icon
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>advise, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: advise</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Advise
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>preferPic, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: preferPic</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents preferPic in the schema</summary>
     public BooleanValue? PreferPicture
     {
         get => GetAttribute<BooleanValue>();
@@ -1761,32 +1281,23 @@ public partial class OleItem : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.DdeValues.ElementType, static () => new OfficeOpenXml.Office2010.Excel.DdeValues());
+        builder.AddChild(DdeValues.ElementType, static () => new DdeValues());
         builder.AddElement<OleItem>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("icon", a => a.Icon)
-            .AddAttribute("advise", a => a.Advise)
-            .AddAttribute("preferPic", a => a.PreferPicture);
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("icon", _ => _.Icon)
+            .AddAttribute("advise", _ => _.Advise)
+            .AddAttribute("preferPic", _ => _.PreferPicture);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.DdeValues.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(DdeValues.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>DdeValues.</para>
-    /// <para>Represents the following element tag in the schema: x14:values.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.DdeValues? DdeValues
+    /// <summary>Represents x14:values. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public DdeValues? DdeValues
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.DdeValues.ElementType) as OfficeOpenXml.Office2010.Excel.DdeValues;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.DdeValues.ElementType);
+        get => GetElement(DdeValues.ElementType) as DdeValues;
+        set => SetElement(value, DdeValues.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1794,20 +1305,14 @@ public partial class OleItem : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotHierarchy Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotHierarchy.</para>
 /// </summary>
 public partial class PivotHierarchy : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotHierarchy");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotHierarchy");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotHierarchy"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotHierarchy"));
 
-    /// <summary>
-    /// <para>ignore, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: ignore</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Ignore
     {
         get => GetAttribute<BooleanValue>();
@@ -1820,7 +1325,7 @@ public partial class PivotHierarchy : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<PivotHierarchy>()
-            .AddAttribute("ignore", a => a.Ignore);
+            .AddAttribute("ignore", _ => _.Ignore);
     }
 
     /// <inheritdoc/>
@@ -1828,20 +1333,14 @@ public partial class PivotHierarchy : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the CacheField Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:cacheField.</para>
 /// </summary>
 public partial class CacheField : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "cacheField");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CacheField");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "cacheField"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CacheField"));
 
-    /// <summary>
-    /// <para>ignore, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: ignore</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Ignore
     {
         get => GetAttribute<BooleanValue>();
@@ -1854,7 +1353,7 @@ public partial class CacheField : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<CacheField>()
-            .AddAttribute("ignore", a => a.Ignore);
+            .AddAttribute("ignore", _ => _.Ignore);
     }
 
     /// <inheritdoc/>
@@ -1862,27 +1361,17 @@ public partial class CacheField : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the Id Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:id.</para>
 /// </summary>
 public partial class Id : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "id");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Guid");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "id"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Guid"));
 
-    /// <summary>
-    /// Initializes a new instance of the Id class.
-    /// </summary>
     public Id()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Id class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Id(string text) : base(text)
     {
     }
@@ -1905,30 +1394,21 @@ public partial class Id : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the IconFilter Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:iconFilter.</para>
 /// </summary>
 public partial class IconFilter : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "iconFilter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_IconFilter");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "iconFilter"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_IconFilter"));
 
-    /// <summary>
-    /// <para>iconSet, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: iconSet</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>? IconSet
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<IconSetTypeValues>? IconSet
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>>();
+        get => GetAttribute<EnumValue<IconSetTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>iconId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: iconId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? IconId
     {
         get => GetAttribute<UInt32Value>();
@@ -1941,14 +1421,8 @@ public partial class IconFilter : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<IconFilter>()
-            .AddAttribute("iconSet", a => a.IconSet, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("iconId", a => a.IconId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("iconSet", _ => _.IconSet, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("iconId", _ => _.IconId, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -1956,20 +1430,14 @@ public partial class IconFilter : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the Filter Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:filter.</para>
 /// </summary>
 public partial class Filter : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "filter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Filter");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "filter"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Filter"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -1982,7 +1450,7 @@ public partial class Filter : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<Filter>()
-            .AddAttribute("val", a => a.Val);
+            .AddAttribute("val", _ => _.Val);
     }
 
     /// <inheritdoc/>
@@ -1990,57 +1458,36 @@ public partial class Filter : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the CustomFilters Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:customFilters.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.CustomFilter" /> <c>&lt;x14:customFilter></c></item>
+///   <item><see cref="CustomFilter" /> <c>&lt;x14:customFilter></c></item>
 /// </list>
 /// </remarks>
 public partial class CustomFilters : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "customFilters");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CustomFilters");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "customFilters"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CustomFilters"));
 
-    /// <summary>
-    /// Initializes a new instance of the CustomFilters class.
-    /// </summary>
     public CustomFilters()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CustomFilters class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CustomFilters(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CustomFilters class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CustomFilters(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CustomFilters class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CustomFilters(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>and, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: and</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? And
     {
         get => GetAttribute<BooleanValue>();
@@ -2052,12 +1499,12 @@ public partial class CustomFilters : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.CustomFilter.ElementType, static () => new OfficeOpenXml.Office2010.Excel.CustomFilter());
+        builder.AddChild(CustomFilter.ElementType, static () => new CustomFilter());
         builder.AddElement<CustomFilters>()
-            .AddAttribute("and", a => a.And);
+            .AddAttribute("and", _ => _.And);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.CustomFilter.ElementType, 1, 2, version: FileFormatVersions.Office2010)
+            new ElementParticle(CustomFilter.ElementType, 1, 2, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -2066,80 +1513,56 @@ public partial class CustomFilters : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SortCondition Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:sortCondition.</para>
 /// </summary>
 public partial class SortCondition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sortCondition");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SortCondition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sortCondition"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SortCondition"));
 
-    /// <summary>
-    /// <para>descending, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: descending</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Descending
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sortBy, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: sortBy</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>? SortBy
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>ref, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: ref</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents ref in the schema</summary>
     public StringValue? Reference
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>customList, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: customList</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? CustomList
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dxfId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: dxfId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents dxfId in the schema</summary>
     public UInt32Value? FormatId
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>iconSet, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: iconSet</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>? IconSet
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<IconSetTypeValues>? IconSet
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>>();
+        get => GetAttribute<EnumValue<IconSetTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>iconId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: iconId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? IconId
     {
         get => GetAttribute<UInt32Value>();
@@ -2152,16 +1575,13 @@ public partial class SortCondition : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<SortCondition>()
-            .AddAttribute("descending", a => a.Descending)
-            .AddAttribute("sortBy", a => a.SortBy)
-            .AddAttribute("ref", a => a.Reference, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("customList", a => a.CustomList)
-            .AddAttribute("dxfId", a => a.FormatId)
-            .AddAttribute("iconSet", a => a.IconSet)
-            .AddAttribute("iconId", a => a.IconId);
+            .AddAttribute("descending", _ => _.Descending)
+            .AddAttribute("sortBy", _ => _.SortBy)
+            .AddAttribute("ref", _ => _.Reference, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("customList", _ => _.CustomList)
+            .AddAttribute("dxfId", _ => _.FormatId)
+            .AddAttribute("iconSet", _ => _.IconSet)
+            .AddAttribute("iconId", _ => _.IconId);
         builder.AddConstraint(new AttributeAbsentConditionToValue(builder.CreateQName("x14:dxfId"), builder.CreateQName("x14:sortBy"), "icon", "value") { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeAbsentConditionToNonValue(builder.CreateQName("x14:iconSet"), builder.CreateQName("x14:sortBy"), "icon") { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeAbsentConditionToNonValue(builder.CreateQName("x14:iconId"), builder.CreateQName("x14:sortBy"), "icon") { Version = FileFormatVersions.Office2010 });
@@ -2172,20 +1592,14 @@ public partial class SortCondition : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SourceConnection Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:sourceConnection.</para>
 /// </summary>
 public partial class SourceConnection : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sourceConnection");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SourceConnection");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sourceConnection"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SourceConnection"));
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -2198,10 +1612,7 @@ public partial class SourceConnection : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<SourceConnection>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -2209,57 +1620,36 @@ public partial class SourceConnection : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the DatastoreItem Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:datastoreItem.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class DatastoreItem : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "datastoreItem");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DatastoreItem");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "datastoreItem"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DatastoreItem"));
 
-    /// <summary>
-    /// Initializes a new instance of the DatastoreItem class.
-    /// </summary>
     public DatastoreItem()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DatastoreItem class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DatastoreItem(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DatastoreItem class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DatastoreItem(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DatastoreItem class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DatastoreItem(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -2271,30 +1661,21 @@ public partial class DatastoreItem : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<DatastoreItem>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:id"), 0, 65535) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: x14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ExtensionList? ExtensionList
+    /// <summary>Represents x14:extLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType) as OfficeOpenXml.Office2010.Excel.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2333,12 +1714,11 @@ public partial class DatastoreItem : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the FormControlProperties Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:formControlPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ListItems" /> <c>&lt;x14:itemLst></c></item>
@@ -2346,345 +1726,235 @@ public partial class DatastoreItem : OpenXmlPartRootElement
 /// </remarks>
 public partial class FormControlProperties : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "formControlPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_FormControlPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "formControlPr"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_FormControlPr"));
 
-    /// <summary>
-    /// Initializes a new instance of the FormControlProperties class.
-    /// </summary>
     public FormControlProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FormControlProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FormControlProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FormControlProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FormControlProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FormControlProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FormControlProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>objectType, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: objectType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.ObjectTypeValues>? ObjectType
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<ObjectTypeValues>? ObjectType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.ObjectTypeValues>>();
+        get => GetAttribute<EnumValue<ObjectTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>checked, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: checked</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.CheckedValues>? Checked
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<CheckedValues>? Checked
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.CheckedValues>>();
+        get => GetAttribute<EnumValue<CheckedValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>colored, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: colored</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Colored
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dropLines, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: dropLines</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? DropLines
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dropStyle, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: dropStyle</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.DropStyleValues>? DropStyle
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<DropStyleValues>? DropStyle
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.DropStyleValues>>();
+        get => GetAttribute<EnumValue<DropStyleValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dx, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: dx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents dx in the schema</summary>
     public UInt32Value? ScrollBarWidth
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>firstButton, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: firstButton</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? FirstButton
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>fmlaGroup, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: fmlaGroup</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? FmlaGroup
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>fmlaLink, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: fmlaLink</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? FmlaLink
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>fmlaRange, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: fmlaRange</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? FmlaRange
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>fmlaTxbx, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: fmlaTxbx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents fmlaTxbx in the schema</summary>
     public StringValue? FmlaTextbox
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>horiz, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: horiz</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents horiz in the schema</summary>
     public BooleanValue? Horizontal
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>inc, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: inc</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents inc in the schema</summary>
     public UInt32Value? Incremental
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>justLastX, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: justLastX</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? JustLastX
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>lockText, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: lockText</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? LockText
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>max, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: max</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Max
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>min, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: min</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Min
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>multiSel, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: multiSel</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents multiSel in the schema</summary>
     public StringValue? MultipleSelection
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noThreeD, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: noThreeD</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? NoThreeD
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noThreeD2, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: noThreeD2</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? NoThreeD2
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>page, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: page</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Page
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sel, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: sel</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents sel in the schema</summary>
     public UInt32Value? Selected
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>seltype, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: seltype</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.SelectionTypeValues>? SelectionType
+    /// <summary>Only available in Office 2010 and later. Represents seltype in the schema</summary>
+    public EnumValue<SelectionTypeValues>? SelectionType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SelectionTypeValues>>();
+        get => GetAttribute<EnumValue<SelectionTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>textHAlign, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: textHAlign</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.TextHorizontalAlignmentValues>? TextHorizontalAlign
+    /// <summary>Only available in Office 2010 and later. Represents textHAlign in the schema</summary>
+    public EnumValue<TextHorizontalAlignmentValues>? TextHorizontalAlign
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.TextHorizontalAlignmentValues>>();
+        get => GetAttribute<EnumValue<TextHorizontalAlignmentValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>textVAlign, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: textVAlign</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.TextVerticalAlignmentValues>? TextVerticalAlign
+    /// <summary>Only available in Office 2010 and later. Represents textVAlign in the schema</summary>
+    public EnumValue<TextVerticalAlignmentValues>? TextVerticalAlign
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.TextVerticalAlignmentValues>>();
+        get => GetAttribute<EnumValue<TextVerticalAlignmentValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Val
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>widthMin, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: widthMin</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents widthMin in the schema</summary>
     public UInt32Value? MinimumWidth
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>editVal, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: editVal</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.EditValidationValues>? EditVal
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<EditValidationValues>? EditVal
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.EditValidationValues>>();
+        get => GetAttribute<EnumValue<EditValidationValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>multiLine, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: multiLine</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents multiLine in the schema</summary>
     public BooleanValue? MultipleLines
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>verticalBar, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: verticalBar</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? VerticalBar
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>passwordEdit, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: passwordEdit</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? PasswordEdit
     {
         get => GetAttribute<BooleanValue>();
@@ -2696,59 +1966,44 @@ public partial class FormControlProperties : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ListItems.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ListItems());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(ListItems.ElementType, static () => new ListItems());
         builder.AddElement<FormControlProperties>()
-            .AddAttribute("objectType", a => a.ObjectType, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("checked", a => a.Checked, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("colored", a => a.Colored)
-            .AddAttribute("dropLines", a => a.DropLines)
-            .AddAttribute("dropStyle", a => a.DropStyle, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("dx", a => a.ScrollBarWidth)
-            .AddAttribute("firstButton", a => a.FirstButton)
-            .AddAttribute("fmlaGroup", a => a.FmlaGroup)
-            .AddAttribute("fmlaLink", a => a.FmlaLink)
-            .AddAttribute("fmlaRange", a => a.FmlaRange)
-            .AddAttribute("fmlaTxbx", a => a.FmlaTextbox)
-            .AddAttribute("horiz", a => a.Horizontal)
-            .AddAttribute("inc", a => a.Incremental)
-            .AddAttribute("justLastX", a => a.JustLastX)
-            .AddAttribute("lockText", a => a.LockText)
-            .AddAttribute("max", a => a.Max)
-            .AddAttribute("min", a => a.Min)
-            .AddAttribute("multiSel", a => a.MultipleSelection)
-            .AddAttribute("noThreeD", a => a.NoThreeD)
-            .AddAttribute("noThreeD2", a => a.NoThreeD2)
-            .AddAttribute("page", a => a.Page)
-            .AddAttribute("sel", a => a.Selected)
-            .AddAttribute("seltype", a => a.SelectionType, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("textHAlign", a => a.TextHorizontalAlign)
-            .AddAttribute("textVAlign", a => a.TextVerticalAlign)
-            .AddAttribute("val", a => a.Val)
-            .AddAttribute("widthMin", a => a.MinimumWidth)
-            .AddAttribute("editVal", a => a.EditVal, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("multiLine", a => a.MultipleLines)
-            .AddAttribute("verticalBar", a => a.VerticalBar)
-            .AddAttribute("passwordEdit", a => a.PasswordEdit);
+            .AddAttribute("objectType", _ => _.ObjectType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("checked", _ => _.Checked, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("colored", _ => _.Colored)
+            .AddAttribute("dropLines", _ => _.DropLines)
+            .AddAttribute("dropStyle", _ => _.DropStyle, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("dx", _ => _.ScrollBarWidth)
+            .AddAttribute("firstButton", _ => _.FirstButton)
+            .AddAttribute("fmlaGroup", _ => _.FmlaGroup)
+            .AddAttribute("fmlaLink", _ => _.FmlaLink)
+            .AddAttribute("fmlaRange", _ => _.FmlaRange)
+            .AddAttribute("fmlaTxbx", _ => _.FmlaTextbox)
+            .AddAttribute("horiz", _ => _.Horizontal)
+            .AddAttribute("inc", _ => _.Incremental)
+            .AddAttribute("justLastX", _ => _.JustLastX)
+            .AddAttribute("lockText", _ => _.LockText)
+            .AddAttribute("max", _ => _.Max)
+            .AddAttribute("min", _ => _.Min)
+            .AddAttribute("multiSel", _ => _.MultipleSelection)
+            .AddAttribute("noThreeD", _ => _.NoThreeD)
+            .AddAttribute("noThreeD2", _ => _.NoThreeD2)
+            .AddAttribute("page", _ => _.Page)
+            .AddAttribute("sel", _ => _.Selected)
+            .AddAttribute("seltype", _ => _.SelectionType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("textHAlign", _ => _.TextHorizontalAlign)
+            .AddAttribute("textVAlign", _ => _.TextVerticalAlign)
+            .AddAttribute("val", _ => _.Val)
+            .AddAttribute("widthMin", _ => _.MinimumWidth)
+            .AddAttribute("editVal", _ => _.EditVal, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("multiLine", _ => _.MultipleLines)
+            .AddAttribute("verticalBar", _ => _.VerticalBar)
+            .AddAttribute("passwordEdit", _ => _.PasswordEdit);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ListItems.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(ListItems.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:dropLines"), 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:inc"), 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
@@ -2757,30 +2012,18 @@ public partial class FormControlProperties : OpenXmlPartRootElement
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:page"), 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>ListItems.</para>
-    /// <para>Represents the following element tag in the schema: x14:itemLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ListItems? ListItems
+    /// <summary>Represents x14:itemLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ListItems? ListItems
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ListItems.ElementType) as OfficeOpenXml.Office2010.Excel.ListItems;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ListItems.ElementType);
+        get => GetElement(ListItems.ElementType) as ListItems;
+        set => SetElement(value, ListItems.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: x14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ExtensionList? ExtensionList
+    /// <summary>Represents x14:extLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType) as OfficeOpenXml.Office2010.Excel.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -2819,49 +2062,31 @@ public partial class FormControlProperties : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the Slicers Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicers.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.Slicer" /> <c>&lt;x14:slicer></c></item>
+///   <item><see cref="Slicer" /> <c>&lt;x14:slicer></c></item>
 /// </list>
 /// </remarks>
 public partial class Slicers : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicers");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Slicers");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicers"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Slicers"));
 
-    /// <summary>
-    /// Initializes a new instance of the Slicers class.
-    /// </summary>
     public Slicers()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Slicers class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Slicers(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Slicers class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Slicers(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Slicers class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Slicers(string outerXml) : base(outerXml)
     {
     }
@@ -2871,10 +2096,10 @@ public partial class Slicers : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.Slicer.ElementType, static () => new OfficeOpenXml.Office2010.Excel.Slicer());
+        builder.AddChild(Slicer.ElementType, static () => new Slicer());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.Slicer.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(Slicer.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -2914,12 +2139,11 @@ public partial class Slicers : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerCacheDefinition Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicerCacheDefinition.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.SlicerCacheDefinitionExtensionList" /> <c>&lt;x14:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.SlicerCacheData" /> <c>&lt;x14:data></c></item>
@@ -2928,55 +2152,32 @@ public partial class Slicers : OpenXmlPartRootElement
 /// </remarks>
 public partial class SlicerCacheDefinition : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerCacheDefinition");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCacheDefinition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerCacheDefinition"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCacheDefinition"));
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheDefinition class.
-    /// </summary>
     public SlicerCacheDefinition()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheDefinition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerCacheDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheDefinition class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerCacheDefinition(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheDefinition class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SlicerCacheDefinition(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sourceName, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: sourceName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? SourceName
     {
         get => GetAttribute<StringValue>();
@@ -2988,63 +2189,39 @@ public partial class SlicerCacheDefinition : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SlicerCacheDefinitionExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SlicerCacheDefinitionExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SlicerCacheData.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SlicerCacheData());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SlicerCachePivotTables.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SlicerCachePivotTables());
+        builder.AddChild(SlicerCacheDefinitionExtensionList.ElementType, static () => new SlicerCacheDefinitionExtensionList());
+        builder.AddChild(SlicerCacheData.ElementType, static () => new SlicerCacheData());
+        builder.AddChild(SlicerCachePivotTables.ElementType, static () => new SlicerCachePivotTables());
         builder.AddElement<SlicerCacheDefinition>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("sourceName", a => a.SourceName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("sourceName", _ => _.SourceName, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SlicerCachePivotTables.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SlicerCacheData.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SlicerCacheDefinitionExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(SlicerCachePivotTables.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(SlicerCacheData.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(SlicerCacheDefinitionExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>SlicerCachePivotTables.</para>
-    /// <para>Represents the following element tag in the schema: x14:pivotTables.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.SlicerCachePivotTables? SlicerCachePivotTables
+    /// <summary>Represents x14:pivotTables. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public SlicerCachePivotTables? SlicerCachePivotTables
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.SlicerCachePivotTables.ElementType) as OfficeOpenXml.Office2010.Excel.SlicerCachePivotTables;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.SlicerCachePivotTables.ElementType);
+        get => GetElement(SlicerCachePivotTables.ElementType) as SlicerCachePivotTables;
+        set => SetElement(value, SlicerCachePivotTables.ElementType);
     }
 
-    /// <summary>
-    /// <para>SlicerCacheData.</para>
-    /// <para>Represents the following element tag in the schema: x14:data.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.SlicerCacheData? SlicerCacheData
+    /// <summary>Represents x14:data. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public SlicerCacheData? SlicerCacheData
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.SlicerCacheData.ElementType) as OfficeOpenXml.Office2010.Excel.SlicerCacheData;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.SlicerCacheData.ElementType);
+        get => GetElement(SlicerCacheData.ElementType) as SlicerCacheData;
+        set => SetElement(value, SlicerCacheData.ElementType);
     }
 
-    /// <summary>
-    /// <para>SlicerCacheDefinitionExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: x14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.SlicerCacheDefinitionExtensionList? SlicerCacheDefinitionExtensionList
+    /// <summary>Represents x14:extLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public SlicerCacheDefinitionExtensionList? SlicerCacheDefinitionExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.SlicerCacheDefinitionExtensionList.ElementType) as OfficeOpenXml.Office2010.Excel.SlicerCacheDefinitionExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.SlicerCacheDefinitionExtensionList.ElementType);
+        get => GetElement(SlicerCacheDefinitionExtensionList.ElementType) as SlicerCacheDefinitionExtensionList;
+        set => SetElement(value, SlicerCacheDefinitionExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -3083,59 +2260,38 @@ public partial class SlicerCacheDefinition : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the ConditionalFormatting Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:conditionalFormatting.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ConditionalFormattingRule" /> <c>&lt;x14:cfRule></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;x14:extLst></c></item>
+///   <item><see cref="ConditionalFormattingRule" /> <c>&lt;x14:cfRule></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Excel.ReferenceSequence" /> <c>&lt;xne:sqref></c></item>
 /// </list>
 /// </remarks>
 public partial class ConditionalFormatting : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "conditionalFormatting");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ConditionalFormatting");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "conditionalFormatting"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ConditionalFormatting"));
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormatting class.
-    /// </summary>
     public ConditionalFormatting()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormatting class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormatting(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormatting class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormatting(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormatting class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ConditionalFormatting(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>pivot, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: pivot</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Pivot
     {
         get => GetAttribute<BooleanValue>();
@@ -3147,16 +2303,16 @@ public partial class ConditionalFormatting : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ConditionalFormattingRule.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ConditionalFormattingRule());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(ConditionalFormattingRule.ElementType, static () => new ConditionalFormattingRule());
         builder.AddChild(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType, static () => new OfficeOpenXml.Office.Excel.ReferenceSequence());
         builder.AddElement<ConditionalFormatting>()
-            .AddAttribute("pivot", a => a.Pivot);
+            .AddAttribute("pivot", _ => _.Pivot);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ConditionalFormattingRule.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+            new ElementParticle(ConditionalFormattingRule.ElementType, 0, 0, version: FileFormatVersions.Office2010),
             new ElementParticle(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -3165,192 +2321,132 @@ public partial class ConditionalFormatting : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ConditionalFormattingRule Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:cfRule.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.DifferentialType" /> <c>&lt;x14:dxf></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
+///   <item><see cref="DifferentialType" /> <c>&lt;x14:dxf></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;x14:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ColorScale" /> <c>&lt;x14:colorScale></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.DataBar" /> <c>&lt;x14:dataBar></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.IconSet" /> <c>&lt;x14:iconSet></c></item>
+///   <item><see cref="ColorScale" /> <c>&lt;x14:colorScale></c></item>
+///   <item><see cref="DataBar" /> <c>&lt;x14:dataBar></c></item>
+///   <item><see cref="IconSet" /> <c>&lt;x14:iconSet></c></item>
 /// </list>
 /// </remarks>
 public partial class ConditionalFormattingRule : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "cfRule");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CfRule");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "cfRule"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CfRule"));
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattingRule class.
-    /// </summary>
     public ConditionalFormattingRule()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattingRule class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormattingRule(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattingRule class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormattingRule(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattingRule class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ConditionalFormattingRule(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>type, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.ConditionalFormatValues>? Type
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.ConditionalFormatValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>priority, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: priority</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public Int32Value? Priority
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>stopIfTrue, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: stopIfTrue</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? StopIfTrue
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>aboveAverage, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: aboveAverage</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? AboveAverage
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>percent, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: percent</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Percent
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>bottom, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: bottom</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Bottom
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>operator, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: operator</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.ConditionalFormattingOperatorValues>? Operator
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.ConditionalFormattingOperatorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>text, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: text</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Text
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>timePeriod, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: timePeriod</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.TimePeriodValues>? TimePeriod
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.TimePeriodValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>rank, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: rank</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Rank
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>stdDev, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: stdDev</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents stdDev in the schema</summary>
     public Int32Value? StandardDeviation
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>equalAverage, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: equalAverage</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? EqualAverage
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>activePresent, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: activePresent</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? ActivePresent
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -3362,38 +2458,35 @@ public partial class ConditionalFormattingRule : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.DifferentialType.ElementType, static () => new OfficeOpenXml.Office2010.Excel.DifferentialType());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
+        builder.AddChild(DifferentialType.ElementType, static () => new DifferentialType());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(OfficeOpenXml.Office.Excel.Formula.ElementType, static () => new OfficeOpenXml.Office.Excel.Formula());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ColorScale.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ColorScale());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.DataBar.ElementType, static () => new OfficeOpenXml.Office2010.Excel.DataBar());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.IconSet.ElementType, static () => new OfficeOpenXml.Office2010.Excel.IconSet());
+        builder.AddChild(ColorScale.ElementType, static () => new ColorScale());
+        builder.AddChild(DataBar.ElementType, static () => new DataBar());
+        builder.AddChild(IconSet.ElementType, static () => new IconSet());
         builder.AddElement<ConditionalFormattingRule>()
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("priority", a => a.Priority)
-            .AddAttribute("stopIfTrue", a => a.StopIfTrue)
-            .AddAttribute("aboveAverage", a => a.AboveAverage)
-            .AddAttribute("percent", a => a.Percent)
-            .AddAttribute("bottom", a => a.Bottom)
-            .AddAttribute("operator", a => a.Operator)
-            .AddAttribute("text", a => a.Text)
-            .AddAttribute("timePeriod", a => a.TimePeriod)
-            .AddAttribute("rank", a => a.Rank)
-            .AddAttribute("stdDev", a => a.StandardDeviation)
-            .AddAttribute("equalAverage", a => a.EqualAverage)
-            .AddAttribute("activePresent", a => a.ActivePresent)
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("priority", _ => _.Priority)
+            .AddAttribute("stopIfTrue", _ => _.StopIfTrue)
+            .AddAttribute("aboveAverage", _ => _.AboveAverage)
+            .AddAttribute("percent", _ => _.Percent)
+            .AddAttribute("bottom", _ => _.Bottom)
+            .AddAttribute("operator", _ => _.Operator)
+            .AddAttribute("text", _ => _.Text)
+            .AddAttribute("timePeriod", _ => _.TimePeriod)
+            .AddAttribute("rank", _ => _.Rank)
+            .AddAttribute("stdDev", _ => _.StandardDeviation)
+            .AddAttribute("equalAverage", _ => _.EqualAverage)
+            .AddAttribute("activePresent", _ => _.ActivePresent)
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Office.Excel.Formula.ElementType, 0, 3),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ColorScale.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.DataBar.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.IconSet.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.DifferentialType.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(ColorScale.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(DataBar.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(IconSet.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(DifferentialType.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:priority"), 0, false, double.PositiveInfinity, true) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:priority"), true, null) { Version = FileFormatVersions.Office2010 });
@@ -3411,49 +2504,31 @@ public partial class ConditionalFormattingRule : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ExtensionList Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -3481,12 +2556,11 @@ public partial class ExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DataValidation Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:dataValidation.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.DataValidationForumla1" /> <c>&lt;x14:formula1></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.DataValidationForumla2" /> <c>&lt;x14:formula2></c></item>
@@ -3495,155 +2569,102 @@ public partial class ExtensionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class DataValidation : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dataValidation");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataValidation");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dataValidation"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataValidation"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidation class.
-    /// </summary>
     public DataValidation()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidation class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataValidation(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidation class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataValidation(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidation class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataValidation(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>type, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationValues>? Type
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>errorStyle, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: errorStyle</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationErrorStyleValues>? ErrorStyle
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationErrorStyleValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>imeMode, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: imeMode</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationImeModeValues>? ImeMode
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationImeModeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>operator, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: operator</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationOperatorValues>? Operator
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationOperatorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>allowBlank, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: allowBlank</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? AllowBlank
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>showDropDown, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: showDropDown</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? ShowDropDown
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>showInputMessage, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: showInputMessage</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? ShowInputMessage
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>showErrorMessage, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: showErrorMessage</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? ShowErrorMessage
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>errorTitle, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: errorTitle</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? ErrorTitle
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>error, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: error</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Error
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>promptTitle, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: promptTitle</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? PromptTitle
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>prompt, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: prompt</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Prompt
     {
         get => GetAttribute<StringValue>();
@@ -3655,26 +2676,26 @@ public partial class DataValidation : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.DataValidationForumla1.ElementType, static () => new OfficeOpenXml.Office2010.Excel.DataValidationForumla1());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.DataValidationForumla2.ElementType, static () => new OfficeOpenXml.Office2010.Excel.DataValidationForumla2());
+        builder.AddChild(DataValidationForumla1.ElementType, static () => new DataValidationForumla1());
+        builder.AddChild(DataValidationForumla2.ElementType, static () => new DataValidationForumla2());
         builder.AddChild(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType, static () => new OfficeOpenXml.Office.Excel.ReferenceSequence());
         builder.AddElement<DataValidation>()
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("errorStyle", a => a.ErrorStyle)
-            .AddAttribute("imeMode", a => a.ImeMode)
-            .AddAttribute("operator", a => a.Operator)
-            .AddAttribute("allowBlank", a => a.AllowBlank)
-            .AddAttribute("showDropDown", a => a.ShowDropDown)
-            .AddAttribute("showInputMessage", a => a.ShowInputMessage)
-            .AddAttribute("showErrorMessage", a => a.ShowErrorMessage)
-            .AddAttribute("errorTitle", a => a.ErrorTitle)
-            .AddAttribute("error", a => a.Error)
-            .AddAttribute("promptTitle", a => a.PromptTitle)
-            .AddAttribute("prompt", a => a.Prompt);
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("errorStyle", _ => _.ErrorStyle)
+            .AddAttribute("imeMode", _ => _.ImeMode)
+            .AddAttribute("operator", _ => _.Operator)
+            .AddAttribute("allowBlank", _ => _.AllowBlank)
+            .AddAttribute("showDropDown", _ => _.ShowDropDown)
+            .AddAttribute("showInputMessage", _ => _.ShowInputMessage)
+            .AddAttribute("showErrorMessage", _ => _.ShowErrorMessage)
+            .AddAttribute("errorTitle", _ => _.ErrorTitle)
+            .AddAttribute("error", _ => _.Error)
+            .AddAttribute("promptTitle", _ => _.PromptTitle)
+            .AddAttribute("prompt", _ => _.Prompt);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.DataValidationForumla1.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.DataValidationForumla2.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(DataValidationForumla1.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(DataValidationForumla2.ElementType, 0, 1, version: FileFormatVersions.Office2010),
             new ElementParticle(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType, 1, 1)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:error"), 0, 225) { Version = FileFormatVersions.Office2010 });
@@ -3682,39 +2703,21 @@ public partial class DataValidation : OpenXmlCompositeElement
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:prompt"), 0, 225) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>DataValidationForumla1.</para>
-    /// <para>Represents the following element tag in the schema: x14:formula1.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.DataValidationForumla1? DataValidationForumla1
+    /// <summary>Represents x14:formula1. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public DataValidationForumla1? DataValidationForumla1
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.DataValidationForumla1.ElementType) as OfficeOpenXml.Office2010.Excel.DataValidationForumla1;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.DataValidationForumla1.ElementType);
+        get => GetElement(DataValidationForumla1.ElementType) as DataValidationForumla1;
+        set => SetElement(value, DataValidationForumla1.ElementType);
     }
 
-    /// <summary>
-    /// <para>DataValidationForumla2.</para>
-    /// <para>Represents the following element tag in the schema: x14:formula2.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.DataValidationForumla2? DataValidationForumla2
+    /// <summary>Represents x14:formula2. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public DataValidationForumla2? DataValidationForumla2
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.DataValidationForumla2.ElementType) as OfficeOpenXml.Office2010.Excel.DataValidationForumla2;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.DataValidationForumla2.ElementType);
+        get => GetElement(DataValidationForumla2.ElementType) as DataValidationForumla2;
+        set => SetElement(value, DataValidationForumla2.ElementType);
     }
 
-    /// <summary>
-    /// <para>ReferenceSequence.</para>
-    /// <para>Represents the following element tag in the schema: xne:sqref.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
+    /// <summary>Represents xne:sqref. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
     public OfficeOpenXml.Office.Excel.ReferenceSequence? ReferenceSequence
     {
         get => GetElement(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType) as OfficeOpenXml.Office.Excel.ReferenceSequence;
@@ -3726,49 +2729,31 @@ public partial class DataValidation : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DataValidationForumla1 Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:formula1.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
 /// </list>
 /// </remarks>
 public partial class DataValidationForumla1 : DataValidationFormulaType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "formula1");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataValidationFormula");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "formula1"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataValidationFormula"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationForumla1 class.
-    /// </summary>
     public DataValidationForumla1()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationForumla1 class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataValidationForumla1(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationForumla1 class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataValidationForumla1(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationForumla1 class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataValidationForumla1(string outerXml) : base(outerXml)
     {
     }
@@ -3789,49 +2774,31 @@ public partial class DataValidationForumla1 : DataValidationFormulaType
 }
 
 /// <summary>
-/// <para>Defines the DataValidationForumla2 Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:formula2.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
 /// </list>
 /// </remarks>
 public partial class DataValidationForumla2 : DataValidationFormulaType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "formula2");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataValidationFormula");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "formula2"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataValidationFormula"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationForumla2 class.
-    /// </summary>
     public DataValidationForumla2()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationForumla2 class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataValidationForumla2(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationForumla2 class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataValidationForumla2(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationForumla2 class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataValidationForumla2(string outerXml) : base(outerXml)
     {
     }
@@ -3851,50 +2818,29 @@ public partial class DataValidationForumla2 : DataValidationFormulaType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataValidationForumla2>(deep);
 }
 
-/// <summary>
-/// <para>Defines the DataValidationFormulaType Class.</para>
-/// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2010 and above.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class DataValidationFormulaType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataValidationFormula");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataValidationFormula"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationFormulaType class.
-    /// </summary>
     protected DataValidationFormulaType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationFormulaType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected DataValidationFormulaType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationFormulaType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected DataValidationFormulaType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataValidationFormulaType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected DataValidationFormulaType(string outerXml) : base(outerXml)
     {
     }
@@ -3905,13 +2851,7 @@ public abstract partial class DataValidationFormulaType : OpenXmlCompositeElemen
         builder.AddChild(OfficeOpenXml.Office.Excel.Formula.ElementType, static () => new OfficeOpenXml.Office.Excel.Formula());
     }
 
-    /// <summary>
-    /// <para>Formula.</para>
-    /// <para>Represents the following element tag in the schema: xne:f.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
+    /// <summary>Represents xne:f. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
     public OfficeOpenXml.Office.Excel.Formula? Formula
     {
         get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula;
@@ -3920,12 +2860,11 @@ public abstract partial class DataValidationFormulaType : OpenXmlCompositeElemen
 }
 
 /// <summary>
-/// <para>Defines the SparklineGroup Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:sparklineGroup.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.SeriesColor" /> <c>&lt;x14:colorSeries></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.NegativeColor" /> <c>&lt;x14:colorNegative></c></item>
@@ -3941,205 +2880,137 @@ public abstract partial class DataValidationFormulaType : OpenXmlCompositeElemen
 /// </remarks>
 public partial class SparklineGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sparklineGroup");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SparklineGroup");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sparklineGroup"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SparklineGroup"));
 
-    /// <summary>
-    /// Initializes a new instance of the SparklineGroup class.
-    /// </summary>
     public SparklineGroup()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SparklineGroup class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SparklineGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SparklineGroup class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SparklineGroup(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SparklineGroup class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SparklineGroup(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>manualMax, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: manualMax</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public DoubleValue? ManualMax
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>manualMin, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: manualMin</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public DoubleValue? ManualMin
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>lineWeight, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: lineWeight</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public DoubleValue? LineWeight
     {
         get => GetAttribute<DoubleValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>type, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.SparklineTypeValues>? Type
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<SparklineTypeValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineTypeValues>>();
+        get => GetAttribute<EnumValue<SparklineTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dateAxis, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: dateAxis</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? DateAxis
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>displayEmptyCellsAs, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: displayEmptyCellsAs</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.DisplayBlanksAsValues>? DisplayEmptyCellsAs
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<DisplayBlanksAsValues>? DisplayEmptyCellsAs
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.DisplayBlanksAsValues>>();
+        get => GetAttribute<EnumValue<DisplayBlanksAsValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>markers, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: markers</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Markers
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>high, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: high</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? High
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>low, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: low</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Low
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>first, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: first</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? First
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>last, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: last</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Last
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>negative, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: negative</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Negative
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>displayXAxis, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: displayXAxis</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? DisplayXAxis
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>displayHidden, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: displayHidden</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? DisplayHidden
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>minAxisType, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: minAxisType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>? MinAxisType
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<SparklineAxisMinMaxValues>? MinAxisType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>>();
+        get => GetAttribute<EnumValue<SparklineAxisMinMaxValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>maxAxisType, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: maxAxisType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>? MaxAxisType
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<SparklineAxisMinMaxValues>? MaxAxisType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>>();
+        get => GetAttribute<EnumValue<SparklineAxisMinMaxValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>rightToLeft, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: rightToLeft</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? RightToLeft
     {
         get => GetAttribute<BooleanValue>();
@@ -4151,179 +3022,119 @@ public partial class SparklineGroup : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SeriesColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SeriesColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.NegativeColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.NegativeColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.AxisColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.AxisColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.MarkersColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.MarkersColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.FirstMarkerColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.FirstMarkerColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.LastMarkerColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.LastMarkerColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.HighMarkerColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.HighMarkerColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.LowMarkerColor());
+        builder.AddChild(SeriesColor.ElementType, static () => new SeriesColor());
+        builder.AddChild(NegativeColor.ElementType, static () => new NegativeColor());
+        builder.AddChild(AxisColor.ElementType, static () => new AxisColor());
+        builder.AddChild(MarkersColor.ElementType, static () => new MarkersColor());
+        builder.AddChild(FirstMarkerColor.ElementType, static () => new FirstMarkerColor());
+        builder.AddChild(LastMarkerColor.ElementType, static () => new LastMarkerColor());
+        builder.AddChild(HighMarkerColor.ElementType, static () => new HighMarkerColor());
+        builder.AddChild(LowMarkerColor.ElementType, static () => new LowMarkerColor());
         builder.AddChild(OfficeOpenXml.Office.Excel.Formula.ElementType, static () => new OfficeOpenXml.Office.Excel.Formula());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.Sparklines.ElementType, static () => new OfficeOpenXml.Office2010.Excel.Sparklines());
+        builder.AddChild(Sparklines.ElementType, static () => new Sparklines());
         builder.AddElement<SparklineGroup>()
-            .AddAttribute("manualMax", a => a.ManualMax)
-            .AddAttribute("manualMin", a => a.ManualMin)
-            .AddAttribute("lineWeight", a => a.LineWeight)
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("dateAxis", a => a.DateAxis)
-            .AddAttribute("displayEmptyCellsAs", a => a.DisplayEmptyCellsAs)
-            .AddAttribute("markers", a => a.Markers)
-            .AddAttribute("high", a => a.High)
-            .AddAttribute("low", a => a.Low)
-            .AddAttribute("first", a => a.First)
-            .AddAttribute("last", a => a.Last)
-            .AddAttribute("negative", a => a.Negative)
-            .AddAttribute("displayXAxis", a => a.DisplayXAxis)
-            .AddAttribute("displayHidden", a => a.DisplayHidden)
-            .AddAttribute("minAxisType", a => a.MinAxisType)
-            .AddAttribute("maxAxisType", a => a.MaxAxisType)
-            .AddAttribute("rightToLeft", a => a.RightToLeft);
+            .AddAttribute("manualMax", _ => _.ManualMax)
+            .AddAttribute("manualMin", _ => _.ManualMin)
+            .AddAttribute("lineWeight", _ => _.LineWeight)
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("dateAxis", _ => _.DateAxis)
+            .AddAttribute("displayEmptyCellsAs", _ => _.DisplayEmptyCellsAs)
+            .AddAttribute("markers", _ => _.Markers)
+            .AddAttribute("high", _ => _.High)
+            .AddAttribute("low", _ => _.Low)
+            .AddAttribute("first", _ => _.First)
+            .AddAttribute("last", _ => _.Last)
+            .AddAttribute("negative", _ => _.Negative)
+            .AddAttribute("displayXAxis", _ => _.DisplayXAxis)
+            .AddAttribute("displayHidden", _ => _.DisplayHidden)
+            .AddAttribute("minAxisType", _ => _.MinAxisType)
+            .AddAttribute("maxAxisType", _ => _.MaxAxisType)
+            .AddAttribute("rightToLeft", _ => _.RightToLeft);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SeriesColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.NegativeColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.AxisColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.MarkersColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.FirstMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.LastMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.HighMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(SeriesColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(NegativeColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(AxisColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(MarkersColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(FirstMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(LastMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(HighMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(LowMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
             new ElementParticle(OfficeOpenXml.Office.Excel.Formula.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.Sparklines.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(Sparklines.ElementType, 1, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueConditionToAnother(builder.CreateQName("x14:manualMin"), builder.CreateQName("x14:minAxisType"), new string[] { "0" }, new string[] { "individual", "group" }) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:lineWeight"), 0, true, 1584, true) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>SeriesColor.</para>
-    /// <para>Represents the following element tag in the schema: x14:colorSeries.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.SeriesColor? SeriesColor
+    /// <summary>Represents x14:colorSeries. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public SeriesColor? SeriesColor
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.SeriesColor.ElementType) as OfficeOpenXml.Office2010.Excel.SeriesColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.SeriesColor.ElementType);
+        get => GetElement(SeriesColor.ElementType) as SeriesColor;
+        set => SetElement(value, SeriesColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>NegativeColor.</para>
-    /// <para>Represents the following element tag in the schema: x14:colorNegative.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.NegativeColor? NegativeColor
+    /// <summary>Represents x14:colorNegative. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public NegativeColor? NegativeColor
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.NegativeColor.ElementType) as OfficeOpenXml.Office2010.Excel.NegativeColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.NegativeColor.ElementType);
+        get => GetElement(NegativeColor.ElementType) as NegativeColor;
+        set => SetElement(value, NegativeColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>AxisColor.</para>
-    /// <para>Represents the following element tag in the schema: x14:colorAxis.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.AxisColor? AxisColor
+    /// <summary>Represents x14:colorAxis. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public AxisColor? AxisColor
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.AxisColor.ElementType) as OfficeOpenXml.Office2010.Excel.AxisColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.AxisColor.ElementType);
+        get => GetElement(AxisColor.ElementType) as AxisColor;
+        set => SetElement(value, AxisColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>MarkersColor.</para>
-    /// <para>Represents the following element tag in the schema: x14:colorMarkers.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.MarkersColor? MarkersColor
+    /// <summary>Represents x14:colorMarkers. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public MarkersColor? MarkersColor
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.MarkersColor.ElementType) as OfficeOpenXml.Office2010.Excel.MarkersColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.MarkersColor.ElementType);
+        get => GetElement(MarkersColor.ElementType) as MarkersColor;
+        set => SetElement(value, MarkersColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>FirstMarkerColor.</para>
-    /// <para>Represents the following element tag in the schema: x14:colorFirst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.FirstMarkerColor? FirstMarkerColor
+    /// <summary>Represents x14:colorFirst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public FirstMarkerColor? FirstMarkerColor
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.FirstMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.FirstMarkerColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.FirstMarkerColor.ElementType);
+        get => GetElement(FirstMarkerColor.ElementType) as FirstMarkerColor;
+        set => SetElement(value, FirstMarkerColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>LastMarkerColor.</para>
-    /// <para>Represents the following element tag in the schema: x14:colorLast.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.LastMarkerColor? LastMarkerColor
+    /// <summary>Represents x14:colorLast. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public LastMarkerColor? LastMarkerColor
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.LastMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.LastMarkerColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.LastMarkerColor.ElementType);
+        get => GetElement(LastMarkerColor.ElementType) as LastMarkerColor;
+        set => SetElement(value, LastMarkerColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>HighMarkerColor.</para>
-    /// <para>Represents the following element tag in the schema: x14:colorHigh.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.HighMarkerColor? HighMarkerColor
+    /// <summary>Represents x14:colorHigh. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public HighMarkerColor? HighMarkerColor
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.HighMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.HighMarkerColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.HighMarkerColor.ElementType);
+        get => GetElement(HighMarkerColor.ElementType) as HighMarkerColor;
+        set => SetElement(value, HighMarkerColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>LowMarkerColor.</para>
-    /// <para>Represents the following element tag in the schema: x14:colorLow.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.LowMarkerColor? LowMarkerColor
+    /// <summary>Represents x14:colorLow. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public LowMarkerColor? LowMarkerColor
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.LowMarkerColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType);
+        get => GetElement(LowMarkerColor.ElementType) as LowMarkerColor;
+        set => SetElement(value, LowMarkerColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Formula.</para>
-    /// <para>Represents the following element tag in the schema: xne:f.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
+    /// <summary>Represents xne:f. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
     public OfficeOpenXml.Office.Excel.Formula? Formula
     {
         get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula;
         set => SetElement(value, OfficeOpenXml.Office.Excel.Formula.ElementType);
     }
 
-    /// <summary>
-    /// <para>Sparklines.</para>
-    /// <para>Represents the following element tag in the schema: x14:sparklines.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.Sparklines? Sparklines
+    /// <summary>Represents x14:sparklines. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public Sparklines? Sparklines
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.Sparklines.ElementType) as OfficeOpenXml.Office2010.Excel.Sparklines;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.Sparklines.ElementType);
+        get => GetElement(Sparklines.ElementType) as Sparklines;
+        set => SetElement(value, Sparklines.ElementType);
     }
 
     /// <inheritdoc/>
@@ -4331,15 +3142,12 @@ public partial class SparklineGroup : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SeriesColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:colorSeries.</para>
 /// </summary>
 public partial class SeriesColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorSeries");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorSeries"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4354,15 +3162,12 @@ public partial class SeriesColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the NegativeColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:colorNegative.</para>
 /// </summary>
 public partial class NegativeColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorNegative");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorNegative"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4377,15 +3182,12 @@ public partial class NegativeColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the AxisColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:colorAxis.</para>
 /// </summary>
 public partial class AxisColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorAxis");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorAxis"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4400,15 +3202,12 @@ public partial class AxisColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the MarkersColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:colorMarkers.</para>
 /// </summary>
 public partial class MarkersColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorMarkers");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorMarkers"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4423,15 +3222,12 @@ public partial class MarkersColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the FirstMarkerColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:colorFirst.</para>
 /// </summary>
 public partial class FirstMarkerColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorFirst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorFirst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4446,15 +3242,12 @@ public partial class FirstMarkerColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the LastMarkerColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:colorLast.</para>
 /// </summary>
 public partial class LastMarkerColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorLast");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorLast"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4469,15 +3262,12 @@ public partial class LastMarkerColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the HighMarkerColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:colorHigh.</para>
 /// </summary>
 public partial class HighMarkerColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorHigh");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorHigh"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4492,15 +3282,12 @@ public partial class HighMarkerColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the LowMarkerColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:colorLow.</para>
 /// </summary>
 public partial class LowMarkerColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorLow");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorLow"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4514,15 +3301,12 @@ public partial class LowMarkerColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the Color Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:color.</para>
 /// </summary>
 public partial class Color : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "color");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "color"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4536,15 +3320,12 @@ public partial class Color : ColorType
 }
 
 /// <summary>
-/// <para>Defines the FillColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:fillColor.</para>
 /// </summary>
 public partial class FillColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "fillColor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "fillColor"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4558,15 +3339,12 @@ public partial class FillColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the BorderColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:borderColor.</para>
 /// </summary>
 public partial class BorderColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "borderColor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "borderColor"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4580,15 +3358,12 @@ public partial class BorderColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the NegativeFillColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:negativeFillColor.</para>
 /// </summary>
 public partial class NegativeFillColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "negativeFillColor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "negativeFillColor"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4602,15 +3377,12 @@ public partial class NegativeFillColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the NegativeBorderColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:negativeBorderColor.</para>
 /// </summary>
 public partial class NegativeBorderColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "negativeBorderColor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "negativeBorderColor"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4624,15 +3396,12 @@ public partial class NegativeBorderColor : ColorType
 }
 
 /// <summary>
-/// <para>Defines the BarAxisColor Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:axisColor.</para>
 /// </summary>
 public partial class BarAxisColor : ColorType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "axisColor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "axisColor"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4645,61 +3414,38 @@ public partial class BarAxisColor : ColorType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BarAxisColor>(deep);
 }
 
-/// <summary>
-/// <para>Defines the ColorType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class ColorType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Color"));
 
-    /// <summary>
-    /// <para>Automatic</para>
-    /// <para>Represents the following attribute in the schema: auto</para>
-    /// </summary>
+    /// <summary>Automatic</summary>
     public BooleanValue? Auto
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Index</para>
-    /// <para>Represents the following attribute in the schema: indexed</para>
-    /// </summary>
+    /// <summary>Index</summary>
     public UInt32Value? Indexed
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Alpha Red Green Blue Color Value</para>
-    /// <para>Represents the following attribute in the schema: rgb</para>
-    /// </summary>
+    /// <summary>Alpha Red Green Blue Color Value</summary>
     public HexBinaryValue? Rgb
     {
         get => GetAttribute<HexBinaryValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Theme Color</para>
-    /// <para>Represents the following attribute in the schema: theme</para>
-    /// </summary>
+    /// <summary>Theme Color</summary>
     public UInt32Value? Theme
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Tint</para>
-    /// <para>Represents the following attribute in the schema: tint</para>
-    /// </summary>
     public DoubleValue? Tint
     {
         get => GetAttribute<DoubleValue>();
@@ -4710,61 +3456,40 @@ public abstract partial class ColorType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<ColorType>()
-            .AddAttribute("auto", a => a.Auto)
-            .AddAttribute("indexed", a => a.Indexed)
-            .AddAttribute("rgb", a => a.Rgb, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { Length = (4L) });
-            })
-            .AddAttribute("theme", a => a.Theme)
-            .AddAttribute("tint", a => a.Tint);
+            .AddAttribute("auto", _ => _.Auto)
+            .AddAttribute("indexed", _ => _.Indexed)
+            .AddAttribute("rgb", _ => _.Rgb, _ => _.AddValidator(new StringValidator() { Length = (4L) }))
+            .AddAttribute("theme", _ => _.Theme)
+            .AddAttribute("tint", _ => _.Tint);
     }
 }
 
 /// <summary>
-/// <para>Defines the Sparklines Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:sparklines.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.Sparkline" /> <c>&lt;x14:sparkline></c></item>
+///   <item><see cref="Sparkline" /> <c>&lt;x14:sparkline></c></item>
 /// </list>
 /// </remarks>
 public partial class Sparklines : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sparklines");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Sparklines");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sparklines"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Sparklines"));
 
-    /// <summary>
-    /// Initializes a new instance of the Sparklines class.
-    /// </summary>
     public Sparklines()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sparklines class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Sparklines(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sparklines class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Sparklines(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sparklines class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Sparklines(string outerXml) : base(outerXml)
     {
     }
@@ -4774,10 +3499,10 @@ public partial class Sparklines : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.Sparkline.ElementType, static () => new OfficeOpenXml.Office2010.Excel.Sparkline());
+        builder.AddChild(Sparkline.ElementType, static () => new Sparkline());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.Sparkline.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(Sparkline.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -4786,12 +3511,11 @@ public partial class Sparklines : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Sparkline Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:sparkline.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Excel.ReferenceSequence" /> <c>&lt;xne:sqref></c></item>
@@ -4799,37 +3523,20 @@ public partial class Sparklines : OpenXmlCompositeElement
 /// </remarks>
 public partial class Sparkline : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sparkline");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Sparkline");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "sparkline"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Sparkline"));
 
-    /// <summary>
-    /// Initializes a new instance of the Sparkline class.
-    /// </summary>
     public Sparkline()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sparkline class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Sparkline(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sparkline class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Sparkline(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sparkline class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Sparkline(string outerXml) : base(outerXml)
     {
     }
@@ -4848,26 +3555,14 @@ public partial class Sparkline : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Formula.</para>
-    /// <para>Represents the following element tag in the schema: xne:f.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
+    /// <summary>Represents xne:f. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
     public OfficeOpenXml.Office.Excel.Formula? Formula
     {
         get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula;
         set => SetElement(value, OfficeOpenXml.Office.Excel.Formula.ElementType);
     }
 
-    /// <summary>
-    /// <para>ReferenceSequence.</para>
-    /// <para>Represents the following element tag in the schema: xne:sqref.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
+    /// <summary>Represents xne:sqref. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
     public OfficeOpenXml.Office.Excel.ReferenceSequence? ReferenceSequence
     {
         get => GetElement(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType) as OfficeOpenXml.Office.Excel.ReferenceSequence;
@@ -4879,23 +3574,14 @@ public partial class Sparkline : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerRef Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicer.</para>
 /// </summary>
 public partial class SlicerRef : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicer");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerRef");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicer"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerRef"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: r:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Only available in Office 2010 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -4908,10 +3594,7 @@ public partial class SlicerRef : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<SlicerRef>()
-            .AddAttribute("r:id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:name"), false, null) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:name"), 1, 32767) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:caption"), 1, int.MaxValue) { Version = FileFormatVersions.Office2010 });
@@ -4924,23 +3607,14 @@ public partial class SlicerRef : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerCache Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicerCache.</para>
 /// </summary>
 public partial class SlicerCache : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerCache");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCache");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerCache"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCache"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: r:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-    /// </remarks>
+    /// <summary>Only available in Office 2010 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -4953,10 +3627,7 @@ public partial class SlicerCache : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<SlicerCache>()
-            .AddAttribute("r:id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")) { Version = FileFormatVersions.Office2010 });
     }
 
@@ -4965,57 +3636,36 @@ public partial class SlicerCache : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the DefinedName Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:definedName.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ArgumentDescriptions" /> <c>&lt;x14:argumentDescriptions></c></item>
 /// </list>
 /// </remarks>
 public partial class DefinedName : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "definedName");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DefinedName");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "definedName"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DefinedName"));
 
-    /// <summary>
-    /// Initializes a new instance of the DefinedName class.
-    /// </summary>
     public DefinedName()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DefinedName class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DefinedName(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DefinedName class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DefinedName(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DefinedName class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DefinedName(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -5027,30 +3677,21 @@ public partial class DefinedName : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ArgumentDescriptions.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ArgumentDescriptions());
+        builder.AddChild(ArgumentDescriptions.ElementType, static () => new ArgumentDescriptions());
         builder.AddElement<DefinedName>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ArgumentDescriptions.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(ArgumentDescriptions.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:name"), true, builder.CreateQName("x14:definedNames")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>ArgumentDescriptions.</para>
-    /// <para>Represents the following element tag in the schema: x14:argumentDescriptions.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ArgumentDescriptions? ArgumentDescriptions
+    /// <summary>Represents x14:argumentDescriptions. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ArgumentDescriptions? ArgumentDescriptions
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ArgumentDescriptions.ElementType) as OfficeOpenXml.Office2010.Excel.ArgumentDescriptions;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ArgumentDescriptions.ElementType);
+        get => GetElement(ArgumentDescriptions.ElementType) as ArgumentDescriptions;
+        set => SetElement(value, ArgumentDescriptions.ElementType);
     }
 
     /// <inheritdoc/>
@@ -5058,57 +3699,36 @@ public partial class DefinedName : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ArgumentDescriptions Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:argumentDescriptions.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ArgumentDescription" /> <c>&lt;x14:argumentDescription></c></item>
+///   <item><see cref="ArgumentDescription" /> <c>&lt;x14:argumentDescription></c></item>
 /// </list>
 /// </remarks>
 public partial class ArgumentDescriptions : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "argumentDescriptions");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DefinedNameArgumentDescriptions");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "argumentDescriptions"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DefinedNameArgumentDescriptions"));
 
-    /// <summary>
-    /// Initializes a new instance of the ArgumentDescriptions class.
-    /// </summary>
     public ArgumentDescriptions()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArgumentDescriptions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ArgumentDescriptions(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArgumentDescriptions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ArgumentDescriptions(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArgumentDescriptions class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ArgumentDescriptions(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -5120,12 +3740,12 @@ public partial class ArgumentDescriptions : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ArgumentDescription.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ArgumentDescription());
+        builder.AddChild(ArgumentDescription.ElementType, static () => new ArgumentDescription());
         builder.AddElement<ArgumentDescriptions>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ArgumentDescription.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(ArgumentDescription.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -5134,27 +3754,17 @@ public partial class ArgumentDescriptions : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ArgumentDescription Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:argumentDescription.</para>
 /// </summary>
 public partial class ArgumentDescription : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "argumentDescription");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DefinedNameArgumentDescription");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "argumentDescription"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DefinedNameArgumentDescription"));
 
-    /// <summary>
-    /// Initializes a new instance of the ArgumentDescription class.
-    /// </summary>
     public ArgumentDescription()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ArgumentDescription class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ArgumentDescription(string text) : base(text)
     {
     }
@@ -5164,10 +3774,7 @@ public partial class ArgumentDescription : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>index, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: index</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Index
     {
         get => GetAttribute<UInt32Value>();
@@ -5180,10 +3787,7 @@ public partial class ArgumentDescription : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<ArgumentDescription>()
-            .AddAttribute("index", a => a.Index, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("index", _ => _.Index, _ => _.AddValidator(RequiredValidator.Instance));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:index"), true, builder.CreateQName("x14:argumentDescriptions")) { Version = FileFormatVersions.Office2010 });
     }
 
@@ -5192,12 +3796,11 @@ public partial class ArgumentDescription : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the TupleSet Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:tupleSet.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.TupleSetHeaders" /> <c>&lt;x14:headers></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.TupleSetRows" /> <c>&lt;x14:rows></c></item>
@@ -5205,55 +3808,32 @@ public partial class ArgumentDescription : OpenXmlLeafTextElement
 /// </remarks>
 public partial class TupleSet : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "tupleSet");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSet");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "tupleSet"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSet"));
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSet class.
-    /// </summary>
     public TupleSet()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSet class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TupleSet(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSet class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TupleSet(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSet class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TupleSet(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>rowCount, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: rowCount</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? RowCount
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>columnCount, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: columnCount</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? ColumnCount
     {
         get => GetAttribute<UInt32Value>();
@@ -5265,42 +3845,30 @@ public partial class TupleSet : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TupleSetHeaders.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TupleSetHeaders());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TupleSetRows.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TupleSetRows());
+        builder.AddChild(TupleSetHeaders.ElementType, static () => new TupleSetHeaders());
+        builder.AddChild(TupleSetRows.ElementType, static () => new TupleSetRows());
         builder.AddElement<TupleSet>()
-            .AddAttribute("rowCount", a => a.RowCount)
-            .AddAttribute("columnCount", a => a.ColumnCount);
+            .AddAttribute("rowCount", _ => _.RowCount)
+            .AddAttribute("columnCount", _ => _.ColumnCount);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TupleSetHeaders.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TupleSetRows.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(TupleSetHeaders.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(TupleSetRows.ElementType, 1, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>TupleSetHeaders.</para>
-    /// <para>Represents the following element tag in the schema: x14:headers.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.TupleSetHeaders? TupleSetHeaders
+    /// <summary>Represents x14:headers. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public TupleSetHeaders? TupleSetHeaders
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.TupleSetHeaders.ElementType) as OfficeOpenXml.Office2010.Excel.TupleSetHeaders;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.TupleSetHeaders.ElementType);
+        get => GetElement(TupleSetHeaders.ElementType) as TupleSetHeaders;
+        set => SetElement(value, TupleSetHeaders.ElementType);
     }
 
-    /// <summary>
-    /// <para>TupleSetRows.</para>
-    /// <para>Represents the following element tag in the schema: x14:rows.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.TupleSetRows? TupleSetRows
+    /// <summary>Represents x14:rows. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public TupleSetRows? TupleSetRows
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.TupleSetRows.ElementType) as OfficeOpenXml.Office2010.Excel.TupleSetRows;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.TupleSetRows.ElementType);
+        get => GetElement(TupleSetRows.ElementType) as TupleSetRows;
+        set => SetElement(value, TupleSetRows.ElementType);
     }
 
     /// <inheritdoc/>
@@ -5308,49 +3876,31 @@ public partial class TupleSet : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TupleSetHeaders Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:headers.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.TupleSetHeader" /> <c>&lt;x14:header></c></item>
+///   <item><see cref="TupleSetHeader" /> <c>&lt;x14:header></c></item>
 /// </list>
 /// </remarks>
 public partial class TupleSetHeaders : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "headers");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSetHeaders");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "headers"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSetHeaders"));
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetHeaders class.
-    /// </summary>
     public TupleSetHeaders()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetHeaders class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TupleSetHeaders(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetHeaders class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TupleSetHeaders(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetHeaders class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TupleSetHeaders(string outerXml) : base(outerXml)
     {
     }
@@ -5360,10 +3910,10 @@ public partial class TupleSetHeaders : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TupleSetHeader.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TupleSetHeader());
+        builder.AddChild(TupleSetHeader.ElementType, static () => new TupleSetHeader());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TupleSetHeader.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(TupleSetHeader.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -5372,49 +3922,31 @@ public partial class TupleSetHeaders : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TupleSetRows Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:rows.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.TupleSetRow" /> <c>&lt;x14:row></c></item>
+///   <item><see cref="TupleSetRow" /> <c>&lt;x14:row></c></item>
 /// </list>
 /// </remarks>
 public partial class TupleSetRows : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "rows");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSetRows");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "rows"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSetRows"));
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetRows class.
-    /// </summary>
     public TupleSetRows()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetRows class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TupleSetRows(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetRows class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TupleSetRows(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetRows class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TupleSetRows(string outerXml) : base(outerXml)
     {
     }
@@ -5424,10 +3956,10 @@ public partial class TupleSetRows : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TupleSetRow.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TupleSetRow());
+        builder.AddChild(TupleSetRow.ElementType, static () => new TupleSetRow());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TupleSetRow.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(TupleSetRow.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -5436,30 +3968,21 @@ public partial class TupleSetRows : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TupleSetHeader Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:header.</para>
 /// </summary>
 public partial class TupleSetHeader : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "header");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSetHeader");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "header"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSetHeader"));
 
-    /// <summary>
-    /// <para>uniqueName, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: uniqueName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? UniqueName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>hierarchyName, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: hierarchyName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? HierarchyName
     {
         get => GetAttribute<StringValue>();
@@ -5472,8 +3995,8 @@ public partial class TupleSetHeader : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<TupleSetHeader>()
-            .AddAttribute("uniqueName", a => a.UniqueName)
-            .AddAttribute("hierarchyName", a => a.HierarchyName);
+            .AddAttribute("uniqueName", _ => _.UniqueName)
+            .AddAttribute("hierarchyName", _ => _.HierarchyName);
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:uniqueName"), 0, 65535) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:hierarchyName"), 0, 65535) { Version = FileFormatVersions.Office2010 });
     }
@@ -5483,49 +4006,31 @@ public partial class TupleSetHeader : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TupleSetRow Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:row.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.TupleSetRowItem" /> <c>&lt;x14:rowItem></c></item>
+///   <item><see cref="TupleSetRowItem" /> <c>&lt;x14:rowItem></c></item>
 /// </list>
 /// </remarks>
 public partial class TupleSetRow : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "row");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSetRow");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "row"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSetRow"));
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetRow class.
-    /// </summary>
     public TupleSetRow()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetRow class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TupleSetRow(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetRow class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TupleSetRow(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleSetRow class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TupleSetRow(string outerXml) : base(outerXml)
     {
     }
@@ -5535,10 +4040,10 @@ public partial class TupleSetRow : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TupleSetRowItem.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TupleSetRowItem());
+        builder.AddChild(TupleSetRowItem.ElementType, static () => new TupleSetRowItem());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TupleSetRowItem.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(TupleSetRowItem.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -5547,30 +4052,21 @@ public partial class TupleSetRow : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TupleSetRowItem Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:rowItem.</para>
 /// </summary>
 public partial class TupleSetRowItem : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "rowItem");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSetRowItem");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "rowItem"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleSetRowItem"));
 
-    /// <summary>
-    /// <para>u, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: u</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents u in the schema</summary>
     public StringValue? UniqueName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>d, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: d</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents d in the schema</summary>
     public StringValue? DisplayName
     {
         get => GetAttribute<StringValue>();
@@ -5583,8 +4079,8 @@ public partial class TupleSetRowItem : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<TupleSetRowItem>()
-            .AddAttribute("u", a => a.UniqueName)
-            .AddAttribute("d", a => a.DisplayName);
+            .AddAttribute("u", _ => _.UniqueName)
+            .AddAttribute("d", _ => _.DisplayName);
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:u"), 0, 65535) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:d"), 0, 65535) { Version = FileFormatVersions.Office2010 });
     }
@@ -5594,20 +4090,14 @@ public partial class TupleSetRowItem : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SetLevel Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:setLevel.</para>
 /// </summary>
 public partial class SetLevel : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "setLevel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SetLevel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "setLevel"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SetLevel"));
 
-    /// <summary>
-    /// <para>hierarchy, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: hierarchy</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public Int32Value? Hierarchy
     {
         get => GetAttribute<Int32Value>();
@@ -5620,10 +4110,7 @@ public partial class SetLevel : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<SetLevel>()
-            .AddAttribute("hierarchy", a => a.Hierarchy, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("hierarchy", _ => _.Hierarchy, _ => _.AddValidator(RequiredValidator.Instance));
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:hierarchy"), -2, true, double.PositiveInfinity, true) { Version = FileFormatVersions.Office2010 });
     }
 
@@ -5632,57 +4119,36 @@ public partial class SetLevel : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SetLevels Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:setLevels.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.SetLevel" /> <c>&lt;x14:setLevel></c></item>
+///   <item><see cref="SetLevel" /> <c>&lt;x14:setLevel></c></item>
 /// </list>
 /// </remarks>
 public partial class SetLevels : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "setLevels");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SetLevels");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "setLevels"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SetLevels"));
 
-    /// <summary>
-    /// Initializes a new instance of the SetLevels class.
-    /// </summary>
     public SetLevels()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SetLevels class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SetLevels(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SetLevels class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SetLevels(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SetLevels class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SetLevels(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -5694,12 +4160,12 @@ public partial class SetLevels : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SetLevel.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SetLevel());
+        builder.AddChild(SetLevel.ElementType, static () => new SetLevel());
         builder.AddElement<SetLevels>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SetLevel.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(SetLevel.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -5708,50 +4174,32 @@ public partial class SetLevels : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ColorScale Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:colorScale.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.Color" /> <c>&lt;x14:color></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject" /> <c>&lt;x14:cfvo></c></item>
+///   <item><see cref="Color" /> <c>&lt;x14:color></c></item>
+///   <item><see cref="ConditionalFormattingValueObject" /> <c>&lt;x14:cfvo></c></item>
 /// </list>
 /// </remarks>
 public partial class ColorScale : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorScale");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ColorScale");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "colorScale"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ColorScale"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorScale class.
-    /// </summary>
     public ColorScale()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorScale class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorScale(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorScale class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorScale(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorScale class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColorScale(string outerXml) : base(outerXml)
     {
     }
@@ -5761,12 +4209,12 @@ public partial class ColorScale : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.Color.ElementType, static () => new OfficeOpenXml.Office2010.Excel.Color());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject());
+        builder.AddChild(Color.ElementType, static () => new Color());
+        builder.AddChild(ConditionalFormattingValueObject.ElementType, static () => new ConditionalFormattingValueObject());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject.ElementType, 2, 0, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.Color.ElementType, 2, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(ConditionalFormattingValueObject.ElementType, 2, 0, version: FileFormatVersions.Office2010),
+            new ElementParticle(Color.ElementType, 2, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -5775,145 +4223,100 @@ public partial class ColorScale : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DataBar Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:dataBar.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.FillColor" /> <c>&lt;x14:fillColor></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.BorderColor" /> <c>&lt;x14:borderColor></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.NegativeFillColor" /> <c>&lt;x14:negativeFillColor></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.NegativeBorderColor" /> <c>&lt;x14:negativeBorderColor></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.BarAxisColor" /> <c>&lt;x14:axisColor></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject" /> <c>&lt;x14:cfvo></c></item>
+///   <item><see cref="FillColor" /> <c>&lt;x14:fillColor></c></item>
+///   <item><see cref="BorderColor" /> <c>&lt;x14:borderColor></c></item>
+///   <item><see cref="NegativeFillColor" /> <c>&lt;x14:negativeFillColor></c></item>
+///   <item><see cref="NegativeBorderColor" /> <c>&lt;x14:negativeBorderColor></c></item>
+///   <item><see cref="BarAxisColor" /> <c>&lt;x14:axisColor></c></item>
+///   <item><see cref="ConditionalFormattingValueObject" /> <c>&lt;x14:cfvo></c></item>
 /// </list>
 /// </remarks>
 public partial class DataBar : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dataBar");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataBar");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dataBar"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_DataBar"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataBar class.
-    /// </summary>
     public DataBar()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataBar class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataBar(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataBar class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataBar(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataBar class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataBar(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>minLength, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: minLength</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? MinLength
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>maxLength, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: maxLength</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? MaxLength
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>showValue, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: showValue</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? ShowValue
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>border, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: border</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Border
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>gradient, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: gradient</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Gradient
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>direction, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: direction</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.DataBarDirectionValues>? Direction
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<DataBarDirectionValues>? Direction
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.DataBarDirectionValues>>();
+        get => GetAttribute<EnumValue<DataBarDirectionValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>negativeBarColorSameAsPositive, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: negativeBarColorSameAsPositive</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? NegativeBarColorSameAsPositive
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>negativeBarBorderColorSameAsPositive, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: negativeBarBorderColorSameAsPositive</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? NegativeBarBorderColorSameAsPositive
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>axisPosition, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: axisPosition</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.DataBarAxisPositionValues>? AxisPosition
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<DataBarAxisPositionValues>? AxisPosition
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.DataBarAxisPositionValues>>();
+        get => GetAttribute<EnumValue<DataBarAxisPositionValues>>();
         set => SetAttribute(value);
     }
 
@@ -5922,30 +4325,30 @@ public partial class DataBar : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.FillColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.FillColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.BorderColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.BorderColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.NegativeFillColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.NegativeFillColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.NegativeBorderColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.NegativeBorderColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.BarAxisColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.BarAxisColor());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject());
+        builder.AddChild(FillColor.ElementType, static () => new FillColor());
+        builder.AddChild(BorderColor.ElementType, static () => new BorderColor());
+        builder.AddChild(NegativeFillColor.ElementType, static () => new NegativeFillColor());
+        builder.AddChild(NegativeBorderColor.ElementType, static () => new NegativeBorderColor());
+        builder.AddChild(BarAxisColor.ElementType, static () => new BarAxisColor());
+        builder.AddChild(ConditionalFormattingValueObject.ElementType, static () => new ConditionalFormattingValueObject());
         builder.AddElement<DataBar>()
-            .AddAttribute("minLength", a => a.MinLength)
-            .AddAttribute("maxLength", a => a.MaxLength)
-            .AddAttribute("showValue", a => a.ShowValue)
-            .AddAttribute("border", a => a.Border)
-            .AddAttribute("gradient", a => a.Gradient)
-            .AddAttribute("direction", a => a.Direction)
-            .AddAttribute("negativeBarColorSameAsPositive", a => a.NegativeBarColorSameAsPositive)
-            .AddAttribute("negativeBarBorderColorSameAsPositive", a => a.NegativeBarBorderColorSameAsPositive)
-            .AddAttribute("axisPosition", a => a.AxisPosition);
+            .AddAttribute("minLength", _ => _.MinLength)
+            .AddAttribute("maxLength", _ => _.MaxLength)
+            .AddAttribute("showValue", _ => _.ShowValue)
+            .AddAttribute("border", _ => _.Border)
+            .AddAttribute("gradient", _ => _.Gradient)
+            .AddAttribute("direction", _ => _.Direction)
+            .AddAttribute("negativeBarColorSameAsPositive", _ => _.NegativeBarColorSameAsPositive)
+            .AddAttribute("negativeBarBorderColorSameAsPositive", _ => _.NegativeBarBorderColorSameAsPositive)
+            .AddAttribute("axisPosition", _ => _.AxisPosition);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject.ElementType, 2, 2, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.FillColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.BorderColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.NegativeFillColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.NegativeBorderColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.BarAxisColor.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(ConditionalFormattingValueObject.ElementType, 2, 2, version: FileFormatVersions.Office2010),
+            new ElementParticle(FillColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(BorderColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(NegativeFillColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(NegativeBorderColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(BarAxisColor.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueLessEqualToAnother(builder.CreateQName("x14:minLength"), builder.CreateQName("x14:maxLength"), true) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:maxLength"), double.NegativeInfinity, true, 100, true) { Version = FileFormatVersions.Office2010 });
@@ -5956,98 +4359,65 @@ public partial class DataBar : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the IconSet Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:iconSet.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ConditionalFormattingIcon" /> <c>&lt;x14:cfIcon></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject" /> <c>&lt;x14:cfvo></c></item>
+///   <item><see cref="ConditionalFormattingIcon" /> <c>&lt;x14:cfIcon></c></item>
+///   <item><see cref="ConditionalFormattingValueObject" /> <c>&lt;x14:cfvo></c></item>
 /// </list>
 /// </remarks>
 public partial class IconSet : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "iconSet");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_IconSet");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "iconSet"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_IconSet"));
 
-    /// <summary>
-    /// Initializes a new instance of the IconSet class.
-    /// </summary>
     public IconSet()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IconSet class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public IconSet(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IconSet class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public IconSet(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IconSet class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public IconSet(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>iconSet, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: iconSet</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>? IconSetTypes
+    /// <summary>Only available in Office 2010 and later. Represents iconSet in the schema</summary>
+    public EnumValue<IconSetTypeValues>? IconSetTypes
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>>();
+        get => GetAttribute<EnumValue<IconSetTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>showValue, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: showValue</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? ShowValue
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>percent, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: percent</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Percent
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>reverse, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: reverse</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Reverse
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>custom, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: custom</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Custom
     {
         get => GetAttribute<BooleanValue>();
@@ -6059,18 +4429,18 @@ public partial class IconSet : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ConditionalFormattingIcon.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ConditionalFormattingIcon());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject());
+        builder.AddChild(ConditionalFormattingIcon.ElementType, static () => new ConditionalFormattingIcon());
+        builder.AddChild(ConditionalFormattingValueObject.ElementType, static () => new ConditionalFormattingValueObject());
         builder.AddElement<IconSet>()
-            .AddAttribute("iconSet", a => a.IconSetTypes)
-            .AddAttribute("showValue", a => a.ShowValue)
-            .AddAttribute("percent", a => a.Percent)
-            .AddAttribute("reverse", a => a.Reverse)
-            .AddAttribute("custom", a => a.Custom);
+            .AddAttribute("iconSet", _ => _.IconSetTypes)
+            .AddAttribute("showValue", _ => _.ShowValue)
+            .AddAttribute("percent", _ => _.Percent)
+            .AddAttribute("reverse", _ => _.Reverse)
+            .AddAttribute("custom", _ => _.Custom);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObject.ElementType, 2, 0, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ConditionalFormattingIcon.ElementType, 0, 5, version: FileFormatVersions.Office2010)
+            new ElementParticle(ConditionalFormattingValueObject.ElementType, 2, 0, version: FileFormatVersions.Office2010),
+            new ElementParticle(ConditionalFormattingIcon.ElementType, 0, 5, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -6079,12 +4449,11 @@ public partial class IconSet : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DifferentialType Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:dxf.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Border" /> <c>&lt;x:border></c></item>
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Alignment" /> <c>&lt;x:alignment></c></item>
@@ -6097,37 +4466,20 @@ public partial class IconSet : OpenXmlCompositeElement
 /// </remarks>
 public partial class DifferentialType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dxf");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "dxf"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxf"));
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialType class.
-    /// </summary>
     public DifferentialType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DifferentialType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DifferentialType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DifferentialType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DifferentialType(string outerXml) : base(outerXml)
     {
     }
@@ -6156,91 +4508,49 @@ public partial class DifferentialType : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Font Properties.</para>
-    /// <para>Represents the following element tag in the schema: x:font.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:font. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.Font? Font
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.Font.ElementType) as OfficeOpenXml.Spreadsheet.Font;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.Font.ElementType);
     }
 
-    /// <summary>
-    /// <para>Number Format.</para>
-    /// <para>Represents the following element tag in the schema: x:numFmt.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Number Format. Represents x:numFmt. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.NumberingFormat? NumberingFormat
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType) as OfficeOpenXml.Spreadsheet.NumberingFormat;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType);
     }
 
-    /// <summary>
-    /// <para>Fill.</para>
-    /// <para>Represents the following element tag in the schema: x:fill.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:fill. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.Fill? Fill
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.Fill.ElementType) as OfficeOpenXml.Spreadsheet.Fill;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.Fill.ElementType);
     }
 
-    /// <summary>
-    /// <para>Alignment.</para>
-    /// <para>Represents the following element tag in the schema: x:alignment.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:alignment. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.Alignment? Alignment
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.Alignment.ElementType) as OfficeOpenXml.Spreadsheet.Alignment;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.Alignment.ElementType);
     }
 
-    /// <summary>
-    /// <para>Border Properties.</para>
-    /// <para>Represents the following element tag in the schema: x:border.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:border. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.Border? Border
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.Border.ElementType) as OfficeOpenXml.Spreadsheet.Border;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.Border.ElementType);
     }
 
-    /// <summary>
-    /// <para>Protection Properties.</para>
-    /// <para>Represents the following element tag in the schema: x:protection.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Protection Properties. Represents x:protection. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.Protection? Protection
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.Protection.ElementType) as OfficeOpenXml.Spreadsheet.Protection;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.Protection.ElementType);
     }
 
-    /// <summary>
-    /// <para>Future Feature Data Storage Area.</para>
-    /// <para>Represents the following element tag in the schema: x:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Future Feature Data Storage Area. Represents x:extLst. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList;
@@ -6252,12 +4562,11 @@ public partial class DifferentialType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ConditionalFormattingValueObject Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:cfvo.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
@@ -6265,55 +4574,32 @@ public partial class DifferentialType : OpenXmlCompositeElement
 /// </remarks>
 public partial class ConditionalFormattingValueObject : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "cfvo");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Cfvo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "cfvo"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Cfvo"));
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattingValueObject class.
-    /// </summary>
     public ConditionalFormattingValueObject()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattingValueObject class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormattingValueObject(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattingValueObject class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormattingValueObject(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormattingValueObject class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ConditionalFormattingValueObject(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>type, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObjectTypeValues>? Type
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<ConditionalFormattingValueObjectTypeValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.ConditionalFormattingValueObjectTypeValues>>();
+        get => GetAttribute<EnumValue<ConditionalFormattingValueObjectTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>gte, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: gte</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents gte in the schema</summary>
     public BooleanValue? GreaterThanOrEqual
     {
         get => GetAttribute<BooleanValue>();
@@ -6325,45 +4611,30 @@ public partial class ConditionalFormattingValueObject : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(OfficeOpenXml.Office.Excel.Formula.ElementType, static () => new OfficeOpenXml.Office.Excel.Formula());
         builder.AddElement<ConditionalFormattingValueObject>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("gte", a => a.GreaterThanOrEqual);
+            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("gte", _ => _.GreaterThanOrEqual);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Office.Excel.Formula.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>Formula.</para>
-    /// <para>Represents the following element tag in the schema: xne:f.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
+    /// <summary>Represents xne:f. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
     public OfficeOpenXml.Office.Excel.Formula? Formula
     {
         get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula;
         set => SetElement(value, OfficeOpenXml.Office.Excel.Formula.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: x14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ExtensionList? ExtensionList
+    /// <summary>Represents x14:extLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType) as OfficeOpenXml.Office2010.Excel.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -6371,30 +4642,21 @@ public partial class ConditionalFormattingValueObject : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ConditionalFormattingIcon Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:cfIcon.</para>
 /// </summary>
 public partial class ConditionalFormattingIcon : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "cfIcon");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CfIcon");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "cfIcon"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CfIcon"));
 
-    /// <summary>
-    /// <para>iconSet, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: iconSet</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>? IconSet
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<IconSetTypeValues>? IconSet
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>>();
+        get => GetAttribute<EnumValue<IconSetTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>iconId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: iconId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? IconId
     {
         get => GetAttribute<UInt32Value>();
@@ -6407,14 +4669,8 @@ public partial class ConditionalFormattingIcon : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<ConditionalFormattingIcon>()
-            .AddAttribute("iconSet", a => a.IconSet, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("iconId", a => a.IconId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("iconSet", _ => _.IconSet, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("iconId", _ => _.IconId, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -6422,49 +4678,31 @@ public partial class ConditionalFormattingIcon : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the PivotEdits Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotEdits.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.PivotEdit" /> <c>&lt;x14:pivotEdit></c></item>
+///   <item><see cref="PivotEdit" /> <c>&lt;x14:pivotEdit></c></item>
 /// </list>
 /// </remarks>
 public partial class PivotEdits : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotEdits");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotEdits");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotEdits"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotEdits"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotEdits class.
-    /// </summary>
     public PivotEdits()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotEdits class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotEdits(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotEdits class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotEdits(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotEdits class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotEdits(string outerXml) : base(outerXml)
     {
     }
@@ -6474,10 +4712,10 @@ public partial class PivotEdits : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotEdit.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotEdit());
+        builder.AddChild(PivotEdit.ElementType, static () => new PivotEdit());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.PivotEdit.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(PivotEdit.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -6486,49 +4724,31 @@ public partial class PivotEdits : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotChanges Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotChanges.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.PivotChange" /> <c>&lt;x14:pivotChange></c></item>
+///   <item><see cref="PivotChange" /> <c>&lt;x14:pivotChange></c></item>
 /// </list>
 /// </remarks>
 public partial class PivotChanges : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotChanges");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotChanges");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotChanges"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotChanges"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotChanges class.
-    /// </summary>
     public PivotChanges()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotChanges class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotChanges(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotChanges class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotChanges(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotChanges class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotChanges(string outerXml) : base(outerXml)
     {
     }
@@ -6538,10 +4758,10 @@ public partial class PivotChanges : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotChange.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotChange());
+        builder.AddChild(PivotChange.ElementType, static () => new PivotChange());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.PivotChange.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(PivotChange.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -6550,57 +4770,36 @@ public partial class PivotChanges : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ConditionalFormats Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:conditionalFormats.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ConditionalFormat" /> <c>&lt;x14:conditionalFormat></c></item>
+///   <item><see cref="ConditionalFormat" /> <c>&lt;x14:conditionalFormat></c></item>
 /// </list>
 /// </remarks>
 public partial class ConditionalFormats : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "conditionalFormats");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ConditionalFormats");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "conditionalFormats"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ConditionalFormats"));
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormats class.
-    /// </summary>
     public ConditionalFormats()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormats class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormats(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormats class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormats(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormats class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ConditionalFormats(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -6612,12 +4811,12 @@ public partial class ConditionalFormats : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ConditionalFormat.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ConditionalFormat());
+        builder.AddChild(ConditionalFormat.ElementType, static () => new ConditionalFormat());
         builder.AddElement<ConditionalFormats>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ConditionalFormat.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(ConditionalFormat.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -6626,57 +4825,36 @@ public partial class ConditionalFormats : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CalculatedMembers Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:calculatedMembers.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.CalculatedMember" /> <c>&lt;x:calculatedMember></c></item>
 /// </list>
 /// </remarks>
 public partial class CalculatedMembers : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "calculatedMembers");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_CalculatedMembers");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "calculatedMembers"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_CalculatedMembers"));
 
-    /// <summary>
-    /// Initializes a new instance of the CalculatedMembers class.
-    /// </summary>
     public CalculatedMembers()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CalculatedMembers class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CalculatedMembers(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CalculatedMembers class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CalculatedMembers(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CalculatedMembers class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CalculatedMembers(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Calculated Members Count</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Calculated Members Count</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -6690,7 +4868,7 @@ public partial class CalculatedMembers : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Spreadsheet.CalculatedMember.ElementType, static () => new OfficeOpenXml.Spreadsheet.CalculatedMember());
         builder.AddElement<CalculatedMembers>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.CalculatedMember.ElementType, 1, 0)
@@ -6702,12 +4880,11 @@ public partial class CalculatedMembers : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotEdit Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotEdit.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.PivotArea" /> <c>&lt;x14:pivotArea></c></item>
@@ -6717,37 +4894,20 @@ public partial class CalculatedMembers : OpenXmlCompositeElement
 /// </remarks>
 public partial class PivotEdit : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotEdit");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotEdit");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotEdit"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotEdit"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotEdit class.
-    /// </summary>
     public PivotEdit()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotEdit class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotEdit(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotEdit class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotEdit(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotEdit class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotEdit(string outerXml) : base(outerXml)
     {
     }
@@ -6757,69 +4917,45 @@ public partial class PivotEdit : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotArea.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotArea());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotUserEdit.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotUserEdit());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TupleItems.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TupleItems());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(PivotArea.ElementType, static () => new PivotArea());
+        builder.AddChild(PivotUserEdit.ElementType, static () => new PivotUserEdit());
+        builder.AddChild(TupleItems.ElementType, static () => new TupleItems());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.PivotUserEdit.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TupleItems.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.PivotArea.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(PivotUserEdit.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(TupleItems.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(PivotArea.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>PivotUserEdit.</para>
-    /// <para>Represents the following element tag in the schema: x14:userEdit.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.PivotUserEdit? PivotUserEdit
+    /// <summary>Represents x14:userEdit. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public PivotUserEdit? PivotUserEdit
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.PivotUserEdit.ElementType) as OfficeOpenXml.Office2010.Excel.PivotUserEdit;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.PivotUserEdit.ElementType);
+        get => GetElement(PivotUserEdit.ElementType) as PivotUserEdit;
+        set => SetElement(value, PivotUserEdit.ElementType);
     }
 
-    /// <summary>
-    /// <para>TupleItems.</para>
-    /// <para>Represents the following element tag in the schema: x14:tupleItems.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.TupleItems? TupleItems
+    /// <summary>Represents x14:tupleItems. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public TupleItems? TupleItems
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.TupleItems.ElementType) as OfficeOpenXml.Office2010.Excel.TupleItems;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.TupleItems.ElementType);
+        get => GetElement(TupleItems.ElementType) as TupleItems;
+        set => SetElement(value, TupleItems.ElementType);
     }
 
-    /// <summary>
-    /// <para>PivotArea.</para>
-    /// <para>Represents the following element tag in the schema: x14:pivotArea.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.PivotArea? PivotArea
+    /// <summary>Represents x14:pivotArea. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public PivotArea? PivotArea
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.PivotArea.ElementType) as OfficeOpenXml.Office2010.Excel.PivotArea;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.PivotArea.ElementType);
+        get => GetElement(PivotArea.ElementType) as PivotArea;
+        set => SetElement(value, PivotArea.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: x14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ExtensionList? ExtensionList
+    /// <summary>Represents x14:extLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType) as OfficeOpenXml.Office2010.Excel.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -6827,12 +4963,11 @@ public partial class PivotEdit : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotUserEdit Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:userEdit.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.PivotEditValue" /> <c>&lt;x14:editValue></c></item>
@@ -6840,37 +4975,20 @@ public partial class PivotEdit : OpenXmlCompositeElement
 /// </remarks>
 public partial class PivotUserEdit : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "userEdit");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotUserEdit");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "userEdit"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotUserEdit"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotUserEdit class.
-    /// </summary>
     public PivotUserEdit()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotUserEdit class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotUserEdit(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotUserEdit class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotUserEdit(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotUserEdit class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotUserEdit(string outerXml) : base(outerXml)
     {
     }
@@ -6881,38 +4999,26 @@ public partial class PivotUserEdit : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Office.Excel.Formula.ElementType, static () => new OfficeOpenXml.Office.Excel.Formula());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotEditValue.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotEditValue());
+        builder.AddChild(PivotEditValue.ElementType, static () => new PivotEditValue());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Office.Excel.Formula.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.PivotEditValue.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(PivotEditValue.ElementType, 1, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>Formula.</para>
-    /// <para>Represents the following element tag in the schema: xne:f.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
+    /// <summary>Represents xne:f. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
     public OfficeOpenXml.Office.Excel.Formula? Formula
     {
         get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula;
         set => SetElement(value, OfficeOpenXml.Office.Excel.Formula.ElementType);
     }
 
-    /// <summary>
-    /// <para>PivotEditValue.</para>
-    /// <para>Represents the following element tag in the schema: x14:editValue.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.PivotEditValue? PivotEditValue
+    /// <summary>Represents x14:editValue. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public PivotEditValue? PivotEditValue
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.PivotEditValue.ElementType) as OfficeOpenXml.Office2010.Excel.PivotEditValue;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.PivotEditValue.ElementType);
+        get => GetElement(PivotEditValue.ElementType) as PivotEditValue;
+        set => SetElement(value, PivotEditValue.ElementType);
     }
 
     /// <inheritdoc/>
@@ -6920,49 +5026,31 @@ public partial class PivotUserEdit : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TupleItems Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:tupleItems.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.Xstring" /> <c>&lt;x14:tupleItem></c></item>
+///   <item><see cref="Xstring" /> <c>&lt;x14:tupleItem></c></item>
 /// </list>
 /// </remarks>
 public partial class TupleItems : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "tupleItems");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleItems");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "tupleItems"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TupleItems"));
 
-    /// <summary>
-    /// Initializes a new instance of the TupleItems class.
-    /// </summary>
     public TupleItems()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleItems class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TupleItems(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleItems class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TupleItems(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TupleItems class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TupleItems(string outerXml) : base(outerXml)
     {
     }
@@ -6972,10 +5060,10 @@ public partial class TupleItems : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.Xstring.ElementType, static () => new OfficeOpenXml.Office2010.Excel.Xstring());
+        builder.AddChild(Xstring.ElementType, static () => new Xstring());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.Xstring.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(Xstring.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -6984,12 +5072,11 @@ public partial class TupleItems : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotArea Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotArea.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.PivotAreaReferences" /> <c>&lt;x:references></c></item>
@@ -6997,155 +5084,96 @@ public partial class TupleItems : OpenXmlCompositeElement
 /// </remarks>
 public partial class PivotArea : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotArea");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_PivotArea");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotArea"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_PivotArea"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotArea class.
-    /// </summary>
     public PivotArea()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotArea class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotArea(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotArea class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotArea(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotArea class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotArea(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Field Index</para>
-    /// <para>Represents the following attribute in the schema: field</para>
-    /// </summary>
+    /// <summary>Field Index</summary>
     public Int32Value? Field
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Rule Type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Rule Type</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.PivotAreaValues>? Type
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.PivotAreaValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Data Only</para>
-    /// <para>Represents the following attribute in the schema: dataOnly</para>
-    /// </summary>
     public BooleanValue? DataOnly
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Labels Only</para>
-    /// <para>Represents the following attribute in the schema: labelOnly</para>
-    /// </summary>
+    /// <summary>Labels Only</summary>
     public BooleanValue? LabelOnly
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Include Row Grand Total</para>
-    /// <para>Represents the following attribute in the schema: grandRow</para>
-    /// </summary>
+    /// <summary>Include Row Grand Total</summary>
     public BooleanValue? GrandRow
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Include Column Grand Total</para>
-    /// <para>Represents the following attribute in the schema: grandCol</para>
-    /// </summary>
+    /// <summary>Include Column Grand Total. Represents grandCol in the schema</summary>
     public BooleanValue? GrandColumn
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Cache Index</para>
-    /// <para>Represents the following attribute in the schema: cacheIndex</para>
-    /// </summary>
     public BooleanValue? CacheIndex
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Outline</para>
-    /// <para>Represents the following attribute in the schema: outline</para>
-    /// </summary>
     public BooleanValue? Outline
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Offset Reference</para>
-    /// <para>Represents the following attribute in the schema: offset</para>
-    /// </summary>
+    /// <summary>Offset Reference</summary>
     public StringValue? Offset
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Collapsed Levels Are Subtotals</para>
-    /// <para>Represents the following attribute in the schema: collapsedLevelsAreSubtotals</para>
-    /// </summary>
     public BooleanValue? CollapsedLevelsAreSubtotals
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Axis</para>
-    /// <para>Represents the following attribute in the schema: axis</para>
-    /// </summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.PivotTableAxisValues>? Axis
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.PivotTableAxisValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Field Position</para>
-    /// <para>Represents the following attribute in the schema: fieldPosition</para>
-    /// </summary>
     public UInt32Value? FieldPosition
     {
         get => GetAttribute<UInt32Value>();
@@ -7160,18 +5188,18 @@ public partial class PivotArea : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.ExtensionList());
         builder.AddChild(OfficeOpenXml.Spreadsheet.PivotAreaReferences.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotAreaReferences());
         builder.AddElement<PivotArea>()
-            .AddAttribute("field", a => a.Field)
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("dataOnly", a => a.DataOnly)
-            .AddAttribute("labelOnly", a => a.LabelOnly)
-            .AddAttribute("grandRow", a => a.GrandRow)
-            .AddAttribute("grandCol", a => a.GrandColumn)
-            .AddAttribute("cacheIndex", a => a.CacheIndex)
-            .AddAttribute("outline", a => a.Outline)
-            .AddAttribute("offset", a => a.Offset)
-            .AddAttribute("collapsedLevelsAreSubtotals", a => a.CollapsedLevelsAreSubtotals)
-            .AddAttribute("axis", a => a.Axis)
-            .AddAttribute("fieldPosition", a => a.FieldPosition);
+            .AddAttribute("field", _ => _.Field)
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("dataOnly", _ => _.DataOnly)
+            .AddAttribute("labelOnly", _ => _.LabelOnly)
+            .AddAttribute("grandRow", _ => _.GrandRow)
+            .AddAttribute("grandCol", _ => _.GrandColumn)
+            .AddAttribute("cacheIndex", _ => _.CacheIndex)
+            .AddAttribute("outline", _ => _.Outline)
+            .AddAttribute("offset", _ => _.Offset)
+            .AddAttribute("collapsedLevelsAreSubtotals", _ => _.CollapsedLevelsAreSubtotals)
+            .AddAttribute("axis", _ => _.Axis)
+            .AddAttribute("fieldPosition", _ => _.FieldPosition);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.PivotAreaReferences.ElementType, 0, 1),
@@ -7179,26 +5207,14 @@ public partial class PivotArea : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>References.</para>
-    /// <para>Represents the following element tag in the schema: x:references.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:references. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.PivotAreaReferences? PivotAreaReferences
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.PivotAreaReferences.ElementType) as OfficeOpenXml.Spreadsheet.PivotAreaReferences;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotAreaReferences.ElementType);
     }
 
-    /// <summary>
-    /// <para>Future Feature Data Storage Area.</para>
-    /// <para>Represents the following element tag in the schema: x:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Future Feature Data Storage Area. Represents x:extLst. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList;
@@ -7210,12 +5226,11 @@ public partial class PivotArea : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotChange Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotChange.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.PivotEditValue" /> <c>&lt;x14:editValue></c></item>
@@ -7224,55 +5239,32 @@ public partial class PivotArea : OpenXmlCompositeElement
 /// </remarks>
 public partial class PivotChange : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotChange");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotChange");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotChange"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotChange"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotChange class.
-    /// </summary>
     public PivotChange()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotChange class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotChange(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotChange class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotChange(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotChange class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotChange(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>allocationMethod, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: allocationMethod</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.AllocationMethodValues>? AllocationMethod
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<AllocationMethodValues>? AllocationMethod
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.AllocationMethodValues>>();
+        get => GetAttribute<EnumValue<AllocationMethodValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>weightExpression, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: weightExpression</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? WeightExpression
     {
         get => GetAttribute<StringValue>();
@@ -7284,58 +5276,40 @@ public partial class PivotChange : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotEditValue.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotEditValue());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TupleItems.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TupleItems());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(PivotEditValue.ElementType, static () => new PivotEditValue());
+        builder.AddChild(TupleItems.ElementType, static () => new TupleItems());
         builder.AddElement<PivotChange>()
-            .AddAttribute("allocationMethod", a => a.AllocationMethod)
-            .AddAttribute("weightExpression", a => a.WeightExpression);
+            .AddAttribute("allocationMethod", _ => _.AllocationMethod)
+            .AddAttribute("weightExpression", _ => _.WeightExpression);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.PivotEditValue.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TupleItems.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(PivotEditValue.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(TupleItems.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:weightExpression"), 1, 65535) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>PivotEditValue.</para>
-    /// <para>Represents the following element tag in the schema: x14:editValue.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.PivotEditValue? PivotEditValue
+    /// <summary>Represents x14:editValue. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public PivotEditValue? PivotEditValue
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.PivotEditValue.ElementType) as OfficeOpenXml.Office2010.Excel.PivotEditValue;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.PivotEditValue.ElementType);
+        get => GetElement(PivotEditValue.ElementType) as PivotEditValue;
+        set => SetElement(value, PivotEditValue.ElementType);
     }
 
-    /// <summary>
-    /// <para>TupleItems.</para>
-    /// <para>Represents the following element tag in the schema: x14:tupleItems.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.TupleItems? TupleItems
+    /// <summary>Represents x14:tupleItems. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public TupleItems? TupleItems
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.TupleItems.ElementType) as OfficeOpenXml.Office2010.Excel.TupleItems;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.TupleItems.ElementType);
+        get => GetElement(TupleItems.ElementType) as TupleItems;
+        set => SetElement(value, TupleItems.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: x14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ExtensionList? ExtensionList
+    /// <summary>Represents x14:extLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType) as OfficeOpenXml.Office2010.Excel.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7343,27 +5317,17 @@ public partial class PivotChange : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotEditValue Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:editValue.</para>
 /// </summary>
 public partial class PivotEditValue : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "editValue");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotEditValue");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "editValue"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_PivotEditValue"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotEditValue class.
-    /// </summary>
     public PivotEditValue()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotEditValue class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public PivotEditValue(string text) : base(text)
     {
     }
@@ -7373,13 +5337,10 @@ public partial class PivotEditValue : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>valueType, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: valueType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.PivotEditValueTypeValues>? ValueType
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<PivotEditValueTypeValues>? ValueType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.PivotEditValueTypeValues>>();
+        get => GetAttribute<EnumValue<PivotEditValueTypeValues>>();
         set => SetAttribute(value);
     }
 
@@ -7389,10 +5350,7 @@ public partial class PivotEditValue : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<PivotEditValue>()
-            .AddAttribute("valueType", a => a.ValueType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("valueType", _ => _.ValueType, _ => _.AddValidator(RequiredValidator.Instance));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:valueType"), 1, 32767) { Version = FileFormatVersions.Office2010 });
     }
 
@@ -7401,27 +5359,17 @@ public partial class PivotEditValue : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Xstring Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:tupleItem.</para>
 /// </summary>
 public partial class Xstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "tupleItem");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Xstring");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "tupleItem"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Xstring"));
 
-    /// <summary>
-    /// Initializes a new instance of the Xstring class.
-    /// </summary>
     public Xstring()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Xstring class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Xstring(string text) : base(text)
     {
     }
@@ -7443,49 +5391,31 @@ public partial class Xstring : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerStyleElements Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicerStyleElements.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.SlicerStyleElement" /> <c>&lt;x14:slicerStyleElement></c></item>
+///   <item><see cref="SlicerStyleElement" /> <c>&lt;x14:slicerStyleElement></c></item>
 /// </list>
 /// </remarks>
 public partial class SlicerStyleElements : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerStyleElements");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerStyleElements");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerStyleElements"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerStyleElements"));
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyleElements class.
-    /// </summary>
     public SlicerStyleElements()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyleElements class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerStyleElements(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyleElements class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerStyleElements(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyleElements class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SlicerStyleElements(string outerXml) : base(outerXml)
     {
     }
@@ -7495,10 +5425,10 @@ public partial class SlicerStyleElements : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SlicerStyleElement.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SlicerStyleElement());
+        builder.AddChild(SlicerStyleElement.ElementType, static () => new SlicerStyleElement());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SlicerStyleElement.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(SlicerStyleElement.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -7507,67 +5437,42 @@ public partial class SlicerStyleElements : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DdeValues Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:values.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Value" /> <c>&lt;x:value></c></item>
 /// </list>
 /// </remarks>
 public partial class DdeValues : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "values");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_DdeValues");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "values"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_DdeValues"));
 
-    /// <summary>
-    /// Initializes a new instance of the DdeValues class.
-    /// </summary>
     public DdeValues()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DdeValues class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DdeValues(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DdeValues class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DdeValues(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DdeValues class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DdeValues(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Rows</para>
-    /// <para>Represents the following attribute in the schema: rows</para>
-    /// </summary>
     public UInt32Value? Rows
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Columns</para>
-    /// <para>Represents the following attribute in the schema: cols</para>
-    /// </summary>
+    /// <summary>Represents cols in the schema</summary>
     public UInt32Value? Columns
     {
         get => GetAttribute<UInt32Value>();
@@ -7581,8 +5486,8 @@ public partial class DdeValues : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Spreadsheet.Value.ElementType, static () => new OfficeOpenXml.Spreadsheet.Value());
         builder.AddElement<DdeValues>()
-            .AddAttribute("rows", a => a.Rows)
-            .AddAttribute("cols", a => a.Columns);
+            .AddAttribute("rows", _ => _.Rows)
+            .AddAttribute("cols", _ => _.Columns);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.Value.ElementType, 1, 0)
@@ -7594,12 +5499,11 @@ public partial class DdeValues : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ConditionalFormat Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:conditionalFormat.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.PivotAreas" /> <c>&lt;x14:pivotAreas></c></item>
@@ -7607,75 +5511,46 @@ public partial class DdeValues : OpenXmlCompositeElement
 /// </remarks>
 public partial class ConditionalFormat : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "conditionalFormat");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ConditionalFormat");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "conditionalFormat"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ConditionalFormat"));
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormat class.
-    /// </summary>
     public ConditionalFormat()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormat class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormat(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormat class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConditionalFormat(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConditionalFormat class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ConditionalFormat(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>scope, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: scope</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.ScopeValues>? Scope
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.ScopeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>type, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.RuleValues>? Type
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.RuleValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>priority, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: priority</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Priority
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -7687,51 +5562,39 @@ public partial class ConditionalFormat : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotAreas.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotAreas());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(PivotAreas.ElementType, static () => new PivotAreas());
         builder.AddElement<ConditionalFormat>()
-            .AddAttribute("scope", a => a.Scope)
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("priority", a => a.Priority)
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("scope", _ => _.Scope)
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("priority", _ => _.Priority)
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.PivotAreas.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(PivotAreas.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x14:type"), true, new string[] { "none" }) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:priority"), 1, true, double.PositiveInfinity, true) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("x14:priority"), "..", builder.CreateQName("x14:cfRule"), "x14:cfRule", builder.CreateQName("x14:priority")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>PivotAreas.</para>
-    /// <para>Represents the following element tag in the schema: x14:pivotAreas.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.PivotAreas? PivotAreas
+    /// <summary>Represents x14:pivotAreas. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public PivotAreas? PivotAreas
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.PivotAreas.ElementType) as OfficeOpenXml.Office2010.Excel.PivotAreas;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.PivotAreas.ElementType);
+        get => GetElement(PivotAreas.ElementType) as PivotAreas;
+        set => SetElement(value, PivotAreas.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: x14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ExtensionList? ExtensionList
+    /// <summary>Represents x14:extLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType) as OfficeOpenXml.Office2010.Excel.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7739,57 +5602,36 @@ public partial class ConditionalFormat : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PivotAreas Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotAreas.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.PivotArea" /> <c>&lt;x:pivotArea></c></item>
 /// </list>
 /// </remarks>
 public partial class PivotAreas : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotAreas");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_PivotAreas");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotAreas"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_PivotAreas"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotAreas class.
-    /// </summary>
     public PivotAreas()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotAreas class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotAreas(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotAreas class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotAreas(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotAreas class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotAreas(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Pivot Area Count</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Pivot Area Count</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -7803,7 +5645,7 @@ public partial class PivotAreas : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Spreadsheet.PivotArea.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotArea());
         builder.AddElement<PivotAreas>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.PivotArea.ElementType, 0, 0)
@@ -7815,57 +5657,36 @@ public partial class PivotAreas : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerStyle Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicerStyle.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.SlicerStyleElements" /> <c>&lt;x14:slicerStyleElements></c></item>
 /// </list>
 /// </remarks>
 public partial class SlicerStyle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerStyle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerStyle");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerStyle"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerStyle"));
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyle class.
-    /// </summary>
     public SlicerStyle()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyle class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyle class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerStyle(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerStyle class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SlicerStyle(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -7877,32 +5698,23 @@ public partial class SlicerStyle : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SlicerStyleElements.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SlicerStyleElements());
+        builder.AddChild(SlicerStyleElements.ElementType, static () => new SlicerStyleElements());
         builder.AddElement<SlicerStyle>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SlicerStyleElements.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(SlicerStyleElements.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:name"), 1, 255) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("x14:name"), ".", builder.CreateQName("x:tableStyle"), "x:tableStyle", builder.CreateQName("x:name")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:name"), true, builder.CreateQName("x14:slicerStyles")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>SlicerStyleElements.</para>
-    /// <para>Represents the following element tag in the schema: x14:slicerStyleElements.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.SlicerStyleElements? SlicerStyleElements
+    /// <summary>Represents x14:slicerStyleElements. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public SlicerStyleElements? SlicerStyleElements
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.SlicerStyleElements.ElementType) as OfficeOpenXml.Office2010.Excel.SlicerStyleElements;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.SlicerStyleElements.ElementType);
+        get => GetElement(SlicerStyleElements.ElementType) as SlicerStyleElements;
+        set => SetElement(value, SlicerStyleElements.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7910,30 +5722,21 @@ public partial class SlicerStyle : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerStyleElement Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicerStyleElement.</para>
 /// </summary>
 public partial class SlicerStyleElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerStyleElement");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerStyleElement");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicerStyleElement"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerStyleElement"));
 
-    /// <summary>
-    /// <para>type, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.SlicerStyleTypeValues>? Type
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<SlicerStyleTypeValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SlicerStyleTypeValues>>();
+        get => GetAttribute<EnumValue<SlicerStyleTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dxfId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: dxfId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents dxfId in the schema</summary>
     public UInt32Value? FormatId
     {
         get => GetAttribute<UInt32Value>();
@@ -7946,11 +5749,8 @@ public partial class SlicerStyleElement : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<SlicerStyleElement>()
-            .AddAttribute("type", a => a.Type, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("dxfId", a => a.FormatId);
+            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("dxfId", _ => _.FormatId);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:type"), true, builder.CreateQName("x14:slicerStyleElements")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x14:dxfId"), ".", null, builder.CreateQName("x:dxf"), 0) { Version = FileFormatVersions.Office2010 });
     }
@@ -7960,137 +5760,92 @@ public partial class SlicerStyleElement : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the IgnoredError Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:ignoredError.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Excel.ReferenceSequence" /> <c>&lt;xne:sqref></c></item>
 /// </list>
 /// </remarks>
 public partial class IgnoredError : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "ignoredError");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_IgnoredError");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "ignoredError"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_IgnoredError"));
 
-    /// <summary>
-    /// Initializes a new instance of the IgnoredError class.
-    /// </summary>
     public IgnoredError()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IgnoredError class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public IgnoredError(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IgnoredError class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public IgnoredError(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IgnoredError class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public IgnoredError(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>evalError, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: evalError</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? EvalError
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>twoDigitTextYear, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: twoDigitTextYear</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? TwoDigitTextYear
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>numberStoredAsText, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: numberStoredAsText</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? NumberStoredAsText
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>formula, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: formula</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Formula
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>formulaRange, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: formulaRange</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? FormulaRange
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>unlockedFormula, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: unlockedFormula</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? UnlockedFormula
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>emptyCellReference, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: emptyCellReference</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? EmptyCellReference
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>listDataValidation, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: listDataValidation</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? ListDataValidation
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>calculatedColumn, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: calculatedColumn</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? CalculatedColumn
     {
         get => GetAttribute<BooleanValue>();
@@ -8104,28 +5859,22 @@ public partial class IgnoredError : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType, static () => new OfficeOpenXml.Office.Excel.ReferenceSequence());
         builder.AddElement<IgnoredError>()
-            .AddAttribute("evalError", a => a.EvalError)
-            .AddAttribute("twoDigitTextYear", a => a.TwoDigitTextYear)
-            .AddAttribute("numberStoredAsText", a => a.NumberStoredAsText)
-            .AddAttribute("formula", a => a.Formula)
-            .AddAttribute("formulaRange", a => a.FormulaRange)
-            .AddAttribute("unlockedFormula", a => a.UnlockedFormula)
-            .AddAttribute("emptyCellReference", a => a.EmptyCellReference)
-            .AddAttribute("listDataValidation", a => a.ListDataValidation)
-            .AddAttribute("calculatedColumn", a => a.CalculatedColumn);
+            .AddAttribute("evalError", _ => _.EvalError)
+            .AddAttribute("twoDigitTextYear", _ => _.TwoDigitTextYear)
+            .AddAttribute("numberStoredAsText", _ => _.NumberStoredAsText)
+            .AddAttribute("formula", _ => _.Formula)
+            .AddAttribute("formulaRange", _ => _.FormulaRange)
+            .AddAttribute("unlockedFormula", _ => _.UnlockedFormula)
+            .AddAttribute("emptyCellReference", _ => _.EmptyCellReference)
+            .AddAttribute("listDataValidation", _ => _.ListDataValidation)
+            .AddAttribute("calculatedColumn", _ => _.CalculatedColumn);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType, 1, 1)
         };
     }
 
-    /// <summary>
-    /// <para>ReferenceSequence.</para>
-    /// <para>Represents the following element tag in the schema: xne:sqref.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
+    /// <summary>Represents xne:sqref. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
     public OfficeOpenXml.Office.Excel.ReferenceSequence? ReferenceSequence
     {
         get => GetElement(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType) as OfficeOpenXml.Office.Excel.ReferenceSequence;
@@ -8137,117 +5886,78 @@ public partial class IgnoredError : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ProtectedRange Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:protectedRange.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Excel.ReferenceSequence" /> <c>&lt;xne:sqref></c></item>
 /// </list>
 /// </remarks>
 public partial class ProtectedRange : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "protectedRange");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ProtectedRange");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "protectedRange"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ProtectedRange"));
 
-    /// <summary>
-    /// Initializes a new instance of the ProtectedRange class.
-    /// </summary>
     public ProtectedRange()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ProtectedRange class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ProtectedRange(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ProtectedRange class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ProtectedRange(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ProtectedRange class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ProtectedRange(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>password, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: password</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public HexBinaryValue? Password
     {
         get => GetAttribute<HexBinaryValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>algorithmName, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: algorithmName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? AlgorithmName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>hashValue, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: hashValue</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public Base64BinaryValue? HashValue
     {
         get => GetAttribute<Base64BinaryValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>saltValue, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: saltValue</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public Base64BinaryValue? SaltValue
     {
         get => GetAttribute<Base64BinaryValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>spinCount, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: spinCount</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? SpinCount
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>securityDescriptor, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: securityDescriptor</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? SecurityDescriptor
     {
         get => GetAttribute<StringValue>();
@@ -8261,19 +5971,13 @@ public partial class ProtectedRange : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType, static () => new OfficeOpenXml.Office.Excel.ReferenceSequence());
         builder.AddElement<ProtectedRange>()
-            .AddAttribute("password", a => a.Password, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { Length = (2L) });
-            })
-            .AddAttribute("algorithmName", a => a.AlgorithmName)
-            .AddAttribute("hashValue", a => a.HashValue)
-            .AddAttribute("saltValue", a => a.SaltValue)
-            .AddAttribute("spinCount", a => a.SpinCount)
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("securityDescriptor", a => a.SecurityDescriptor);
+            .AddAttribute("password", _ => _.Password, _ => _.AddValidator(new StringValidator() { Length = (2L) }))
+            .AddAttribute("algorithmName", _ => _.AlgorithmName)
+            .AddAttribute("hashValue", _ => _.HashValue)
+            .AddAttribute("saltValue", _ => _.SaltValue)
+            .AddAttribute("spinCount", _ => _.SpinCount)
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("securityDescriptor", _ => _.SecurityDescriptor);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType, 1, 1)
@@ -8283,13 +5987,7 @@ public partial class ProtectedRange : OpenXmlCompositeElement
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:name"), 1, 255) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>ReferenceSequence.</para>
-    /// <para>Represents the following element tag in the schema: xne:sqref.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
+    /// <summary>Represents xne:sqref. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
     public OfficeOpenXml.Office.Excel.ReferenceSequence? ReferenceSequence
     {
         get => GetElement(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType) as OfficeOpenXml.Office.Excel.ReferenceSequence;
@@ -8301,30 +5999,21 @@ public partial class ProtectedRange : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CustomFilter Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:customFilter.</para>
 /// </summary>
 public partial class CustomFilter : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "customFilter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CustomFilter");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "customFilter"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_CustomFilter"));
 
-    /// <summary>
-    /// <para>operator, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: operator</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public EnumValue<OfficeOpenXml.Spreadsheet.FilterOperatorValues>? Operator
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.FilterOperatorValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -8337,8 +6026,8 @@ public partial class CustomFilter : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<CustomFilter>()
-            .AddAttribute("operator", a => a.Operator)
-            .AddAttribute("val", a => a.Val);
+            .AddAttribute("operator", _ => _.Operator)
+            .AddAttribute("val", _ => _.Val);
     }
 
     /// <inheritdoc/>
@@ -8346,20 +6035,14 @@ public partial class CustomFilter : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ListItem Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:item.</para>
 /// </summary>
 public partial class ListItem : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "item");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ListItem");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "item"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ListItem"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Val
     {
         get => GetAttribute<StringValue>();
@@ -8372,10 +6055,7 @@ public partial class ListItem : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<ListItem>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -8383,50 +6063,32 @@ public partial class ListItem : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ListItems Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:itemLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.ListItem" /> <c>&lt;x14:item></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;x14:extLst></c></item>
+///   <item><see cref="ListItem" /> <c>&lt;x14:item></c></item>
 /// </list>
 /// </remarks>
 public partial class ListItems : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "itemLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ListItems");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "itemLst"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_ListItems"));
 
-    /// <summary>
-    /// Initializes a new instance of the ListItems class.
-    /// </summary>
     public ListItems()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ListItems class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ListItems(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ListItems class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ListItems(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ListItems class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ListItems(string outerXml) : base(outerXml)
     {
     }
@@ -8436,12 +6098,12 @@ public partial class ListItems : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ListItem.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ListItem());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(ListItem.ElementType, static () => new ListItem());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ListItem.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(ListItem.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -8450,147 +6112,99 @@ public partial class ListItems : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Slicer Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:slicer.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Slicer : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicer");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Slicer");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "slicer"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_Slicer"));
 
-    /// <summary>
-    /// Initializes a new instance of the Slicer class.
-    /// </summary>
     public Slicer()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Slicer class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Slicer(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Slicer class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Slicer(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Slicer class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Slicer(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cache, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: cache</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Cache
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>caption, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: caption</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Caption
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>startItem, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: startItem</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? StartItem
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>columnCount, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: columnCount</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? ColumnCount
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>showCaption, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: showCaption</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? ShowCaption
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>level, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: level</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Level
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>style, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: style</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Style
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>lockedPosition, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: lockedPosition</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? LockedPosition
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>rowHeight, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: rowHeight</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? RowHeight
     {
         get => GetAttribute<UInt32Value>();
@@ -8602,30 +6216,21 @@ public partial class Slicer : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<Slicer>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("cache", a => a.Cache, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("caption", a => a.Caption)
-            .AddAttribute("startItem", a => a.StartItem)
-            .AddAttribute("columnCount", a => a.ColumnCount)
-            .AddAttribute("showCaption", a => a.ShowCaption)
-            .AddAttribute("level", a => a.Level)
-            .AddAttribute("style", a => a.Style)
-            .AddAttribute("lockedPosition", a => a.LockedPosition)
-            .AddAttribute("rowHeight", a => a.RowHeight, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("cache", _ => _.Cache, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("caption", _ => _.Caption)
+            .AddAttribute("startItem", _ => _.StartItem)
+            .AddAttribute("columnCount", _ => _.ColumnCount)
+            .AddAttribute("showCaption", _ => _.ShowCaption)
+            .AddAttribute("level", _ => _.Level)
+            .AddAttribute("style", _ => _.Style)
+            .AddAttribute("lockedPosition", _ => _.LockedPosition)
+            .AddAttribute("rowHeight", _ => _.RowHeight, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:name"), false, null) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:name"), 1, 32767) { Version = FileFormatVersions.Office2010 });
@@ -8634,17 +6239,11 @@ public partial class Slicer : OpenXmlCompositeElement
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: x14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ExtensionList? ExtensionList
+    /// <summary>Represents x14:extLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType) as OfficeOpenXml.Office2010.Excel.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8652,12 +6251,11 @@ public partial class Slicer : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the OlapSlicerCache Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:olap.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelsData" /> <c>&lt;x14:levels></c></item>
@@ -8666,45 +6264,25 @@ public partial class Slicer : OpenXmlCompositeElement
 /// </remarks>
 public partial class OlapSlicerCache : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "olap");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCache");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "olap"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCache"));
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCache class.
-    /// </summary>
     public OlapSlicerCache()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCache class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCache(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCache class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCache(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCache class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OlapSlicerCache(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>pivotCacheId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: pivotCacheId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? PivotCacheId
     {
         get => GetAttribute<UInt32Value>();
@@ -8716,59 +6294,38 @@ public partial class OlapSlicerCache : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelsData.ElementType, static () => new OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelsData());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelections.ElementType, static () => new OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelections());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(OlapSlicerCacheLevelsData.ElementType, static () => new OlapSlicerCacheLevelsData());
+        builder.AddChild(OlapSlicerCacheSelections.ElementType, static () => new OlapSlicerCacheSelections());
         builder.AddElement<OlapSlicerCache>()
-            .AddAttribute("pivotCacheId", a => a.PivotCacheId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("pivotCacheId", _ => _.PivotCacheId, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelsData.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelections.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(OlapSlicerCacheLevelsData.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OlapSlicerCacheSelections.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>OlapSlicerCacheLevelsData.</para>
-    /// <para>Represents the following element tag in the schema: x14:levels.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelsData? OlapSlicerCacheLevelsData
+    /// <summary>Represents x14:levels. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public OlapSlicerCacheLevelsData? OlapSlicerCacheLevelsData
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelsData.ElementType) as OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelsData;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelsData.ElementType);
+        get => GetElement(OlapSlicerCacheLevelsData.ElementType) as OlapSlicerCacheLevelsData;
+        set => SetElement(value, OlapSlicerCacheLevelsData.ElementType);
     }
 
-    /// <summary>
-    /// <para>OlapSlicerCacheSelections.</para>
-    /// <para>Represents the following element tag in the schema: x14:selections.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelections? OlapSlicerCacheSelections
+    /// <summary>Represents x14:selections. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public OlapSlicerCacheSelections? OlapSlicerCacheSelections
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelections.ElementType) as OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelections;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelections.ElementType);
+        get => GetElement(OlapSlicerCacheSelections.ElementType) as OlapSlicerCacheSelections;
+        set => SetElement(value, OlapSlicerCacheSelections.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: x14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ExtensionList? ExtensionList
+    /// <summary>Represents x14:extLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType) as OfficeOpenXml.Office2010.Excel.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8776,12 +6333,11 @@ public partial class OlapSlicerCache : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TabularSlicerCache Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:tabular.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.ExtensionList" /> <c>&lt;x14:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItems" /> <c>&lt;x14:items></c></item>
@@ -8789,88 +6345,56 @@ public partial class OlapSlicerCache : OpenXmlCompositeElement
 /// </remarks>
 public partial class TabularSlicerCache : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "tabular");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TabularSlicerCache");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "tabular"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TabularSlicerCache"));
 
-    /// <summary>
-    /// Initializes a new instance of the TabularSlicerCache class.
-    /// </summary>
     public TabularSlicerCache()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TabularSlicerCache class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TabularSlicerCache(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TabularSlicerCache class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TabularSlicerCache(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TabularSlicerCache class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TabularSlicerCache(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>pivotCacheId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: pivotCacheId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? PivotCacheId
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sortOrder, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: sortOrder</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.TabularSlicerCacheSortOrderValues>? SortOrder
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<TabularSlicerCacheSortOrderValues>? SortOrder
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.TabularSlicerCacheSortOrderValues>>();
+        get => GetAttribute<EnumValue<TabularSlicerCacheSortOrderValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>customListSort, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: customListSort</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? CustomListSort
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>showMissing, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: showMissing</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? ShowMissing
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>crossFilter, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: crossFilter</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.SlicerCacheCrossFilterValues>? CrossFilter
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<SlicerCacheCrossFilterValues>? CrossFilter
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SlicerCacheCrossFilterValues>>();
+        get => GetAttribute<EnumValue<SlicerCacheCrossFilterValues>>();
         set => SetAttribute(value);
     }
 
@@ -8879,48 +6403,33 @@ public partial class TabularSlicerCache : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Excel.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItems.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItems());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(TabularSlicerCacheItems.ElementType, static () => new TabularSlicerCacheItems());
         builder.AddElement<TabularSlicerCache>()
-            .AddAttribute("pivotCacheId", a => a.PivotCacheId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("sortOrder", a => a.SortOrder)
-            .AddAttribute("customListSort", a => a.CustomListSort)
-            .AddAttribute("showMissing", a => a.ShowMissing)
-            .AddAttribute("crossFilter", a => a.CrossFilter);
+            .AddAttribute("pivotCacheId", _ => _.PivotCacheId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("sortOrder", _ => _.SortOrder)
+            .AddAttribute("customListSort", _ => _.CustomListSort)
+            .AddAttribute("showMissing", _ => _.ShowMissing)
+            .AddAttribute("crossFilter", _ => _.CrossFilter);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItems.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(TabularSlicerCacheItems.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>TabularSlicerCacheItems.</para>
-    /// <para>Represents the following element tag in the schema: x14:items.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItems? TabularSlicerCacheItems
+    /// <summary>Represents x14:items. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public TabularSlicerCacheItems? TabularSlicerCacheItems
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItems.ElementType) as OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItems;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItems.ElementType);
+        get => GetElement(TabularSlicerCacheItems.ElementType) as TabularSlicerCacheItems;
+        set => SetElement(value, TabularSlicerCacheItems.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: x14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.ExtensionList? ExtensionList
+    /// <summary>Represents x14:extLst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType) as OfficeOpenXml.Office2010.Excel.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8928,30 +6437,21 @@ public partial class TabularSlicerCache : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerCachePivotTable Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotTable.</para>
 /// </summary>
 public partial class SlicerCachePivotTable : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotTable");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCachePivotTable");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotTable"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCachePivotTable"));
 
-    /// <summary>
-    /// <para>tabId, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: tabId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? TabId
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -8964,14 +6464,8 @@ public partial class SlicerCachePivotTable : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<SlicerCachePivotTable>()
-            .AddAttribute("tabId", a => a.TabId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("tabId", _ => _.TabId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("x14:tabId"), "/WorkbookPart", builder.CreateQName("x:sheet"), "x:sheet", builder.CreateQName("x:sheetId")) { Version = FileFormatVersions.Office2010 });
     }
 
@@ -8980,20 +6474,14 @@ public partial class SlicerCachePivotTable : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the OlapSlicerCacheItemParent Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:p.</para>
 /// </summary>
 public partial class OlapSlicerCacheItemParent : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "p");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheItemParent");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "p"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheItemParent"));
 
-    /// <summary>
-    /// <para>n, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: n</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents n in the schema</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -9006,10 +6494,7 @@ public partial class OlapSlicerCacheItemParent : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<OlapSlicerCacheItemParent>()
-            .AddAttribute("n", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("n", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -9017,77 +6502,50 @@ public partial class OlapSlicerCacheItemParent : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the OlapSlicerCacheItem Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:i.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItemParent" /> <c>&lt;x14:p></c></item>
+///   <item><see cref="OlapSlicerCacheItemParent" /> <c>&lt;x14:p></c></item>
 /// </list>
 /// </remarks>
 public partial class OlapSlicerCacheItem : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "i");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheItem");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "i"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheItem"));
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheItem class.
-    /// </summary>
     public OlapSlicerCacheItem()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheItem class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheItem(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheItem class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheItem(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheItem class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OlapSlicerCacheItem(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>n, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: n</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents n in the schema</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>c, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: c</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents c in the schema</summary>
     public StringValue? DisplayName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>nd, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: nd</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents nd in the schema</summary>
     public BooleanValue? NonDisplay
     {
         get => GetAttribute<BooleanValue>();
@@ -9099,17 +6557,14 @@ public partial class OlapSlicerCacheItem : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItemParent.ElementType, static () => new OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItemParent());
+        builder.AddChild(OlapSlicerCacheItemParent.ElementType, static () => new OlapSlicerCacheItemParent());
         builder.AddElement<OlapSlicerCacheItem>()
-            .AddAttribute("n", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("c", a => a.DisplayName)
-            .AddAttribute("nd", a => a.NonDisplay);
+            .AddAttribute("n", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("c", _ => _.DisplayName)
+            .AddAttribute("nd", _ => _.NonDisplay);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItemParent.ElementType, 0, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(OlapSlicerCacheItemParent.ElementType, 0, 0, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:x"), true, builder.CreateQName("x14:items")) { Version = FileFormatVersions.Office2010 });
     }
@@ -9119,57 +6574,36 @@ public partial class OlapSlicerCacheItem : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the OlapSlicerCacheRange Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:range.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItem" /> <c>&lt;x14:i></c></item>
+///   <item><see cref="OlapSlicerCacheItem" /> <c>&lt;x14:i></c></item>
 /// </list>
 /// </remarks>
 public partial class OlapSlicerCacheRange : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "range");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheRange");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "range"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheRange"));
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheRange class.
-    /// </summary>
     public OlapSlicerCacheRange()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheRange class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheRange(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheRange class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheRange(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheRange class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OlapSlicerCacheRange(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>startItem, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: startItem</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? StartItem
     {
         get => GetAttribute<UInt32Value>();
@@ -9181,15 +6615,12 @@ public partial class OlapSlicerCacheRange : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItem.ElementType, static () => new OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItem());
+        builder.AddChild(OlapSlicerCacheItem.ElementType, static () => new OlapSlicerCacheItem());
         builder.AddElement<OlapSlicerCacheRange>()
-            .AddAttribute("startItem", a => a.StartItem, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("startItem", _ => _.StartItem, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItem.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(OlapSlicerCacheItem.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("x14:startItem"), @"(0|[1-9][0-9]*000)") { Version = FileFormatVersions.Office2010 });
     }
@@ -9199,49 +6630,31 @@ public partial class OlapSlicerCacheRange : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the OlapSlicerCacheRanges Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:ranges.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRange" /> <c>&lt;x14:range></c></item>
+///   <item><see cref="OlapSlicerCacheRange" /> <c>&lt;x14:range></c></item>
 /// </list>
 /// </remarks>
 public partial class OlapSlicerCacheRanges : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "ranges");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheRanges");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "ranges"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheRanges"));
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheRanges class.
-    /// </summary>
     public OlapSlicerCacheRanges()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheRanges class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheRanges(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheRanges class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheRanges(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheRanges class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OlapSlicerCacheRanges(string outerXml) : base(outerXml)
     {
     }
@@ -9251,10 +6664,10 @@ public partial class OlapSlicerCacheRanges : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRange.ElementType, static () => new OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRange());
+        builder.AddChild(OlapSlicerCacheRange.ElementType, static () => new OlapSlicerCacheRange());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRange.ElementType, 0, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(OlapSlicerCacheRange.ElementType, 0, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -9263,100 +6676,67 @@ public partial class OlapSlicerCacheRanges : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the OlapSlicerCacheLevelData Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:level.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRanges" /> <c>&lt;x14:ranges></c></item>
 /// </list>
 /// </remarks>
 public partial class OlapSlicerCacheLevelData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "level");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheLevelData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "level"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheLevelData"));
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheLevelData class.
-    /// </summary>
     public OlapSlicerCacheLevelData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheLevelData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheLevelData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheLevelData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheLevelData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheLevelData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OlapSlicerCacheLevelData(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>uniqueName, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: uniqueName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? UniqueName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sourceCaption, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: sourceCaption</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public StringValue? SourceCaption
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sortOrder, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: sortOrder</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSortOrderValues>? SortOrder
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<OlapSlicerCacheSortOrderValues>? SortOrder
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSortOrderValues>>();
+        get => GetAttribute<EnumValue<OlapSlicerCacheSortOrderValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>crossFilter, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: crossFilter</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.SlicerCacheCrossFilterValues>? CrossFilter
+    /// <summary>Only available in Office 2010 and later</summary>
+    public EnumValue<SlicerCacheCrossFilterValues>? CrossFilter
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SlicerCacheCrossFilterValues>>();
+        get => GetAttribute<EnumValue<SlicerCacheCrossFilterValues>>();
         set => SetAttribute(value);
     }
 
@@ -9365,37 +6745,25 @@ public partial class OlapSlicerCacheLevelData : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRanges.ElementType, static () => new OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRanges());
+        builder.AddChild(OlapSlicerCacheRanges.ElementType, static () => new OlapSlicerCacheRanges());
         builder.AddElement<OlapSlicerCacheLevelData>()
-            .AddAttribute("uniqueName", a => a.UniqueName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("sourceCaption", a => a.SourceCaption)
-            .AddAttribute("count", a => a.Count, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("sortOrder", a => a.SortOrder)
-            .AddAttribute("crossFilter", a => a.CrossFilter);
+            .AddAttribute("uniqueName", _ => _.UniqueName, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("sourceCaption", _ => _.SourceCaption)
+            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("sortOrder", _ => _.SortOrder)
+            .AddAttribute("crossFilter", _ => _.CrossFilter);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRanges.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(OlapSlicerCacheRanges.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:uniqueName"), 1, 32767) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>
-    /// <para>OlapSlicerCacheRanges.</para>
-    /// <para>Represents the following element tag in the schema: x14:ranges.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRanges? OlapSlicerCacheRanges
+    /// <summary>Represents x14:ranges. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public OlapSlicerCacheRanges? OlapSlicerCacheRanges
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRanges.ElementType) as OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRanges;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.OlapSlicerCacheRanges.ElementType);
+        get => GetElement(OlapSlicerCacheRanges.ElementType) as OlapSlicerCacheRanges;
+        set => SetElement(value, OlapSlicerCacheRanges.ElementType);
     }
 
     /// <inheritdoc/>
@@ -9403,57 +6771,36 @@ public partial class OlapSlicerCacheLevelData : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the OlapSlicerCacheLevelsData Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:levels.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelData" /> <c>&lt;x14:level></c></item>
+///   <item><see cref="OlapSlicerCacheLevelData" /> <c>&lt;x14:level></c></item>
 /// </list>
 /// </remarks>
 public partial class OlapSlicerCacheLevelsData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "levels");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheLevelsData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "levels"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheLevelsData"));
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheLevelsData class.
-    /// </summary>
     public OlapSlicerCacheLevelsData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheLevelsData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheLevelsData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheLevelsData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheLevelsData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheLevelsData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OlapSlicerCacheLevelsData(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -9465,12 +6812,12 @@ public partial class OlapSlicerCacheLevelsData : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelData.ElementType, static () => new OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelData());
+        builder.AddChild(OlapSlicerCacheLevelData.ElementType, static () => new OlapSlicerCacheLevelData());
         builder.AddElement<OlapSlicerCacheLevelsData>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheLevelData.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(OlapSlicerCacheLevelData.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -9479,57 +6826,36 @@ public partial class OlapSlicerCacheLevelsData : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the OlapSlicerCacheSelections Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:selections.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelection" /> <c>&lt;x14:selection></c></item>
+///   <item><see cref="OlapSlicerCacheSelection" /> <c>&lt;x14:selection></c></item>
 /// </list>
 /// </remarks>
 public partial class OlapSlicerCacheSelections : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "selections");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheSelections");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "selections"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheSelections"));
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheSelections class.
-    /// </summary>
     public OlapSlicerCacheSelections()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheSelections class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheSelections(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheSelections class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheSelections(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheSelections class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OlapSlicerCacheSelections(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -9541,12 +6867,12 @@ public partial class OlapSlicerCacheSelections : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelection.ElementType, static () => new OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelection());
+        builder.AddChild(OlapSlicerCacheSelection.ElementType, static () => new OlapSlicerCacheSelection());
         builder.AddElement<OlapSlicerCacheSelections>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheSelection.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(OlapSlicerCacheSelection.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -9555,57 +6881,36 @@ public partial class OlapSlicerCacheSelections : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the OlapSlicerCacheSelection Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:selection.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItemParent" /> <c>&lt;x14:p></c></item>
+///   <item><see cref="OlapSlicerCacheItemParent" /> <c>&lt;x14:p></c></item>
 /// </list>
 /// </remarks>
 public partial class OlapSlicerCacheSelection : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "selection");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheSelection");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "selection"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_OlapSlicerCacheSelection"));
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheSelection class.
-    /// </summary>
     public OlapSlicerCacheSelection()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheSelection class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheSelection(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheSelection class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OlapSlicerCacheSelection(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OlapSlicerCacheSelection class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OlapSlicerCacheSelection(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>n, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: n</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents n in the schema</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -9617,15 +6922,12 @@ public partial class OlapSlicerCacheSelection : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItemParent.ElementType, static () => new OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItemParent());
+        builder.AddChild(OlapSlicerCacheItemParent.ElementType, static () => new OlapSlicerCacheItemParent());
         builder.AddElement<OlapSlicerCacheSelection>()
-            .AddAttribute("n", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("n", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.OlapSlicerCacheItemParent.ElementType, 0, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(OlapSlicerCacheItemParent.ElementType, 0, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -9634,57 +6936,36 @@ public partial class OlapSlicerCacheSelection : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TabularSlicerCacheItems Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:items.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItem" /> <c>&lt;x14:i></c></item>
+///   <item><see cref="TabularSlicerCacheItem" /> <c>&lt;x14:i></c></item>
 /// </list>
 /// </remarks>
 public partial class TabularSlicerCacheItems : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "items");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TabularSlicerCacheItems");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "items"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TabularSlicerCacheItems"));
 
-    /// <summary>
-    /// Initializes a new instance of the TabularSlicerCacheItems class.
-    /// </summary>
     public TabularSlicerCacheItems()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TabularSlicerCacheItems class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TabularSlicerCacheItems(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TabularSlicerCacheItems class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TabularSlicerCacheItems(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TabularSlicerCacheItems class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TabularSlicerCacheItems(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>count, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -9696,12 +6977,12 @@ public partial class TabularSlicerCacheItems : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItem.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItem());
+        builder.AddChild(TabularSlicerCacheItem.ElementType, static () => new TabularSlicerCacheItem());
         builder.AddElement<TabularSlicerCacheItems>()
-            .AddAttribute("count", a => a.Count);
+            .AddAttribute("count", _ => _.Count);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TabularSlicerCacheItem.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(TabularSlicerCacheItem.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -9710,40 +6991,28 @@ public partial class TabularSlicerCacheItems : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TabularSlicerCacheItem Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:i.</para>
 /// </summary>
 public partial class TabularSlicerCacheItem : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "i");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TabularSlicerCacheItem");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "i"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_TabularSlicerCacheItem"));
 
-    /// <summary>
-    /// <para>x, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: x</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents x in the schema</summary>
     public UInt32Value? Atom
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>s, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: s</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents s in the schema</summary>
     public BooleanValue? IsSelected
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>nd, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: nd</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents nd in the schema</summary>
     public BooleanValue? NonDisplay
     {
         get => GetAttribute<BooleanValue>();
@@ -9756,12 +7025,9 @@ public partial class TabularSlicerCacheItem : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<TabularSlicerCacheItem>()
-            .AddAttribute("x", a => a.Atom, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("s", a => a.IsSelected)
-            .AddAttribute("nd", a => a.NonDisplay);
+            .AddAttribute("x", _ => _.Atom, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("s", _ => _.IsSelected)
+            .AddAttribute("nd", _ => _.NonDisplay);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:x"), true, builder.CreateQName("x14:items")) { Version = FileFormatVersions.Office2010 });
     }
 
@@ -9770,49 +7036,31 @@ public partial class TabularSlicerCacheItem : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerCachePivotTables Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:pivotTables.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.SlicerCachePivotTable" /> <c>&lt;x14:pivotTable></c></item>
+///   <item><see cref="SlicerCachePivotTable" /> <c>&lt;x14:pivotTable></c></item>
 /// </list>
 /// </remarks>
 public partial class SlicerCachePivotTables : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotTables");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCachePivotTables");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "pivotTables"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCachePivotTables"));
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCachePivotTables class.
-    /// </summary>
     public SlicerCachePivotTables()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCachePivotTables class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerCachePivotTables(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCachePivotTables class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerCachePivotTables(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCachePivotTables class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SlicerCachePivotTables(string outerXml) : base(outerXml)
     {
     }
@@ -9822,10 +7070,10 @@ public partial class SlicerCachePivotTables : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.SlicerCachePivotTable.ElementType, static () => new OfficeOpenXml.Office2010.Excel.SlicerCachePivotTable());
+        builder.AddChild(SlicerCachePivotTable.ElementType, static () => new SlicerCachePivotTable());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SlicerCachePivotTable.ElementType, 1, 0, version: FileFormatVersions.Office2010)
+            new ElementParticle(SlicerCachePivotTable.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
     }
 
@@ -9834,12 +7082,11 @@ public partial class SlicerCachePivotTables : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerCacheData Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:data.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.OlapSlicerCache" /> <c>&lt;x14:olap></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Excel.TabularSlicerCache" /> <c>&lt;x14:tabular></c></item>
@@ -9847,37 +7094,20 @@ public partial class SlicerCachePivotTables : OpenXmlCompositeElement
 /// </remarks>
 public partial class SlicerCacheData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "data");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCacheData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "data"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SlicerCacheData"));
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheData class.
-    /// </summary>
     public SlicerCacheData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerCacheData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheData class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerCacheData(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheData class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SlicerCacheData(string outerXml) : base(outerXml)
     {
     }
@@ -9887,39 +7117,27 @@ public partial class SlicerCacheData : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.OlapSlicerCache.ElementType, static () => new OfficeOpenXml.Office2010.Excel.OlapSlicerCache());
-        builder.AddChild(OfficeOpenXml.Office2010.Excel.TabularSlicerCache.ElementType, static () => new OfficeOpenXml.Office2010.Excel.TabularSlicerCache());
+        builder.AddChild(OlapSlicerCache.ElementType, static () => new OlapSlicerCache());
+        builder.AddChild(TabularSlicerCache.ElementType, static () => new TabularSlicerCache());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.OlapSlicerCache.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.TabularSlicerCache.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(OlapSlicerCache.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(TabularSlicerCache.ElementType, 1, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>OlapSlicerCache.</para>
-    /// <para>Represents the following element tag in the schema: x14:olap.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.OlapSlicerCache? OlapSlicerCache
+    /// <summary>Represents x14:olap. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public OlapSlicerCache? OlapSlicerCache
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.OlapSlicerCache.ElementType) as OfficeOpenXml.Office2010.Excel.OlapSlicerCache;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.OlapSlicerCache.ElementType);
+        get => GetElement(OlapSlicerCache.ElementType) as OlapSlicerCache;
+        set => SetElement(value, OlapSlicerCache.ElementType);
     }
 
-    /// <summary>
-    /// <para>TabularSlicerCache.</para>
-    /// <para>Represents the following element tag in the schema: x14:tabular.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Excel.TabularSlicerCache? TabularSlicerCache
+    /// <summary>Represents x14:tabular. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
+    public TabularSlicerCache? TabularSlicerCache
     {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.TabularSlicerCache.ElementType) as OfficeOpenXml.Office2010.Excel.TabularSlicerCache;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.TabularSlicerCache.ElementType);
+        get => GetElement(TabularSlicerCache.ElementType) as TabularSlicerCache;
+        set => SetElement(value, TabularSlicerCache.ElementType);
     }
 
     /// <inheritdoc/>
@@ -9927,49 +7145,31 @@ public partial class SlicerCacheData : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SlicerCacheDefinitionExtensionList Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x14:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.SlicerCacheDefinitionExtension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class SlicerCacheDefinitionExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_SlicerCacheDefinitionExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_SlicerCacheDefinitionExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheDefinitionExtensionList class.
-    /// </summary>
     public SlicerCacheDefinitionExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheDefinitionExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerCacheDefinitionExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheDefinitionExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlicerCacheDefinitionExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlicerCacheDefinitionExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SlicerCacheDefinitionExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -9990,15 +7190,9 @@ public partial class SlicerCacheDefinitionExtensionList : OpenXmlCompositeElemen
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlicerCacheDefinitionExtensionList>(deep);
 }
 
-/// <summary>
-/// Defines the DisplayBlanksAsValues enumeration.
-/// </summary>
 public readonly record struct DisplayBlanksAsValues : IEnumValue, IEnumValueFactory<DisplayBlanksAsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new DisplayBlanksAsValues enum instance
-    /// </summary>
     public DisplayBlanksAsValues(string value) => _value = value;
     DisplayBlanksAsValues IEnumValueFactory<DisplayBlanksAsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10011,33 +7205,15 @@ public readonly record struct DisplayBlanksAsValues : IEnumValue, IEnumValueFact
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "span";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// span.
-    /// <para>When the item is serialized out as xml, its value is "span".</para>
-    /// </summary>
     public static DisplayBlanksAsValues Span => new("span");
-    /// <summary>
-    /// gap.
-    /// <para>When the item is serialized out as xml, its value is "gap".</para>
-    /// </summary>
     public static DisplayBlanksAsValues Gap => new("gap");
-    /// <summary>
-    /// zero.
-    /// <para>When the item is serialized out as xml, its value is "zero".</para>
-    /// </summary>
     public static DisplayBlanksAsValues Zero => new("zero");
 
 }
 
-/// <summary>
-/// Defines the SparklineAxisMinMaxValues enumeration.
-/// </summary>
 public readonly record struct SparklineAxisMinMaxValues : IEnumValue, IEnumValueFactory<SparklineAxisMinMaxValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SparklineAxisMinMaxValues enum instance
-    /// </summary>
     public SparklineAxisMinMaxValues(string value) => _value = value;
     SparklineAxisMinMaxValues IEnumValueFactory<SparklineAxisMinMaxValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10050,33 +7226,15 @@ public readonly record struct SparklineAxisMinMaxValues : IEnumValue, IEnumValue
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "individual";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// individual.
-    /// <para>When the item is serialized out as xml, its value is "individual".</para>
-    /// </summary>
     public static SparklineAxisMinMaxValues Individual => new("individual");
-    /// <summary>
-    /// group.
-    /// <para>When the item is serialized out as xml, its value is "group".</para>
-    /// </summary>
     public static SparklineAxisMinMaxValues Group => new("group");
-    /// <summary>
-    /// custom.
-    /// <para>When the item is serialized out as xml, its value is "custom".</para>
-    /// </summary>
     public static SparklineAxisMinMaxValues Custom => new("custom");
 
 }
 
-/// <summary>
-/// Defines the SparklineTypeValues enumeration.
-/// </summary>
 public readonly record struct SparklineTypeValues : IEnumValue, IEnumValueFactory<SparklineTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SparklineTypeValues enum instance
-    /// </summary>
     public SparklineTypeValues(string value) => _value = value;
     SparklineTypeValues IEnumValueFactory<SparklineTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10089,33 +7247,15 @@ public readonly record struct SparklineTypeValues : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "line";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// line.
-    /// <para>When the item is serialized out as xml, its value is "line".</para>
-    /// </summary>
     public static SparklineTypeValues Line => new("line");
-    /// <summary>
-    /// column.
-    /// <para>When the item is serialized out as xml, its value is "column".</para>
-    /// </summary>
     public static SparklineTypeValues Column => new("column");
-    /// <summary>
-    /// stacked.
-    /// <para>When the item is serialized out as xml, its value is "stacked".</para>
-    /// </summary>
     public static SparklineTypeValues Stacked => new("stacked");
 
 }
 
-/// <summary>
-/// Defines the PivotShowAsValues enumeration.
-/// </summary>
 public readonly record struct PivotShowAsValues : IEnumValue, IEnumValueFactory<PivotShowAsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new PivotShowAsValues enum instance
-    /// </summary>
     public PivotShowAsValues(string value) => _value = value;
     PivotShowAsValues IEnumValueFactory<PivotShowAsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10131,48 +7271,19 @@ public readonly record struct PivotShowAsValues : IEnumValue, IEnumValueFactory<
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "percentOfParent";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// percentOfParent.
-    /// <para>When the item is serialized out as xml, its value is "percentOfParent".</para>
-    /// </summary>
     public static PivotShowAsValues PercentOfParent => new("percentOfParent");
-    /// <summary>
-    /// percentOfParentRow.
-    /// <para>When the item is serialized out as xml, its value is "percentOfParentRow".</para>
-    /// </summary>
     public static PivotShowAsValues PercentOfParentRow => new("percentOfParentRow");
-    /// <summary>
-    /// percentOfParentCol.
-    /// <para>When the item is serialized out as xml, its value is "percentOfParentCol".</para>
-    /// </summary>
+    /// <summary>Represents "percentOfParentCol" in the schema</summary>
     public static PivotShowAsValues PercentOfParentColumn => new("percentOfParentCol");
-    /// <summary>
-    /// percentOfRunningTotal.
-    /// <para>When the item is serialized out as xml, its value is "percentOfRunningTotal".</para>
-    /// </summary>
     public static PivotShowAsValues PercentOfRunningTotal => new("percentOfRunningTotal");
-    /// <summary>
-    /// rankAscending.
-    /// <para>When the item is serialized out as xml, its value is "rankAscending".</para>
-    /// </summary>
     public static PivotShowAsValues RankAscending => new("rankAscending");
-    /// <summary>
-    /// rankDescending.
-    /// <para>When the item is serialized out as xml, its value is "rankDescending".</para>
-    /// </summary>
     public static PivotShowAsValues RankDescending => new("rankDescending");
 
 }
 
-/// <summary>
-/// Defines the DataBarDirectionValues enumeration.
-/// </summary>
 public readonly record struct DataBarDirectionValues : IEnumValue, IEnumValueFactory<DataBarDirectionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new DataBarDirectionValues enum instance
-    /// </summary>
     public DataBarDirectionValues(string value) => _value = value;
     DataBarDirectionValues IEnumValueFactory<DataBarDirectionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10185,33 +7296,15 @@ public readonly record struct DataBarDirectionValues : IEnumValue, IEnumValueFac
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "context";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// context.
-    /// <para>When the item is serialized out as xml, its value is "context".</para>
-    /// </summary>
     public static DataBarDirectionValues Context => new("context");
-    /// <summary>
-    /// leftToRight.
-    /// <para>When the item is serialized out as xml, its value is "leftToRight".</para>
-    /// </summary>
     public static DataBarDirectionValues LeftToRight => new("leftToRight");
-    /// <summary>
-    /// rightToLeft.
-    /// <para>When the item is serialized out as xml, its value is "rightToLeft".</para>
-    /// </summary>
     public static DataBarDirectionValues RightToLeft => new("rightToLeft");
 
 }
 
-/// <summary>
-/// Defines the DataBarAxisPositionValues enumeration.
-/// </summary>
 public readonly record struct DataBarAxisPositionValues : IEnumValue, IEnumValueFactory<DataBarAxisPositionValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new DataBarAxisPositionValues enum instance
-    /// </summary>
     public DataBarAxisPositionValues(string value) => _value = value;
     DataBarAxisPositionValues IEnumValueFactory<DataBarAxisPositionValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10224,33 +7317,15 @@ public readonly record struct DataBarAxisPositionValues : IEnumValue, IEnumValue
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "automatic";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// automatic.
-    /// <para>When the item is serialized out as xml, its value is "automatic".</para>
-    /// </summary>
     public static DataBarAxisPositionValues Automatic => new("automatic");
-    /// <summary>
-    /// middle.
-    /// <para>When the item is serialized out as xml, its value is "middle".</para>
-    /// </summary>
     public static DataBarAxisPositionValues Middle => new("middle");
-    /// <summary>
-    /// none.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static DataBarAxisPositionValues None => new("none");
 
 }
 
-/// <summary>
-/// Defines the ConditionalFormattingValueObjectTypeValues enumeration.
-/// </summary>
 public readonly record struct ConditionalFormattingValueObjectTypeValues : IEnumValue, IEnumValueFactory<ConditionalFormattingValueObjectTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ConditionalFormattingValueObjectTypeValues enum instance
-    /// </summary>
     public ConditionalFormattingValueObjectTypeValues(string value) => _value = value;
     ConditionalFormattingValueObjectTypeValues IEnumValueFactory<ConditionalFormattingValueObjectTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10268,58 +7343,21 @@ public readonly record struct ConditionalFormattingValueObjectTypeValues : IEnum
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "num";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// num.
-    /// <para>When the item is serialized out as xml, its value is "num".</para>
-    /// </summary>
+    /// <summary>Represents "num" in the schema</summary>
     public static ConditionalFormattingValueObjectTypeValues Numeric => new("num");
-    /// <summary>
-    /// percent.
-    /// <para>When the item is serialized out as xml, its value is "percent".</para>
-    /// </summary>
     public static ConditionalFormattingValueObjectTypeValues Percent => new("percent");
-    /// <summary>
-    /// max.
-    /// <para>When the item is serialized out as xml, its value is "max".</para>
-    /// </summary>
     public static ConditionalFormattingValueObjectTypeValues Max => new("max");
-    /// <summary>
-    /// min.
-    /// <para>When the item is serialized out as xml, its value is "min".</para>
-    /// </summary>
     public static ConditionalFormattingValueObjectTypeValues Min => new("min");
-    /// <summary>
-    /// formula.
-    /// <para>When the item is serialized out as xml, its value is "formula".</para>
-    /// </summary>
     public static ConditionalFormattingValueObjectTypeValues Formula => new("formula");
-    /// <summary>
-    /// percentile.
-    /// <para>When the item is serialized out as xml, its value is "percentile".</para>
-    /// </summary>
     public static ConditionalFormattingValueObjectTypeValues Percentile => new("percentile");
-    /// <summary>
-    /// autoMin.
-    /// <para>When the item is serialized out as xml, its value is "autoMin".</para>
-    /// </summary>
     public static ConditionalFormattingValueObjectTypeValues AutoMin => new("autoMin");
-    /// <summary>
-    /// autoMax.
-    /// <para>When the item is serialized out as xml, its value is "autoMax".</para>
-    /// </summary>
     public static ConditionalFormattingValueObjectTypeValues AutoMax => new("autoMax");
 
 }
 
-/// <summary>
-/// Defines the IconSetTypeValues enumeration.
-/// </summary>
 public readonly record struct IconSetTypeValues : IEnumValue, IEnumValueFactory<IconSetTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new IconSetTypeValues enum instance
-    /// </summary>
     public IconSetTypeValues(string value) => _value = value;
     IconSetTypeValues IEnumValueFactory<IconSetTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10350,123 +7388,53 @@ public readonly record struct IconSetTypeValues : IEnumValue, IEnumValueFactory<
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "3Arrows";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// 3Arrows.
-    /// <para>When the item is serialized out as xml, its value is "3Arrows".</para>
-    /// </summary>
+    /// <summary>Represents "3Arrows" in the schema</summary>
     public static IconSetTypeValues ThreeArrows => new("3Arrows");
-    /// <summary>
-    /// 3ArrowsGray.
-    /// <para>When the item is serialized out as xml, its value is "3ArrowsGray".</para>
-    /// </summary>
+    /// <summary>Represents "3ArrowsGray" in the schema</summary>
     public static IconSetTypeValues ThreeArrowsGray => new("3ArrowsGray");
-    /// <summary>
-    /// 3Flags.
-    /// <para>When the item is serialized out as xml, its value is "3Flags".</para>
-    /// </summary>
+    /// <summary>Represents "3Flags" in the schema</summary>
     public static IconSetTypeValues ThreeFlags => new("3Flags");
-    /// <summary>
-    /// 3TrafficLights1.
-    /// <para>When the item is serialized out as xml, its value is "3TrafficLights1".</para>
-    /// </summary>
+    /// <summary>Represents "3TrafficLights1" in the schema</summary>
     public static IconSetTypeValues ThreeTrafficLights1 => new("3TrafficLights1");
-    /// <summary>
-    /// 3TrafficLights2.
-    /// <para>When the item is serialized out as xml, its value is "3TrafficLights2".</para>
-    /// </summary>
+    /// <summary>Represents "3TrafficLights2" in the schema</summary>
     public static IconSetTypeValues ThreeTrafficLights2 => new("3TrafficLights2");
-    /// <summary>
-    /// 3Signs.
-    /// <para>When the item is serialized out as xml, its value is "3Signs".</para>
-    /// </summary>
+    /// <summary>Represents "3Signs" in the schema</summary>
     public static IconSetTypeValues ThreeSigns => new("3Signs");
-    /// <summary>
-    /// 3Symbols.
-    /// <para>When the item is serialized out as xml, its value is "3Symbols".</para>
-    /// </summary>
+    /// <summary>Represents "3Symbols" in the schema</summary>
     public static IconSetTypeValues ThreeSymbols => new("3Symbols");
-    /// <summary>
-    /// 3Symbols2.
-    /// <para>When the item is serialized out as xml, its value is "3Symbols2".</para>
-    /// </summary>
+    /// <summary>Represents "3Symbols2" in the schema</summary>
     public static IconSetTypeValues ThreeSymbols2 => new("3Symbols2");
-    /// <summary>
-    /// 4Arrows.
-    /// <para>When the item is serialized out as xml, its value is "4Arrows".</para>
-    /// </summary>
+    /// <summary>Represents "4Arrows" in the schema</summary>
     public static IconSetTypeValues FourArrows => new("4Arrows");
-    /// <summary>
-    /// 4ArrowsGray.
-    /// <para>When the item is serialized out as xml, its value is "4ArrowsGray".</para>
-    /// </summary>
+    /// <summary>Represents "4ArrowsGray" in the schema</summary>
     public static IconSetTypeValues FourArrowsGray => new("4ArrowsGray");
-    /// <summary>
-    /// 4RedToBlack.
-    /// <para>When the item is serialized out as xml, its value is "4RedToBlack".</para>
-    /// </summary>
+    /// <summary>Represents "4RedToBlack" in the schema</summary>
     public static IconSetTypeValues FourRedToBlack => new("4RedToBlack");
-    /// <summary>
-    /// 4Rating.
-    /// <para>When the item is serialized out as xml, its value is "4Rating".</para>
-    /// </summary>
+    /// <summary>Represents "4Rating" in the schema</summary>
     public static IconSetTypeValues FourRating => new("4Rating");
-    /// <summary>
-    /// 4TrafficLights.
-    /// <para>When the item is serialized out as xml, its value is "4TrafficLights".</para>
-    /// </summary>
+    /// <summary>Represents "4TrafficLights" in the schema</summary>
     public static IconSetTypeValues FourTrafficLights => new("4TrafficLights");
-    /// <summary>
-    /// 5Arrows.
-    /// <para>When the item is serialized out as xml, its value is "5Arrows".</para>
-    /// </summary>
+    /// <summary>Represents "5Arrows" in the schema</summary>
     public static IconSetTypeValues FiveArrows => new("5Arrows");
-    /// <summary>
-    /// 5ArrowsGray.
-    /// <para>When the item is serialized out as xml, its value is "5ArrowsGray".</para>
-    /// </summary>
+    /// <summary>Represents "5ArrowsGray" in the schema</summary>
     public static IconSetTypeValues FiveArrowsGray => new("5ArrowsGray");
-    /// <summary>
-    /// 5Rating.
-    /// <para>When the item is serialized out as xml, its value is "5Rating".</para>
-    /// </summary>
+    /// <summary>Represents "5Rating" in the schema</summary>
     public static IconSetTypeValues FiveRating => new("5Rating");
-    /// <summary>
-    /// 5Quarters.
-    /// <para>When the item is serialized out as xml, its value is "5Quarters".</para>
-    /// </summary>
+    /// <summary>Represents "5Quarters" in the schema</summary>
     public static IconSetTypeValues FiveQuarters => new("5Quarters");
-    /// <summary>
-    /// 3Stars.
-    /// <para>When the item is serialized out as xml, its value is "3Stars".</para>
-    /// </summary>
+    /// <summary>Represents "3Stars" in the schema</summary>
     public static IconSetTypeValues ThreeStars => new("3Stars");
-    /// <summary>
-    /// 3Triangles.
-    /// <para>When the item is serialized out as xml, its value is "3Triangles".</para>
-    /// </summary>
+    /// <summary>Represents "3Triangles" in the schema</summary>
     public static IconSetTypeValues ThreeTriangles => new("3Triangles");
-    /// <summary>
-    /// 5Boxes.
-    /// <para>When the item is serialized out as xml, its value is "5Boxes".</para>
-    /// </summary>
+    /// <summary>Represents "5Boxes" in the schema</summary>
     public static IconSetTypeValues FiveBoxes => new("5Boxes");
-    /// <summary>
-    /// NoIcons.
-    /// <para>When the item is serialized out as xml, its value is "NoIcons".</para>
-    /// </summary>
     public static IconSetTypeValues NoIcons => new("NoIcons");
 
 }
 
-/// <summary>
-/// Defines the PivotEditValueTypeValues enumeration.
-/// </summary>
 public readonly record struct PivotEditValueTypeValues : IEnumValue, IEnumValueFactory<PivotEditValueTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new PivotEditValueTypeValues enum instance
-    /// </summary>
     public PivotEditValueTypeValues(string value) => _value = value;
     PivotEditValueTypeValues IEnumValueFactory<PivotEditValueTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10481,43 +7449,17 @@ public readonly record struct PivotEditValueTypeValues : IEnumValue, IEnumValueF
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "number";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// number.
-    /// <para>When the item is serialized out as xml, its value is "number".</para>
-    /// </summary>
     public static PivotEditValueTypeValues Number => new("number");
-    /// <summary>
-    /// dateTime.
-    /// <para>When the item is serialized out as xml, its value is "dateTime".</para>
-    /// </summary>
     public static PivotEditValueTypeValues DateTime => new("dateTime");
-    /// <summary>
-    /// string.
-    /// <para>When the item is serialized out as xml, its value is "string".</para>
-    /// </summary>
     public static PivotEditValueTypeValues String => new("string");
-    /// <summary>
-    /// boolean.
-    /// <para>When the item is serialized out as xml, its value is "boolean".</para>
-    /// </summary>
     public static PivotEditValueTypeValues Boolean => new("boolean");
-    /// <summary>
-    /// error.
-    /// <para>When the item is serialized out as xml, its value is "error".</para>
-    /// </summary>
     public static PivotEditValueTypeValues Error => new("error");
 
 }
 
-/// <summary>
-/// Defines the AllocationMethodValues enumeration.
-/// </summary>
 public readonly record struct AllocationMethodValues : IEnumValue, IEnumValueFactory<AllocationMethodValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AllocationMethodValues enum instance
-    /// </summary>
     public AllocationMethodValues(string value) => _value = value;
     AllocationMethodValues IEnumValueFactory<AllocationMethodValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10531,38 +7473,16 @@ public readonly record struct AllocationMethodValues : IEnumValue, IEnumValueFac
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "equalAllocation";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// equalAllocation.
-    /// <para>When the item is serialized out as xml, its value is "equalAllocation".</para>
-    /// </summary>
     public static AllocationMethodValues EqualAllocation => new("equalAllocation");
-    /// <summary>
-    /// equalIncrement.
-    /// <para>When the item is serialized out as xml, its value is "equalIncrement".</para>
-    /// </summary>
     public static AllocationMethodValues EqualIncrement => new("equalIncrement");
-    /// <summary>
-    /// weightedAllocation.
-    /// <para>When the item is serialized out as xml, its value is "weightedAllocation".</para>
-    /// </summary>
     public static AllocationMethodValues WeightedAllocation => new("weightedAllocation");
-    /// <summary>
-    /// weightedIncrement.
-    /// <para>When the item is serialized out as xml, its value is "weightedIncrement".</para>
-    /// </summary>
     public static AllocationMethodValues WeightedIncrement => new("weightedIncrement");
 
 }
 
-/// <summary>
-/// Defines the SlicerStyleTypeValues enumeration.
-/// </summary>
 public readonly record struct SlicerStyleTypeValues : IEnumValue, IEnumValueFactory<SlicerStyleTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SlicerStyleTypeValues enum instance
-    /// </summary>
     public SlicerStyleTypeValues(string value) => _value = value;
     SlicerStyleTypeValues IEnumValueFactory<SlicerStyleTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10580,58 +7500,20 @@ public readonly record struct SlicerStyleTypeValues : IEnumValue, IEnumValueFact
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "unselectedItemWithData";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// unselectedItemWithData.
-    /// <para>When the item is serialized out as xml, its value is "unselectedItemWithData".</para>
-    /// </summary>
     public static SlicerStyleTypeValues UnselectedItemWithData => new("unselectedItemWithData");
-    /// <summary>
-    /// selectedItemWithData.
-    /// <para>When the item is serialized out as xml, its value is "selectedItemWithData".</para>
-    /// </summary>
     public static SlicerStyleTypeValues SelectedItemWithData => new("selectedItemWithData");
-    /// <summary>
-    /// unselectedItemWithNoData.
-    /// <para>When the item is serialized out as xml, its value is "unselectedItemWithNoData".</para>
-    /// </summary>
     public static SlicerStyleTypeValues UnselectedItemWithNoData => new("unselectedItemWithNoData");
-    /// <summary>
-    /// selectedItemWithNoData.
-    /// <para>When the item is serialized out as xml, its value is "selectedItemWithNoData".</para>
-    /// </summary>
     public static SlicerStyleTypeValues SelectedItemWithNoData => new("selectedItemWithNoData");
-    /// <summary>
-    /// hoveredUnselectedItemWithData.
-    /// <para>When the item is serialized out as xml, its value is "hoveredUnselectedItemWithData".</para>
-    /// </summary>
     public static SlicerStyleTypeValues HoveredUnselectedItemWithData => new("hoveredUnselectedItemWithData");
-    /// <summary>
-    /// hoveredSelectedItemWithData.
-    /// <para>When the item is serialized out as xml, its value is "hoveredSelectedItemWithData".</para>
-    /// </summary>
     public static SlicerStyleTypeValues HoveredSelectedItemWithData => new("hoveredSelectedItemWithData");
-    /// <summary>
-    /// hoveredUnselectedItemWithNoData.
-    /// <para>When the item is serialized out as xml, its value is "hoveredUnselectedItemWithNoData".</para>
-    /// </summary>
     public static SlicerStyleTypeValues HoveredUnselectedItemWithNoData => new("hoveredUnselectedItemWithNoData");
-    /// <summary>
-    /// hoveredSelectedItemWithNoData.
-    /// <para>When the item is serialized out as xml, its value is "hoveredSelectedItemWithNoData".</para>
-    /// </summary>
     public static SlicerStyleTypeValues HoveredSelectedItemWithNoData => new("hoveredSelectedItemWithNoData");
 
 }
 
-/// <summary>
-/// Defines the CheckedValues enumeration.
-/// </summary>
 public readonly record struct CheckedValues : IEnumValue, IEnumValueFactory<CheckedValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new CheckedValues enum instance
-    /// </summary>
     public CheckedValues(string value) => _value = value;
     CheckedValues IEnumValueFactory<CheckedValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10644,33 +7526,15 @@ public readonly record struct CheckedValues : IEnumValue, IEnumValueFactory<Chec
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "Unchecked";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// Unchecked.
-    /// <para>When the item is serialized out as xml, its value is "Unchecked".</para>
-    /// </summary>
     public static CheckedValues Unchecked => new("Unchecked");
-    /// <summary>
-    /// Checked.
-    /// <para>When the item is serialized out as xml, its value is "Checked".</para>
-    /// </summary>
     public static CheckedValues Checked => new("Checked");
-    /// <summary>
-    /// Mixed.
-    /// <para>When the item is serialized out as xml, its value is "Mixed".</para>
-    /// </summary>
     public static CheckedValues Mixed => new("Mixed");
 
 }
 
-/// <summary>
-/// Defines the DropStyleValues enumeration.
-/// </summary>
 public readonly record struct DropStyleValues : IEnumValue, IEnumValueFactory<DropStyleValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new DropStyleValues enum instance
-    /// </summary>
     public DropStyleValues(string value) => _value = value;
     DropStyleValues IEnumValueFactory<DropStyleValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10683,33 +7547,16 @@ public readonly record struct DropStyleValues : IEnumValue, IEnumValueFactory<Dr
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "combo";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// combo.
-    /// <para>When the item is serialized out as xml, its value is "combo".</para>
-    /// </summary>
     public static DropStyleValues Combo => new("combo");
-    /// <summary>
-    /// comboedit.
-    /// <para>When the item is serialized out as xml, its value is "comboedit".</para>
-    /// </summary>
+    /// <summary>Represents "comboedit" in the schema</summary>
     public static DropStyleValues ComboEdit => new("comboedit");
-    /// <summary>
-    /// simple.
-    /// <para>When the item is serialized out as xml, its value is "simple".</para>
-    /// </summary>
     public static DropStyleValues Simple => new("simple");
 
 }
 
-/// <summary>
-/// Defines the SelectionTypeValues enumeration.
-/// </summary>
 public readonly record struct SelectionTypeValues : IEnumValue, IEnumValueFactory<SelectionTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SelectionTypeValues enum instance
-    /// </summary>
     public SelectionTypeValues(string value) => _value = value;
     SelectionTypeValues IEnumValueFactory<SelectionTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10722,33 +7569,16 @@ public readonly record struct SelectionTypeValues : IEnumValue, IEnumValueFactor
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "single";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// single.
-    /// <para>When the item is serialized out as xml, its value is "single".</para>
-    /// </summary>
     public static SelectionTypeValues Single => new("single");
-    /// <summary>
-    /// multi.
-    /// <para>When the item is serialized out as xml, its value is "multi".</para>
-    /// </summary>
+    /// <summary>Represents "multi" in the schema</summary>
     public static SelectionTypeValues Multiple => new("multi");
-    /// <summary>
-    /// extended.
-    /// <para>When the item is serialized out as xml, its value is "extended".</para>
-    /// </summary>
     public static SelectionTypeValues Extended => new("extended");
 
 }
 
-/// <summary>
-/// Defines the TextHorizontalAlignmentValues enumeration.
-/// </summary>
 public readonly record struct TextHorizontalAlignmentValues : IEnumValue, IEnumValueFactory<TextHorizontalAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TextHorizontalAlignmentValues enum instance
-    /// </summary>
     public TextHorizontalAlignmentValues(string value) => _value = value;
     TextHorizontalAlignmentValues IEnumValueFactory<TextHorizontalAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10763,43 +7593,17 @@ public readonly record struct TextHorizontalAlignmentValues : IEnumValue, IEnumV
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "left";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// left.
-    /// <para>When the item is serialized out as xml, its value is "left".</para>
-    /// </summary>
     public static TextHorizontalAlignmentValues Left => new("left");
-    /// <summary>
-    /// center.
-    /// <para>When the item is serialized out as xml, its value is "center".</para>
-    /// </summary>
     public static TextHorizontalAlignmentValues Center => new("center");
-    /// <summary>
-    /// right.
-    /// <para>When the item is serialized out as xml, its value is "right".</para>
-    /// </summary>
     public static TextHorizontalAlignmentValues Right => new("right");
-    /// <summary>
-    /// justify.
-    /// <para>When the item is serialized out as xml, its value is "justify".</para>
-    /// </summary>
     public static TextHorizontalAlignmentValues Justify => new("justify");
-    /// <summary>
-    /// distributed.
-    /// <para>When the item is serialized out as xml, its value is "distributed".</para>
-    /// </summary>
     public static TextHorizontalAlignmentValues Distributed => new("distributed");
 
 }
 
-/// <summary>
-/// Defines the TextVerticalAlignmentValues enumeration.
-/// </summary>
 public readonly record struct TextVerticalAlignmentValues : IEnumValue, IEnumValueFactory<TextVerticalAlignmentValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TextVerticalAlignmentValues enum instance
-    /// </summary>
     public TextVerticalAlignmentValues(string value) => _value = value;
     TextVerticalAlignmentValues IEnumValueFactory<TextVerticalAlignmentValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10814,43 +7618,17 @@ public readonly record struct TextVerticalAlignmentValues : IEnumValue, IEnumVal
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "top";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// top.
-    /// <para>When the item is serialized out as xml, its value is "top".</para>
-    /// </summary>
     public static TextVerticalAlignmentValues Top => new("top");
-    /// <summary>
-    /// center.
-    /// <para>When the item is serialized out as xml, its value is "center".</para>
-    /// </summary>
     public static TextVerticalAlignmentValues Center => new("center");
-    /// <summary>
-    /// bottom.
-    /// <para>When the item is serialized out as xml, its value is "bottom".</para>
-    /// </summary>
     public static TextVerticalAlignmentValues Bottom => new("bottom");
-    /// <summary>
-    /// justify.
-    /// <para>When the item is serialized out as xml, its value is "justify".</para>
-    /// </summary>
     public static TextVerticalAlignmentValues Justify => new("justify");
-    /// <summary>
-    /// distributed.
-    /// <para>When the item is serialized out as xml, its value is "distributed".</para>
-    /// </summary>
     public static TextVerticalAlignmentValues Distributed => new("distributed");
 
 }
 
-/// <summary>
-/// Defines the EditValidationValues enumeration.
-/// </summary>
 public readonly record struct EditValidationValues : IEnumValue, IEnumValueFactory<EditValidationValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new EditValidationValues enum instance
-    /// </summary>
     public EditValidationValues(string value) => _value = value;
     EditValidationValues IEnumValueFactory<EditValidationValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10865,43 +7643,17 @@ public readonly record struct EditValidationValues : IEnumValue, IEnumValueFacto
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "text";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// text.
-    /// <para>When the item is serialized out as xml, its value is "text".</para>
-    /// </summary>
     public static EditValidationValues Text => new("text");
-    /// <summary>
-    /// integer.
-    /// <para>When the item is serialized out as xml, its value is "integer".</para>
-    /// </summary>
     public static EditValidationValues Integer => new("integer");
-    /// <summary>
-    /// number.
-    /// <para>When the item is serialized out as xml, its value is "number".</para>
-    /// </summary>
     public static EditValidationValues Number => new("number");
-    /// <summary>
-    /// reference.
-    /// <para>When the item is serialized out as xml, its value is "reference".</para>
-    /// </summary>
     public static EditValidationValues Reference => new("reference");
-    /// <summary>
-    /// formula.
-    /// <para>When the item is serialized out as xml, its value is "formula".</para>
-    /// </summary>
     public static EditValidationValues Formula => new("formula");
 
 }
 
-/// <summary>
-/// Defines the OlapSlicerCacheSortOrderValues enumeration.
-/// </summary>
 public readonly record struct OlapSlicerCacheSortOrderValues : IEnumValue, IEnumValueFactory<OlapSlicerCacheSortOrderValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new OlapSlicerCacheSortOrderValues enum instance
-    /// </summary>
     public OlapSlicerCacheSortOrderValues(string value) => _value = value;
     OlapSlicerCacheSortOrderValues IEnumValueFactory<OlapSlicerCacheSortOrderValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10914,33 +7666,15 @@ public readonly record struct OlapSlicerCacheSortOrderValues : IEnumValue, IEnum
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "natural";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// natural.
-    /// <para>When the item is serialized out as xml, its value is "natural".</para>
-    /// </summary>
     public static OlapSlicerCacheSortOrderValues Natural => new("natural");
-    /// <summary>
-    /// ascending.
-    /// <para>When the item is serialized out as xml, its value is "ascending".</para>
-    /// </summary>
     public static OlapSlicerCacheSortOrderValues Ascending => new("ascending");
-    /// <summary>
-    /// descending.
-    /// <para>When the item is serialized out as xml, its value is "descending".</para>
-    /// </summary>
     public static OlapSlicerCacheSortOrderValues Descending => new("descending");
 
 }
 
-/// <summary>
-/// Defines the TabularSlicerCacheSortOrderValues enumeration.
-/// </summary>
 public readonly record struct TabularSlicerCacheSortOrderValues : IEnumValue, IEnumValueFactory<TabularSlicerCacheSortOrderValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TabularSlicerCacheSortOrderValues enum instance
-    /// </summary>
     public TabularSlicerCacheSortOrderValues(string value) => _value = value;
     TabularSlicerCacheSortOrderValues IEnumValueFactory<TabularSlicerCacheSortOrderValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10952,28 +7686,14 @@ public readonly record struct TabularSlicerCacheSortOrderValues : IEnumValue, IE
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "ascending";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// ascending.
-    /// <para>When the item is serialized out as xml, its value is "ascending".</para>
-    /// </summary>
     public static TabularSlicerCacheSortOrderValues Ascending => new("ascending");
-    /// <summary>
-    /// descending.
-    /// <para>When the item is serialized out as xml, its value is "descending".</para>
-    /// </summary>
     public static TabularSlicerCacheSortOrderValues Descending => new("descending");
 
 }
 
-/// <summary>
-/// Defines the SlicerCacheCrossFilterValues enumeration.
-/// </summary>
 public readonly record struct SlicerCacheCrossFilterValues : IEnumValue, IEnumValueFactory<SlicerCacheCrossFilterValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SlicerCacheCrossFilterValues enum instance
-    /// </summary>
     public SlicerCacheCrossFilterValues(string value) => _value = value;
     SlicerCacheCrossFilterValues IEnumValueFactory<SlicerCacheCrossFilterValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -10986,33 +7706,15 @@ public readonly record struct SlicerCacheCrossFilterValues : IEnumValue, IEnumVa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// none.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static SlicerCacheCrossFilterValues None => new("none");
-    /// <summary>
-    /// showItemsWithDataAtTop.
-    /// <para>When the item is serialized out as xml, its value is "showItemsWithDataAtTop".</para>
-    /// </summary>
     public static SlicerCacheCrossFilterValues ShowItemsWithDataAtTop => new("showItemsWithDataAtTop");
-    /// <summary>
-    /// showItemsWithNoData.
-    /// <para>When the item is serialized out as xml, its value is "showItemsWithNoData".</para>
-    /// </summary>
     public static SlicerCacheCrossFilterValues ShowItemsWithNoData => new("showItemsWithNoData");
 
 }
 
-/// <summary>
-/// Defines the ObjectTypeValues enumeration.
-/// </summary>
 public readonly record struct ObjectTypeValues : IEnumValue, IEnumValueFactory<ObjectTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ObjectTypeValues enum instance
-    /// </summary>
     public ObjectTypeValues(string value) => _value = value;
     ObjectTypeValues IEnumValueFactory<ObjectTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -11033,60 +7735,17 @@ public readonly record struct ObjectTypeValues : IEnumValue, IEnumValueFactory<O
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "Button";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-    /// <summary>
-    /// Button.
-    /// <para>When the item is serialized out as xml, its value is "Button".</para>
-    /// </summary>
     public static ObjectTypeValues Button => new("Button");
-    /// <summary>
-    /// CheckBox.
-    /// <para>When the item is serialized out as xml, its value is "CheckBox".</para>
-    /// </summary>
     public static ObjectTypeValues CheckBox => new("CheckBox");
-    /// <summary>
-    /// Drop.
-    /// <para>When the item is serialized out as xml, its value is "Drop".</para>
-    /// </summary>
     public static ObjectTypeValues Drop => new("Drop");
-    /// <summary>
-    /// GBox.
-    /// <para>When the item is serialized out as xml, its value is "GBox".</para>
-    /// </summary>
+    /// <summary>Represents "GBox" in the schema</summary>
     public static ObjectTypeValues GroupBox => new("GBox");
-    /// <summary>
-    /// Label.
-    /// <para>When the item is serialized out as xml, its value is "Label".</para>
-    /// </summary>
     public static ObjectTypeValues Label => new("Label");
-    /// <summary>
-    /// List.
-    /// <para>When the item is serialized out as xml, its value is "List".</para>
-    /// </summary>
     public static ObjectTypeValues List => new("List");
-    /// <summary>
-    /// Radio.
-    /// <para>When the item is serialized out as xml, its value is "Radio".</para>
-    /// </summary>
     public static ObjectTypeValues Radio => new("Radio");
-    /// <summary>
-    /// Scroll.
-    /// <para>When the item is serialized out as xml, its value is "Scroll".</para>
-    /// </summary>
     public static ObjectTypeValues Scroll => new("Scroll");
-    /// <summary>
-    /// Spin.
-    /// <para>When the item is serialized out as xml, its value is "Spin".</para>
-    /// </summary>
     public static ObjectTypeValues Spin => new("Spin");
-    /// <summary>
-    /// EditBox.
-    /// <para>When the item is serialized out as xml, its value is "EditBox".</para>
-    /// </summary>
     public static ObjectTypeValues EditBox => new("EditBox");
-    /// <summary>
-    /// Dialog.
-    /// <para>When the item is serialized out as xml, its value is "Dialog".</para>
-    /// </summary>
     public static ObjectTypeValues Dialog => new("Dialog");
 
 }

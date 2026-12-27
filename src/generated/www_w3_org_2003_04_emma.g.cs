@@ -15,31 +15,17 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.EMMA;
 
-/// <summary>
-/// <para>Defines the DerivedFrom Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:derived-from.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:derived-from.</summary>
 public partial class DerivedFrom : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "derived-from");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_DerivedFrom");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "derived-from"), new("http://www.w3.org/2003/04/emma", "CT_DerivedFrom"));
 
-    /// <summary>
-    /// <para>resource</para>
-    /// <para>Represents the following attribute in the schema: resource</para>
-    /// </summary>
     public StringValue? Resource
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>composite</para>
-    /// <para>Represents the following attribute in the schema: composite</para>
-    /// </summary>
     public BooleanValue? Composite
     {
         get => GetAttribute<BooleanValue>();
@@ -51,64 +37,39 @@ public partial class DerivedFrom : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<DerivedFrom>()
-            .AddAttribute("resource", a => a.Resource, aBuilder =>
+            .AddAttribute("resource", _ => _.Resource, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsUri = (true) });
             })
-            .AddAttribute("composite", a => a.Composite);
+            .AddAttribute("composite", _ => _.Composite);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DerivedFrom>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Info Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:info.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:info.</summary>
 public partial class Info : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "info");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Info");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "info"), new("http://www.w3.org/2003/04/emma", "CT_Info"));
 
-    /// <summary>
-    /// Initializes a new instance of the Info class.
-    /// </summary>
     public Info()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Info class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Info(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Info class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Info(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Info class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Info(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -120,10 +81,7 @@ public partial class Info : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Info>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new AnyParticle(XsdAny.Other, 0, 0)
@@ -134,98 +92,57 @@ public partial class Info : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Info>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Lattice Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:lattice.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:lattice.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.EMMA.Arc" /> <c>&lt;emma:arc></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Node" /> <c>&lt;emma:node></c></item>
+///   <item><see cref="Arc" /> <c>&lt;emma:arc></c></item>
+///   <item><see cref="Node" /> <c>&lt;emma:node></c></item>
 /// </list>
 /// </remarks>
 public partial class Lattice : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "lattice");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Lattice");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "lattice"), new("http://www.w3.org/2003/04/emma", "CT_Lattice"));
 
-    /// <summary>
-    /// Initializes a new instance of the Lattice class.
-    /// </summary>
     public Lattice()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Lattice class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Lattice(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Lattice class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Lattice(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Lattice class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Lattice(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>initial</para>
-    /// <para>Represents the following attribute in the schema: initial</para>
-    /// </summary>
     public IntegerValue? Initial
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>final</para>
-    /// <para>Represents the following attribute in the schema: final</para>
-    /// </summary>
     public ListValue<DecimalValue>? Final
     {
         get => GetAttribute<ListValue<DecimalValue>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time-ref-uri</para>
-    /// <para>Represents the following attribute in the schema: emma:time-ref-uri</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:time-ref-uri in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? TimeReference
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time-ref-anchor-point</para>
-    /// <para>Represents the following attribute in the schema: emma:time-ref-anchor-point</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.EMMA.AnchorPointValues>? TimeReferenceAnchorPoint
+    /// <summary>Represents emma:time-ref-anchor-point in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public EnumValue<AnchorPointValues>? TimeReferenceAnchorPoint
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.EMMA.AnchorPointValues>>();
+        get => GetAttribute<EnumValue<AnchorPointValues>>();
         set => SetAttribute(value);
     }
 
@@ -233,24 +150,21 @@ public partial class Lattice : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.EMMA.Arc.ElementType, static () => new OfficeOpenXml.EMMA.Arc());
-        builder.AddChild(OfficeOpenXml.EMMA.Node.ElementType, static () => new OfficeOpenXml.EMMA.Node());
+        builder.AddChild(Arc.ElementType, static () => new Arc());
+        builder.AddChild(Node.ElementType, static () => new Node());
         builder.AddElement<Lattice>()
-            .AddAttribute("initial", a => a.Initial, aBuilder =>
+            .AddAttribute("initial", _ => _.Initial, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { IsNonNegative = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { IsNonNegative = (true) });
             })
-            .AddAttribute("final", a => a.Final, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("emma:time-ref-uri", a => a.TimeReference)
-            .AddAttribute("emma:time-ref-anchor-point", a => a.TimeReferenceAnchorPoint);
+            .AddAttribute("final", _ => _.Final, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("emma:time-ref-uri", _ => _.TimeReference)
+            .AddAttribute("emma:time-ref-anchor-point", _ => _.TimeReferenceAnchorPoint);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.EMMA.Arc.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.EMMA.Node.ElementType, 1, 1)
+            new ElementParticle(Arc.ElementType, 1, 1),
+            new ElementParticle(Node.ElementType, 1, 1)
         };
     }
 
@@ -258,28 +172,15 @@ public partial class Lattice : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Lattice>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Literal Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:literal.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:literal.</summary>
 public partial class Literal : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "literal");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Literal");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "literal"), new("http://www.w3.org/2003/04/emma", "CT_Literal"));
 
-    /// <summary>
-    /// Initializes a new instance of the Literal class.
-    /// </summary>
     public Literal()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Literal class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Literal(string text) : base(text)
     {
     }
@@ -299,387 +200,212 @@ public partial class Literal : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Literal>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Interpretation Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:interpretation.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:interpretation.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.EMMA.DerivedFrom" /> <c>&lt;emma:derived-from></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Info" /> <c>&lt;emma:info></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Lattice" /> <c>&lt;emma:lattice></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Literal" /> <c>&lt;emma:literal></c></item>
+///   <item><see cref="DerivedFrom" /> <c>&lt;emma:derived-from></c></item>
+///   <item><see cref="Info" /> <c>&lt;emma:info></c></item>
+///   <item><see cref="Lattice" /> <c>&lt;emma:lattice></c></item>
+///   <item><see cref="Literal" /> <c>&lt;emma:literal></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Ink.ContextNode" /> <c>&lt;msink:context></c></item>
 /// </list>
 /// </remarks>
 public partial class Interpretation : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "interpretation");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Interpretation");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "interpretation"), new("http://www.w3.org/2003/04/emma", "CT_Interpretation"));
 
-    /// <summary>
-    /// Initializes a new instance of the Interpretation class.
-    /// </summary>
     public Interpretation()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Interpretation class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Interpretation(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Interpretation class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Interpretation(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Interpretation class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Interpretation(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>tokens</para>
-    /// <para>Represents the following attribute in the schema: emma:tokens</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:tokens in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Tokens
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>process</para>
-    /// <para>Represents the following attribute in the schema: emma:process</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:process in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Process
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>lang</para>
-    /// <para>Represents the following attribute in the schema: emma:lang</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:lang in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>signal</para>
-    /// <para>Represents the following attribute in the schema: emma:signal</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:signal in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Signal
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>signal-size</para>
-    /// <para>Represents the following attribute in the schema: emma:signal-size</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:signal-size in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? SignalSize
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>media-type</para>
-    /// <para>Represents the following attribute in the schema: emma:media-type</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:media-type in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? MediaType
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>confidence</para>
-    /// <para>Represents the following attribute in the schema: emma:confidence</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:confidence in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Confidence
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>source</para>
-    /// <para>Represents the following attribute in the schema: emma:source</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:source in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Source
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>start</para>
-    /// <para>Represents the following attribute in the schema: emma:start</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:start in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public UInt64Value? Start
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>end</para>
-    /// <para>Represents the following attribute in the schema: emma:end</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:end in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public UInt64Value? End
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time-ref-uri</para>
-    /// <para>Represents the following attribute in the schema: emma:time-ref-uri</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:time-ref-uri in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? TimeReference
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time-ref-anchor-point</para>
-    /// <para>Represents the following attribute in the schema: emma:time-ref-anchor-point</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.EMMA.AnchorPointValues>? TimeReferenceAnchorPoint
+    /// <summary>Represents emma:time-ref-anchor-point in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public EnumValue<AnchorPointValues>? TimeReferenceAnchorPoint
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.EMMA.AnchorPointValues>>();
+        get => GetAttribute<EnumValue<AnchorPointValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>offset-to-start</para>
-    /// <para>Represents the following attribute in the schema: emma:offset-to-start</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:offset-to-start in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? OffsetToStart
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>duration</para>
-    /// <para>Represents the following attribute in the schema: emma:duration</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:duration in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? Duration
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>medium</para>
-    /// <para>Represents the following attribute in the schema: emma:medium</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>? Medium
+    /// <summary>Represents emma:medium in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public ListValue<EnumValue<MediumValues>>? Medium
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>>();
+        get => GetAttribute<ListValue<EnumValue<MediumValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>mode</para>
-    /// <para>Represents the following attribute in the schema: emma:mode</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:mode in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public ListValue<StringValue>? Mode
     {
         get => GetAttribute<ListValue<StringValue>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>function</para>
-    /// <para>Represents the following attribute in the schema: emma:function</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:function in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Function
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>verbal</para>
-    /// <para>Represents the following attribute in the schema: emma:verbal</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:verbal in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public BooleanValue? Verbal
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cost</para>
-    /// <para>Represents the following attribute in the schema: emma:cost</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:cost in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Cost
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>grammar-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:grammar-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:grammar-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? GrammarRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>endpoint-info-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:endpoint-info-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:endpoint-info-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? EndpointInfoRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>model-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:model-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:model-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? ModelRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dialog-turn</para>
-    /// <para>Represents the following attribute in the schema: emma:dialog-turn</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:dialog-turn in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? DialogTurn
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>no-input</para>
-    /// <para>Represents the following attribute in the schema: emma:no-input</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:no-input in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public BooleanValue? NoInput
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>uninterpreted</para>
-    /// <para>Represents the following attribute in the schema: emma:uninterpreted</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:uninterpreted in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public BooleanValue? Uninterpreted
     {
         get => GetAttribute<BooleanValue>();
@@ -690,56 +416,50 @@ public partial class Interpretation : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.EMMA.DerivedFrom.ElementType, static () => new OfficeOpenXml.EMMA.DerivedFrom());
-        builder.AddChild(OfficeOpenXml.EMMA.Info.ElementType, static () => new OfficeOpenXml.EMMA.Info());
-        builder.AddChild(OfficeOpenXml.EMMA.Lattice.ElementType, static () => new OfficeOpenXml.EMMA.Lattice());
-        builder.AddChild(OfficeOpenXml.EMMA.Literal.ElementType, static () => new OfficeOpenXml.EMMA.Literal());
+        builder.AddChild(DerivedFrom.ElementType, static () => new DerivedFrom());
+        builder.AddChild(Info.ElementType, static () => new Info());
+        builder.AddChild(Lattice.ElementType, static () => new Lattice());
+        builder.AddChild(Literal.ElementType, static () => new Literal());
         builder.AddChild(OfficeOpenXml.Office2010.Ink.ContextNode.ElementType, static () => new OfficeOpenXml.Office2010.Ink.ContextNode());
         builder.AddElement<Interpretation>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
             })
-            .AddAttribute("emma:tokens", a => a.Tokens)
-            .AddAttribute("emma:process", a => a.Process)
-            .AddAttribute("emma:lang", a => a.Language)
-            .AddAttribute("emma:signal", a => a.Signal)
-            .AddAttribute("emma:signal-size", a => a.SignalSize)
-            .AddAttribute("emma:media-type", a => a.MediaType)
-            .AddAttribute("emma:confidence", a => a.Confidence, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) });
-            })
-            .AddAttribute("emma:source", a => a.Source)
-            .AddAttribute("emma:start", a => a.Start)
-            .AddAttribute("emma:end", a => a.End)
-            .AddAttribute("emma:time-ref-uri", a => a.TimeReference)
-            .AddAttribute("emma:time-ref-anchor-point", a => a.TimeReferenceAnchorPoint)
-            .AddAttribute("emma:offset-to-start", a => a.OffsetToStart)
-            .AddAttribute("emma:duration", a => a.Duration)
-            .AddAttribute("emma:medium", a => a.Medium)
-            .AddAttribute("emma:mode", a => a.Mode)
-            .AddAttribute("emma:function", a => a.Function)
-            .AddAttribute("emma:verbal", a => a.Verbal)
-            .AddAttribute("emma:cost", a => a.Cost, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) });
-            })
-            .AddAttribute("emma:grammar-ref", a => a.GrammarRef)
-            .AddAttribute("emma:endpoint-info-ref", a => a.EndpointInfoRef)
-            .AddAttribute("emma:model-ref", a => a.ModelRef)
-            .AddAttribute("emma:dialog-turn", a => a.DialogTurn)
-            .AddAttribute("emma:no-input", a => a.NoInput)
-            .AddAttribute("emma:uninterpreted", a => a.Uninterpreted);
+            .AddAttribute("emma:tokens", _ => _.Tokens)
+            .AddAttribute("emma:process", _ => _.Process)
+            .AddAttribute("emma:lang", _ => _.Language)
+            .AddAttribute("emma:signal", _ => _.Signal)
+            .AddAttribute("emma:signal-size", _ => _.SignalSize)
+            .AddAttribute("emma:media-type", _ => _.MediaType)
+            .AddAttribute("emma:confidence", _ => _.Confidence, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) }))
+            .AddAttribute("emma:source", _ => _.Source)
+            .AddAttribute("emma:start", _ => _.Start)
+            .AddAttribute("emma:end", _ => _.End)
+            .AddAttribute("emma:time-ref-uri", _ => _.TimeReference)
+            .AddAttribute("emma:time-ref-anchor-point", _ => _.TimeReferenceAnchorPoint)
+            .AddAttribute("emma:offset-to-start", _ => _.OffsetToStart)
+            .AddAttribute("emma:duration", _ => _.Duration)
+            .AddAttribute("emma:medium", _ => _.Medium)
+            .AddAttribute("emma:mode", _ => _.Mode)
+            .AddAttribute("emma:function", _ => _.Function)
+            .AddAttribute("emma:verbal", _ => _.Verbal)
+            .AddAttribute("emma:cost", _ => _.Cost, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) }))
+            .AddAttribute("emma:grammar-ref", _ => _.GrammarRef)
+            .AddAttribute("emma:endpoint-info-ref", _ => _.EndpointInfoRef)
+            .AddAttribute("emma:model-ref", _ => _.ModelRef)
+            .AddAttribute("emma:dialog-turn", _ => _.DialogTurn)
+            .AddAttribute("emma:no-input", _ => _.NoInput)
+            .AddAttribute("emma:uninterpreted", _ => _.Uninterpreted);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Group, 0, 0)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.EMMA.DerivedFrom.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Info.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Lattice.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Literal.ElementType, 1, 1),
+                new ElementParticle(DerivedFrom.ElementType, 1, 1),
+                new ElementParticle(Info.ElementType, 1, 1),
+                new ElementParticle(Lattice.ElementType, 1, 1),
+                new ElementParticle(Literal.ElementType, 1, 1),
                 new ElementParticle(OfficeOpenXml.Office2010.Ink.ContextNode.ElementType, 0, 1)
             }
         };
@@ -751,372 +471,206 @@ public partial class Interpretation : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Interpretation>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OneOf Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:one-of.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:one-of.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.EMMA.DerivedFrom" /> <c>&lt;emma:derived-from></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Group" /> <c>&lt;emma:group></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Info" /> <c>&lt;emma:info></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Interpretation" /> <c>&lt;emma:interpretation></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.OneOf" /> <c>&lt;emma:one-of></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Sequence" /> <c>&lt;emma:sequence></c></item>
+///   <item><see cref="DerivedFrom" /> <c>&lt;emma:derived-from></c></item>
+///   <item><see cref="Group" /> <c>&lt;emma:group></c></item>
+///   <item><see cref="Info" /> <c>&lt;emma:info></c></item>
+///   <item><see cref="Interpretation" /> <c>&lt;emma:interpretation></c></item>
+///   <item><see cref="OneOf" /> <c>&lt;emma:one-of></c></item>
+///   <item><see cref="Sequence" /> <c>&lt;emma:sequence></c></item>
 /// </list>
 /// </remarks>
 public partial class OneOf : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "one-of");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_OneOf");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "one-of"), new("http://www.w3.org/2003/04/emma", "CT_OneOf"));
 
-    /// <summary>
-    /// Initializes a new instance of the OneOf class.
-    /// </summary>
     public OneOf()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OneOf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OneOf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OneOf class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public OneOf(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OneOf class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public OneOf(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>disjunction-type</para>
-    /// <para>Represents the following attribute in the schema: disjunction-type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.EMMA.DisjunctionTypeValues>? DisjunctionType
+    /// <summary>Represents disjunction-type in the schema</summary>
+    public EnumValue<DisjunctionTypeValues>? DisjunctionType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.EMMA.DisjunctionTypeValues>>();
+        get => GetAttribute<EnumValue<DisjunctionTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>tokens</para>
-    /// <para>Represents the following attribute in the schema: emma:tokens</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:tokens in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Tokens
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>process</para>
-    /// <para>Represents the following attribute in the schema: emma:process</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:process in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Process
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>lang</para>
-    /// <para>Represents the following attribute in the schema: emma:lang</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:lang in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>signal</para>
-    /// <para>Represents the following attribute in the schema: emma:signal</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:signal in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Signal
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>signal-size</para>
-    /// <para>Represents the following attribute in the schema: emma:signal-size</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:signal-size in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? SignalSize
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>media-type</para>
-    /// <para>Represents the following attribute in the schema: emma:media-type</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:media-type in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? MediaType
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>confidence</para>
-    /// <para>Represents the following attribute in the schema: emma:confidence</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:confidence in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Confidence
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>source</para>
-    /// <para>Represents the following attribute in the schema: emma:source</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:source in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Source
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>start</para>
-    /// <para>Represents the following attribute in the schema: emma:start</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:start in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public UInt64Value? Start
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>end</para>
-    /// <para>Represents the following attribute in the schema: emma:end</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:end in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public UInt64Value? End
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time-ref-uri</para>
-    /// <para>Represents the following attribute in the schema: emma:time-ref-uri</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:time-ref-uri in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? TimeReference
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time-ref-anchor-point</para>
-    /// <para>Represents the following attribute in the schema: emma:time-ref-anchor-point</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.EMMA.AnchorPointValues>? TimeReferenceAnchorPoint
+    /// <summary>Represents emma:time-ref-anchor-point in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public EnumValue<AnchorPointValues>? TimeReferenceAnchorPoint
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.EMMA.AnchorPointValues>>();
+        get => GetAttribute<EnumValue<AnchorPointValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>offset-to-start</para>
-    /// <para>Represents the following attribute in the schema: emma:offset-to-start</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:offset-to-start in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? OffsetToStart
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>duration</para>
-    /// <para>Represents the following attribute in the schema: emma:duration</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:duration in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? Duration
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>medium</para>
-    /// <para>Represents the following attribute in the schema: emma:medium</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>? Medium
+    /// <summary>Represents emma:medium in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public ListValue<EnumValue<MediumValues>>? Medium
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>>();
+        get => GetAttribute<ListValue<EnumValue<MediumValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>mode</para>
-    /// <para>Represents the following attribute in the schema: emma:mode</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:mode in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public ListValue<StringValue>? Mode
     {
         get => GetAttribute<ListValue<StringValue>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>function</para>
-    /// <para>Represents the following attribute in the schema: emma:function</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:function in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Function
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>verbal</para>
-    /// <para>Represents the following attribute in the schema: emma:verbal</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:verbal in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public BooleanValue? Verbal
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cost</para>
-    /// <para>Represents the following attribute in the schema: emma:cost</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:cost in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Cost
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>grammar-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:grammar-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:grammar-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? GrammarRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>endpoint-info-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:endpoint-info-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:endpoint-info-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? EndpointInfoRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>model-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:model-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:model-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? ModelRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dialog-turn</para>
-    /// <para>Represents the following attribute in the schema: emma:dialog-turn</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:dialog-turn in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? DialogTurn
     {
         get => GetAttribute<StringValue>();
@@ -1127,58 +681,52 @@ public partial class OneOf : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.EMMA.DerivedFrom.ElementType, static () => new OfficeOpenXml.EMMA.DerivedFrom());
-        builder.AddChild(OfficeOpenXml.EMMA.Group.ElementType, static () => new OfficeOpenXml.EMMA.Group());
-        builder.AddChild(OfficeOpenXml.EMMA.Info.ElementType, static () => new OfficeOpenXml.EMMA.Info());
-        builder.AddChild(OfficeOpenXml.EMMA.Interpretation.ElementType, static () => new OfficeOpenXml.EMMA.Interpretation());
-        builder.AddChild(OfficeOpenXml.EMMA.OneOf.ElementType, static () => new OfficeOpenXml.EMMA.OneOf());
-        builder.AddChild(OfficeOpenXml.EMMA.Sequence.ElementType, static () => new OfficeOpenXml.EMMA.Sequence());
+        builder.AddChild(DerivedFrom.ElementType, static () => new DerivedFrom());
+        builder.AddChild(Group.ElementType, static () => new Group());
+        builder.AddChild(Info.ElementType, static () => new Info());
+        builder.AddChild(Interpretation.ElementType, static () => new Interpretation());
+        builder.AddChild(OneOf.ElementType, static () => new OneOf());
+        builder.AddChild(Sequence.ElementType, static () => new Sequence());
         builder.AddElement<OneOf>()
-            .AddAttribute("disjunction-type", a => a.DisjunctionType)
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("disjunction-type", _ => _.DisjunctionType)
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
             })
-            .AddAttribute("emma:tokens", a => a.Tokens)
-            .AddAttribute("emma:process", a => a.Process)
-            .AddAttribute("emma:lang", a => a.Language)
-            .AddAttribute("emma:signal", a => a.Signal)
-            .AddAttribute("emma:signal-size", a => a.SignalSize)
-            .AddAttribute("emma:media-type", a => a.MediaType)
-            .AddAttribute("emma:confidence", a => a.Confidence, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) });
-            })
-            .AddAttribute("emma:source", a => a.Source)
-            .AddAttribute("emma:start", a => a.Start)
-            .AddAttribute("emma:end", a => a.End)
-            .AddAttribute("emma:time-ref-uri", a => a.TimeReference)
-            .AddAttribute("emma:time-ref-anchor-point", a => a.TimeReferenceAnchorPoint)
-            .AddAttribute("emma:offset-to-start", a => a.OffsetToStart)
-            .AddAttribute("emma:duration", a => a.Duration)
-            .AddAttribute("emma:medium", a => a.Medium)
-            .AddAttribute("emma:mode", a => a.Mode)
-            .AddAttribute("emma:function", a => a.Function)
-            .AddAttribute("emma:verbal", a => a.Verbal)
-            .AddAttribute("emma:cost", a => a.Cost, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) });
-            })
-            .AddAttribute("emma:grammar-ref", a => a.GrammarRef)
-            .AddAttribute("emma:endpoint-info-ref", a => a.EndpointInfoRef)
-            .AddAttribute("emma:model-ref", a => a.ModelRef)
-            .AddAttribute("emma:dialog-turn", a => a.DialogTurn);
+            .AddAttribute("emma:tokens", _ => _.Tokens)
+            .AddAttribute("emma:process", _ => _.Process)
+            .AddAttribute("emma:lang", _ => _.Language)
+            .AddAttribute("emma:signal", _ => _.Signal)
+            .AddAttribute("emma:signal-size", _ => _.SignalSize)
+            .AddAttribute("emma:media-type", _ => _.MediaType)
+            .AddAttribute("emma:confidence", _ => _.Confidence, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) }))
+            .AddAttribute("emma:source", _ => _.Source)
+            .AddAttribute("emma:start", _ => _.Start)
+            .AddAttribute("emma:end", _ => _.End)
+            .AddAttribute("emma:time-ref-uri", _ => _.TimeReference)
+            .AddAttribute("emma:time-ref-anchor-point", _ => _.TimeReferenceAnchorPoint)
+            .AddAttribute("emma:offset-to-start", _ => _.OffsetToStart)
+            .AddAttribute("emma:duration", _ => _.Duration)
+            .AddAttribute("emma:medium", _ => _.Medium)
+            .AddAttribute("emma:mode", _ => _.Mode)
+            .AddAttribute("emma:function", _ => _.Function)
+            .AddAttribute("emma:verbal", _ => _.Verbal)
+            .AddAttribute("emma:cost", _ => _.Cost, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) }))
+            .AddAttribute("emma:grammar-ref", _ => _.GrammarRef)
+            .AddAttribute("emma:endpoint-info-ref", _ => _.EndpointInfoRef)
+            .AddAttribute("emma:model-ref", _ => _.ModelRef)
+            .AddAttribute("emma:dialog-turn", _ => _.DialogTurn);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Group, 0, 0)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.EMMA.DerivedFrom.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Info.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Interpretation.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.OneOf.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Group.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Sequence.ElementType, 1, 1)
+                new ElementParticle(DerivedFrom.ElementType, 1, 1),
+                new ElementParticle(Info.ElementType, 1, 1),
+                new ElementParticle(Interpretation.ElementType, 1, 1),
+                new ElementParticle(OneOf.ElementType, 1, 1),
+                new ElementParticle(Group.ElementType, 1, 1),
+                new ElementParticle(Sequence.ElementType, 1, 1)
             }
         };
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("emma:disjunction-type"), true, new string[] { "recognition" }) { Version = FileFormatVersions.Office2010 });
@@ -1188,363 +736,200 @@ public partial class OneOf : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OneOf>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Group Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:group.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:group.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.EMMA.DerivedFrom" /> <c>&lt;emma:derived-from></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Group" /> <c>&lt;emma:group></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.GroupInfo" /> <c>&lt;emma:group-info></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Info" /> <c>&lt;emma:info></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Interpretation" /> <c>&lt;emma:interpretation></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.OneOf" /> <c>&lt;emma:one-of></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Sequence" /> <c>&lt;emma:sequence></c></item>
+///   <item><see cref="DerivedFrom" /> <c>&lt;emma:derived-from></c></item>
+///   <item><see cref="Group" /> <c>&lt;emma:group></c></item>
+///   <item><see cref="GroupInfo" /> <c>&lt;emma:group-info></c></item>
+///   <item><see cref="Info" /> <c>&lt;emma:info></c></item>
+///   <item><see cref="Interpretation" /> <c>&lt;emma:interpretation></c></item>
+///   <item><see cref="OneOf" /> <c>&lt;emma:one-of></c></item>
+///   <item><see cref="Sequence" /> <c>&lt;emma:sequence></c></item>
 /// </list>
 /// </remarks>
 public partial class Group : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "group");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Group");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "group"), new("http://www.w3.org/2003/04/emma", "CT_Group"));
 
-    /// <summary>
-    /// Initializes a new instance of the Group class.
-    /// </summary>
     public Group()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Group class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Group(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Group class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Group(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Group class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Group(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>tokens</para>
-    /// <para>Represents the following attribute in the schema: emma:tokens</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:tokens in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Tokens
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>process</para>
-    /// <para>Represents the following attribute in the schema: emma:process</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:process in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Process
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>lang</para>
-    /// <para>Represents the following attribute in the schema: emma:lang</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:lang in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>signal</para>
-    /// <para>Represents the following attribute in the schema: emma:signal</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:signal in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Signal
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>signal-size</para>
-    /// <para>Represents the following attribute in the schema: emma:signal-size</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:signal-size in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? SignalSize
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>media-type</para>
-    /// <para>Represents the following attribute in the schema: emma:media-type</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:media-type in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? MediaType
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>confidence</para>
-    /// <para>Represents the following attribute in the schema: emma:confidence</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:confidence in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Confidence
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>source</para>
-    /// <para>Represents the following attribute in the schema: emma:source</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:source in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Source
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>start</para>
-    /// <para>Represents the following attribute in the schema: emma:start</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:start in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public UInt64Value? Start
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>end</para>
-    /// <para>Represents the following attribute in the schema: emma:end</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:end in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public UInt64Value? End
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time-ref-uri</para>
-    /// <para>Represents the following attribute in the schema: emma:time-ref-uri</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:time-ref-uri in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? TimeReference
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time-ref-anchor-point</para>
-    /// <para>Represents the following attribute in the schema: emma:time-ref-anchor-point</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.EMMA.AnchorPointValues>? TimeReferenceAnchorPoint
+    /// <summary>Represents emma:time-ref-anchor-point in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public EnumValue<AnchorPointValues>? TimeReferenceAnchorPoint
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.EMMA.AnchorPointValues>>();
+        get => GetAttribute<EnumValue<AnchorPointValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>offset-to-start</para>
-    /// <para>Represents the following attribute in the schema: emma:offset-to-start</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:offset-to-start in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? OffsetToStart
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>duration</para>
-    /// <para>Represents the following attribute in the schema: emma:duration</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:duration in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? Duration
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>medium</para>
-    /// <para>Represents the following attribute in the schema: emma:medium</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>? Medium
+    /// <summary>Represents emma:medium in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public ListValue<EnumValue<MediumValues>>? Medium
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>>();
+        get => GetAttribute<ListValue<EnumValue<MediumValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>mode</para>
-    /// <para>Represents the following attribute in the schema: emma:mode</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:mode in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public ListValue<StringValue>? Mode
     {
         get => GetAttribute<ListValue<StringValue>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>function</para>
-    /// <para>Represents the following attribute in the schema: emma:function</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:function in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Function
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>verbal</para>
-    /// <para>Represents the following attribute in the schema: emma:verbal</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:verbal in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public BooleanValue? Verbal
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cost</para>
-    /// <para>Represents the following attribute in the schema: emma:cost</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:cost in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Cost
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>grammar-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:grammar-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:grammar-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? GrammarRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>endpoint-info-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:endpoint-info-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:endpoint-info-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? EndpointInfoRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>model-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:model-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:model-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? ModelRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dialog-turn</para>
-    /// <para>Represents the following attribute in the schema: emma:dialog-turn</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:dialog-turn in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? DialogTurn
     {
         get => GetAttribute<StringValue>();
@@ -1555,59 +940,53 @@ public partial class Group : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.EMMA.DerivedFrom.ElementType, static () => new OfficeOpenXml.EMMA.DerivedFrom());
-        builder.AddChild(OfficeOpenXml.EMMA.Group.ElementType, static () => new OfficeOpenXml.EMMA.Group());
-        builder.AddChild(OfficeOpenXml.EMMA.GroupInfo.ElementType, static () => new OfficeOpenXml.EMMA.GroupInfo());
-        builder.AddChild(OfficeOpenXml.EMMA.Info.ElementType, static () => new OfficeOpenXml.EMMA.Info());
-        builder.AddChild(OfficeOpenXml.EMMA.Interpretation.ElementType, static () => new OfficeOpenXml.EMMA.Interpretation());
-        builder.AddChild(OfficeOpenXml.EMMA.OneOf.ElementType, static () => new OfficeOpenXml.EMMA.OneOf());
-        builder.AddChild(OfficeOpenXml.EMMA.Sequence.ElementType, static () => new OfficeOpenXml.EMMA.Sequence());
+        builder.AddChild(DerivedFrom.ElementType, static () => new DerivedFrom());
+        builder.AddChild(Group.ElementType, static () => new Group());
+        builder.AddChild(GroupInfo.ElementType, static () => new GroupInfo());
+        builder.AddChild(Info.ElementType, static () => new Info());
+        builder.AddChild(Interpretation.ElementType, static () => new Interpretation());
+        builder.AddChild(OneOf.ElementType, static () => new OneOf());
+        builder.AddChild(Sequence.ElementType, static () => new Sequence());
         builder.AddElement<Group>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
             })
-            .AddAttribute("emma:tokens", a => a.Tokens)
-            .AddAttribute("emma:process", a => a.Process)
-            .AddAttribute("emma:lang", a => a.Language)
-            .AddAttribute("emma:signal", a => a.Signal)
-            .AddAttribute("emma:signal-size", a => a.SignalSize)
-            .AddAttribute("emma:media-type", a => a.MediaType)
-            .AddAttribute("emma:confidence", a => a.Confidence, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) });
-            })
-            .AddAttribute("emma:source", a => a.Source)
-            .AddAttribute("emma:start", a => a.Start)
-            .AddAttribute("emma:end", a => a.End)
-            .AddAttribute("emma:time-ref-uri", a => a.TimeReference)
-            .AddAttribute("emma:time-ref-anchor-point", a => a.TimeReferenceAnchorPoint)
-            .AddAttribute("emma:offset-to-start", a => a.OffsetToStart)
-            .AddAttribute("emma:duration", a => a.Duration)
-            .AddAttribute("emma:medium", a => a.Medium)
-            .AddAttribute("emma:mode", a => a.Mode)
-            .AddAttribute("emma:function", a => a.Function)
-            .AddAttribute("emma:verbal", a => a.Verbal)
-            .AddAttribute("emma:cost", a => a.Cost, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) });
-            })
-            .AddAttribute("emma:grammar-ref", a => a.GrammarRef)
-            .AddAttribute("emma:endpoint-info-ref", a => a.EndpointInfoRef)
-            .AddAttribute("emma:model-ref", a => a.ModelRef)
-            .AddAttribute("emma:dialog-turn", a => a.DialogTurn);
+            .AddAttribute("emma:tokens", _ => _.Tokens)
+            .AddAttribute("emma:process", _ => _.Process)
+            .AddAttribute("emma:lang", _ => _.Language)
+            .AddAttribute("emma:signal", _ => _.Signal)
+            .AddAttribute("emma:signal-size", _ => _.SignalSize)
+            .AddAttribute("emma:media-type", _ => _.MediaType)
+            .AddAttribute("emma:confidence", _ => _.Confidence, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) }))
+            .AddAttribute("emma:source", _ => _.Source)
+            .AddAttribute("emma:start", _ => _.Start)
+            .AddAttribute("emma:end", _ => _.End)
+            .AddAttribute("emma:time-ref-uri", _ => _.TimeReference)
+            .AddAttribute("emma:time-ref-anchor-point", _ => _.TimeReferenceAnchorPoint)
+            .AddAttribute("emma:offset-to-start", _ => _.OffsetToStart)
+            .AddAttribute("emma:duration", _ => _.Duration)
+            .AddAttribute("emma:medium", _ => _.Medium)
+            .AddAttribute("emma:mode", _ => _.Mode)
+            .AddAttribute("emma:function", _ => _.Function)
+            .AddAttribute("emma:verbal", _ => _.Verbal)
+            .AddAttribute("emma:cost", _ => _.Cost, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) }))
+            .AddAttribute("emma:grammar-ref", _ => _.GrammarRef)
+            .AddAttribute("emma:endpoint-info-ref", _ => _.EndpointInfoRef)
+            .AddAttribute("emma:model-ref", _ => _.ModelRef)
+            .AddAttribute("emma:dialog-turn", _ => _.DialogTurn);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Group, 0, 0)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.EMMA.DerivedFrom.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.GroupInfo.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Info.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Interpretation.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.OneOf.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Group.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Sequence.ElementType, 1, 1)
+                new ElementParticle(DerivedFrom.ElementType, 1, 1),
+                new ElementParticle(GroupInfo.ElementType, 1, 1),
+                new ElementParticle(Info.ElementType, 1, 1),
+                new ElementParticle(Interpretation.ElementType, 1, 1),
+                new ElementParticle(OneOf.ElementType, 1, 1),
+                new ElementParticle(Group.ElementType, 1, 1),
+                new ElementParticle(Sequence.ElementType, 1, 1)
             }
         };
     }
@@ -1616,362 +995,199 @@ public partial class Group : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Group>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Sequence Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:sequence.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:sequence.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.EMMA.DerivedFrom" /> <c>&lt;emma:derived-from></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Group" /> <c>&lt;emma:group></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Info" /> <c>&lt;emma:info></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Interpretation" /> <c>&lt;emma:interpretation></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.OneOf" /> <c>&lt;emma:one-of></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Sequence" /> <c>&lt;emma:sequence></c></item>
+///   <item><see cref="DerivedFrom" /> <c>&lt;emma:derived-from></c></item>
+///   <item><see cref="Group" /> <c>&lt;emma:group></c></item>
+///   <item><see cref="Info" /> <c>&lt;emma:info></c></item>
+///   <item><see cref="Interpretation" /> <c>&lt;emma:interpretation></c></item>
+///   <item><see cref="OneOf" /> <c>&lt;emma:one-of></c></item>
+///   <item><see cref="Sequence" /> <c>&lt;emma:sequence></c></item>
 /// </list>
 /// </remarks>
 public partial class Sequence : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "sequence");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Sequence");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "sequence"), new("http://www.w3.org/2003/04/emma", "CT_Sequence"));
 
-    /// <summary>
-    /// Initializes a new instance of the Sequence class.
-    /// </summary>
     public Sequence()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sequence class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Sequence(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sequence class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Sequence(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Sequence class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Sequence(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>tokens</para>
-    /// <para>Represents the following attribute in the schema: emma:tokens</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:tokens in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Tokens
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>process</para>
-    /// <para>Represents the following attribute in the schema: emma:process</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:process in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Process
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>lang</para>
-    /// <para>Represents the following attribute in the schema: emma:lang</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:lang in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>signal</para>
-    /// <para>Represents the following attribute in the schema: emma:signal</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:signal in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Signal
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>signal-size</para>
-    /// <para>Represents the following attribute in the schema: emma:signal-size</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:signal-size in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? SignalSize
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>media-type</para>
-    /// <para>Represents the following attribute in the schema: emma:media-type</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:media-type in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? MediaType
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>confidence</para>
-    /// <para>Represents the following attribute in the schema: emma:confidence</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:confidence in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Confidence
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>source</para>
-    /// <para>Represents the following attribute in the schema: emma:source</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:source in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Source
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>start</para>
-    /// <para>Represents the following attribute in the schema: emma:start</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:start in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public UInt64Value? Start
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>end</para>
-    /// <para>Represents the following attribute in the schema: emma:end</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:end in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public UInt64Value? End
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time-ref-uri</para>
-    /// <para>Represents the following attribute in the schema: emma:time-ref-uri</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:time-ref-uri in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? TimeReference
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time-ref-anchor-point</para>
-    /// <para>Represents the following attribute in the schema: emma:time-ref-anchor-point</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.EMMA.AnchorPointValues>? TimeReferenceAnchorPoint
+    /// <summary>Represents emma:time-ref-anchor-point in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public EnumValue<AnchorPointValues>? TimeReferenceAnchorPoint
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.EMMA.AnchorPointValues>>();
+        get => GetAttribute<EnumValue<AnchorPointValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>offset-to-start</para>
-    /// <para>Represents the following attribute in the schema: emma:offset-to-start</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:offset-to-start in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? OffsetToStart
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>duration</para>
-    /// <para>Represents the following attribute in the schema: emma:duration</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:duration in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? Duration
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>medium</para>
-    /// <para>Represents the following attribute in the schema: emma:medium</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>? Medium
+    /// <summary>Represents emma:medium in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public ListValue<EnumValue<MediumValues>>? Medium
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>>();
+        get => GetAttribute<ListValue<EnumValue<MediumValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>mode</para>
-    /// <para>Represents the following attribute in the schema: emma:mode</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:mode in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public ListValue<StringValue>? Mode
     {
         get => GetAttribute<ListValue<StringValue>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>function</para>
-    /// <para>Represents the following attribute in the schema: emma:function</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:function in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Function
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>verbal</para>
-    /// <para>Represents the following attribute in the schema: emma:verbal</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:verbal in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public BooleanValue? Verbal
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cost</para>
-    /// <para>Represents the following attribute in the schema: emma:cost</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:cost in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Cost
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>grammar-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:grammar-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:grammar-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? GrammarRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>endpoint-info-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:endpoint-info-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:endpoint-info-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? EndpointInfoRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>model-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:model-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:model-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? ModelRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dialog-turn</para>
-    /// <para>Represents the following attribute in the schema: emma:dialog-turn</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:dialog-turn in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? DialogTurn
     {
         get => GetAttribute<StringValue>();
@@ -1982,57 +1198,51 @@ public partial class Sequence : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.EMMA.DerivedFrom.ElementType, static () => new OfficeOpenXml.EMMA.DerivedFrom());
-        builder.AddChild(OfficeOpenXml.EMMA.Group.ElementType, static () => new OfficeOpenXml.EMMA.Group());
-        builder.AddChild(OfficeOpenXml.EMMA.Info.ElementType, static () => new OfficeOpenXml.EMMA.Info());
-        builder.AddChild(OfficeOpenXml.EMMA.Interpretation.ElementType, static () => new OfficeOpenXml.EMMA.Interpretation());
-        builder.AddChild(OfficeOpenXml.EMMA.OneOf.ElementType, static () => new OfficeOpenXml.EMMA.OneOf());
-        builder.AddChild(OfficeOpenXml.EMMA.Sequence.ElementType, static () => new OfficeOpenXml.EMMA.Sequence());
+        builder.AddChild(DerivedFrom.ElementType, static () => new DerivedFrom());
+        builder.AddChild(Group.ElementType, static () => new Group());
+        builder.AddChild(Info.ElementType, static () => new Info());
+        builder.AddChild(Interpretation.ElementType, static () => new Interpretation());
+        builder.AddChild(OneOf.ElementType, static () => new OneOf());
+        builder.AddChild(Sequence.ElementType, static () => new Sequence());
         builder.AddElement<Sequence>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
             })
-            .AddAttribute("emma:tokens", a => a.Tokens)
-            .AddAttribute("emma:process", a => a.Process)
-            .AddAttribute("emma:lang", a => a.Language)
-            .AddAttribute("emma:signal", a => a.Signal)
-            .AddAttribute("emma:signal-size", a => a.SignalSize)
-            .AddAttribute("emma:media-type", a => a.MediaType)
-            .AddAttribute("emma:confidence", a => a.Confidence, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) });
-            })
-            .AddAttribute("emma:source", a => a.Source)
-            .AddAttribute("emma:start", a => a.Start)
-            .AddAttribute("emma:end", a => a.End)
-            .AddAttribute("emma:time-ref-uri", a => a.TimeReference)
-            .AddAttribute("emma:time-ref-anchor-point", a => a.TimeReferenceAnchorPoint)
-            .AddAttribute("emma:offset-to-start", a => a.OffsetToStart)
-            .AddAttribute("emma:duration", a => a.Duration)
-            .AddAttribute("emma:medium", a => a.Medium)
-            .AddAttribute("emma:mode", a => a.Mode)
-            .AddAttribute("emma:function", a => a.Function)
-            .AddAttribute("emma:verbal", a => a.Verbal)
-            .AddAttribute("emma:cost", a => a.Cost, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) });
-            })
-            .AddAttribute("emma:grammar-ref", a => a.GrammarRef)
-            .AddAttribute("emma:endpoint-info-ref", a => a.EndpointInfoRef)
-            .AddAttribute("emma:model-ref", a => a.ModelRef)
-            .AddAttribute("emma:dialog-turn", a => a.DialogTurn);
+            .AddAttribute("emma:tokens", _ => _.Tokens)
+            .AddAttribute("emma:process", _ => _.Process)
+            .AddAttribute("emma:lang", _ => _.Language)
+            .AddAttribute("emma:signal", _ => _.Signal)
+            .AddAttribute("emma:signal-size", _ => _.SignalSize)
+            .AddAttribute("emma:media-type", _ => _.MediaType)
+            .AddAttribute("emma:confidence", _ => _.Confidence, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) }))
+            .AddAttribute("emma:source", _ => _.Source)
+            .AddAttribute("emma:start", _ => _.Start)
+            .AddAttribute("emma:end", _ => _.End)
+            .AddAttribute("emma:time-ref-uri", _ => _.TimeReference)
+            .AddAttribute("emma:time-ref-anchor-point", _ => _.TimeReferenceAnchorPoint)
+            .AddAttribute("emma:offset-to-start", _ => _.OffsetToStart)
+            .AddAttribute("emma:duration", _ => _.Duration)
+            .AddAttribute("emma:medium", _ => _.Medium)
+            .AddAttribute("emma:mode", _ => _.Mode)
+            .AddAttribute("emma:function", _ => _.Function)
+            .AddAttribute("emma:verbal", _ => _.Verbal)
+            .AddAttribute("emma:cost", _ => _.Cost, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) }))
+            .AddAttribute("emma:grammar-ref", _ => _.GrammarRef)
+            .AddAttribute("emma:endpoint-info-ref", _ => _.EndpointInfoRef)
+            .AddAttribute("emma:model-ref", _ => _.ModelRef)
+            .AddAttribute("emma:dialog-turn", _ => _.DialogTurn);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Group, 0, 0)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.EMMA.DerivedFrom.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Info.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Interpretation.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.OneOf.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Group.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Sequence.ElementType, 1, 1)
+                new ElementParticle(DerivedFrom.ElementType, 1, 1),
+                new ElementParticle(Info.ElementType, 1, 1),
+                new ElementParticle(Interpretation.ElementType, 1, 1),
+                new ElementParticle(OneOf.ElementType, 1, 1),
+                new ElementParticle(Group.ElementType, 1, 1),
+                new ElementParticle(Sequence.ElementType, 1, 1)
             }
         };
     }
@@ -2041,52 +1251,28 @@ public partial class Sequence : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Sequence>(deep);
 }
 
-/// <summary>
-/// <para>Defines the GroupInfo Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:group-info.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:group-info.</summary>
 public partial class GroupInfo : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "group-info");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_GroupInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "group-info"), new("http://www.w3.org/2003/04/emma", "CT_GroupInfo"));
 
-    /// <summary>
-    /// Initializes a new instance of the GroupInfo class.
-    /// </summary>
     public GroupInfo()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupInfo class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupInfo class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupInfo(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupInfo class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GroupInfo(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>ref</para>
-    /// <para>Represents the following attribute in the schema: ref</para>
-    /// </summary>
+    /// <summary>Represents ref in the schema</summary>
     public StringValue? Reference
     {
         get => GetAttribute<StringValue>();
@@ -2098,10 +1284,7 @@ public partial class GroupInfo : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<GroupInfo>()
-            .AddAttribute("ref", a => a.Reference, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            });
+            .AddAttribute("ref", _ => _.Reference, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new AnyParticle(XsdAny.Other, 0, 0)
@@ -2112,53 +1295,32 @@ public partial class GroupInfo : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupInfo>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Derivation Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:derivation.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:derivation.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.EMMA.Group" /> <c>&lt;emma:group></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Interpretation" /> <c>&lt;emma:interpretation></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.OneOf" /> <c>&lt;emma:one-of></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Sequence" /> <c>&lt;emma:sequence></c></item>
+///   <item><see cref="Group" /> <c>&lt;emma:group></c></item>
+///   <item><see cref="Interpretation" /> <c>&lt;emma:interpretation></c></item>
+///   <item><see cref="OneOf" /> <c>&lt;emma:one-of></c></item>
+///   <item><see cref="Sequence" /> <c>&lt;emma:sequence></c></item>
 /// </list>
 /// </remarks>
 public partial class Derivation : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "derivation");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Derivation");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "derivation"), new("http://www.w3.org/2003/04/emma", "CT_Derivation"));
 
-    /// <summary>
-    /// Initializes a new instance of the Derivation class.
-    /// </summary>
     public Derivation()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Derivation class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Derivation(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Derivation class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Derivation(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Derivation class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Derivation(string outerXml) : base(outerXml)
     {
     }
@@ -2167,16 +1329,16 @@ public partial class Derivation : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.EMMA.Group.ElementType, static () => new OfficeOpenXml.EMMA.Group());
-        builder.AddChild(OfficeOpenXml.EMMA.Interpretation.ElementType, static () => new OfficeOpenXml.EMMA.Interpretation());
-        builder.AddChild(OfficeOpenXml.EMMA.OneOf.ElementType, static () => new OfficeOpenXml.EMMA.OneOf());
-        builder.AddChild(OfficeOpenXml.EMMA.Sequence.ElementType, static () => new OfficeOpenXml.EMMA.Sequence());
+        builder.AddChild(Group.ElementType, static () => new Group());
+        builder.AddChild(Interpretation.ElementType, static () => new Interpretation());
+        builder.AddChild(OneOf.ElementType, static () => new OneOf());
+        builder.AddChild(Sequence.ElementType, static () => new Sequence());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
         {
-            new ElementParticle(OfficeOpenXml.EMMA.Interpretation.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.EMMA.OneOf.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.EMMA.Sequence.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.EMMA.Group.ElementType, 1, 1)
+            new ElementParticle(Interpretation.ElementType, 1, 1),
+            new ElementParticle(OneOf.ElementType, 1, 1),
+            new ElementParticle(Sequence.ElementType, 1, 1),
+            new ElementParticle(Group.ElementType, 1, 1)
         };
     }
 
@@ -2184,31 +1346,18 @@ public partial class Derivation : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Derivation>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Grammar Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:grammar.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:grammar.</summary>
 public partial class Grammar : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "grammar");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Grammar");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "grammar"), new("http://www.w3.org/2003/04/emma", "CT_Grammar"));
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>ref</para>
-    /// <para>Represents the following attribute in the schema: ref</para>
-    /// </summary>
+    /// <summary>Represents ref in the schema</summary>
     public StringValue? Reference
     {
         get => GetAttribute<StringValue>();
@@ -2220,15 +1369,15 @@ public partial class Grammar : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Grammar>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
             })
-            .AddAttribute("ref", a => a.Reference, aBuilder =>
+            .AddAttribute("ref", _ => _.Reference, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsUri = (true) });
             });
     }
 
@@ -2236,62 +1385,34 @@ public partial class Grammar : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Grammar>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Model Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:model.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:model.</summary>
 public partial class Model : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "model");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Model");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "model"), new("http://www.w3.org/2003/04/emma", "CT_Model"));
 
-    /// <summary>
-    /// Initializes a new instance of the Model class.
-    /// </summary>
     public Model()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Model(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>ref</para>
-    /// <para>Represents the following attribute in the schema: ref</para>
-    /// </summary>
+    /// <summary>Represents ref in the schema</summary>
     public StringValue? Reference
     {
         get => GetAttribute<StringValue>();
@@ -2303,15 +1424,12 @@ public partial class Model : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Model>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
             })
-            .AddAttribute("ref", a => a.Reference, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            });
+            .AddAttribute("ref", _ => _.Reference, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new AnyParticle(XsdAny.Other, 0, 0)
@@ -2322,58 +1440,33 @@ public partial class Model : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Model>(deep);
 }
 
-/// <summary>
-/// <para>Defines the EndPointInfo Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:endpoint-info.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:endpoint-info.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.EMMA.EndPoint" /> <c>&lt;emma:endpoint></c></item>
+///   <item><see cref="EndPoint" /> <c>&lt;emma:endpoint></c></item>
 /// </list>
 /// </remarks>
 public partial class EndPointInfo : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "endpoint-info");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_EndPointInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "endpoint-info"), new("http://www.w3.org/2003/04/emma", "CT_EndPointInfo"));
 
-    /// <summary>
-    /// Initializes a new instance of the EndPointInfo class.
-    /// </summary>
     public EndPointInfo()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EndPointInfo class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EndPointInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EndPointInfo class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EndPointInfo(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EndPointInfo class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public EndPointInfo(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -2384,16 +1477,16 @@ public partial class EndPointInfo : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.EMMA.EndPoint.ElementType, static () => new OfficeOpenXml.EMMA.EndPoint());
+        builder.AddChild(EndPoint.ElementType, static () => new EndPoint());
         builder.AddElement<EndPointInfo>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
         {
-            new ElementParticle(OfficeOpenXml.EMMA.EndPoint.ElementType, 1, 1)
+            new ElementParticle(EndPoint.ElementType, 1, 1)
         };
     }
 
@@ -2401,182 +1494,97 @@ public partial class EndPointInfo : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EndPointInfo>(deep);
 }
 
-/// <summary>
-/// <para>Defines the EndPoint Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:endpoint.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:endpoint.</summary>
 public partial class EndPoint : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "endpoint");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_EndPoint");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "endpoint"), new("http://www.w3.org/2003/04/emma", "CT_EndPoint"));
 
-    /// <summary>
-    /// Initializes a new instance of the EndPoint class.
-    /// </summary>
     public EndPoint()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EndPoint class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EndPoint(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EndPoint class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EndPoint(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EndPoint class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public EndPoint(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>endpoint-role</para>
-    /// <para>Represents the following attribute in the schema: emma:endpoint-role</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public EnumValue<OfficeOpenXml.EMMA.EndPointRoleValues>? EndpointRole
+    /// <summary>Represents emma:endpoint-role in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public EnumValue<EndPointRoleValues>? EndpointRole
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.EMMA.EndPointRoleValues>>();
+        get => GetAttribute<EnumValue<EndPointRoleValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>endpoint-address</para>
-    /// <para>Represents the following attribute in the schema: emma:endpoint-address</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:endpoint-address in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? EndPointAddress
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>message-id</para>
-    /// <para>Represents the following attribute in the schema: emma:message-id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:message-id in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? MessageId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>port-num</para>
-    /// <para>Represents the following attribute in the schema: emma:port-num</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:port-num in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? PortNumber
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>port-type</para>
-    /// <para>Represents the following attribute in the schema: emma:port-type</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:port-type in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? PortType
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>endpoint-pair-ref</para>
-    /// <para>Represents the following attribute in the schema: emma:endpoint-pair-ref</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:endpoint-pair-ref in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? EndpointPairRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>service-name</para>
-    /// <para>Represents the following attribute in the schema: emma:service-name</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:service-name in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? ServiceName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>media-type</para>
-    /// <para>Represents the following attribute in the schema: emma:media-type</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:media-type in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? MediaType
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>medium</para>
-    /// <para>Represents the following attribute in the schema: emma:medium</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>? Medium
+    /// <summary>Represents emma:medium in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public ListValue<EnumValue<MediumValues>>? Medium
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>>();
+        get => GetAttribute<ListValue<EnumValue<MediumValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>mode</para>
-    /// <para>Represents the following attribute in the schema: emma:mode</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:mode in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public ListValue<StringValue>? Mode
     {
         get => GetAttribute<ListValue<StringValue>>();
@@ -2588,21 +1596,21 @@ public partial class EndPoint : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<EndPoint>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true) });
             })
-            .AddAttribute("emma:endpoint-role", a => a.EndpointRole)
-            .AddAttribute("emma:endpoint-address", a => a.EndPointAddress)
-            .AddAttribute("emma:message-id", a => a.MessageId)
-            .AddAttribute("emma:port-num", a => a.PortNumber)
-            .AddAttribute("emma:port-type", a => a.PortType)
-            .AddAttribute("emma:endpoint-pair-ref", a => a.EndpointPairRef)
-            .AddAttribute("emma:service-name", a => a.ServiceName)
-            .AddAttribute("emma:media-type", a => a.MediaType)
-            .AddAttribute("emma:medium", a => a.Medium)
-            .AddAttribute("emma:mode", a => a.Mode);
+            .AddAttribute("emma:endpoint-role", _ => _.EndpointRole)
+            .AddAttribute("emma:endpoint-address", _ => _.EndPointAddress)
+            .AddAttribute("emma:message-id", _ => _.MessageId)
+            .AddAttribute("emma:port-num", _ => _.PortNumber)
+            .AddAttribute("emma:port-type", _ => _.PortType)
+            .AddAttribute("emma:endpoint-pair-ref", _ => _.EndpointPairRef)
+            .AddAttribute("emma:service-name", _ => _.ServiceName)
+            .AddAttribute("emma:media-type", _ => _.MediaType)
+            .AddAttribute("emma:medium", _ => _.Medium)
+            .AddAttribute("emma:mode", _ => _.Mode);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new AnyParticle(XsdAny.Other, 0, 0)
@@ -2613,84 +1621,48 @@ public partial class EndPoint : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EndPoint>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Node Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:node.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:node.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.EMMA.Info" /> <c>&lt;emma:info></c></item>
+///   <item><see cref="Info" /> <c>&lt;emma:info></c></item>
 /// </list>
 /// </remarks>
 public partial class Node : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "node");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Node");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "node"), new("http://www.w3.org/2003/04/emma", "CT_Node"));
 
-    /// <summary>
-    /// Initializes a new instance of the Node class.
-    /// </summary>
     public Node()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Node class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Node(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Node class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Node(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Node class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Node(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>node-number</para>
-    /// <para>Represents the following attribute in the schema: node-number</para>
-    /// </summary>
+    /// <summary>Represents node-number in the schema</summary>
     public IntegerValue? NodeNumber
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>confidence</para>
-    /// <para>Represents the following attribute in the schema: emma:confidence</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:confidence in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Confidence
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cost</para>
-    /// <para>Represents the following attribute in the schema: emma:cost</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:cost in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Cost
     {
         get => GetAttribute<DecimalValue>();
@@ -2701,24 +1673,18 @@ public partial class Node : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.EMMA.Info.ElementType, static () => new OfficeOpenXml.EMMA.Info());
+        builder.AddChild(Info.ElementType, static () => new Info());
         builder.AddElement<Node>()
-            .AddAttribute("node-number", a => a.NodeNumber, aBuilder =>
+            .AddAttribute("node-number", _ => _.NodeNumber, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { IsNonNegative = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { IsNonNegative = (true) });
             })
-            .AddAttribute("emma:confidence", a => a.Confidence, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) });
-            })
-            .AddAttribute("emma:cost", a => a.Cost, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) });
-            });
+            .AddAttribute("emma:confidence", _ => _.Confidence, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) }))
+            .AddAttribute("emma:cost", _ => _.Cost, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.EMMA.Info.ElementType, 1, 1)
+            new ElementParticle(Info.ElementType, 1, 1)
         };
     }
 
@@ -2726,198 +1692,109 @@ public partial class Node : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Node>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Arc Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:arc.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:arc.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.EMMA.Info" /> <c>&lt;emma:info></c></item>
+///   <item><see cref="Info" /> <c>&lt;emma:info></c></item>
 /// </list>
 /// </remarks>
 public partial class Arc : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "arc");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Arc");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "arc"), new("http://www.w3.org/2003/04/emma", "CT_Arc"));
 
-    /// <summary>
-    /// Initializes a new instance of the Arc class.
-    /// </summary>
     public Arc()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Arc class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Arc(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Arc class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Arc(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Arc class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Arc(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>from</para>
-    /// <para>Represents the following attribute in the schema: from</para>
-    /// </summary>
     public IntegerValue? From
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>to</para>
-    /// <para>Represents the following attribute in the schema: to</para>
-    /// </summary>
     public IntegerValue? To
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>start</para>
-    /// <para>Represents the following attribute in the schema: emma:start</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:start in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public UInt64Value? Start
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>end</para>
-    /// <para>Represents the following attribute in the schema: emma:end</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:end in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public UInt64Value? End
     {
         get => GetAttribute<UInt64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>offset-to-start</para>
-    /// <para>Represents the following attribute in the schema: emma:offset-to-start</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:offset-to-start in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? OffsetToStart
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>duration</para>
-    /// <para>Represents the following attribute in the schema: emma:duration</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:duration in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public IntegerValue? Duration
     {
         get => GetAttribute<IntegerValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>confidence</para>
-    /// <para>Represents the following attribute in the schema: emma:confidence</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:confidence in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Confidence
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cost</para>
-    /// <para>Represents the following attribute in the schema: emma:cost</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:cost in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public DecimalValue? Cost
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>lang</para>
-    /// <para>Represents the following attribute in the schema: emma:lang</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:lang in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Language
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>medium</para>
-    /// <para>Represents the following attribute in the schema: emma:medium</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
-    public ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>? Medium
+    /// <summary>Represents emma:medium in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
+    public ListValue<EnumValue<MediumValues>>? Medium
     {
-        get => GetAttribute<ListValue<EnumValue<OfficeOpenXml.EMMA.MediumValues>>>();
+        get => GetAttribute<ListValue<EnumValue<MediumValues>>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>mode</para>
-    /// <para>Represents the following attribute in the schema: emma:mode</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:mode in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public ListValue<StringValue>? Mode
     {
         get => GetAttribute<ListValue<StringValue>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>source</para>
-    /// <para>Represents the following attribute in the schema: emma:source</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma=http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:source in the schema: xmlns:emma=http://www.w3.org/2003/04/emma</summary>
     public StringValue? Source
     {
         get => GetAttribute<StringValue>();
@@ -2928,37 +1805,31 @@ public partial class Arc : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.EMMA.Info.ElementType, static () => new OfficeOpenXml.EMMA.Info());
+        builder.AddChild(Info.ElementType, static () => new Info());
         builder.AddElement<Arc>()
-            .AddAttribute("from", a => a.From, aBuilder =>
+            .AddAttribute("from", _ => _.From, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { IsNonNegative = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { IsNonNegative = (true) });
             })
-            .AddAttribute("to", a => a.To, aBuilder =>
+            .AddAttribute("to", _ => _.To, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { IsNonNegative = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { IsNonNegative = (true) });
             })
-            .AddAttribute("emma:start", a => a.Start)
-            .AddAttribute("emma:end", a => a.End)
-            .AddAttribute("emma:offset-to-start", a => a.OffsetToStart)
-            .AddAttribute("emma:duration", a => a.Duration)
-            .AddAttribute("emma:confidence", a => a.Confidence, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) });
-            })
-            .AddAttribute("emma:cost", a => a.Cost, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) });
-            })
-            .AddAttribute("emma:lang", a => a.Language)
-            .AddAttribute("emma:medium", a => a.Medium)
-            .AddAttribute("emma:mode", a => a.Mode)
-            .AddAttribute("emma:source", a => a.Source);
+            .AddAttribute("emma:start", _ => _.Start)
+            .AddAttribute("emma:end", _ => _.End)
+            .AddAttribute("emma:offset-to-start", _ => _.OffsetToStart)
+            .AddAttribute("emma:duration", _ => _.Duration)
+            .AddAttribute("emma:confidence", _ => _.Confidence, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (1L) }))
+            .AddAttribute("emma:cost", _ => _.Cost, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10000000L) }))
+            .AddAttribute("emma:lang", _ => _.Language)
+            .AddAttribute("emma:medium", _ => _.Medium)
+            .AddAttribute("emma:mode", _ => _.Mode)
+            .AddAttribute("emma:source", _ => _.Source);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.EMMA.Info.ElementType, 1, 1)
+            new ElementParticle(Info.ElementType, 1, 1)
         };
     }
 
@@ -2966,66 +1837,41 @@ public partial class Arc : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Arc>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Emma Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is emma:emma.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is emma:emma.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.EMMA.Derivation" /> <c>&lt;emma:derivation></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.EndPointInfo" /> <c>&lt;emma:endpoint-info></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Grammar" /> <c>&lt;emma:grammar></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Group" /> <c>&lt;emma:group></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Info" /> <c>&lt;emma:info></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Interpretation" /> <c>&lt;emma:interpretation></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Model" /> <c>&lt;emma:model></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.OneOf" /> <c>&lt;emma:one-of></c></item>
-///   <item><see cref="OfficeOpenXml.EMMA.Sequence" /> <c>&lt;emma:sequence></c></item>
+///   <item><see cref="Derivation" /> <c>&lt;emma:derivation></c></item>
+///   <item><see cref="EndPointInfo" /> <c>&lt;emma:endpoint-info></c></item>
+///   <item><see cref="Grammar" /> <c>&lt;emma:grammar></c></item>
+///   <item><see cref="Group" /> <c>&lt;emma:group></c></item>
+///   <item><see cref="Info" /> <c>&lt;emma:info></c></item>
+///   <item><see cref="Interpretation" /> <c>&lt;emma:interpretation></c></item>
+///   <item><see cref="Model" /> <c>&lt;emma:model></c></item>
+///   <item><see cref="OneOf" /> <c>&lt;emma:one-of></c></item>
+///   <item><see cref="Sequence" /> <c>&lt;emma:sequence></c></item>
 /// </list>
 /// </remarks>
 public partial class Emma : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "emma");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Emma");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/04/emma", "emma"), new("http://www.w3.org/2003/04/emma", "CT_Emma"));
 
-    /// <summary>
-    /// Initializes a new instance of the Emma class.
-    /// </summary>
     public Emma()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Emma class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Emma(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Emma class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Emma(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Emma class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Emma(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>version</para>
-    /// <para>Represents the following attribute in the schema: version</para>
-    /// </summary>
     public StringValue? Version
     {
         get => GetAttribute<StringValue>();
@@ -3036,33 +1882,30 @@ public partial class Emma : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.EMMA.Derivation.ElementType, static () => new OfficeOpenXml.EMMA.Derivation());
-        builder.AddChild(OfficeOpenXml.EMMA.EndPointInfo.ElementType, static () => new OfficeOpenXml.EMMA.EndPointInfo());
-        builder.AddChild(OfficeOpenXml.EMMA.Grammar.ElementType, static () => new OfficeOpenXml.EMMA.Grammar());
-        builder.AddChild(OfficeOpenXml.EMMA.Group.ElementType, static () => new OfficeOpenXml.EMMA.Group());
-        builder.AddChild(OfficeOpenXml.EMMA.Info.ElementType, static () => new OfficeOpenXml.EMMA.Info());
-        builder.AddChild(OfficeOpenXml.EMMA.Interpretation.ElementType, static () => new OfficeOpenXml.EMMA.Interpretation());
-        builder.AddChild(OfficeOpenXml.EMMA.Model.ElementType, static () => new OfficeOpenXml.EMMA.Model());
-        builder.AddChild(OfficeOpenXml.EMMA.OneOf.ElementType, static () => new OfficeOpenXml.EMMA.OneOf());
-        builder.AddChild(OfficeOpenXml.EMMA.Sequence.ElementType, static () => new OfficeOpenXml.EMMA.Sequence());
+        builder.AddChild(Derivation.ElementType, static () => new Derivation());
+        builder.AddChild(EndPointInfo.ElementType, static () => new EndPointInfo());
+        builder.AddChild(Grammar.ElementType, static () => new Grammar());
+        builder.AddChild(Group.ElementType, static () => new Group());
+        builder.AddChild(Info.ElementType, static () => new Info());
+        builder.AddChild(Interpretation.ElementType, static () => new Interpretation());
+        builder.AddChild(Model.ElementType, static () => new Model());
+        builder.AddChild(OneOf.ElementType, static () => new OneOf());
+        builder.AddChild(Sequence.ElementType, static () => new Sequence());
         builder.AddElement<Emma>()
-            .AddAttribute("version", a => a.Version, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("version", _ => _.Version, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Group, 0, 0)
         {
             new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.EMMA.Derivation.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Grammar.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Model.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.EndPointInfo.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Info.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Interpretation.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.OneOf.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Group.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.EMMA.Sequence.ElementType, 1, 1)
+                new ElementParticle(Derivation.ElementType, 1, 1),
+                new ElementParticle(Grammar.ElementType, 1, 1),
+                new ElementParticle(Model.ElementType, 1, 1),
+                new ElementParticle(EndPointInfo.ElementType, 1, 1),
+                new ElementParticle(Info.ElementType, 1, 1),
+                new ElementParticle(Interpretation.ElementType, 1, 1),
+                new ElementParticle(OneOf.ElementType, 1, 1),
+                new ElementParticle(Group.ElementType, 1, 1),
+                new ElementParticle(Sequence.ElementType, 1, 1)
             }
         };
     }
@@ -3071,15 +1914,9 @@ public partial class Emma : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Emma>(deep);
 }
 
-/// <summary>
-/// Defines the EndPointRoleValues enumeration.
-/// </summary>
 public readonly record struct EndPointRoleValues : IEnumValue, IEnumValueFactory<EndPointRoleValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new EndPointRoleValues enum instance
-    /// </summary>
     public EndPointRoleValues(string value) => _value = value;
     EndPointRoleValues IEnumValueFactory<EndPointRoleValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3093,38 +1930,17 @@ public readonly record struct EndPointRoleValues : IEnumValue, IEnumValueFactory
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "source";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// source.
-    /// <para>When the item is serialized out as xml, its value is "source".</para>
-    /// </summary>
     public static EndPointRoleValues Source => new("source");
-    /// <summary>
-    /// sink.
-    /// <para>When the item is serialized out as xml, its value is "sink".</para>
-    /// </summary>
     public static EndPointRoleValues Sink => new("sink");
-    /// <summary>
-    /// reply-to.
-    /// <para>When the item is serialized out as xml, its value is "reply-to".</para>
-    /// </summary>
+    /// <summary>Represents "reply-to" in the schema</summary>
     public static EndPointRoleValues Replyto => new("reply-to");
-    /// <summary>
-    /// router.
-    /// <para>When the item is serialized out as xml, its value is "router".</para>
-    /// </summary>
     public static EndPointRoleValues Router => new("router");
 
 }
 
-/// <summary>
-/// Defines the MediumValues enumeration.
-/// </summary>
 public readonly record struct MediumValues : IEnumValue, IEnumValueFactory<MediumValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new MediumValues enum instance
-    /// </summary>
     public MediumValues(string value) => _value = value;
     MediumValues IEnumValueFactory<MediumValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3137,33 +1953,15 @@ public readonly record struct MediumValues : IEnumValue, IEnumValueFactory<Mediu
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "acoustic";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// acoustic.
-    /// <para>When the item is serialized out as xml, its value is "acoustic".</para>
-    /// </summary>
     public static MediumValues Acoustic => new("acoustic");
-    /// <summary>
-    /// tactile.
-    /// <para>When the item is serialized out as xml, its value is "tactile".</para>
-    /// </summary>
     public static MediumValues Tactile => new("tactile");
-    /// <summary>
-    /// visual.
-    /// <para>When the item is serialized out as xml, its value is "visual".</para>
-    /// </summary>
     public static MediumValues Visual => new("visual");
 
 }
 
-/// <summary>
-/// Defines the AnchorPointValues enumeration.
-/// </summary>
 public readonly record struct AnchorPointValues : IEnumValue, IEnumValueFactory<AnchorPointValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new AnchorPointValues enum instance
-    /// </summary>
     public AnchorPointValues(string value) => _value = value;
     AnchorPointValues IEnumValueFactory<AnchorPointValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3175,28 +1973,14 @@ public readonly record struct AnchorPointValues : IEnumValue, IEnumValueFactory<
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "start";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// start.
-    /// <para>When the item is serialized out as xml, its value is "start".</para>
-    /// </summary>
     public static AnchorPointValues Start => new("start");
-    /// <summary>
-    /// end.
-    /// <para>When the item is serialized out as xml, its value is "end".</para>
-    /// </summary>
     public static AnchorPointValues End => new("end");
 
 }
 
-/// <summary>
-/// Defines the DisjunctionTypeValues enumeration.
-/// </summary>
 public readonly record struct DisjunctionTypeValues : IEnumValue, IEnumValueFactory<DisjunctionTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new DisjunctionTypeValues enum instance
-    /// </summary>
     public DisjunctionTypeValues(string value) => _value = value;
     DisjunctionTypeValues IEnumValueFactory<DisjunctionTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3210,25 +1994,11 @@ public readonly record struct DisjunctionTypeValues : IEnumValue, IEnumValueFact
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "recognition";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// recognition.
-    /// <para>When the item is serialized out as xml, its value is "recognition".</para>
-    /// </summary>
     public static DisjunctionTypeValues Recognition => new("recognition");
-    /// <summary>
-    /// understanding.
-    /// <para>When the item is serialized out as xml, its value is "understanding".</para>
-    /// </summary>
     public static DisjunctionTypeValues Understanding => new("understanding");
-    /// <summary>
-    /// multi-device.
-    /// <para>When the item is serialized out as xml, its value is "multi-device".</para>
-    /// </summary>
+    /// <summary>Represents "multi-device" in the schema</summary>
     public static DisjunctionTypeValues Multidevice => new("multi-device");
-    /// <summary>
-    /// multi-process.
-    /// <para>When the item is serialized out as xml, its value is "multi-process".</para>
-    /// </summary>
+    /// <summary>Represents "multi-process" in the schema</summary>
     public static DisjunctionTypeValues Multiprocess => new("multi-process");
 
 }

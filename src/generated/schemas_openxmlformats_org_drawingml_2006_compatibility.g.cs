@@ -16,19 +16,13 @@ namespace OfficeOpenXml.Drawing.LegacyCompatibility;
 
 /// <summary>
 /// <para>Legacy Drawing Object.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is comp:legacyDrawing.</para>
 /// </summary>
 public partial class LegacyDrawing : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/compatibility", "legacyDrawing");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/compatibility", "CT_Compat");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/compatibility", "legacyDrawing"), new("http://schemas.openxmlformats.org/drawingml/2006/compatibility", "CT_Compat"));
 
-    /// <summary>
-    /// <para>Shape ID</para>
-    /// <para>Represents the following attribute in the schema: spid</para>
-    /// </summary>
+    /// <summary>Represents spid in the schema</summary>
     public StringValue? ShapeId
     {
         get => GetAttribute<StringValue>();
@@ -40,10 +34,10 @@ public partial class LegacyDrawing : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<LegacyDrawing>()
-            .AddAttribute("spid", a => a.ShapeId, aBuilder =>
+            .AddAttribute("spid", _ => _.ShapeId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("comp:spid"), true, null));
     }

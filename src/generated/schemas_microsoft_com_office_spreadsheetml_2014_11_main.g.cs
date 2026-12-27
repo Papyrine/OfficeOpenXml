@@ -15,49 +15,31 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2016.ExcelAc;
 
 /// <summary>
-/// <para>Defines the ModelTimeGroupings Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x16:modelTimeGroupings.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.ExcelAc.ModelTimeGrouping" /> <c>&lt;x16:modelTimeGrouping></c></item>
+///   <item><see cref="ModelTimeGrouping" /> <c>&lt;x16:modelTimeGrouping></c></item>
 /// </list>
 /// </remarks>
 public partial class ModelTimeGroupings : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "modelTimeGroupings");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "CT_ModelTimeGroupings");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "modelTimeGroupings"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "CT_ModelTimeGroupings"));
 
-    /// <summary>
-    /// Initializes a new instance of the ModelTimeGroupings class.
-    /// </summary>
     public ModelTimeGroupings()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModelTimeGroupings class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ModelTimeGroupings(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModelTimeGroupings class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ModelTimeGroupings(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModelTimeGroupings class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ModelTimeGroupings(string outerXml) : base(outerXml)
     {
     }
@@ -67,10 +49,10 @@ public partial class ModelTimeGroupings : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.ExcelAc.ModelTimeGrouping.ElementType, static () => new OfficeOpenXml.Office2016.ExcelAc.ModelTimeGrouping());
+        builder.AddChild(ModelTimeGrouping.ElementType, static () => new ModelTimeGrouping());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.ExcelAc.ModelTimeGrouping.ElementType, 1, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(ModelTimeGrouping.ElementType, 1, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -79,77 +61,50 @@ public partial class ModelTimeGroupings : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ModelTimeGrouping Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x16:modelTimeGrouping.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.ExcelAc.CalculatedTimeColumn" /> <c>&lt;x16:calculatedTimeColumn></c></item>
+///   <item><see cref="CalculatedTimeColumn" /> <c>&lt;x16:calculatedTimeColumn></c></item>
 /// </list>
 /// </remarks>
 public partial class ModelTimeGrouping : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "modelTimeGrouping");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "CT_ModelTimeGrouping");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "modelTimeGrouping"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "CT_ModelTimeGrouping"));
 
-    /// <summary>
-    /// Initializes a new instance of the ModelTimeGrouping class.
-    /// </summary>
     public ModelTimeGrouping()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModelTimeGrouping class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ModelTimeGrouping(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModelTimeGrouping class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ModelTimeGrouping(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModelTimeGrouping class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ModelTimeGrouping(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>tableName, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: tableName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? TableName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>columnName, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: columnName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? ColumnName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>columnId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: columnId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? ColumnId
     {
         get => GetAttribute<StringValue>();
@@ -161,23 +116,14 @@ public partial class ModelTimeGrouping : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.ExcelAc.CalculatedTimeColumn.ElementType, static () => new OfficeOpenXml.Office2016.ExcelAc.CalculatedTimeColumn());
+        builder.AddChild(CalculatedTimeColumn.ElementType, static () => new CalculatedTimeColumn());
         builder.AddElement<ModelTimeGrouping>()
-            .AddAttribute("tableName", a => a.TableName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("columnName", a => a.ColumnName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("columnId", a => a.ColumnId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("tableName", _ => _.TableName, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("columnName", _ => _.ColumnName, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("columnId", _ => _.ColumnId, _ => _.AddValidator(RequiredValidator.Instance));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.ExcelAc.CalculatedTimeColumn.ElementType, 1, 0, version: FileFormatVersions.Office2016)
+            new ElementParticle(CalculatedTimeColumn.ElementType, 1, 0, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -186,50 +132,35 @@ public partial class ModelTimeGrouping : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CalculatedTimeColumn Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x16:calculatedTimeColumn.</para>
 /// </summary>
 public partial class CalculatedTimeColumn : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "calculatedTimeColumn");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "CT_CalculatedTimeColumn");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "calculatedTimeColumn"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "CT_CalculatedTimeColumn"));
 
-    /// <summary>
-    /// <para>columnName, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: columnName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? ColumnName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>columnId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: columnId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? ColumnId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>contentType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: contentType</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.ExcelAc.ModelTimeGroupingContentType>? ContentType
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<ModelTimeGroupingContentType>? ContentType
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.ExcelAc.ModelTimeGroupingContentType>>();
+        get => GetAttribute<EnumValue<ModelTimeGroupingContentType>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>isSelected, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: isSelected</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? IsSelected
     {
         get => GetAttribute<BooleanValue>();
@@ -242,37 +173,19 @@ public partial class CalculatedTimeColumn : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<CalculatedTimeColumn>()
-            .AddAttribute("columnName", a => a.ColumnName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("columnId", a => a.ColumnId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("contentType", a => a.ContentType, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("isSelected", a => a.IsSelected, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("columnName", _ => _.ColumnName, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("columnId", _ => _.ColumnId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("contentType", _ => _.ContentType, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("isSelected", _ => _.IsSelected, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CalculatedTimeColumn>(deep);
 }
 
-/// <summary>
-/// Defines the ModelTimeGroupingContentType enumeration.
-/// </summary>
 public readonly record struct ModelTimeGroupingContentType : IEnumValue, IEnumValueFactory<ModelTimeGroupingContentType>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ModelTimeGroupingContentType enum instance
-    /// </summary>
     public ModelTimeGroupingContentType(string value) => _value = value;
     ModelTimeGroupingContentType IEnumValueFactory<ModelTimeGroupingContentType>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -291,50 +204,14 @@ public readonly record struct ModelTimeGroupingContentType : IEnumValue, IEnumVa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "years";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// years.
-    /// <para>When the item is serialized out as xml, its value is "years".</para>
-    /// </summary>
     public static ModelTimeGroupingContentType Years => new("years");
-    /// <summary>
-    /// quarters.
-    /// <para>When the item is serialized out as xml, its value is "quarters".</para>
-    /// </summary>
     public static ModelTimeGroupingContentType Quarters => new("quarters");
-    /// <summary>
-    /// monthsindex.
-    /// <para>When the item is serialized out as xml, its value is "monthsindex".</para>
-    /// </summary>
     public static ModelTimeGroupingContentType Monthsindex => new("monthsindex");
-    /// <summary>
-    /// months.
-    /// <para>When the item is serialized out as xml, its value is "months".</para>
-    /// </summary>
     public static ModelTimeGroupingContentType Months => new("months");
-    /// <summary>
-    /// daysindex.
-    /// <para>When the item is serialized out as xml, its value is "daysindex".</para>
-    /// </summary>
     public static ModelTimeGroupingContentType Daysindex => new("daysindex");
-    /// <summary>
-    /// days.
-    /// <para>When the item is serialized out as xml, its value is "days".</para>
-    /// </summary>
     public static ModelTimeGroupingContentType Days => new("days");
-    /// <summary>
-    /// hours.
-    /// <para>When the item is serialized out as xml, its value is "hours".</para>
-    /// </summary>
     public static ModelTimeGroupingContentType Hours => new("hours");
-    /// <summary>
-    /// minutes.
-    /// <para>When the item is serialized out as xml, its value is "minutes".</para>
-    /// </summary>
     public static ModelTimeGroupingContentType Minutes => new("minutes");
-    /// <summary>
-    /// seconds.
-    /// <para>When the item is serialized out as xml, its value is "seconds".</para>
-    /// </summary>
     public static ModelTimeGroupingContentType Seconds => new("seconds");
 
 }

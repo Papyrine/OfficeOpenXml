@@ -15,49 +15,31 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2019.Drawing.Chart;
 
 /// <summary>
-/// <para>Defines the DataDisplayOptions16 Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c16r3:dataDisplayOptions16.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse" /> <c>&lt;c16r3:dispNaAsBlank></c></item>
 /// </list>
 /// </remarks>
 public partial class DataDisplayOptions16 : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/03/chart", "dataDisplayOptions16");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/03/chart", "CT_DataDisplayOptions16");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/03/chart", "dataDisplayOptions16"), new("http://schemas.microsoft.com/office/drawing/2017/03/chart", "CT_DataDisplayOptions16"));
 
-    /// <summary>
-    /// Initializes a new instance of the DataDisplayOptions16 class.
-    /// </summary>
     public DataDisplayOptions16()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataDisplayOptions16 class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataDisplayOptions16(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataDisplayOptions16 class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DataDisplayOptions16(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DataDisplayOptions16 class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DataDisplayOptions16(string outerXml) : base(outerXml)
     {
     }
@@ -67,24 +49,18 @@ public partial class DataDisplayOptions16 : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse());
+        builder.AddChild(BooleanFalse.ElementType, static () => new BooleanFalse());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse.ElementType, 0, 1, version: FileFormatVersions.Office2019)
+            new ElementParticle(BooleanFalse.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
     }
 
-    /// <summary>
-    /// <para>BooleanFalse.</para>
-    /// <para>Represents the following element tag in the schema: c16r3:dispNaAsBlank.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:c16r3 = http://schemas.microsoft.com/office/drawing/2017/03/chart
-    /// </remarks>
-    public OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse? BooleanFalse
+    /// <summary>Represents c16r3:dispNaAsBlank. xmlns:c16r3 = http://schemas.microsoft.com/office/drawing/2017/03/chart</summary>
+    public BooleanFalse? BooleanFalse
     {
-        get => GetElement(OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse.ElementType) as OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse;
-        set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse.ElementType);
+        get => GetElement(BooleanFalse.ElementType) as BooleanFalse;
+        set => SetElement(value, BooleanFalse.ElementType);
     }
 
     /// <inheritdoc/>
@@ -92,23 +68,14 @@ public partial class DataDisplayOptions16 : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the BooleanFalse Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c16r3:dispNaAsBlank.</para>
 /// </summary>
 public partial class BooleanFalse : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/03/chart", "dispNaAsBlank");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/03/chart", "CT_BooleanFalse");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/03/chart", "dispNaAsBlank"), new("http://schemas.microsoft.com/office/drawing/2017/03/chart", "CT_BooleanFalse"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: c16r3:val</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:c16r3=http://schemas.microsoft.com/office/drawing/2017/03/chart
-    /// </remarks>
+    /// <summary>Only available in Office 2019 and later. Represents c16r3:val in the schema: xmlns:c16r3=http://schemas.microsoft.com/office/drawing/2017/03/chart</summary>
     public BooleanValue? Val
     {
         get => GetAttribute<BooleanValue>();
@@ -121,10 +88,7 @@ public partial class BooleanFalse : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<BooleanFalse>()
-            .AddAttribute("c16r3:val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2019));
-            });
+            .AddAttribute("c16r3:val", _ => _.Val, _ => _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2019)));
     }
 
     /// <inheritdoc/>

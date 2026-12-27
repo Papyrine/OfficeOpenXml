@@ -15,20 +15,14 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2019.Presentation;
 
 /// <summary>
-/// <para>Defines the ReadonlyRecommended Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p1710:readonlyRecommended.</para>
 /// </summary>
 public partial class ReadonlyRecommended : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2017/10/main", "readonlyRecommended");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2017/10/main", "CT_ReadonlyRecommended");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2017/10/main", "readonlyRecommended"), new("http://schemas.microsoft.com/office/powerpoint/2017/10/main", "CT_ReadonlyRecommended"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2019 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Val
     {
         get => GetAttribute<BooleanValue>();
@@ -41,10 +35,7 @@ public partial class ReadonlyRecommended : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddElement<ReadonlyRecommended>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>

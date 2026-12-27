@@ -14,50 +14,29 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.LongProperties;
 
-/// <summary>
-/// <para>Defines the LongProperties Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is lp:LongProperties.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is lp:LongProperties.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.LongProperties.LongProperty" /> <c>&lt;lp:LongProp></c></item>
+///   <item><see cref="LongProperty" /> <c>&lt;lp:LongProp></c></item>
 /// </list>
 /// </remarks>
 public partial class LongProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "LongProperties");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "CT_LongProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "LongProperties"), new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "CT_LongProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the LongProperties class.
-    /// </summary>
     public LongProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LongProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LongProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LongProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LongProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LongProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LongProperties(string outerXml) : base(outerXml)
     {
     }
@@ -66,10 +45,10 @@ public partial class LongProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Office.LongProperties.LongProperty.ElementType, static () => new OfficeOpenXml.Office.LongProperties.LongProperty());
+        builder.AddChild(LongProperty.ElementType, static () => new LongProperty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.LongProperties.LongProperty.ElementType, 0, 0)
+            new ElementParticle(LongProperty.ElementType, 0, 0)
         };
     }
 
@@ -77,28 +56,15 @@ public partial class LongProperties : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LongProperties>(deep);
 }
 
-/// <summary>
-/// <para>Defines the LongProperty Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is lp:LongProp.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is lp:LongProp.</summary>
 public partial class LongProperty : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "LongProp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "CT_LongProp");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "LongProp"), new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "CT_LongProp"));
 
-    /// <summary>
-    /// Initializes a new instance of the LongProperty class.
-    /// </summary>
     public LongProperty()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LongProperty class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public LongProperty(string text) : base(text)
     {
     }
@@ -108,10 +74,6 @@ public partial class LongProperty : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
@@ -123,7 +85,7 @@ public partial class LongProperty : OpenXmlLeafTextElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<LongProperty>()
-            .AddAttribute("name", a => a.Name);
+            .AddAttribute("name", _ => _.Name);
     }
 
     /// <inheritdoc/>

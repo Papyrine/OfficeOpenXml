@@ -17,40 +17,28 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2013.PowerPoint;
 
 /// <summary>
-/// <para>Defines the PresetTransition Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p15:prstTrans.</para>
 /// </summary>
 public partial class PresetTransition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "prstTrans");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_PresetTransition");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/main", "prstTrans"), new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_PresetTransition"));
 
-    /// <summary>
-    /// <para>prst, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: prst</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents prst in the schema</summary>
     public StringValue? Preset
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>invX, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: invX</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? InvX
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>invY, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: invY</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? InvY
     {
         get => GetAttribute<BooleanValue>();
@@ -63,9 +51,9 @@ public partial class PresetTransition : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<PresetTransition>()
-            .AddAttribute("prst", a => a.Preset)
-            .AddAttribute("invX", a => a.InvX)
-            .AddAttribute("invY", a => a.InvY);
+            .AddAttribute("prst", _ => _.Preset)
+            .AddAttribute("invX", _ => _.InvX)
+            .AddAttribute("invY", _ => _.InvY);
     }
 
     /// <inheritdoc/>
@@ -73,30 +61,21 @@ public partial class PresetTransition : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the PresenceInfo Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p15:presenceInfo.</para>
 /// </summary>
 public partial class PresenceInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "presenceInfo");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_PresenceInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/main", "presenceInfo"), new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_PresenceInfo"));
 
-    /// <summary>
-    /// <para>userId, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: userId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? UserId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>providerId, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: providerId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? ProviderId
     {
         get => GetAttribute<StringValue>();
@@ -109,14 +88,8 @@ public partial class PresenceInfo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<PresenceInfo>()
-            .AddAttribute("userId", a => a.UserId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("providerId", a => a.ProviderId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("userId", _ => _.UserId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("providerId", _ => _.ProviderId, _ => _.AddValidator(RequiredValidator.Instance));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("p15:providerId"), 1, 100) { Application = ApplicationType.PowerPoint, Version = FileFormatVersions.Office2013 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("p15:userId"), 1, 300) { Application = ApplicationType.PowerPoint, Version = FileFormatVersions.Office2013 });
     }
@@ -126,57 +99,36 @@ public partial class PresenceInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ThreadingInfo Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p15:threadingInfo.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.ParentCommentIdentifier" /> <c>&lt;p15:parentCm></c></item>
 /// </list>
 /// </remarks>
 public partial class ThreadingInfo : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "threadingInfo");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_CommentThreading");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/main", "threadingInfo"), new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_CommentThreading"));
 
-    /// <summary>
-    /// Initializes a new instance of the ThreadingInfo class.
-    /// </summary>
     public ThreadingInfo()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ThreadingInfo class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ThreadingInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ThreadingInfo class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ThreadingInfo(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ThreadingInfo class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ThreadingInfo(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>timeZoneBias, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: timeZoneBias</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public Int32Value? TimeZoneBias
     {
         get => GetAttribute<Int32Value>();
@@ -188,26 +140,20 @@ public partial class ThreadingInfo : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddChild(OfficeOpenXml.Office2013.PowerPoint.ParentCommentIdentifier.ElementType, static () => new OfficeOpenXml.Office2013.PowerPoint.ParentCommentIdentifier());
+        builder.AddChild(ParentCommentIdentifier.ElementType, static () => new ParentCommentIdentifier());
         builder.AddElement<ThreadingInfo>()
-            .AddAttribute("timeZoneBias", a => a.TimeZoneBias);
+            .AddAttribute("timeZoneBias", _ => _.TimeZoneBias);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.PowerPoint.ParentCommentIdentifier.ElementType, 0, 1, version: FileFormatVersions.Office2013)
+            new ElementParticle(ParentCommentIdentifier.ElementType, 0, 1, version: FileFormatVersions.Office2013)
         };
     }
 
-    /// <summary>
-    /// <para>ParentCommentIdentifier.</para>
-    /// <para>Represents the following element tag in the schema: p15:parentCm.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p15 = http://schemas.microsoft.com/office/powerpoint/2012/main
-    /// </remarks>
-    public OfficeOpenXml.Office2013.PowerPoint.ParentCommentIdentifier? ParentCommentIdentifier
+    /// <summary>Represents p15:parentCm. xmlns:p15 = http://schemas.microsoft.com/office/powerpoint/2012/main</summary>
+    public ParentCommentIdentifier? ParentCommentIdentifier
     {
-        get => GetElement(OfficeOpenXml.Office2013.PowerPoint.ParentCommentIdentifier.ElementType) as OfficeOpenXml.Office2013.PowerPoint.ParentCommentIdentifier;
-        set => SetElement(value, OfficeOpenXml.Office2013.PowerPoint.ParentCommentIdentifier.ElementType);
+        get => GetElement(ParentCommentIdentifier.ElementType) as ParentCommentIdentifier;
+        set => SetElement(value, ParentCommentIdentifier.ElementType);
     }
 
     /// <inheritdoc/>
@@ -215,50 +161,32 @@ public partial class ThreadingInfo : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SlideGuideList Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p15:sldGuideLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.ExtensionList" /> <c>&lt;p15:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.ExtendedGuide" /> <c>&lt;p15:guide></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;p15:extLst></c></item>
+///   <item><see cref="ExtendedGuide" /> <c>&lt;p15:guide></c></item>
 /// </list>
 /// </remarks>
 public partial class SlideGuideList : ExtendedGuideList
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "sldGuideLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ExtendedGuideList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/main", "sldGuideLst"), new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ExtendedGuideList"));
 
-    /// <summary>
-    /// Initializes a new instance of the SlideGuideList class.
-    /// </summary>
     public SlideGuideList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlideGuideList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlideGuideList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlideGuideList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SlideGuideList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SlideGuideList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SlideGuideList(string outerXml) : base(outerXml)
     {
     }
@@ -270,8 +198,8 @@ public partial class SlideGuideList : ExtendedGuideList
         builder.Availability = FileFormatVersions.Office2013;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.PowerPoint.ExtendedGuide.ElementType, 0, 0, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeOpenXml.Office2013.PowerPoint.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
+            new ElementParticle(ExtendedGuide.ElementType, 0, 0, version: FileFormatVersions.Office2013),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
         };
     }
 
@@ -280,50 +208,32 @@ public partial class SlideGuideList : ExtendedGuideList
 }
 
 /// <summary>
-/// <para>Defines the NotesGuideList Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p15:notesGuideLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.ExtensionList" /> <c>&lt;p15:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.ExtendedGuide" /> <c>&lt;p15:guide></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;p15:extLst></c></item>
+///   <item><see cref="ExtendedGuide" /> <c>&lt;p15:guide></c></item>
 /// </list>
 /// </remarks>
 public partial class NotesGuideList : ExtendedGuideList
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "notesGuideLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ExtendedGuideList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/main", "notesGuideLst"), new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ExtendedGuideList"));
 
-    /// <summary>
-    /// Initializes a new instance of the NotesGuideList class.
-    /// </summary>
     public NotesGuideList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NotesGuideList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NotesGuideList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NotesGuideList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NotesGuideList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NotesGuideList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public NotesGuideList(string outerXml) : base(outerXml)
     {
     }
@@ -335,8 +245,8 @@ public partial class NotesGuideList : ExtendedGuideList
         builder.Availability = FileFormatVersions.Office2013;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.PowerPoint.ExtendedGuide.ElementType, 0, 0, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeOpenXml.Office2013.PowerPoint.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
+            new ElementParticle(ExtendedGuide.ElementType, 0, 0, version: FileFormatVersions.Office2013),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
         };
     }
 
@@ -344,51 +254,30 @@ public partial class NotesGuideList : ExtendedGuideList
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NotesGuideList>(deep);
 }
 
-/// <summary>
-/// <para>Defines the ExtendedGuideList Class.</para>
-/// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2013 and above.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.ExtensionList" /> <c>&lt;p15:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.ExtendedGuide" /> <c>&lt;p15:guide></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;p15:extLst></c></item>
+///   <item><see cref="ExtendedGuide" /> <c>&lt;p15:guide></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class ExtendedGuideList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ExtendedGuideList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ExtendedGuideList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtendedGuideList class.
-    /// </summary>
     protected ExtendedGuideList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtendedGuideList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected ExtendedGuideList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtendedGuideList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected ExtendedGuideList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtendedGuideList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected ExtendedGuideList(string outerXml) : base(outerXml)
     {
     }
@@ -396,26 +285,20 @@ public abstract partial class ExtendedGuideList : OpenXmlCompositeElement
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Office2013.PowerPoint.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2013.PowerPoint.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2013.PowerPoint.ExtendedGuide.ElementType, static () => new OfficeOpenXml.Office2013.PowerPoint.ExtendedGuide());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(ExtendedGuide.ElementType, static () => new ExtendedGuide());
     }
 }
 
 /// <summary>
-/// <para>Defines the ChartTrackingReferenceBased Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p15:chartTrackingRefBased.</para>
 /// </summary>
 public partial class ChartTrackingReferenceBased : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "chartTrackingRefBased");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ChartTrackingRefBased");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/main", "chartTrackingRefBased"), new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ChartTrackingRefBased"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? Val
     {
         get => GetAttribute<BooleanValue>();
@@ -428,10 +311,7 @@ public partial class ChartTrackingReferenceBased : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<ChartTrackingReferenceBased>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -439,30 +319,21 @@ public partial class ChartTrackingReferenceBased : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ParentCommentIdentifier Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p15:parentCm.</para>
 /// </summary>
 public partial class ParentCommentIdentifier : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "parentCm");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ParentCommentIdentifier");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/main", "parentCm"), new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ParentCommentIdentifier"));
 
-    /// <summary>
-    /// <para>authorId, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: authorId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public UInt32Value? AuthorId
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>idx, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents idx in the schema</summary>
     public UInt32Value? Index
     {
         get => GetAttribute<UInt32Value>();
@@ -475,8 +346,8 @@ public partial class ParentCommentIdentifier : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<ParentCommentIdentifier>()
-            .AddAttribute("authorId", a => a.AuthorId)
-            .AddAttribute("idx", a => a.Index);
+            .AddAttribute("authorId", _ => _.AuthorId)
+            .AddAttribute("idx", _ => _.Index);
     }
 
     /// <inheritdoc/>
@@ -484,12 +355,11 @@ public partial class ParentCommentIdentifier : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ColorType Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p15:clr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -501,37 +371,20 @@ public partial class ParentCommentIdentifier : OpenXmlLeafElement
 /// </remarks>
 public partial class ColorType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "clr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Color");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/main", "clr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Color"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColorType class.
-    /// </summary>
     public ColorType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColorType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColorType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColorType(string outerXml) : base(outerXml)
     {
     }
@@ -564,78 +417,42 @@ public partial class ColorType : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>RGB Color Model - Percentage Variant.</para>
-    /// <para>Represents the following element tag in the schema: a:scrgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:scrgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.RgbColorModelPercentage? RgbColorModelPercentage
     {
         get => GetElement(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType) as OfficeOpenXml.Drawing.RgbColorModelPercentage;
         set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType);
     }
 
-    /// <summary>
-    /// <para>RGB Color Model - Hex Variant.</para>
-    /// <para>Represents the following element tag in the schema: a:srgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:srgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.RgbColorModelHex? RgbColorModelHex
     {
         get => GetElement(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType) as OfficeOpenXml.Drawing.RgbColorModelHex;
         set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelHex.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hue, Saturation, Luminance Color Model.</para>
-    /// <para>Represents the following element tag in the schema: a:hslClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:hslClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.HslColor? HslColor
     {
         get => GetElement(OfficeOpenXml.Drawing.HslColor.ElementType) as OfficeOpenXml.Drawing.HslColor;
         set => SetElement(value, OfficeOpenXml.Drawing.HslColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>System Color.</para>
-    /// <para>Represents the following element tag in the schema: a:sysClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:sysClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SystemColor? SystemColor
     {
         get => GetElement(OfficeOpenXml.Drawing.SystemColor.ElementType) as OfficeOpenXml.Drawing.SystemColor;
         set => SetElement(value, OfficeOpenXml.Drawing.SystemColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Scheme Color.</para>
-    /// <para>Represents the following element tag in the schema: a:schemeClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:schemeClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SchemeColor? SchemeColor
     {
         get => GetElement(OfficeOpenXml.Drawing.SchemeColor.ElementType) as OfficeOpenXml.Drawing.SchemeColor;
         set => SetElement(value, OfficeOpenXml.Drawing.SchemeColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Preset Color.</para>
-    /// <para>Represents the following element tag in the schema: a:prstClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:prstClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.PresetColor? PresetColor
     {
         get => GetElement(OfficeOpenXml.Drawing.PresetColor.ElementType) as OfficeOpenXml.Drawing.PresetColor;
@@ -647,49 +464,31 @@ public partial class ColorType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ExtensionList Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p15:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Presentation.Extension" /> <c>&lt;p:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/main", "extLst"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -717,12 +516,11 @@ public partial class ExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ExtendedGuide Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is p15:guide.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.ColorType" /> <c>&lt;p15:clr></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.ExtensionList" /> <c>&lt;p15:extLst></c></item>
@@ -730,85 +528,53 @@ public partial class ExtensionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class ExtendedGuide : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "guide");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ExtendedGuide");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/main", "guide"), new("http://schemas.microsoft.com/office/powerpoint/2012/main", "CT_ExtendedGuide"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtendedGuide class.
-    /// </summary>
     public ExtendedGuide()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtendedGuide class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtendedGuide(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtendedGuide class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtendedGuide(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtendedGuide class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtendedGuide(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>orient, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: orient</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents orient in the schema</summary>
     public EnumValue<OfficeOpenXml.Presentation.DirectionValues>? Orientation
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.DirectionValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>pos, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: pos</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents pos in the schema</summary>
     public Int32Value? Position
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>userDrawn, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: userDrawn</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents userDrawn in the schema</summary>
     public BooleanValue? IsUserDrawn
     {
         get => GetAttribute<BooleanValue>();
@@ -820,51 +586,33 @@ public partial class ExtendedGuide : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddChild(OfficeOpenXml.Office2013.PowerPoint.ColorType.ElementType, static () => new OfficeOpenXml.Office2013.PowerPoint.ColorType());
-        builder.AddChild(OfficeOpenXml.Office2013.PowerPoint.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2013.PowerPoint.ExtensionList());
+        builder.AddChild(ColorType.ElementType, static () => new ColorType());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddElement<ExtendedGuide>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("name", a => a.Name)
-            .AddAttribute("orient", a => a.Orientation, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("pos", a => a.Position)
-            .AddAttribute("userDrawn", a => a.IsUserDrawn);
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("name", _ => _.Name)
+            .AddAttribute("orient", _ => _.Orientation, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("pos", _ => _.Position)
+            .AddAttribute("userDrawn", _ => _.IsUserDrawn);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2013.PowerPoint.ColorType.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeOpenXml.Office2013.PowerPoint.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
+            new ElementParticle(ColorType.ElementType, 1, 1, version: FileFormatVersions.Office2013),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
         };
     }
 
-    /// <summary>
-    /// <para>ColorType.</para>
-    /// <para>Represents the following element tag in the schema: p15:clr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p15 = http://schemas.microsoft.com/office/powerpoint/2012/main
-    /// </remarks>
-    public OfficeOpenXml.Office2013.PowerPoint.ColorType? ColorType
+    /// <summary>Represents p15:clr. xmlns:p15 = http://schemas.microsoft.com/office/powerpoint/2012/main</summary>
+    public ColorType? ColorType
     {
-        get => GetElement(OfficeOpenXml.Office2013.PowerPoint.ColorType.ElementType) as OfficeOpenXml.Office2013.PowerPoint.ColorType;
-        set => SetElement(value, OfficeOpenXml.Office2013.PowerPoint.ColorType.ElementType);
+        get => GetElement(ColorType.ElementType) as ColorType;
+        set => SetElement(value, ColorType.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: p15:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:p15 = http://schemas.microsoft.com/office/powerpoint/2012/main
-    /// </remarks>
-    public OfficeOpenXml.Office2013.PowerPoint.ExtensionList? ExtensionList
+    /// <summary>Represents p15:extLst. xmlns:p15 = http://schemas.microsoft.com/office/powerpoint/2012/main</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2013.PowerPoint.ExtensionList.ElementType) as OfficeOpenXml.Office2013.PowerPoint.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2013.PowerPoint.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>

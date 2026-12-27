@@ -30,6 +30,8 @@ static class SampleData
           { "Name": "s:CT_Document/s:document", "ClassName": "Document", "PartClassName": "MainDocumentPart" },
           { "Name": "s:CT_Slide/s:slide", "ClassName": "Slide", "PartClassName": "SlidePart" },
           { "Name": "s:CT_Settings/s:settings", "ClassName": "Settings" },
+          { "Name": "s:CT_Note/s:note", "ClassName": "Note" },
+          { "Name": "s:CT_Annotation/s:annotation", "ClassName": "Annotation" },
           { "Name": "s:CT_Shape/", "ClassName": "ShapeType" },
           { "Name": "xsd:string/s:text", "ClassName": "Text" },
           { "Name": "s14:CT_Effect/s14:effect", "ClassName": "Effect" }
@@ -78,10 +80,15 @@ static class SampleData
                     { "Name": "EnumValidator", "Type": "s:ST_Align", "UnionId": 0 },
                     { "Name": "NumberValidator", "Type": "xsd:int", "UnionId": 0 }
                   ]
+                },
+                {
+                  "QName": ":settings",
+                  "Type": "StringValue",
+                  "PropertyComments": "Settings"
                 }
               ],
               "Children": [
-                { "Name": "xsd:string/s:text", "PropertyName": "Text" },
+                { "Name": "xsd:string/s:text", "PropertyName": "Text", "PropertyComments": "Sample text" },
                 { "Name": "s14:CT_Effect/s14:effect", "PropertyName": "Effect", "PropertyComments": "Text effect" }
               ],
               "Particle": {
@@ -92,6 +99,9 @@ static class SampleData
                     "Kind": "Choice",
                     "Items": [
                       { "Name": "s14:CT_Effect/s14:effect", "InitialVersion": "Office2010" },
+                      { "Name": "s:CT_Settings/s:settings" },
+                      { "Name": "s:CT_Note/s:note" },
+                      { "Name": "s:CT_Annotation/s:annotation" },
                       { "Kind": "Any", "Namespace": "##other" }
                     ]
                   }
@@ -103,12 +113,50 @@ static class SampleData
               "Summary": "Sample slide.",
               "Part": "SlidePart",
               "BaseClass": "OpenXmlLeafElement",
-              "IsLeafElement": true
+              "IsLeafElement": true,
+              "Attributes": [
+                {
+                  "QName": ":id",
+                  "Type": "UInt32Value",
+                  "PropertyComments": "id",
+                  "Validators": [
+                    { "Name": "RequiredValidator" }
+                  ]
+                },
+                {
+                  "QName": "s:name",
+                  "Type": "StringValue",
+                  "PropertyComments": "Slide Name"
+                },
+                {
+                  "QName": ":rot",
+                  "PropertyName": "Rotation",
+                  "Type": "Int32Value",
+                  "PropertyComments": "Rotation"
+                },
+                {
+                  "QName": ":sourceLinked",
+                  "Type": "BooleanValue",
+                  "PropertyComments": "Linked to Source"
+                }
+              ]
             },
             {
               "Name": "s:CT_Settings/s:settings",
-              "Summary": "Sample settings.",
+              "Summary": "Defines the Settings Class.",
               "BaseClass": "OpenXmlPartRootElement",
+              "IsLeafElement": true
+            },
+            {
+              "Name": "s:CT_Note/s:note",
+              "Summary": "Sample note.",
+              "BaseClass": "OpenXmlLeafElement",
+              "IsLeafElement": true
+            },
+            {
+              "Name": "s:CT_Annotation/s:annotation",
+              "Summary": "Has the name of a method of OpenXmlElement.",
+              "BaseClass": "OpenXmlLeafElement",
               "IsLeafElement": true
             },
             {
@@ -129,9 +177,21 @@ static class SampleData
             {
               "Type": "s:ST_Align",
               "Name": "AlignValues",
+              "Summary": "Align Types",
               "Facets": [
                 { "Value": "far-left", "Comments": "Far left" },
-                { "Value": "start", "Name": "Start", "Version": "Office2010" }
+                { "Value": "start", "Name": "Start", "Version": "Office2010" },
+                { "Value": "ctr", "Name": "Center", "Comments": "Between the margins" },
+                { "Value": "end" },
+                { "Value": "b", "Name": "Bottom", "Comments": "Align Enum ( Bottom )" }
+              ]
+            },
+            {
+              "Type": "s:ST_Mode",
+              "Name": "ModeValues",
+              "Summary": "How the document opens",
+              "Facets": [
+                { "Value": "edit" }
               ]
             }
           ]

@@ -15,40 +15,28 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2013.Word.Drawing;
 
 /// <summary>
-/// <para>Defines the WebVideoProperty Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is wp15:webVideoPr.</para>
 /// </summary>
 public partial class WebVideoProperty : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2012/wordprocessingDrawing", "webVideoPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2012/wordprocessingDrawing", "CT_WebVideoPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordprocessingDrawing", "webVideoPr"), new("http://schemas.microsoft.com/office/word/2012/wordprocessingDrawing", "CT_WebVideoPr"));
 
-    /// <summary>
-    /// <para>embeddedHtml, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: embeddedHtml</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? EmbeddedHtml
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>h, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: h</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents h in the schema</summary>
     public UInt32Value? Height
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>w, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: w</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents w in the schema</summary>
     public UInt32Value? Width
     {
         get => GetAttribute<UInt32Value>();
@@ -61,9 +49,9 @@ public partial class WebVideoProperty : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<WebVideoProperty>()
-            .AddAttribute("embeddedHtml", a => a.EmbeddedHtml)
-            .AddAttribute("h", a => a.Height)
-            .AddAttribute("w", a => a.Width);
+            .AddAttribute("embeddedHtml", _ => _.EmbeddedHtml)
+            .AddAttribute("h", _ => _.Height)
+            .AddAttribute("w", _ => _.Width);
     }
 
     /// <inheritdoc/>

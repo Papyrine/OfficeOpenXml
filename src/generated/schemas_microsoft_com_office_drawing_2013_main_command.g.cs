@@ -16,30 +16,21 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2016.Drawing.Command;
 
 /// <summary>
-/// <para>Defines the ShapeMoniker Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:spMk.</para>
 /// </summary>
 public partial class ShapeMoniker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spMk");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ShapeMoniker");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spMk"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ShapeMoniker"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>creationId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: creationId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? CreationId
     {
         get => GetAttribute<StringValue>();
@@ -52,14 +43,8 @@ public partial class ShapeMoniker : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ShapeMoniker>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("creationId", a => a.CreationId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("creationId", _ => _.CreationId, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
     }
 
     /// <inheritdoc/>
@@ -67,30 +52,21 @@ public partial class ShapeMoniker : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GroupShapeMoniker Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:grpSpMk.</para>
 /// </summary>
 public partial class GroupShapeMoniker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpSpMk");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GroupShapeMoniker");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpSpMk"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GroupShapeMoniker"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>creationId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: creationId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? CreationId
     {
         get => GetAttribute<StringValue>();
@@ -103,14 +79,8 @@ public partial class GroupShapeMoniker : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GroupShapeMoniker>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("creationId", a => a.CreationId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("creationId", _ => _.CreationId, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
     }
 
     /// <inheritdoc/>
@@ -118,30 +88,21 @@ public partial class GroupShapeMoniker : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GraphicFrameMoniker Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:graphicFrameMk.</para>
 /// </summary>
 public partial class GraphicFrameMoniker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "graphicFrameMk");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GraphicFrameMoniker");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "graphicFrameMk"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GraphicFrameMoniker"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>creationId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: creationId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? CreationId
     {
         get => GetAttribute<StringValue>();
@@ -154,14 +115,8 @@ public partial class GraphicFrameMoniker : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<GraphicFrameMoniker>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("creationId", a => a.CreationId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("creationId", _ => _.CreationId, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
     }
 
     /// <inheritdoc/>
@@ -169,30 +124,21 @@ public partial class GraphicFrameMoniker : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ConnectorMoniker Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cxnSpMk.</para>
 /// </summary>
 public partial class ConnectorMoniker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cxnSpMk");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ConnectorMoniker");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cxnSpMk"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ConnectorMoniker"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>creationId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: creationId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? CreationId
     {
         get => GetAttribute<StringValue>();
@@ -205,14 +151,8 @@ public partial class ConnectorMoniker : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ConnectorMoniker>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("creationId", a => a.CreationId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("creationId", _ => _.CreationId, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
     }
 
     /// <inheritdoc/>
@@ -220,30 +160,21 @@ public partial class ConnectorMoniker : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the PictureMoniker Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:picMk.</para>
 /// </summary>
 public partial class PictureMoniker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "picMk");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_PictureMoniker");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "picMk"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_PictureMoniker"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>creationId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: creationId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? CreationId
     {
         get => GetAttribute<StringValue>();
@@ -256,14 +187,8 @@ public partial class PictureMoniker : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<PictureMoniker>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("creationId", a => a.CreationId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("creationId", _ => _.CreationId, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
     }
 
     /// <inheritdoc/>
@@ -271,30 +196,21 @@ public partial class PictureMoniker : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the InkMoniker Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:inkMk.</para>
 /// </summary>
 public partial class InkMoniker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "inkMk");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_InkMoniker");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "inkMk"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_InkMoniker"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>creationId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: creationId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? CreationId
     {
         get => GetAttribute<StringValue>();
@@ -307,14 +223,8 @@ public partial class InkMoniker : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<InkMoniker>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("creationId", a => a.CreationId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("creationId", _ => _.CreationId, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
     }
 
     /// <inheritdoc/>
@@ -322,43 +232,25 @@ public partial class InkMoniker : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the DrawingMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:dgMkLst.</para>
 /// </summary>
 public partial class DrawingMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "dgMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "dgMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the DrawingMonikerList class.
-    /// </summary>
     public DrawingMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DrawingMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DrawingMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DrawingMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DrawingMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DrawingMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DrawingMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -379,12 +271,11 @@ public partial class DrawingMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Transform2D Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:xfrm.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Offset" /> <c>&lt;a:off></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Extents" /> <c>&lt;a:ext></c></item>
@@ -392,65 +283,39 @@ public partial class DrawingMonikerList : OpenXmlCompositeElement
 /// </remarks>
 public partial class Transform2D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "xfrm");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Transform2D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "xfrm"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Transform2D"));
 
-    /// <summary>
-    /// Initializes a new instance of the Transform2D class.
-    /// </summary>
     public Transform2D()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Transform2D class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Transform2D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Transform2D class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Transform2D(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Transform2D class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Transform2D(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Rotation</para>
-    /// <para>Represents the following attribute in the schema: rot</para>
-    /// </summary>
+    /// <summary>Represents rot in the schema</summary>
     public Int32Value? Rotation
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Horizontal Flip</para>
-    /// <para>Represents the following attribute in the schema: flipH</para>
-    /// </summary>
+    /// <summary>Represents flipH in the schema</summary>
     public BooleanValue? HorizontalFlip
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Vertical Flip</para>
-    /// <para>Represents the following attribute in the schema: flipV</para>
-    /// </summary>
+    /// <summary>Represents flipV in the schema</summary>
     public BooleanValue? VerticalFlip
     {
         get => GetAttribute<BooleanValue>();
@@ -465,9 +330,9 @@ public partial class Transform2D : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Offset.ElementType, static () => new OfficeOpenXml.Drawing.Offset());
         builder.AddChild(OfficeOpenXml.Drawing.Extents.ElementType, static () => new OfficeOpenXml.Drawing.Extents());
         builder.AddElement<Transform2D>()
-            .AddAttribute("rot", a => a.Rotation)
-            .AddAttribute("flipH", a => a.HorizontalFlip)
-            .AddAttribute("flipV", a => a.VerticalFlip);
+            .AddAttribute("rot", _ => _.Rotation)
+            .AddAttribute("flipH", _ => _.HorizontalFlip)
+            .AddAttribute("flipV", _ => _.VerticalFlip);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.Offset.ElementType, 0, 1),
@@ -475,26 +340,14 @@ public partial class Transform2D : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Offset.</para>
-    /// <para>Represents the following element tag in the schema: a:off.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:off. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Offset? Offset
     {
         get => GetElement(OfficeOpenXml.Drawing.Offset.ElementType) as OfficeOpenXml.Drawing.Offset;
         set => SetElement(value, OfficeOpenXml.Drawing.Offset.ElementType);
     }
 
-    /// <summary>
-    /// <para>Extents.</para>
-    /// <para>Represents the following element tag in the schema: a:ext.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:ext. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Extents? Extents
     {
         get => GetElement(OfficeOpenXml.Drawing.Extents.ElementType) as OfficeOpenXml.Drawing.Extents;
@@ -506,43 +359,25 @@ public partial class Transform2D : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GroupShapeMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:grpSpMkLst.</para>
 /// </summary>
 public partial class GroupShapeMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpSpMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GroupShapeMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpSpMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GroupShapeMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the GroupShapeMonikerList class.
-    /// </summary>
     public GroupShapeMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupShapeMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupShapeMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupShapeMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupShapeMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupShapeMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GroupShapeMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -563,15 +398,12 @@ public partial class GroupShapeMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DrawingElementPackage Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:dePkg.</para>
 /// </summary>
 public partial class DrawingElementPackage : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "dePkg");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementPackage");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "dePkg"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementPackage"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -585,43 +417,25 @@ public partial class DrawingElementPackage : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the DeMkLstDrawingElementMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:deMkLst.</para>
 /// </summary>
 public partial class DeMkLstDrawingElementMonikerList : OpenXmlDrawingElementMonikerListElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "deMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "deMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the DeMkLstDrawingElementMonikerList class.
-    /// </summary>
     public DeMkLstDrawingElementMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeMkLstDrawingElementMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DeMkLstDrawingElementMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeMkLstDrawingElementMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DeMkLstDrawingElementMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeMkLstDrawingElementMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DeMkLstDrawingElementMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -642,43 +456,25 @@ public partial class DeMkLstDrawingElementMonikerList : OpenXmlDrawingElementMon
 }
 
 /// <summary>
-/// <para>Defines the DeMasterMkLstDrawingElementMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:deMasterMkLst.</para>
 /// </summary>
 public partial class DeMasterMkLstDrawingElementMonikerList : OpenXmlDrawingElementMonikerListElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "deMasterMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "deMasterMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the DeMasterMkLstDrawingElementMonikerList class.
-    /// </summary>
     public DeMasterMkLstDrawingElementMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeMasterMkLstDrawingElementMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DeMasterMkLstDrawingElementMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeMasterMkLstDrawingElementMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DeMasterMkLstDrawingElementMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeMasterMkLstDrawingElementMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DeMasterMkLstDrawingElementMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -699,43 +495,25 @@ public partial class DeMasterMkLstDrawingElementMonikerList : OpenXmlDrawingElem
 }
 
 /// <summary>
-/// <para>Defines the DeSrcMkLstDrawingElementMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:deSrcMkLst.</para>
 /// </summary>
 public partial class DeSrcMkLstDrawingElementMonikerList : OpenXmlDrawingElementMonikerListElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "deSrcMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "deSrcMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the DeSrcMkLstDrawingElementMonikerList class.
-    /// </summary>
     public DeSrcMkLstDrawingElementMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeSrcMkLstDrawingElementMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DeSrcMkLstDrawingElementMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeSrcMkLstDrawingElementMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DeSrcMkLstDrawingElementMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeSrcMkLstDrawingElementMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DeSrcMkLstDrawingElementMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -756,43 +534,25 @@ public partial class DeSrcMkLstDrawingElementMonikerList : OpenXmlDrawingElement
 }
 
 /// <summary>
-/// <para>Defines the DeTgtMkLstDrawingElementMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:deTgtMkLst.</para>
 /// </summary>
 public partial class DeTgtMkLstDrawingElementMonikerList : OpenXmlDrawingElementMonikerListElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "deTgtMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "deTgtMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the DeTgtMkLstDrawingElementMonikerList class.
-    /// </summary>
     public DeTgtMkLstDrawingElementMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeTgtMkLstDrawingElementMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DeTgtMkLstDrawingElementMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeTgtMkLstDrawingElementMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DeTgtMkLstDrawingElementMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DeTgtMkLstDrawingElementMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DeTgtMkLstDrawingElementMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -812,44 +572,23 @@ public partial class DeTgtMkLstDrawingElementMonikerList : OpenXmlDrawingElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DeTgtMkLstDrawingElementMonikerList>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlDrawingElementMonikerListElement Class.</para>
-/// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2016 and above.</summary>
 public abstract partial class OpenXmlDrawingElementMonikerListElement : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlDrawingElementMonikerListElement class.
-    /// </summary>
     protected OpenXmlDrawingElementMonikerListElement()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlDrawingElementMonikerListElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlDrawingElementMonikerListElement(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlDrawingElementMonikerListElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlDrawingElementMonikerListElement(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlDrawingElementMonikerListElement class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected OpenXmlDrawingElementMonikerListElement(string outerXml) : base(outerXml)
     {
     }
@@ -861,27 +600,17 @@ public abstract partial class OpenXmlDrawingElementMonikerListElement : OpenXmlC
 }
 
 /// <summary>
-/// <para>Defines the ImgDataImgData Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:imgData.</para>
 /// </summary>
 public partial class ImgDataImgData : OpenXmlImgDataElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "imgData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "imgData"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgData"));
 
-    /// <summary>
-    /// Initializes a new instance of the ImgDataImgData class.
-    /// </summary>
     public ImgDataImgData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ImgDataImgData class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ImgDataImgData(string text) : base(text)
     {
     }
@@ -903,27 +632,17 @@ public partial class ImgDataImgData : OpenXmlImgDataElement
 }
 
 /// <summary>
-/// <para>Defines the OrigImgDataImgData Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:origImgData.</para>
 /// </summary>
 public partial class OrigImgDataImgData : OpenXmlImgDataElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "origImgData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "origImgData"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgData"));
 
-    /// <summary>
-    /// Initializes a new instance of the OrigImgDataImgData class.
-    /// </summary>
     public OrigImgDataImgData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OrigImgDataImgData class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public OrigImgDataImgData(string text) : base(text)
     {
     }
@@ -945,27 +664,17 @@ public partial class OrigImgDataImgData : OpenXmlImgDataElement
 }
 
 /// <summary>
-/// <para>Defines the SndDataImgData Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:sndData.</para>
 /// </summary>
 public partial class SndDataImgData : OpenXmlImgDataElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "sndData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "sndData"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgData"));
 
-    /// <summary>
-    /// Initializes a new instance of the SndDataImgData class.
-    /// </summary>
     public SndDataImgData()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SndDataImgData class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public SndDataImgData(string text) : base(text)
     {
     }
@@ -986,28 +695,15 @@ public partial class SndDataImgData : OpenXmlImgDataElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SndDataImgData>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlImgDataElement Class.</para>
-/// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2016 and above.</summary>
 public abstract partial class OpenXmlImgDataElement : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgData");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgData"));
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlImgDataElement class.
-    /// </summary>
     protected OpenXmlImgDataElement()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlImgDataElement class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     protected OpenXmlImgDataElement(string text) : base(text)
     {
     }
@@ -1024,33 +720,24 @@ public abstract partial class OpenXmlImgDataElement : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the ResourceUrl Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:imgUrl.</para>
 /// </summary>
 public partial class ResourceUrl : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "imgUrl");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResourceUrl");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "imgUrl"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResourceUrl"));
 
-    /// <summary>
-    /// <para>src, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: src</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Src
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>linkage, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: linkage</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.Office2016.Drawing.Command.ResourceLinkage>? Linkage
+    /// <summary>Only available in Office 2016 and later</summary>
+    public EnumValue<ResourceLinkage>? Linkage
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2016.Drawing.Command.ResourceLinkage>>();
+        get => GetAttribute<EnumValue<ResourceLinkage>>();
         set => SetAttribute(value);
     }
 
@@ -1060,14 +747,8 @@ public partial class ResourceUrl : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ResourceUrl>()
-            .AddAttribute("src", a => a.Src, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("linkage", a => a.Linkage, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("src", _ => _.Src, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("linkage", _ => _.Linkage, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
     }
 
     /// <inheritdoc/>
@@ -1075,15 +756,12 @@ public partial class ResourceUrl : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TextBodyPackage Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:txBodyPkg.</para>
 /// </summary>
 public partial class TextBodyPackage : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "txBodyPkg");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TextBodyPackage");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "txBodyPkg"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TextBodyPackage"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1097,86 +775,59 @@ public partial class TextBodyPackage : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GroupCommand Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:grpCmd.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.GroupShapeProperties" /> <c>&lt;oac:grpSpPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.NonVisualDrawingProps" /> <c>&lt;oac:cNvPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.NonVisualGroupDrawingShapeProps" /> <c>&lt;oac:cNvGrpSpPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.ConnectorMoniker" /> <c>&lt;oac:cxnSpMk></c></item>
+///   <item><see cref="GroupShapeProperties" /> <c>&lt;oac:grpSpPr></c></item>
+///   <item><see cref="NonVisualDrawingProps" /> <c>&lt;oac:cNvPr></c></item>
+///   <item><see cref="NonVisualGroupDrawingShapeProps" /> <c>&lt;oac:cNvGrpSpPr></c></item>
+///   <item><see cref="ConnectorMoniker" /> <c>&lt;oac:cxnSpMk></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.DrawingMonikerList" /> <c>&lt;oac:dgMkLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.GraphicFrameMoniker" /> <c>&lt;oac:graphicFrameMk></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.GroupShapeMoniker" /> <c>&lt;oac:grpSpMk></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.InkMoniker" /> <c>&lt;oac:inkMk></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.PictureMoniker" /> <c>&lt;oac:picMk></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.ShapeMoniker" /> <c>&lt;oac:spMk></c></item>
+///   <item><see cref="GraphicFrameMoniker" /> <c>&lt;oac:graphicFrameMk></c></item>
+///   <item><see cref="GroupShapeMoniker" /> <c>&lt;oac:grpSpMk></c></item>
+///   <item><see cref="InkMoniker" /> <c>&lt;oac:inkMk></c></item>
+///   <item><see cref="PictureMoniker" /> <c>&lt;oac:picMk></c></item>
+///   <item><see cref="ShapeMoniker" /> <c>&lt;oac:spMk></c></item>
 /// </list>
 /// </remarks>
 public partial class GroupCommand : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpCmd");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GroupCommand");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpCmd"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GroupCommand"));
 
-    /// <summary>
-    /// Initializes a new instance of the GroupCommand class.
-    /// </summary>
     public GroupCommand()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupCommand class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupCommand(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupCommand class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupCommand(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupCommand class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GroupCommand(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>verId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: verId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? VerId
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>preventRegroup, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: preventRegroup</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? PreventRegroup
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>grpId, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: grpId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? GrpId
     {
         get => GetAttribute<UInt32Value>();
@@ -1188,52 +839,46 @@ public partial class GroupCommand : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.GroupShapeProperties.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.GroupShapeProperties());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NonVisualDrawingProps.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NonVisualDrawingProps());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NonVisualGroupDrawingShapeProps.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NonVisualGroupDrawingShapeProps());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.ConnectorMoniker.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.ConnectorMoniker());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.DrawingMonikerList.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.DrawingMonikerList());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.GraphicFrameMoniker.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.GraphicFrameMoniker());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.GroupShapeMoniker.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.GroupShapeMoniker());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.InkMoniker.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.InkMoniker());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.PictureMoniker.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.PictureMoniker());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.ShapeMoniker.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.ShapeMoniker());
+        builder.AddChild(GroupShapeProperties.ElementType, static () => new GroupShapeProperties());
+        builder.AddChild(NonVisualDrawingProps.ElementType, static () => new NonVisualDrawingProps());
+        builder.AddChild(NonVisualGroupDrawingShapeProps.ElementType, static () => new NonVisualGroupDrawingShapeProps());
+        builder.AddChild(ConnectorMoniker.ElementType, static () => new ConnectorMoniker());
+        builder.AddChild(DrawingMonikerList.ElementType, static () => new DrawingMonikerList());
+        builder.AddChild(GraphicFrameMoniker.ElementType, static () => new GraphicFrameMoniker());
+        builder.AddChild(GroupShapeMoniker.ElementType, static () => new GroupShapeMoniker());
+        builder.AddChild(InkMoniker.ElementType, static () => new InkMoniker());
+        builder.AddChild(PictureMoniker.ElementType, static () => new PictureMoniker());
+        builder.AddChild(ShapeMoniker.ElementType, static () => new ShapeMoniker());
         builder.AddElement<GroupCommand>()
-            .AddAttribute("verId", a => a.VerId)
-            .AddAttribute("preventRegroup", a => a.PreventRegroup)
-            .AddAttribute("grpId", a => a.GrpId);
+            .AddAttribute("verId", _ => _.VerId)
+            .AddAttribute("preventRegroup", _ => _.PreventRegroup)
+            .AddAttribute("grpId", _ => _.GrpId);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.DrawingMonikerList.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(DrawingMonikerList.ElementType, 1, 1, version: FileFormatVersions.Office2016),
             new CompositeParticle.Builder(ParticleType.Group, 0, 0, version: FileFormatVersions.Office2016)
             {
                 new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                 {
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.ShapeMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.GroupShapeMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.GraphicFrameMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.ConnectorMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.PictureMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.InkMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016)
+                    new ElementParticle(ShapeMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                    new ElementParticle(GroupShapeMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                    new ElementParticle(GraphicFrameMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                    new ElementParticle(ConnectorMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                    new ElementParticle(PictureMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+                    new ElementParticle(InkMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016)
                 }
             },
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.GroupShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NonVisualDrawingProps.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NonVisualGroupDrawingShapeProps.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(GroupShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NonVisualDrawingProps.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NonVisualGroupDrawingShapeProps.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>DrawingMonikerList.</para>
-    /// <para>Represents the following element tag in the schema: oac:dgMkLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.DrawingMonikerList? DrawingMonikerList
+    /// <summary>Represents oac:dgMkLst. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public DrawingMonikerList? DrawingMonikerList
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.DrawingMonikerList.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.DrawingMonikerList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.DrawingMonikerList.ElementType);
+        get => GetElement(DrawingMonikerList.ElementType) as DrawingMonikerList;
+        set => SetElement(value, DrawingMonikerList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -1241,20 +886,14 @@ public partial class GroupCommand : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ImgLink Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:imgLink.</para>
 /// </summary>
 public partial class ImgLink : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "imgLink");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgLink");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "imgLink"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgLink"));
 
-    /// <summary>
-    /// <para>tgt, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: tgt</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Tgt
     {
         get => GetAttribute<StringValue>();
@@ -1267,10 +906,10 @@ public partial class ImgLink : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ImgLink>()
-            .AddAttribute("tgt", a => a.Tgt, aBuilder =>
+            .AddAttribute("tgt", _ => _.Tgt, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsUri = (true) });
             });
     }
 
@@ -1279,43 +918,25 @@ public partial class ImgLink : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the DocumentContextMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:dcMkLst.</para>
 /// </summary>
 public partial class DocumentContextMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "dcMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DocumentContextMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "dcMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DocumentContextMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the DocumentContextMonikerList class.
-    /// </summary>
     public DocumentContextMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DocumentContextMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DocumentContextMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DocumentContextMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DocumentContextMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DocumentContextMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DocumentContextMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1336,43 +957,25 @@ public partial class DocumentContextMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GraphicParentMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:graphicParentMkLst.</para>
 /// </summary>
 public partial class GraphicParentMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "graphicParentMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GraphicParentMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "graphicParentMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GraphicParentMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the GraphicParentMonikerList class.
-    /// </summary>
     public GraphicParentMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GraphicParentMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GraphicParentMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GraphicParentMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GraphicParentMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GraphicParentMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GraphicParentMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1393,43 +996,25 @@ public partial class GraphicParentMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ShapeMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:spMkLst.</para>
 /// </summary>
 public partial class ShapeMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ShapeMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ShapeMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeMonikerList class.
-    /// </summary>
     public ShapeMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ShapeMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1450,43 +1035,25 @@ public partial class ShapeMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the GraphicFrameMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:graphicFrameMkLst.</para>
 /// </summary>
 public partial class GraphicFrameMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "graphicFrameMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GraphicFrameMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "graphicFrameMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GraphicFrameMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the GraphicFrameMonikerList class.
-    /// </summary>
     public GraphicFrameMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GraphicFrameMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GraphicFrameMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GraphicFrameMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GraphicFrameMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GraphicFrameMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GraphicFrameMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1507,43 +1074,25 @@ public partial class GraphicFrameMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ConnectorMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cxnSpMkLst.</para>
 /// </summary>
 public partial class ConnectorMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cxnSpMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ConnectorMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cxnSpMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ConnectorMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ConnectorMonikerList class.
-    /// </summary>
     public ConnectorMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConnectorMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConnectorMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConnectorMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ConnectorMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ConnectorMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ConnectorMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1564,43 +1113,25 @@ public partial class ConnectorMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the PictureMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:picMkLst.</para>
 /// </summary>
 public partial class PictureMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "picMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_PictureMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "picMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_PictureMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the PictureMonikerList class.
-    /// </summary>
     public PictureMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PictureMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PictureMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PictureMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PictureMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PictureMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PictureMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1621,43 +1152,25 @@ public partial class PictureMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the InkMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:inkMkLst.</para>
 /// </summary>
 public partial class InkMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "inkMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_InkMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "inkMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_InkMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the InkMonikerList class.
-    /// </summary>
     public InkMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the InkMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public InkMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the InkMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public InkMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the InkMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public InkMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1678,43 +1191,25 @@ public partial class InkMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TextBodyMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:txBodyMkLst.</para>
 /// </summary>
 public partial class TextBodyMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "txBodyMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TextBodyMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "txBodyMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TextBodyMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyMonikerList class.
-    /// </summary>
     public TextBodyMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextBodyMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextBodyMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextBodyMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1735,43 +1230,25 @@ public partial class TextBodyMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TextCharRangeMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:txMkLst.</para>
 /// </summary>
 public partial class TextCharRangeMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "txMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TextCharRangeMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "txMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TextCharRangeMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextCharRangeMonikerList class.
-    /// </summary>
     public TextCharRangeMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextCharRangeMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextCharRangeMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextCharRangeMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextCharRangeMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextCharRangeMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextCharRangeMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1792,43 +1269,25 @@ public partial class TextCharRangeMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the HyperlinkMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:hlinkMkLst.</para>
 /// </summary>
 public partial class HyperlinkMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_HyperlinkMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_HyperlinkMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the HyperlinkMonikerList class.
-    /// </summary>
     public HyperlinkMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HyperlinkMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HyperlinkMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HyperlinkMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HyperlinkMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HyperlinkMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public HyperlinkMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1849,43 +1308,25 @@ public partial class HyperlinkMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Model3DMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:model3DMkLst.</para>
 /// </summary>
 public partial class Model3DMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "model3DMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Model3DMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "model3DMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Model3DMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DMonikerList class.
-    /// </summary>
     public Model3DMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Model3DMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Model3DMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Model3DMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -1906,43 +1347,25 @@ public partial class Model3DMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ViewSelectionStgList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:viewSelLst.</para>
 /// </summary>
 public partial class ViewSelectionStgList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "viewSelLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ViewSelectionStgList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "viewSelLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ViewSelectionStgList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ViewSelectionStgList class.
-    /// </summary>
     public ViewSelectionStgList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ViewSelectionStgList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ViewSelectionStgList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ViewSelectionStgList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ViewSelectionStgList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ViewSelectionStgList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ViewSelectionStgList(string outerXml) : base(outerXml)
     {
     }
@@ -1963,43 +1386,25 @@ public partial class ViewSelectionStgList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the EditorSelectionStgList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:editorSelLst.</para>
 /// </summary>
 public partial class EditorSelectionStgList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "editorSelLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_EditorSelectionStgList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "editorSelLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_EditorSelectionStgList"));
 
-    /// <summary>
-    /// Initializes a new instance of the EditorSelectionStgList class.
-    /// </summary>
     public EditorSelectionStgList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EditorSelectionStgList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EditorSelectionStgList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EditorSelectionStgList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EditorSelectionStgList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EditorSelectionStgList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public EditorSelectionStgList(string outerXml) : base(outerXml)
     {
     }
@@ -2020,43 +1425,25 @@ public partial class EditorSelectionStgList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DrawingSelectionStgList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:drSelLst.</para>
 /// </summary>
 public partial class DrawingSelectionStgList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "drSelLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingSelectionStgList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "drSelLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingSelectionStgList"));
 
-    /// <summary>
-    /// Initializes a new instance of the DrawingSelectionStgList class.
-    /// </summary>
     public DrawingSelectionStgList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DrawingSelectionStgList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DrawingSelectionStgList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DrawingSelectionStgList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public DrawingSelectionStgList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the DrawingSelectionStgList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public DrawingSelectionStgList(string outerXml) : base(outerXml)
     {
     }
@@ -2077,43 +1464,25 @@ public partial class DrawingSelectionStgList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TableMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:tblMkLst.</para>
 /// </summary>
 public partial class TableMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "tblMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TableMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "tblMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TableMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the TableMonikerList class.
-    /// </summary>
     public TableMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TableMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TableMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TableMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -2134,43 +1503,25 @@ public partial class TableMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TableCellMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:tcMkLst.</para>
 /// </summary>
 public partial class TableCellMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "tcMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TableCellMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "tcMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TableCellMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the TableCellMonikerList class.
-    /// </summary>
     public TableCellMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableCellMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TableCellMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableCellMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TableCellMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableCellMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TableCellMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -2191,43 +1542,25 @@ public partial class TableCellMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TableRowMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:trMkLst.</para>
 /// </summary>
 public partial class TableRowMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "trMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TableRowMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "trMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TableRowMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the TableRowMonikerList class.
-    /// </summary>
     public TableRowMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableRowMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TableRowMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableRowMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TableRowMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableRowMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TableRowMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -2248,43 +1581,25 @@ public partial class TableRowMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TableColumnMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:gridColMkLst.</para>
 /// </summary>
 public partial class TableColumnMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "gridColMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TableColumnMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "gridColMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TableColumnMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the TableColumnMonikerList class.
-    /// </summary>
     public TableColumnMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableColumnMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TableColumnMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableColumnMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TableColumnMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TableColumnMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TableColumnMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -2305,70 +1620,49 @@ public partial class TableColumnMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ModifyNonVisualDrawingProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvPr.</para>
 /// </summary>
 public partial class ModifyNonVisualDrawingProps : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualDrawingProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualDrawingProps"));
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>descr, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: descr</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Descr
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>hidden, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: hidden</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Hidden
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>title, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: title</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Title
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>decor, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: decor</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? Decor
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>scriptLink, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: scriptLink</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? ScriptLink
     {
         get => GetAttribute<StringValue>();
@@ -2381,12 +1675,12 @@ public partial class ModifyNonVisualDrawingProps : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ModifyNonVisualDrawingProps>()
-            .AddAttribute("name", a => a.Name)
-            .AddAttribute("descr", a => a.Descr)
-            .AddAttribute("hidden", a => a.Hidden)
-            .AddAttribute("title", a => a.Title)
-            .AddAttribute("decor", a => a.Decor)
-            .AddAttribute("scriptLink", a => a.ScriptLink);
+            .AddAttribute("name", _ => _.Name)
+            .AddAttribute("descr", _ => _.Descr)
+            .AddAttribute("hidden", _ => _.Hidden)
+            .AddAttribute("title", _ => _.Title)
+            .AddAttribute("decor", _ => _.Decor)
+            .AddAttribute("scriptLink", _ => _.ScriptLink);
     }
 
     /// <inheritdoc/>
@@ -2394,80 +1688,56 @@ public partial class ModifyNonVisualDrawingProps : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ModifyTransformProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:xfrm.</para>
 /// </summary>
 public partial class ModifyTransformProps : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "xfrm");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyTransformProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "xfrm"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyTransformProps"));
 
-    /// <summary>
-    /// <para>x, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: x</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int64Value? X
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>y, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: y</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int64Value? Y
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cx, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: cx</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int64Value? Cx
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cy, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: cy</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int64Value? Cy
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>rot, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: rot</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int32Value? Rot
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>flipH, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: flipH</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? FlipH
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>flipV, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: flipV</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? FlipV
     {
         get => GetAttribute<BooleanValue>();
@@ -2480,25 +1750,13 @@ public partial class ModifyTransformProps : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ModifyTransformProps>()
-            .AddAttribute("x", a => a.X, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            })
-            .AddAttribute("y", a => a.Y, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            })
-            .AddAttribute("cx", a => a.Cx, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-            })
-            .AddAttribute("cy", a => a.Cy, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-            })
-            .AddAttribute("rot", a => a.Rot)
-            .AddAttribute("flipH", a => a.FlipH)
-            .AddAttribute("flipV", a => a.FlipV);
+            .AddAttribute("x", _ => _.X, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
+            .AddAttribute("y", _ => _.Y, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
+            .AddAttribute("cx", _ => _.Cx, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) }))
+            .AddAttribute("cy", _ => _.Cy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) }))
+            .AddAttribute("rot", _ => _.Rot)
+            .AddAttribute("flipH", _ => _.FlipH)
+            .AddAttribute("flipV", _ => _.FlipV);
     }
 
     /// <inheritdoc/>
@@ -2506,30 +1764,21 @@ public partial class ModifyTransformProps : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the Point2DType Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:off.</para>
 /// </summary>
 public partial class Point2DType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "off");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point2D");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "off"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point2D"));
 
-    /// <summary>
-    /// <para>X-Axis Coordinate</para>
-    /// <para>Represents the following attribute in the schema: x</para>
-    /// </summary>
+    /// <summary>X-Axis Coordinate</summary>
     public Int64Value? X
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Y-Axis Coordinate</para>
-    /// <para>Represents the following attribute in the schema: y</para>
-    /// </summary>
+    /// <summary>Y-Axis Coordinate</summary>
     public Int64Value? Y
     {
         get => GetAttribute<Int64Value>();
@@ -2542,15 +1791,15 @@ public partial class Point2DType : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<Point2DType>()
-            .AddAttribute("x", a => a.X, aBuilder =>
+            .AddAttribute("x", _ => _.X, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             })
-            .AddAttribute("y", a => a.Y, aBuilder =>
+            .AddAttribute("y", _ => _.Y, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             });
     }
 
@@ -2559,12 +1808,11 @@ public partial class Point2DType : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TextParagraphPropertiesType Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:pPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BulletColor" /> <c>&lt;a:buClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
@@ -2587,145 +1835,94 @@ public partial class Point2DType : OpenXmlLeafElement
 /// </remarks>
 public partial class TextParagraphPropertiesType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "pPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextParagraphProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "pPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextParagraphProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextParagraphPropertiesType class.
-    /// </summary>
     public TextParagraphPropertiesType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextParagraphPropertiesType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextParagraphPropertiesType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextParagraphPropertiesType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextParagraphPropertiesType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextParagraphPropertiesType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextParagraphPropertiesType(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Left Margin</para>
-    /// <para>Represents the following attribute in the schema: marL</para>
-    /// </summary>
+    /// <summary>Represents marL in the schema</summary>
     public Int32Value? LeftMargin
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Right Margin</para>
-    /// <para>Represents the following attribute in the schema: marR</para>
-    /// </summary>
+    /// <summary>Represents marR in the schema</summary>
     public Int32Value? RightMargin
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Level</para>
-    /// <para>Represents the following attribute in the schema: lvl</para>
-    /// </summary>
+    /// <summary>Represents lvl in the schema</summary>
     public Int32Value? Level
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Indent</para>
-    /// <para>Represents the following attribute in the schema: indent</para>
-    /// </summary>
     public Int32Value? Indent
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Alignment</para>
-    /// <para>Represents the following attribute in the schema: algn</para>
-    /// </summary>
+    /// <summary>Represents algn in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.TextAlignmentTypeValues>? Alignment
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextAlignmentTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Default Tab Size</para>
-    /// <para>Represents the following attribute in the schema: defTabSz</para>
-    /// </summary>
+    /// <summary>Represents defTabSz in the schema</summary>
     public Int32Value? DefaultTabSize
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Right To Left</para>
-    /// <para>Represents the following attribute in the schema: rtl</para>
-    /// </summary>
+    /// <summary>Represents rtl in the schema</summary>
     public BooleanValue? RightToLeft
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>East Asian Line Break</para>
-    /// <para>Represents the following attribute in the schema: eaLnBrk</para>
-    /// </summary>
+    /// <summary>Represents eaLnBrk in the schema</summary>
     public BooleanValue? EastAsianLineBreak
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Font Alignment</para>
-    /// <para>Represents the following attribute in the schema: fontAlgn</para>
-    /// </summary>
+    /// <summary>Represents fontAlgn in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.TextFontAlignmentValues>? FontAlignment
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextFontAlignmentValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Latin Line Break</para>
-    /// <para>Represents the following attribute in the schema: latinLnBrk</para>
-    /// </summary>
+    /// <summary>Represents latinLnBrk in the schema</summary>
     public BooleanValue? LatinLineBreak
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Hanging Punctuation</para>
-    /// <para>Represents the following attribute in the schema: hangingPunct</para>
-    /// </summary>
+    /// <summary>Hanging Punctuation. Represents hangingPunct in the schema</summary>
     public BooleanValue? Height
     {
         get => GetAttribute<BooleanValue>();
@@ -2755,35 +1952,17 @@ public partial class TextParagraphPropertiesType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SpaceAfter.ElementType, static () => new OfficeOpenXml.Drawing.SpaceAfter());
         builder.AddChild(OfficeOpenXml.Drawing.TabStopList.ElementType, static () => new OfficeOpenXml.Drawing.TabStopList());
         builder.AddElement<TextParagraphPropertiesType>()
-            .AddAttribute("marL", a => a.LeftMargin, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (51206400L) });
-            })
-            .AddAttribute("marR", a => a.RightMargin, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (51206400L) });
-            })
-            .AddAttribute("lvl", a => a.Level, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (8L) });
-            })
-            .AddAttribute("indent", a => a.Indent, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-51206400L), MaxInclusive = (51206400L) });
-            })
-            .AddAttribute("algn", a => a.Alignment, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("defTabSz", a => a.DefaultTabSize)
-            .AddAttribute("rtl", a => a.RightToLeft)
-            .AddAttribute("eaLnBrk", a => a.EastAsianLineBreak)
-            .AddAttribute("fontAlgn", a => a.FontAlignment, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("latinLnBrk", a => a.LatinLineBreak)
-            .AddAttribute("hangingPunct", a => a.Height);
+            .AddAttribute("marL", _ => _.LeftMargin, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (51206400L) }))
+            .AddAttribute("marR", _ => _.RightMargin, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (51206400L) }))
+            .AddAttribute("lvl", _ => _.Level, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (8L) }))
+            .AddAttribute("indent", _ => _.Indent, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-51206400L), MaxInclusive = (51206400L) }))
+            .AddAttribute("algn", _ => _.Alignment, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("defTabSz", _ => _.DefaultTabSize)
+            .AddAttribute("rtl", _ => _.RightToLeft)
+            .AddAttribute("eaLnBrk", _ => _.EastAsianLineBreak)
+            .AddAttribute("fontAlgn", _ => _.FontAlignment, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("latinLnBrk", _ => _.LatinLineBreak)
+            .AddAttribute("hangingPunct", _ => _.Height);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.LineSpacing.ElementType, 0, 1),
@@ -2830,39 +2009,21 @@ public partial class TextParagraphPropertiesType : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Line Spacing.</para>
-    /// <para>Represents the following element tag in the schema: a:lnSpc.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lnSpc. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.LineSpacing? LineSpacing
     {
         get => GetElement(OfficeOpenXml.Drawing.LineSpacing.ElementType) as OfficeOpenXml.Drawing.LineSpacing;
         set => SetElement(value, OfficeOpenXml.Drawing.LineSpacing.ElementType);
     }
 
-    /// <summary>
-    /// <para>Space Before.</para>
-    /// <para>Represents the following element tag in the schema: a:spcBef.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:spcBef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SpaceBefore? SpaceBefore
     {
         get => GetElement(OfficeOpenXml.Drawing.SpaceBefore.ElementType) as OfficeOpenXml.Drawing.SpaceBefore;
         set => SetElement(value, OfficeOpenXml.Drawing.SpaceBefore.ElementType);
     }
 
-    /// <summary>
-    /// <para>Space After.</para>
-    /// <para>Represents the following element tag in the schema: a:spcAft.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:spcAft. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SpaceAfter? SpaceAfter
     {
         get => GetElement(OfficeOpenXml.Drawing.SpaceAfter.ElementType) as OfficeOpenXml.Drawing.SpaceAfter;
@@ -2874,12 +2035,11 @@ public partial class TextParagraphPropertiesType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TextBodyProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:bodyPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.FlatText" /> <c>&lt;a:flatTx></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
@@ -2893,225 +2053,149 @@ public partial class TextParagraphPropertiesType : OpenXmlCompositeElement
 /// </remarks>
 public partial class TextBodyProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "bodyPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBodyProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "bodyPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBodyProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyProperties class.
-    /// </summary>
     public TextBodyProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextBodyProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextBodyProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextBodyProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextBodyProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Rotation</para>
-    /// <para>Represents the following attribute in the schema: rot</para>
-    /// </summary>
+    /// <summary>Represents rot in the schema</summary>
     public Int32Value? Rotation
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Paragraph Spacing</para>
-    /// <para>Represents the following attribute in the schema: spcFirstLastPara</para>
-    /// </summary>
+    /// <summary>Paragraph Spacing. Represents spcFirstLastPara in the schema</summary>
     public BooleanValue? UseParagraphSpacing
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Text Vertical Overflow</para>
-    /// <para>Represents the following attribute in the schema: vertOverflow</para>
-    /// </summary>
+    /// <summary>Text Vertical Overflow. Represents vertOverflow in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.TextVerticalOverflowValues>? VerticalOverflow
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextVerticalOverflowValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Text Horizontal Overflow</para>
-    /// <para>Represents the following attribute in the schema: horzOverflow</para>
-    /// </summary>
+    /// <summary>Text Horizontal Overflow. Represents horzOverflow in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.TextHorizontalOverflowValues>? HorizontalOverflow
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextHorizontalOverflowValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Vertical Text</para>
-    /// <para>Represents the following attribute in the schema: vert</para>
-    /// </summary>
+    /// <summary>Vertical Text. Represents vert in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.TextVerticalValues>? Vertical
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextVerticalValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Text Wrapping Type</para>
-    /// <para>Represents the following attribute in the schema: wrap</para>
-    /// </summary>
+    /// <summary>Text Wrapping Type</summary>
     public EnumValue<OfficeOpenXml.Drawing.TextWrappingValues>? Wrap
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextWrappingValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Left Inset</para>
-    /// <para>Represents the following attribute in the schema: lIns</para>
-    /// </summary>
+    /// <summary>Represents lIns in the schema</summary>
     public Int32Value? LeftInset
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Top Inset</para>
-    /// <para>Represents the following attribute in the schema: tIns</para>
-    /// </summary>
+    /// <summary>Represents tIns in the schema</summary>
     public Int32Value? TopInset
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Right Inset</para>
-    /// <para>Represents the following attribute in the schema: rIns</para>
-    /// </summary>
+    /// <summary>Represents rIns in the schema</summary>
     public Int32Value? RightInset
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Bottom Inset</para>
-    /// <para>Represents the following attribute in the schema: bIns</para>
-    /// </summary>
+    /// <summary>Represents bIns in the schema</summary>
     public Int32Value? BottomInset
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Number of Columns</para>
-    /// <para>Represents the following attribute in the schema: numCol</para>
-    /// </summary>
+    /// <summary>Number of Columns. Represents numCol in the schema</summary>
     public Int32Value? ColumnCount
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Space Between Columns</para>
-    /// <para>Represents the following attribute in the schema: spcCol</para>
-    /// </summary>
+    /// <summary>Space Between Columns. Represents spcCol in the schema</summary>
     public Int32Value? ColumnSpacing
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Columns Right-To-Left</para>
-    /// <para>Represents the following attribute in the schema: rtlCol</para>
-    /// </summary>
+    /// <summary>Represents rtlCol in the schema</summary>
     public BooleanValue? RightToLeftColumns
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>From WordArt</para>
-    /// <para>Represents the following attribute in the schema: fromWordArt</para>
-    /// </summary>
     public BooleanValue? FromWordArt
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Anchor</para>
-    /// <para>Represents the following attribute in the schema: anchor</para>
-    /// </summary>
     public EnumValue<OfficeOpenXml.Drawing.TextAnchoringTypeValues>? Anchor
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextAnchoringTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Anchor Center</para>
-    /// <para>Represents the following attribute in the schema: anchorCtr</para>
-    /// </summary>
+    /// <summary>Represents anchorCtr in the schema</summary>
     public BooleanValue? AnchorCenter
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Force Anti-Alias</para>
-    /// <para>Represents the following attribute in the schema: forceAA</para>
-    /// </summary>
+    /// <summary>Represents forceAA in the schema</summary>
     public BooleanValue? ForceAntiAlias
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Text Upright</para>
-    /// <para>Represents the following attribute in the schema: upright</para>
-    /// </summary>
+    /// <summary>Text Upright. Represents upright in the schema</summary>
     public BooleanValue? UpRight
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Compatible Line Spacing</para>
-    /// <para>Represents the following attribute in the schema: compatLnSpc</para>
-    /// </summary>
+    /// <summary>Represents compatLnSpc in the schema</summary>
     public BooleanValue? CompatibleLineSpacing
     {
         get => GetAttribute<BooleanValue>();
@@ -3132,46 +2216,25 @@ public partial class TextBodyProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.NormalAutoFit.ElementType, static () => new OfficeOpenXml.Drawing.NormalAutoFit());
         builder.AddChild(OfficeOpenXml.Drawing.ShapeAutoFit.ElementType, static () => new OfficeOpenXml.Drawing.ShapeAutoFit());
         builder.AddElement<TextBodyProperties>()
-            .AddAttribute("rot", a => a.Rotation)
-            .AddAttribute("spcFirstLastPara", a => a.UseParagraphSpacing)
-            .AddAttribute("vertOverflow", a => a.VerticalOverflow, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("horzOverflow", a => a.HorizontalOverflow, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("vert", a => a.Vertical, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("wrap", a => a.Wrap, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("lIns", a => a.LeftInset)
-            .AddAttribute("tIns", a => a.TopInset)
-            .AddAttribute("rIns", a => a.RightInset)
-            .AddAttribute("bIns", a => a.BottomInset)
-            .AddAttribute("numCol", a => a.ColumnCount, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (16L) });
-            })
-            .AddAttribute("spcCol", a => a.ColumnSpacing, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L) });
-            })
-            .AddAttribute("rtlCol", a => a.RightToLeftColumns)
-            .AddAttribute("fromWordArt", a => a.FromWordArt)
-            .AddAttribute("anchor", a => a.Anchor, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("anchorCtr", a => a.AnchorCenter)
-            .AddAttribute("forceAA", a => a.ForceAntiAlias)
-            .AddAttribute("upright", a => a.UpRight)
-            .AddAttribute("compatLnSpc", a => a.CompatibleLineSpacing);
+            .AddAttribute("rot", _ => _.Rotation)
+            .AddAttribute("spcFirstLastPara", _ => _.UseParagraphSpacing)
+            .AddAttribute("vertOverflow", _ => _.VerticalOverflow, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("horzOverflow", _ => _.HorizontalOverflow, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("vert", _ => _.Vertical, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("wrap", _ => _.Wrap, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("lIns", _ => _.LeftInset)
+            .AddAttribute("tIns", _ => _.TopInset)
+            .AddAttribute("rIns", _ => _.RightInset)
+            .AddAttribute("bIns", _ => _.BottomInset)
+            .AddAttribute("numCol", _ => _.ColumnCount, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (16L) }))
+            .AddAttribute("spcCol", _ => _.ColumnSpacing, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L) }))
+            .AddAttribute("rtlCol", _ => _.RightToLeftColumns)
+            .AddAttribute("fromWordArt", _ => _.FromWordArt)
+            .AddAttribute("anchor", _ => _.Anchor, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("anchorCtr", _ => _.AnchorCenter)
+            .AddAttribute("forceAA", _ => _.ForceAntiAlias)
+            .AddAttribute("upright", _ => _.UpRight)
+            .AddAttribute("compatLnSpc", _ => _.CompatibleLineSpacing);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.PresetTextWarp.ElementType, 0, 1),
@@ -3197,13 +2260,7 @@ public partial class TextBodyProperties : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Preset Text Shape.</para>
-    /// <para>Represents the following element tag in the schema: a:prstTxWarp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Preset Text Shape. Represents a:prstTxWarp. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.PresetTextWarp? PresetTextWarp
     {
         get => GetElement(OfficeOpenXml.Drawing.PresetTextWarp.ElementType) as OfficeOpenXml.Drawing.PresetTextWarp;
@@ -3215,130 +2272,91 @@ public partial class TextBodyProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ModifyNonVisualDrawingShapeProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvSpPr.</para>
 /// </summary>
 public partial class ModifyNonVisualDrawingShapeProps : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvSpPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualDrawingShapeProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvSpPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualDrawingShapeProps"));
 
-    /// <summary>
-    /// <para>noGrp, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noGrp</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoGrp
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noSelect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noSelect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoSelect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noRot, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noRot</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoRot
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeAspect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeAspect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeAspect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noMove, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noMove</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoMove
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noResize, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noResize</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoResize
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noEditPoints, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noEditPoints</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoEditPoints
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noAdjustHandles, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noAdjustHandles</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoAdjustHandles
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeArrowheads, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeArrowheads</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeArrowheads
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeShapeType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeShapeType</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeShapeType
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noTextEdit, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noTextEdit</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoTextEdit
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>txBox, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: txBox</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? TxBox
     {
         get => GetAttribute<BooleanValue>();
@@ -3351,18 +2369,18 @@ public partial class ModifyNonVisualDrawingShapeProps : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ModifyNonVisualDrawingShapeProps>()
-            .AddAttribute("noGrp", a => a.NoGrp)
-            .AddAttribute("noSelect", a => a.NoSelect)
-            .AddAttribute("noRot", a => a.NoRot)
-            .AddAttribute("noChangeAspect", a => a.NoChangeAspect)
-            .AddAttribute("noMove", a => a.NoMove)
-            .AddAttribute("noResize", a => a.NoResize)
-            .AddAttribute("noEditPoints", a => a.NoEditPoints)
-            .AddAttribute("noAdjustHandles", a => a.NoAdjustHandles)
-            .AddAttribute("noChangeArrowheads", a => a.NoChangeArrowheads)
-            .AddAttribute("noChangeShapeType", a => a.NoChangeShapeType)
-            .AddAttribute("noTextEdit", a => a.NoTextEdit)
-            .AddAttribute("txBox", a => a.TxBox);
+            .AddAttribute("noGrp", _ => _.NoGrp)
+            .AddAttribute("noSelect", _ => _.NoSelect)
+            .AddAttribute("noRot", _ => _.NoRot)
+            .AddAttribute("noChangeAspect", _ => _.NoChangeAspect)
+            .AddAttribute("noMove", _ => _.NoMove)
+            .AddAttribute("noResize", _ => _.NoResize)
+            .AddAttribute("noEditPoints", _ => _.NoEditPoints)
+            .AddAttribute("noAdjustHandles", _ => _.NoAdjustHandles)
+            .AddAttribute("noChangeArrowheads", _ => _.NoChangeArrowheads)
+            .AddAttribute("noChangeShapeType", _ => _.NoChangeShapeType)
+            .AddAttribute("noTextEdit", _ => _.NoTextEdit)
+            .AddAttribute("txBox", _ => _.TxBox);
     }
 
     /// <inheritdoc/>
@@ -3370,43 +2388,25 @@ public partial class ModifyNonVisualDrawingShapeProps : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ShapePropsMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:spMkLst.</para>
 /// </summary>
 public partial class ShapePropsMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ShapePropsMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ShapePropsMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShapePropsMonikerList class.
-    /// </summary>
     public ShapePropsMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapePropsMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapePropsMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapePropsMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapePropsMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapePropsMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ShapePropsMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -3427,12 +2427,11 @@ public partial class ShapePropsMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ShapeProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:spPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.CustomGeometry" /> <c>&lt;a:custGeom></c></item>
@@ -3453,45 +2452,25 @@ public partial class ShapePropsMonikerList : OpenXmlCompositeElement
 /// </remarks>
 public partial class ShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class.
-    /// </summary>
     public ShapeProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ShapeProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Black and White Mode</para>
-    /// <para>Represents the following attribute in the schema: bwMode</para>
-    /// </summary>
+    /// <summary>Represents bwMode in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
@@ -3519,10 +2498,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
         builder.AddElement<ShapeProperties>()
-            .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
@@ -3561,13 +2537,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>2D Transform for Individual Objects.</para>
-    /// <para>Represents the following element tag in the schema: a:xfrm.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>2D Transform for Individual Objects. Represents a:xfrm. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Transform2D? Transform2D
     {
         get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
@@ -3579,15 +2549,12 @@ public partial class ShapeProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the XfrmEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:xfrm.</para>
 /// </summary>
 public partial class XfrmEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "xfrm");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "xfrm"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3601,15 +2568,12 @@ public partial class XfrmEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the GeomEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:geom.</para>
 /// </summary>
 public partial class GeomEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "geom");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "geom"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3623,15 +2587,12 @@ public partial class GeomEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the FillEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:fill.</para>
 /// </summary>
 public partial class FillEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fill");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fill"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3645,15 +2606,12 @@ public partial class FillEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the LnEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:ln.</para>
 /// </summary>
 public partial class LnEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "ln");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "ln"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3667,15 +2625,12 @@ public partial class LnEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the EffectEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:effect.</para>
 /// </summary>
 public partial class EffectEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "effect");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "effect"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3689,15 +2644,12 @@ public partial class EffectEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the Scene3dEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:scene3d.</para>
 /// </summary>
 public partial class Scene3dEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "scene3d");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "scene3d"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3711,15 +2663,12 @@ public partial class Scene3dEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the Sp3dEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:sp3d.</para>
 /// </summary>
 public partial class Sp3dEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "sp3d");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "sp3d"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3733,15 +2682,12 @@ public partial class Sp3dEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the ExtLstEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:extLst.</para>
 /// </summary>
 public partial class ExtLstEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "extLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3755,15 +2701,12 @@ public partial class ExtLstEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the BwModeEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:bwMode.</para>
 /// </summary>
 public partial class BwModeEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "bwMode");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "bwMode"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3777,15 +2720,12 @@ public partial class BwModeEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the SrcRectEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:srcRect.</para>
 /// </summary>
 public partial class SrcRectEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "srcRect");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "srcRect"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3799,15 +2739,12 @@ public partial class SrcRectEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the FillModeEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:fillMode.</para>
 /// </summary>
 public partial class FillModeEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fillMode");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fillMode"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3821,15 +2758,12 @@ public partial class FillModeEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the DpiEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:dpi.</para>
 /// </summary>
 public partial class DpiEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "dpi");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "dpi"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3843,15 +2777,12 @@ public partial class DpiEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the RotWithShapeEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:rotWithShape.</para>
 /// </summary>
 public partial class RotWithShapeEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "rotWithShape");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "rotWithShape"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3865,15 +2796,12 @@ public partial class RotWithShapeEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the StCxnEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:stCxn.</para>
 /// </summary>
 public partial class StCxnEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "stCxn");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "stCxn"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3887,15 +2815,12 @@ public partial class StCxnEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the EndCxnEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:endCxn.</para>
 /// </summary>
 public partial class EndCxnEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "endCxn");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "endCxn"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3909,15 +2834,12 @@ public partial class EndCxnEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the NoGrpEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:noGrp.</para>
 /// </summary>
 public partial class NoGrpEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noGrp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noGrp"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3931,15 +2853,12 @@ public partial class NoGrpEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the NoSelectEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:noSelect.</para>
 /// </summary>
 public partial class NoSelectEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noSelect");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noSelect"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3953,15 +2872,12 @@ public partial class NoSelectEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the NoRotEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:noRot.</para>
 /// </summary>
 public partial class NoRotEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noRot");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noRot"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3975,15 +2891,12 @@ public partial class NoRotEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the NoChangeAspectEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:noChangeAspect.</para>
 /// </summary>
 public partial class NoChangeAspectEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noChangeAspect");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noChangeAspect"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3997,15 +2910,12 @@ public partial class NoChangeAspectEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the NoMoveEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:noMove.</para>
 /// </summary>
 public partial class NoMoveEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noMove");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noMove"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4019,15 +2929,12 @@ public partial class NoMoveEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the NoResizeEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:noResize.</para>
 /// </summary>
 public partial class NoResizeEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noResize");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noResize"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4041,15 +2948,12 @@ public partial class NoResizeEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the NoEditPointsEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:noEditPoints.</para>
 /// </summary>
 public partial class NoEditPointsEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noEditPoints");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noEditPoints"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4063,15 +2967,12 @@ public partial class NoEditPointsEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the NoAdjustHandlesEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:noAdjustHandles.</para>
 /// </summary>
 public partial class NoAdjustHandlesEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noAdjustHandles");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noAdjustHandles"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4085,15 +2986,12 @@ public partial class NoAdjustHandlesEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the NoChangeArrowheadsEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:noChangeArrowheads.</para>
 /// </summary>
 public partial class NoChangeArrowheadsEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noChangeArrowheads");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noChangeArrowheads"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4107,15 +3005,12 @@ public partial class NoChangeArrowheadsEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the NoChangeShapeTypeEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:noChangeShapeType.</para>
 /// </summary>
 public partial class NoChangeShapeTypeEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noChangeShapeType");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noChangeShapeType"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4129,15 +3024,12 @@ public partial class NoChangeShapeTypeEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the LfPrEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:lfPr.</para>
 /// </summary>
 public partial class LfPrEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "lfPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "lfPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4151,15 +3043,12 @@ public partial class LfPrEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the HlinkClickEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:hlinkClick.</para>
 /// </summary>
 public partial class HlinkClickEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkClick");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkClick"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4173,15 +3062,12 @@ public partial class HlinkClickEmpty : OpenXmlEmptyElement
 }
 
 /// <summary>
-/// <para>Defines the HlinkHoverEmpty Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:hlinkHover.</para>
 /// </summary>
 public partial class HlinkHoverEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkHover");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkHover"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4194,16 +3080,10 @@ public partial class HlinkHoverEmpty : OpenXmlEmptyElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HlinkHoverEmpty>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlEmptyElement Class.</para>
-/// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2016 and above.</summary>
 public abstract partial class OpenXmlEmptyElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4212,12 +3092,11 @@ public abstract partial class OpenXmlEmptyElement : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ResetShapeProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:spPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty" /> <c>&lt;oac:xfrm></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.GeomEmpty" /> <c>&lt;oac:geom></c></item>
@@ -4232,37 +3111,20 @@ public abstract partial class OpenXmlEmptyElement : OpenXmlLeafElement
 /// </remarks>
 public partial class ResetShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetShapeProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetShapeProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the ResetShapeProperties class.
-    /// </summary>
     public ResetShapeProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetShapeProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ResetShapeProperties(string outerXml) : base(outerXml)
     {
     }
@@ -4272,144 +3134,90 @@ public partial class ResetShapeProperties : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.GeomEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.GeomEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.FillEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.FillEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.LnEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.LnEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.Sp3dEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.Sp3dEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty());
+        builder.AddChild(XfrmEmpty.ElementType, static () => new XfrmEmpty());
+        builder.AddChild(GeomEmpty.ElementType, static () => new GeomEmpty());
+        builder.AddChild(FillEmpty.ElementType, static () => new FillEmpty());
+        builder.AddChild(LnEmpty.ElementType, static () => new LnEmpty());
+        builder.AddChild(EffectEmpty.ElementType, static () => new EffectEmpty());
+        builder.AddChild(Scene3dEmpty.ElementType, static () => new Scene3dEmpty());
+        builder.AddChild(Sp3dEmpty.ElementType, static () => new Sp3dEmpty());
+        builder.AddChild(ExtLstEmpty.ElementType, static () => new ExtLstEmpty());
+        builder.AddChild(BwModeEmpty.ElementType, static () => new BwModeEmpty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.GeomEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.FillEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.LnEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.Sp3dEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(XfrmEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(GeomEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(FillEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(LnEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(EffectEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Scene3dEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Sp3dEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtLstEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(BwModeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>XfrmEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:xfrm.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty? XfrmEmpty
+    /// <summary>Represents oac:xfrm. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public XfrmEmpty? XfrmEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty.ElementType);
+        get => GetElement(XfrmEmpty.ElementType) as XfrmEmpty;
+        set => SetElement(value, XfrmEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>GeomEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:geom.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.GeomEmpty? GeomEmpty
+    /// <summary>Represents oac:geom. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public GeomEmpty? GeomEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.GeomEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.GeomEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.GeomEmpty.ElementType);
+        get => GetElement(GeomEmpty.ElementType) as GeomEmpty;
+        set => SetElement(value, GeomEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>FillEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:fill.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.FillEmpty? FillEmpty
+    /// <summary>Represents oac:fill. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public FillEmpty? FillEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.FillEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.FillEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.FillEmpty.ElementType);
+        get => GetElement(FillEmpty.ElementType) as FillEmpty;
+        set => SetElement(value, FillEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>LnEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:ln.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.LnEmpty? LnEmpty
+    /// <summary>Represents oac:ln. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public LnEmpty? LnEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.LnEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.LnEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.LnEmpty.ElementType);
+        get => GetElement(LnEmpty.ElementType) as LnEmpty;
+        set => SetElement(value, LnEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>EffectEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:effect.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty? EffectEmpty
+    /// <summary>Represents oac:effect. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public EffectEmpty? EffectEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty.ElementType);
+        get => GetElement(EffectEmpty.ElementType) as EffectEmpty;
+        set => SetElement(value, EffectEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>Scene3dEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:scene3d.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty? Scene3dEmpty
+    /// <summary>Represents oac:scene3d. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public Scene3dEmpty? Scene3dEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty.ElementType);
+        get => GetElement(Scene3dEmpty.ElementType) as Scene3dEmpty;
+        set => SetElement(value, Scene3dEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>Sp3dEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:sp3d.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.Sp3dEmpty? Sp3dEmpty
+    /// <summary>Represents oac:sp3d. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public Sp3dEmpty? Sp3dEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.Sp3dEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.Sp3dEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.Sp3dEmpty.ElementType);
+        get => GetElement(Sp3dEmpty.ElementType) as Sp3dEmpty;
+        set => SetElement(value, Sp3dEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtLstEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty? ExtLstEmpty
+    /// <summary>Represents oac:extLst. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public ExtLstEmpty? ExtLstEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty.ElementType);
+        get => GetElement(ExtLstEmpty.ElementType) as ExtLstEmpty;
+        set => SetElement(value, ExtLstEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>BwModeEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:bwMode.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty? BwModeEmpty
+    /// <summary>Represents oac:bwMode. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public BwModeEmpty? BwModeEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty.ElementType);
+        get => GetElement(BwModeEmpty.ElementType) as BwModeEmpty;
+        set => SetElement(value, BwModeEmpty.ElementType);
     }
 
     /// <inheritdoc/>
@@ -4417,12 +3225,11 @@ public partial class ResetShapeProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the LnRefStyleMatrixReference Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:lnRef.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -4434,37 +3241,20 @@ public partial class ResetShapeProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class LnRefStyleMatrixReference : StyleMatrixReferenceType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "lnRef");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_StyleMatrixReference");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "lnRef"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_StyleMatrixReference"));
 
-    /// <summary>
-    /// Initializes a new instance of the LnRefStyleMatrixReference class.
-    /// </summary>
     public LnRefStyleMatrixReference()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LnRefStyleMatrixReference class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LnRefStyleMatrixReference(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LnRefStyleMatrixReference class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LnRefStyleMatrixReference(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LnRefStyleMatrixReference class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LnRefStyleMatrixReference(string outerXml) : base(outerXml)
     {
     }
@@ -4496,12 +3286,11 @@ public partial class LnRefStyleMatrixReference : StyleMatrixReferenceType
 }
 
 /// <summary>
-/// <para>Defines the FillRefStyleMatrixReference Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:fillRef.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -4513,37 +3302,20 @@ public partial class LnRefStyleMatrixReference : StyleMatrixReferenceType
 /// </remarks>
 public partial class FillRefStyleMatrixReference : StyleMatrixReferenceType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fillRef");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_StyleMatrixReference");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fillRef"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_StyleMatrixReference"));
 
-    /// <summary>
-    /// Initializes a new instance of the FillRefStyleMatrixReference class.
-    /// </summary>
     public FillRefStyleMatrixReference()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FillRefStyleMatrixReference class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FillRefStyleMatrixReference(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FillRefStyleMatrixReference class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FillRefStyleMatrixReference(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FillRefStyleMatrixReference class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FillRefStyleMatrixReference(string outerXml) : base(outerXml)
     {
     }
@@ -4575,12 +3347,11 @@ public partial class FillRefStyleMatrixReference : StyleMatrixReferenceType
 }
 
 /// <summary>
-/// <para>Defines the EffectRefStyleMatrixReference Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:effectRef.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -4592,37 +3363,20 @@ public partial class FillRefStyleMatrixReference : StyleMatrixReferenceType
 /// </remarks>
 public partial class EffectRefStyleMatrixReference : StyleMatrixReferenceType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "effectRef");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_StyleMatrixReference");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "effectRef"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_StyleMatrixReference"));
 
-    /// <summary>
-    /// Initializes a new instance of the EffectRefStyleMatrixReference class.
-    /// </summary>
     public EffectRefStyleMatrixReference()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EffectRefStyleMatrixReference class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EffectRefStyleMatrixReference(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EffectRefStyleMatrixReference class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public EffectRefStyleMatrixReference(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the EffectRefStyleMatrixReference class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public EffectRefStyleMatrixReference(string outerXml) : base(outerXml)
     {
     }
@@ -4653,13 +3407,8 @@ public partial class EffectRefStyleMatrixReference : StyleMatrixReferenceType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EffectRefStyleMatrixReference>(deep);
 }
 
-/// <summary>
-/// <para>Defines the StyleMatrixReferenceType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -4671,45 +3420,25 @@ public partial class EffectRefStyleMatrixReference : StyleMatrixReferenceType
 /// </remarks>
 public abstract partial class StyleMatrixReferenceType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_StyleMatrixReference");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_StyleMatrixReference"));
 
-    /// <summary>
-    /// Initializes a new instance of the StyleMatrixReferenceType class.
-    /// </summary>
     protected StyleMatrixReferenceType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleMatrixReferenceType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected StyleMatrixReferenceType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleMatrixReferenceType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected StyleMatrixReferenceType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the StyleMatrixReferenceType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected StyleMatrixReferenceType(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Style Matrix Index</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Style Matrix Index. Represents idx in the schema</summary>
     public UInt32Value? Index
     {
         get => GetAttribute<UInt32Value>();
@@ -4726,84 +3455,45 @@ public abstract partial class StyleMatrixReferenceType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
         builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
         builder.AddElement<StyleMatrixReferenceType>()
-            .AddAttribute("idx", a => a.Index, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("idx", _ => _.Index, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
-    /// <summary>
-    /// <para>RGB Color Model - Percentage Variant.</para>
-    /// <para>Represents the following element tag in the schema: a:scrgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:scrgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.RgbColorModelPercentage? RgbColorModelPercentage
     {
         get => GetElement(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType) as OfficeOpenXml.Drawing.RgbColorModelPercentage;
         set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType);
     }
 
-    /// <summary>
-    /// <para>RGB Color Model - Hex Variant.</para>
-    /// <para>Represents the following element tag in the schema: a:srgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:srgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.RgbColorModelHex? RgbColorModelHex
     {
         get => GetElement(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType) as OfficeOpenXml.Drawing.RgbColorModelHex;
         set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelHex.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hue, Saturation, Luminance Color Model.</para>
-    /// <para>Represents the following element tag in the schema: a:hslClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:hslClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.HslColor? HslColor
     {
         get => GetElement(OfficeOpenXml.Drawing.HslColor.ElementType) as OfficeOpenXml.Drawing.HslColor;
         set => SetElement(value, OfficeOpenXml.Drawing.HslColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>System Color.</para>
-    /// <para>Represents the following element tag in the schema: a:sysClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:sysClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SystemColor? SystemColor
     {
         get => GetElement(OfficeOpenXml.Drawing.SystemColor.ElementType) as OfficeOpenXml.Drawing.SystemColor;
         set => SetElement(value, OfficeOpenXml.Drawing.SystemColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Scheme Color.</para>
-    /// <para>Represents the following element tag in the schema: a:schemeClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:schemeClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SchemeColor? SchemeColor
     {
         get => GetElement(OfficeOpenXml.Drawing.SchemeColor.ElementType) as OfficeOpenXml.Drawing.SchemeColor;
         set => SetElement(value, OfficeOpenXml.Drawing.SchemeColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Preset Color.</para>
-    /// <para>Represents the following element tag in the schema: a:prstClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:prstClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.PresetColor? PresetColor
     {
         get => GetElement(OfficeOpenXml.Drawing.PresetColor.ElementType) as OfficeOpenXml.Drawing.PresetColor;
@@ -4812,12 +3502,11 @@ public abstract partial class StyleMatrixReferenceType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the FontReference Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:fontRef.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
@@ -4829,45 +3518,25 @@ public abstract partial class StyleMatrixReferenceType : OpenXmlCompositeElement
 /// </remarks>
 public partial class FontReference : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fontRef");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_FontReference");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fontRef"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_FontReference"));
 
-    /// <summary>
-    /// Initializes a new instance of the FontReference class.
-    /// </summary>
     public FontReference()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FontReference class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FontReference(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FontReference class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public FontReference(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the FontReference class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public FontReference(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Identifier</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Identifier. Represents idx in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.FontCollectionIndexValues>? Index
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.FontCollectionIndexValues>>();
@@ -4886,10 +3555,10 @@ public partial class FontReference : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
         builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
         builder.AddElement<FontReference>()
-            .AddAttribute("idx", a => a.Index, aBuilder =>
+            .AddAttribute("idx", _ => _.Index, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
@@ -4908,78 +3577,42 @@ public partial class FontReference : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>RGB Color Model - Percentage Variant.</para>
-    /// <para>Represents the following element tag in the schema: a:scrgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:scrgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.RgbColorModelPercentage? RgbColorModelPercentage
     {
         get => GetElement(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType) as OfficeOpenXml.Drawing.RgbColorModelPercentage;
         set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType);
     }
 
-    /// <summary>
-    /// <para>RGB Color Model - Hex Variant.</para>
-    /// <para>Represents the following element tag in the schema: a:srgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:srgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.RgbColorModelHex? RgbColorModelHex
     {
         get => GetElement(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType) as OfficeOpenXml.Drawing.RgbColorModelHex;
         set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelHex.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hue, Saturation, Luminance Color Model.</para>
-    /// <para>Represents the following element tag in the schema: a:hslClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:hslClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.HslColor? HslColor
     {
         get => GetElement(OfficeOpenXml.Drawing.HslColor.ElementType) as OfficeOpenXml.Drawing.HslColor;
         set => SetElement(value, OfficeOpenXml.Drawing.HslColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>System Color.</para>
-    /// <para>Represents the following element tag in the schema: a:sysClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:sysClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SystemColor? SystemColor
     {
         get => GetElement(OfficeOpenXml.Drawing.SystemColor.ElementType) as OfficeOpenXml.Drawing.SystemColor;
         set => SetElement(value, OfficeOpenXml.Drawing.SystemColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Scheme Color.</para>
-    /// <para>Represents the following element tag in the schema: a:schemeClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:schemeClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SchemeColor? SchemeColor
     {
         get => GetElement(OfficeOpenXml.Drawing.SchemeColor.ElementType) as OfficeOpenXml.Drawing.SchemeColor;
         set => SetElement(value, OfficeOpenXml.Drawing.SchemeColor.ElementType);
     }
 
-    /// <summary>
-    /// <para>Preset Color.</para>
-    /// <para>Represents the following element tag in the schema: a:prstClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:prstClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.PresetColor? PresetColor
     {
         get => GetElement(OfficeOpenXml.Drawing.PresetColor.ElementType) as OfficeOpenXml.Drawing.PresetColor;
@@ -4991,12 +3624,11 @@ public partial class FontReference : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ModifyShapeStyleProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:style.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.FontReference" /> <c>&lt;oac:fontRef></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.LnRefStyleMatrixReference" /> <c>&lt;oac:lnRef></c></item>
@@ -5006,37 +3638,20 @@ public partial class FontReference : OpenXmlCompositeElement
 /// </remarks>
 public partial class ModifyShapeStyleProps : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "style");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyShapeStyleProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "style"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyShapeStyleProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyShapeStyleProps class.
-    /// </summary>
     public ModifyShapeStyleProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyShapeStyleProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ModifyShapeStyleProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyShapeStyleProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ModifyShapeStyleProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyShapeStyleProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ModifyShapeStyleProps(string outerXml) : base(outerXml)
     {
     }
@@ -5046,69 +3661,45 @@ public partial class ModifyShapeStyleProps : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.FontReference.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.FontReference());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.LnRefStyleMatrixReference.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.LnRefStyleMatrixReference());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.FillRefStyleMatrixReference.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.FillRefStyleMatrixReference());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.EffectRefStyleMatrixReference.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.EffectRefStyleMatrixReference());
+        builder.AddChild(FontReference.ElementType, static () => new FontReference());
+        builder.AddChild(LnRefStyleMatrixReference.ElementType, static () => new LnRefStyleMatrixReference());
+        builder.AddChild(FillRefStyleMatrixReference.ElementType, static () => new FillRefStyleMatrixReference());
+        builder.AddChild(EffectRefStyleMatrixReference.ElementType, static () => new EffectRefStyleMatrixReference());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.LnRefStyleMatrixReference.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.FillRefStyleMatrixReference.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.EffectRefStyleMatrixReference.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.FontReference.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(LnRefStyleMatrixReference.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(FillRefStyleMatrixReference.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(EffectRefStyleMatrixReference.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(FontReference.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>LnRefStyleMatrixReference.</para>
-    /// <para>Represents the following element tag in the schema: oac:lnRef.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.LnRefStyleMatrixReference? LnRefStyleMatrixReference
+    /// <summary>Represents oac:lnRef. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public LnRefStyleMatrixReference? LnRefStyleMatrixReference
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.LnRefStyleMatrixReference.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.LnRefStyleMatrixReference;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.LnRefStyleMatrixReference.ElementType);
+        get => GetElement(LnRefStyleMatrixReference.ElementType) as LnRefStyleMatrixReference;
+        set => SetElement(value, LnRefStyleMatrixReference.ElementType);
     }
 
-    /// <summary>
-    /// <para>FillRefStyleMatrixReference.</para>
-    /// <para>Represents the following element tag in the schema: oac:fillRef.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.FillRefStyleMatrixReference? FillRefStyleMatrixReference
+    /// <summary>Represents oac:fillRef. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public FillRefStyleMatrixReference? FillRefStyleMatrixReference
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.FillRefStyleMatrixReference.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.FillRefStyleMatrixReference;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.FillRefStyleMatrixReference.ElementType);
+        get => GetElement(FillRefStyleMatrixReference.ElementType) as FillRefStyleMatrixReference;
+        set => SetElement(value, FillRefStyleMatrixReference.ElementType);
     }
 
-    /// <summary>
-    /// <para>EffectRefStyleMatrixReference.</para>
-    /// <para>Represents the following element tag in the schema: oac:effectRef.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.EffectRefStyleMatrixReference? EffectRefStyleMatrixReference
+    /// <summary>Represents oac:effectRef. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public EffectRefStyleMatrixReference? EffectRefStyleMatrixReference
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.EffectRefStyleMatrixReference.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.EffectRefStyleMatrixReference;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.EffectRefStyleMatrixReference.ElementType);
+        get => GetElement(EffectRefStyleMatrixReference.ElementType) as EffectRefStyleMatrixReference;
+        set => SetElement(value, EffectRefStyleMatrixReference.ElementType);
     }
 
-    /// <summary>
-    /// <para>FontReference.</para>
-    /// <para>Represents the following element tag in the schema: oac:fontRef.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.FontReference? FontReference
+    /// <summary>Represents oac:fontRef. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public FontReference? FontReference
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.FontReference.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.FontReference;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.FontReference.ElementType);
+        get => GetElement(FontReference.ElementType) as FontReference;
+        set => SetElement(value, FontReference.ElementType);
     }
 
     /// <inheritdoc/>
@@ -5116,27 +3707,17 @@ public partial class ModifyShapeStyleProps : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ResetXsdboolean Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:reset.</para>
 /// </summary>
 public partial class ResetXsdboolean : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "reset");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "boolean");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "reset"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
 
-    /// <summary>
-    /// Initializes a new instance of the ResetXsdboolean class.
-    /// </summary>
     public ResetXsdboolean()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetXsdboolean class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ResetXsdboolean(string text) : base(text)
     {
     }
@@ -5159,27 +3740,17 @@ public partial class ResetXsdboolean : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the UseBoundsXsdboolean Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:useBounds.</para>
 /// </summary>
 public partial class UseBoundsXsdboolean : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "useBounds");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "boolean");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "useBounds"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
 
-    /// <summary>
-    /// Initializes a new instance of the UseBoundsXsdboolean class.
-    /// </summary>
     public UseBoundsXsdboolean()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the UseBoundsXsdboolean class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public UseBoundsXsdboolean(string text) : base(text)
     {
     }
@@ -5202,12 +3773,11 @@ public partial class UseBoundsXsdboolean : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the BlipFillProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:blipFill.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Blip" /> <c>&lt;a:blip></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.SourceRectangle" /> <c>&lt;a:srcRect></c></item>
@@ -5217,55 +3787,32 @@ public partial class UseBoundsXsdboolean : OpenXmlLeafTextElement
 /// </remarks>
 public partial class BlipFillProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "blipFill");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_BlipFillProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "blipFill"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_BlipFillProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the BlipFillProperties class.
-    /// </summary>
     public BlipFillProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BlipFillProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BlipFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BlipFillProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BlipFillProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BlipFillProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public BlipFillProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>DPI Setting</para>
-    /// <para>Represents the following attribute in the schema: dpi</para>
-    /// </summary>
+    /// <summary>DPI Setting</summary>
     public UInt32Value? Dpi
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Rotate With Shape</para>
-    /// <para>Represents the following attribute in the schema: rotWithShape</para>
-    /// </summary>
+    /// <summary>Represents rotWithShape in the schema</summary>
     public BooleanValue? RotateWithShape
     {
         get => GetAttribute<BooleanValue>();
@@ -5282,8 +3829,8 @@ public partial class BlipFillProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Stretch.ElementType, static () => new OfficeOpenXml.Drawing.Stretch());
         builder.AddChild(OfficeOpenXml.Drawing.Tile.ElementType, static () => new OfficeOpenXml.Drawing.Tile());
         builder.AddElement<BlipFillProperties>()
-            .AddAttribute("dpi", a => a.Dpi)
-            .AddAttribute("rotWithShape", a => a.RotateWithShape);
+            .AddAttribute("dpi", _ => _.Dpi)
+            .AddAttribute("rotWithShape", _ => _.RotateWithShape);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.Blip.ElementType, 0, 1),
@@ -5299,26 +3846,14 @@ public partial class BlipFillProperties : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Blip.</para>
-    /// <para>Represents the following element tag in the schema: a:blip.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:blip. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Blip? Blip
     {
         get => GetElement(OfficeOpenXml.Drawing.Blip.ElementType) as OfficeOpenXml.Drawing.Blip;
         set => SetElement(value, OfficeOpenXml.Drawing.Blip.ElementType);
     }
 
-    /// <summary>
-    /// <para>Source Rectangle.</para>
-    /// <para>Represents the following element tag in the schema: a:srcRect.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:srcRect. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.SourceRectangle? SourceRectangle
     {
         get => GetElement(OfficeOpenXml.Drawing.SourceRectangle.ElementType) as OfficeOpenXml.Drawing.SourceRectangle;
@@ -5330,15 +3865,12 @@ public partial class BlipFillProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the FillRectRelativeRectProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:fillRect.</para>
 /// </summary>
 public partial class FillRectRelativeRectProps : OpenXmlRelativeRectPropsElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fillRect");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_RelativeRectProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fillRect"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_RelativeRectProps"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5352,15 +3884,12 @@ public partial class FillRectRelativeRectProps : OpenXmlRelativeRectPropsElement
 }
 
 /// <summary>
-/// <para>Defines the SrcRectRelativeRectProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:srcRect.</para>
 /// </summary>
 public partial class SrcRectRelativeRectProps : OpenXmlRelativeRectPropsElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "srcRect");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_RelativeRectProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "srcRect"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_RelativeRectProps"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5373,51 +3902,33 @@ public partial class SrcRectRelativeRectProps : OpenXmlRelativeRectPropsElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SrcRectRelativeRectProps>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlRelativeRectPropsElement Class.</para>
-/// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2016 and above.</summary>
 public abstract partial class OpenXmlRelativeRectPropsElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_RelativeRectProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_RelativeRectProps"));
 
-    /// <summary>
-    /// <para>l, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: l</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int32Value? L
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>t, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: t</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int32Value? T
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>r, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: r</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int32Value? R
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>b, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: b</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public Int32Value? B
     {
         get => GetAttribute<Int32Value>();
@@ -5428,20 +3939,19 @@ public abstract partial class OpenXmlRelativeRectPropsElement : OpenXmlLeafEleme
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<OpenXmlRelativeRectPropsElement>()
-            .AddAttribute("l", a => a.L)
-            .AddAttribute("t", a => a.T)
-            .AddAttribute("r", a => a.R)
-            .AddAttribute("b", a => a.B);
+            .AddAttribute("l", _ => _.L)
+            .AddAttribute("t", _ => _.T)
+            .AddAttribute("r", _ => _.R)
+            .AddAttribute("b", _ => _.B);
     }
 }
 
 /// <summary>
-/// <para>Defines the ResetBlipFillProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:blipFill.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.SrcRectEmpty" /> <c>&lt;oac:srcRect></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.FillModeEmpty" /> <c>&lt;oac:fillMode></c></item>
@@ -5451,37 +3961,20 @@ public abstract partial class OpenXmlRelativeRectPropsElement : OpenXmlLeafEleme
 /// </remarks>
 public partial class ResetBlipFillProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "blipFill");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetBlipFillProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "blipFill"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetBlipFillProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the ResetBlipFillProperties class.
-    /// </summary>
     public ResetBlipFillProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetBlipFillProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetBlipFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetBlipFillProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetBlipFillProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetBlipFillProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ResetBlipFillProperties(string outerXml) : base(outerXml)
     {
     }
@@ -5491,69 +3984,45 @@ public partial class ResetBlipFillProperties : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.SrcRectEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.SrcRectEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.FillModeEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.FillModeEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.DpiEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.DpiEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.RotWithShapeEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.RotWithShapeEmpty());
+        builder.AddChild(SrcRectEmpty.ElementType, static () => new SrcRectEmpty());
+        builder.AddChild(FillModeEmpty.ElementType, static () => new FillModeEmpty());
+        builder.AddChild(DpiEmpty.ElementType, static () => new DpiEmpty());
+        builder.AddChild(RotWithShapeEmpty.ElementType, static () => new RotWithShapeEmpty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.SrcRectEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.FillModeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.DpiEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.RotWithShapeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(SrcRectEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(FillModeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(DpiEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(RotWithShapeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>SrcRectEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:srcRect.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.SrcRectEmpty? SrcRectEmpty
+    /// <summary>Represents oac:srcRect. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public SrcRectEmpty? SrcRectEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.SrcRectEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.SrcRectEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.SrcRectEmpty.ElementType);
+        get => GetElement(SrcRectEmpty.ElementType) as SrcRectEmpty;
+        set => SetElement(value, SrcRectEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>FillModeEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:fillMode.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.FillModeEmpty? FillModeEmpty
+    /// <summary>Represents oac:fillMode. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public FillModeEmpty? FillModeEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.FillModeEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.FillModeEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.FillModeEmpty.ElementType);
+        get => GetElement(FillModeEmpty.ElementType) as FillModeEmpty;
+        set => SetElement(value, FillModeEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>DpiEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:dpi.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.DpiEmpty? DpiEmpty
+    /// <summary>Represents oac:dpi. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public DpiEmpty? DpiEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.DpiEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.DpiEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.DpiEmpty.ElementType);
+        get => GetElement(DpiEmpty.ElementType) as DpiEmpty;
+        set => SetElement(value, DpiEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>RotWithShapeEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:rotWithShape.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.RotWithShapeEmpty? RotWithShapeEmpty
+    /// <summary>Represents oac:rotWithShape. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public RotWithShapeEmpty? RotWithShapeEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.RotWithShapeEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.RotWithShapeEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.RotWithShapeEmpty.ElementType);
+        get => GetElement(RotWithShapeEmpty.ElementType) as RotWithShapeEmpty;
+        set => SetElement(value, RotWithShapeEmpty.ElementType);
     }
 
     /// <inheritdoc/>
@@ -5561,80 +4030,56 @@ public partial class ResetBlipFillProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ModifyNonVisualGroupDrawingShapeProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvGrpSpPr.</para>
 /// </summary>
 public partial class ModifyNonVisualGroupDrawingShapeProps : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvGrpSpPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualGroupDrawingShapeProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvGrpSpPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualGroupDrawingShapeProps"));
 
-    /// <summary>
-    /// <para>noGrp, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noGrp</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoGrp
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noUngrp, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noUngrp</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoUngrp
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noSelect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noSelect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoSelect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noRot, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noRot</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoRot
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeAspect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeAspect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeAspect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noMove, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noMove</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoMove
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noResize, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noResize</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoResize
     {
         get => GetAttribute<BooleanValue>();
@@ -5647,13 +4092,13 @@ public partial class ModifyNonVisualGroupDrawingShapeProps : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ModifyNonVisualGroupDrawingShapeProps>()
-            .AddAttribute("noGrp", a => a.NoGrp)
-            .AddAttribute("noUngrp", a => a.NoUngrp)
-            .AddAttribute("noSelect", a => a.NoSelect)
-            .AddAttribute("noRot", a => a.NoRot)
-            .AddAttribute("noChangeAspect", a => a.NoChangeAspect)
-            .AddAttribute("noMove", a => a.NoMove)
-            .AddAttribute("noResize", a => a.NoResize);
+            .AddAttribute("noGrp", _ => _.NoGrp)
+            .AddAttribute("noUngrp", _ => _.NoUngrp)
+            .AddAttribute("noSelect", _ => _.NoSelect)
+            .AddAttribute("noRot", _ => _.NoRot)
+            .AddAttribute("noChangeAspect", _ => _.NoChangeAspect)
+            .AddAttribute("noMove", _ => _.NoMove)
+            .AddAttribute("noResize", _ => _.NoResize);
     }
 
     /// <inheritdoc/>
@@ -5661,12 +4106,11 @@ public partial class ModifyNonVisualGroupDrawingShapeProps : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the GroupShapeProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:grpSpPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
@@ -5683,45 +4127,25 @@ public partial class ModifyNonVisualGroupDrawingShapeProps : OpenXmlLeafElement
 /// </remarks>
 public partial class GroupShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpSpPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_GroupShapeProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpSpPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_GroupShapeProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the GroupShapeProperties class.
-    /// </summary>
     public GroupShapeProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public GroupShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the GroupShapeProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public GroupShapeProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Black and White Mode</para>
-    /// <para>Represents the following attribute in the schema: bwMode</para>
-    /// </summary>
+    /// <summary>Represents bwMode in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
@@ -5745,10 +4169,7 @@ public partial class GroupShapeProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Scene3DType.ElementType, static () => new OfficeOpenXml.Drawing.Scene3DType());
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddElement<GroupShapeProperties>()
-            .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.TransformGroup.ElementType, 0, 1),
@@ -5777,13 +4198,7 @@ public partial class GroupShapeProperties : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>2D Transform for Grouped Objects.</para>
-    /// <para>Represents the following element tag in the schema: a:xfrm.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:xfrm. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.TransformGroup? TransformGroup
     {
         get => GetElement(OfficeOpenXml.Drawing.TransformGroup.ElementType) as OfficeOpenXml.Drawing.TransformGroup;
@@ -5795,12 +4210,11 @@ public partial class GroupShapeProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ResetGroupShapeProperties Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:grpSpPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty" /> <c>&lt;oac:xfrm></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.FillEmpty" /> <c>&lt;oac:fill></c></item>
@@ -5812,37 +4226,20 @@ public partial class GroupShapeProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class ResetGroupShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpSpPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetGroupShapeProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpSpPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetGroupShapeProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the ResetGroupShapeProperties class.
-    /// </summary>
     public ResetGroupShapeProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetGroupShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetGroupShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetGroupShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetGroupShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetGroupShapeProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ResetGroupShapeProperties(string outerXml) : base(outerXml)
     {
     }
@@ -5852,99 +4249,63 @@ public partial class ResetGroupShapeProperties : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.FillEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.FillEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty());
+        builder.AddChild(XfrmEmpty.ElementType, static () => new XfrmEmpty());
+        builder.AddChild(FillEmpty.ElementType, static () => new FillEmpty());
+        builder.AddChild(EffectEmpty.ElementType, static () => new EffectEmpty());
+        builder.AddChild(Scene3dEmpty.ElementType, static () => new Scene3dEmpty());
+        builder.AddChild(ExtLstEmpty.ElementType, static () => new ExtLstEmpty());
+        builder.AddChild(BwModeEmpty.ElementType, static () => new BwModeEmpty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.FillEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(XfrmEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(FillEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(EffectEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(Scene3dEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(ExtLstEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(BwModeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>XfrmEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:xfrm.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty? XfrmEmpty
+    /// <summary>Represents oac:xfrm. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public XfrmEmpty? XfrmEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.XfrmEmpty.ElementType);
+        get => GetElement(XfrmEmpty.ElementType) as XfrmEmpty;
+        set => SetElement(value, XfrmEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>FillEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:fill.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.FillEmpty? FillEmpty
+    /// <summary>Represents oac:fill. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public FillEmpty? FillEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.FillEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.FillEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.FillEmpty.ElementType);
+        get => GetElement(FillEmpty.ElementType) as FillEmpty;
+        set => SetElement(value, FillEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>EffectEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:effect.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty? EffectEmpty
+    /// <summary>Represents oac:effect. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public EffectEmpty? EffectEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.EffectEmpty.ElementType);
+        get => GetElement(EffectEmpty.ElementType) as EffectEmpty;
+        set => SetElement(value, EffectEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>Scene3dEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:scene3d.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty? Scene3dEmpty
+    /// <summary>Represents oac:scene3d. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public Scene3dEmpty? Scene3dEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.Scene3dEmpty.ElementType);
+        get => GetElement(Scene3dEmpty.ElementType) as Scene3dEmpty;
+        set => SetElement(value, Scene3dEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtLstEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty? ExtLstEmpty
+    /// <summary>Represents oac:extLst. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public ExtLstEmpty? ExtLstEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.ExtLstEmpty.ElementType);
+        get => GetElement(ExtLstEmpty.ElementType) as ExtLstEmpty;
+        set => SetElement(value, ExtLstEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>BwModeEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:bwMode.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty? BwModeEmpty
+    /// <summary>Represents oac:bwMode. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public BwModeEmpty? BwModeEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.BwModeEmpty.ElementType);
+        get => GetElement(BwModeEmpty.ElementType) as BwModeEmpty;
+        set => SetElement(value, BwModeEmpty.ElementType);
     }
 
     /// <inheritdoc/>
@@ -5952,12 +4313,11 @@ public partial class ResetGroupShapeProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the NonVisualDrawingProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.HyperlinkOnClick" /> <c>&lt;a:hlinkClick></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.HyperlinkOnHover" /> <c>&lt;a:hlinkHover></c></item>
@@ -5966,85 +4326,52 @@ public partial class ResetGroupShapeProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class NonVisualDrawingProps : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the NonVisualDrawingProps class.
-    /// </summary>
     public NonVisualDrawingProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NonVisualDrawingProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NonVisualDrawingProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NonVisualDrawingProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NonVisualDrawingProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NonVisualDrawingProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public NonVisualDrawingProps(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Application defined unique identifier.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Application defined unique identifier</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Name compatible with Object Model (non-unique).</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Name compatible with Object Model (non-unique)</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Description of the drawing element.</para>
-    /// <para>Represents the following attribute in the schema: descr</para>
-    /// </summary>
+    /// <summary>Description of the drawing element. Represents descr in the schema</summary>
     public StringValue? Description
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Flag determining to show or hide this element.</para>
-    /// <para>Represents the following attribute in the schema: hidden</para>
-    /// </summary>
+    /// <summary>Flag determining to show or hide this element</summary>
     public BooleanValue? Hidden
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Title</para>
-    /// <para>Represents the following attribute in the schema: title</para>
-    /// </summary>
     public StringValue? Title
     {
         get => GetAttribute<StringValue>();
@@ -6060,17 +4387,11 @@ public partial class NonVisualDrawingProps : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnHover());
         builder.AddChild(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList());
         builder.AddElement<NonVisualDrawingProps>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("name", a => a.Name, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("descr", a => a.Description)
-            .AddAttribute("hidden", a => a.Hidden)
-            .AddAttribute("title", a => a.Title);
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("descr", _ => _.Description)
+            .AddAttribute("hidden", _ => _.Hidden)
+            .AddAttribute("title", _ => _.Title);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
@@ -6079,39 +4400,21 @@ public partial class NonVisualDrawingProps : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Hyperlink associated with clicking or selecting the element..</para>
-    /// <para>Represents the following element tag in the schema: a:hlinkClick.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Hyperlink associated with clicking or selecting the element. Represents a:hlinkClick. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick
     {
         get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick;
         set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType);
     }
 
-    /// <summary>
-    /// <para>Hyperlink associated with hovering over the element..</para>
-    /// <para>Represents the following element tag in the schema: a:hlinkHover.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Hyperlink associated with hovering over the element. Represents a:hlinkHover. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover
     {
         get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover;
         set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType);
     }
 
-    /// <summary>
-    /// <para>Future extension.</para>
-    /// <para>Represents the following element tag in the schema: a:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Future extension. Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList
     {
         get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList;
@@ -6123,12 +4426,11 @@ public partial class NonVisualDrawingProps : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the NonVisualGroupDrawingShapeProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvGrpSpPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.GroupShapeLocks" /> <c>&lt;a:grpSpLocks></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList" /> <c>&lt;a:extLst></c></item>
@@ -6136,37 +4438,20 @@ public partial class NonVisualDrawingProps : OpenXmlCompositeElement
 /// </remarks>
 public partial class NonVisualGroupDrawingShapeProps : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvGrpSpPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualGroupDrawingShapeProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvGrpSpPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualGroupDrawingShapeProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the NonVisualGroupDrawingShapeProps class.
-    /// </summary>
     public NonVisualGroupDrawingShapeProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NonVisualGroupDrawingShapeProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NonVisualGroupDrawingShapeProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NonVisualGroupDrawingShapeProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public NonVisualGroupDrawingShapeProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the NonVisualGroupDrawingShapeProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public NonVisualGroupDrawingShapeProps(string outerXml) : base(outerXml)
     {
     }
@@ -6185,26 +4470,14 @@ public partial class NonVisualGroupDrawingShapeProps : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>GroupShapeLocks.</para>
-    /// <para>Represents the following element tag in the schema: a:grpSpLocks.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:grpSpLocks. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.GroupShapeLocks? GroupShapeLocks
     {
         get => GetElement(OfficeOpenXml.Drawing.GroupShapeLocks.ElementType) as OfficeOpenXml.Drawing.GroupShapeLocks;
         set => SetElement(value, OfficeOpenXml.Drawing.GroupShapeLocks.ElementType);
     }
 
-    /// <summary>
-    /// <para>NonVisualGroupDrawingShapePropsExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: a:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList? NonVisualGroupDrawingShapePropsExtensionList
     {
         get => GetElement(OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList;
@@ -6216,70 +4489,49 @@ public partial class NonVisualGroupDrawingShapeProps : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ModifyNonVisualGraphicFrameProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvGraphicFramePr.</para>
 /// </summary>
 public partial class ModifyNonVisualGraphicFrameProps : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvGraphicFramePr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualGraphicFrameProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvGraphicFramePr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualGraphicFrameProps"));
 
-    /// <summary>
-    /// <para>noGrp, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noGrp</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoGrp
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noDrilldown, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noDrilldown</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoDrilldown
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noSelect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noSelect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoSelect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeAspect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeAspect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeAspect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noMove, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noMove</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoMove
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noResize, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noResize</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoResize
     {
         get => GetAttribute<BooleanValue>();
@@ -6292,12 +4544,12 @@ public partial class ModifyNonVisualGraphicFrameProps : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ModifyNonVisualGraphicFrameProps>()
-            .AddAttribute("noGrp", a => a.NoGrp)
-            .AddAttribute("noDrilldown", a => a.NoDrilldown)
-            .AddAttribute("noSelect", a => a.NoSelect)
-            .AddAttribute("noChangeAspect", a => a.NoChangeAspect)
-            .AddAttribute("noMove", a => a.NoMove)
-            .AddAttribute("noResize", a => a.NoResize);
+            .AddAttribute("noGrp", _ => _.NoGrp)
+            .AddAttribute("noDrilldown", _ => _.NoDrilldown)
+            .AddAttribute("noSelect", _ => _.NoSelect)
+            .AddAttribute("noChangeAspect", _ => _.NoChangeAspect)
+            .AddAttribute("noMove", _ => _.NoMove)
+            .AddAttribute("noResize", _ => _.NoResize);
     }
 
     /// <inheritdoc/>
@@ -6305,15 +4557,12 @@ public partial class ModifyNonVisualGraphicFrameProps : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the StCxnConnection Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:stCxn.</para>
 /// </summary>
 public partial class StCxnConnection : ConnectionType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "stCxn");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Connection");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "stCxn"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Connection"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6327,15 +4576,12 @@ public partial class StCxnConnection : ConnectionType
 }
 
 /// <summary>
-/// <para>Defines the EndCxnConnection Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:endCxn.</para>
 /// </summary>
 public partial class EndCxnConnection : ConnectionType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "endCxn");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Connection");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "endCxn"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Connection"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6348,31 +4594,18 @@ public partial class EndCxnConnection : ConnectionType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EndCxnConnection>(deep);
 }
 
-/// <summary>
-/// <para>Defines the ConnectionType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class ConnectionType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Connection");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Connection"));
 
-    /// <summary>
-    /// <para>Identifier</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Identifier</summary>
     public UInt32Value? Id
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Index</para>
-    /// <para>Represents the following attribute in the schema: idx</para>
-    /// </summary>
+    /// <summary>Represents idx in the schema</summary>
     public UInt32Value? Index
     {
         get => GetAttribute<UInt32Value>();
@@ -6383,24 +4616,17 @@ public abstract partial class ConnectionType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<ConnectionType>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("idx", a => a.Index, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("idx", _ => _.Index, _ => _.AddValidator(RequiredValidator.Instance));
     }
 }
 
 /// <summary>
-/// <para>Defines the ModifyNonVisualConnectorProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvCxnSpPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.StCxnConnection" /> <c>&lt;oac:stCxn></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.EndCxnConnection" /> <c>&lt;oac:endCxn></c></item>
@@ -6408,135 +4634,88 @@ public abstract partial class ConnectionType : OpenXmlLeafElement
 /// </remarks>
 public partial class ModifyNonVisualConnectorProps : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvCxnSpPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualConnectorProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvCxnSpPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualConnectorProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyNonVisualConnectorProps class.
-    /// </summary>
     public ModifyNonVisualConnectorProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyNonVisualConnectorProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ModifyNonVisualConnectorProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyNonVisualConnectorProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ModifyNonVisualConnectorProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyNonVisualConnectorProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ModifyNonVisualConnectorProps(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>noGrp, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noGrp</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoGrp
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noSelect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noSelect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoSelect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noRot, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noRot</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoRot
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeAspect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeAspect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeAspect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noMove, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noMove</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoMove
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noResize, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noResize</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoResize
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noEditPoints, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noEditPoints</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoEditPoints
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noAdjustHandles, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noAdjustHandles</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoAdjustHandles
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeArrowheads, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeArrowheads</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeArrowheads
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeShapeType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeShapeType</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeShapeType
     {
         get => GetAttribute<BooleanValue>();
@@ -6548,50 +4727,38 @@ public partial class ModifyNonVisualConnectorProps : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.StCxnConnection.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.StCxnConnection());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.EndCxnConnection.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.EndCxnConnection());
+        builder.AddChild(StCxnConnection.ElementType, static () => new StCxnConnection());
+        builder.AddChild(EndCxnConnection.ElementType, static () => new EndCxnConnection());
         builder.AddElement<ModifyNonVisualConnectorProps>()
-            .AddAttribute("noGrp", a => a.NoGrp)
-            .AddAttribute("noSelect", a => a.NoSelect)
-            .AddAttribute("noRot", a => a.NoRot)
-            .AddAttribute("noChangeAspect", a => a.NoChangeAspect)
-            .AddAttribute("noMove", a => a.NoMove)
-            .AddAttribute("noResize", a => a.NoResize)
-            .AddAttribute("noEditPoints", a => a.NoEditPoints)
-            .AddAttribute("noAdjustHandles", a => a.NoAdjustHandles)
-            .AddAttribute("noChangeArrowheads", a => a.NoChangeArrowheads)
-            .AddAttribute("noChangeShapeType", a => a.NoChangeShapeType);
+            .AddAttribute("noGrp", _ => _.NoGrp)
+            .AddAttribute("noSelect", _ => _.NoSelect)
+            .AddAttribute("noRot", _ => _.NoRot)
+            .AddAttribute("noChangeAspect", _ => _.NoChangeAspect)
+            .AddAttribute("noMove", _ => _.NoMove)
+            .AddAttribute("noResize", _ => _.NoResize)
+            .AddAttribute("noEditPoints", _ => _.NoEditPoints)
+            .AddAttribute("noAdjustHandles", _ => _.NoAdjustHandles)
+            .AddAttribute("noChangeArrowheads", _ => _.NoChangeArrowheads)
+            .AddAttribute("noChangeShapeType", _ => _.NoChangeShapeType);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.StCxnConnection.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.EndCxnConnection.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(StCxnConnection.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(EndCxnConnection.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>StCxnConnection.</para>
-    /// <para>Represents the following element tag in the schema: oac:stCxn.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.StCxnConnection? StCxnConnection
+    /// <summary>Represents oac:stCxn. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public StCxnConnection? StCxnConnection
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.StCxnConnection.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.StCxnConnection;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.StCxnConnection.ElementType);
+        get => GetElement(StCxnConnection.ElementType) as StCxnConnection;
+        set => SetElement(value, StCxnConnection.ElementType);
     }
 
-    /// <summary>
-    /// <para>EndCxnConnection.</para>
-    /// <para>Represents the following element tag in the schema: oac:endCxn.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.EndCxnConnection? EndCxnConnection
+    /// <summary>Represents oac:endCxn. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public EndCxnConnection? EndCxnConnection
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.EndCxnConnection.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.EndCxnConnection;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.EndCxnConnection.ElementType);
+        get => GetElement(EndCxnConnection.ElementType) as EndCxnConnection;
+        set => SetElement(value, EndCxnConnection.ElementType);
     }
 
     /// <inheritdoc/>
@@ -6599,12 +4766,11 @@ public partial class ModifyNonVisualConnectorProps : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ResetNonVisualConnectorProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvCxnSpPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.StCxnEmpty" /> <c>&lt;oac:stCxn></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.EndCxnEmpty" /> <c>&lt;oac:endCxn></c></item>
@@ -6622,37 +4788,20 @@ public partial class ModifyNonVisualConnectorProps : OpenXmlCompositeElement
 /// </remarks>
 public partial class ResetNonVisualConnectorProps : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvCxnSpPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetNonVisualConnectorProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvCxnSpPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetNonVisualConnectorProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the ResetNonVisualConnectorProps class.
-    /// </summary>
     public ResetNonVisualConnectorProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetNonVisualConnectorProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetNonVisualConnectorProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetNonVisualConnectorProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetNonVisualConnectorProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetNonVisualConnectorProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ResetNonVisualConnectorProps(string outerXml) : base(outerXml)
     {
     }
@@ -6662,189 +4811,117 @@ public partial class ResetNonVisualConnectorProps : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.StCxnEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.StCxnEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.EndCxnEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.EndCxnEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NoGrpEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NoGrpEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NoSelectEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NoSelectEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NoRotEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NoRotEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NoChangeAspectEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NoChangeAspectEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NoMoveEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NoMoveEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NoResizeEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NoResizeEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NoEditPointsEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NoEditPointsEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NoAdjustHandlesEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NoAdjustHandlesEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NoChangeArrowheadsEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NoChangeArrowheadsEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.NoChangeShapeTypeEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.NoChangeShapeTypeEmpty());
+        builder.AddChild(StCxnEmpty.ElementType, static () => new StCxnEmpty());
+        builder.AddChild(EndCxnEmpty.ElementType, static () => new EndCxnEmpty());
+        builder.AddChild(NoGrpEmpty.ElementType, static () => new NoGrpEmpty());
+        builder.AddChild(NoSelectEmpty.ElementType, static () => new NoSelectEmpty());
+        builder.AddChild(NoRotEmpty.ElementType, static () => new NoRotEmpty());
+        builder.AddChild(NoChangeAspectEmpty.ElementType, static () => new NoChangeAspectEmpty());
+        builder.AddChild(NoMoveEmpty.ElementType, static () => new NoMoveEmpty());
+        builder.AddChild(NoResizeEmpty.ElementType, static () => new NoResizeEmpty());
+        builder.AddChild(NoEditPointsEmpty.ElementType, static () => new NoEditPointsEmpty());
+        builder.AddChild(NoAdjustHandlesEmpty.ElementType, static () => new NoAdjustHandlesEmpty());
+        builder.AddChild(NoChangeArrowheadsEmpty.ElementType, static () => new NoChangeArrowheadsEmpty());
+        builder.AddChild(NoChangeShapeTypeEmpty.ElementType, static () => new NoChangeShapeTypeEmpty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.StCxnEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.EndCxnEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NoGrpEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NoSelectEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NoRotEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NoChangeAspectEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NoMoveEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NoResizeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NoEditPointsEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NoAdjustHandlesEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NoChangeArrowheadsEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.NoChangeShapeTypeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(StCxnEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(EndCxnEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NoGrpEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NoSelectEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NoRotEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NoChangeAspectEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NoMoveEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NoResizeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NoEditPointsEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NoAdjustHandlesEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NoChangeArrowheadsEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(NoChangeShapeTypeEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>StCxnEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:stCxn.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.StCxnEmpty? StCxnEmpty
+    /// <summary>Represents oac:stCxn. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public StCxnEmpty? StCxnEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.StCxnEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.StCxnEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.StCxnEmpty.ElementType);
+        get => GetElement(StCxnEmpty.ElementType) as StCxnEmpty;
+        set => SetElement(value, StCxnEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>EndCxnEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:endCxn.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.EndCxnEmpty? EndCxnEmpty
+    /// <summary>Represents oac:endCxn. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public EndCxnEmpty? EndCxnEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.EndCxnEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.EndCxnEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.EndCxnEmpty.ElementType);
+        get => GetElement(EndCxnEmpty.ElementType) as EndCxnEmpty;
+        set => SetElement(value, EndCxnEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>NoGrpEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:noGrp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.NoGrpEmpty? NoGrpEmpty
+    /// <summary>Represents oac:noGrp. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public NoGrpEmpty? NoGrpEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.NoGrpEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.NoGrpEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.NoGrpEmpty.ElementType);
+        get => GetElement(NoGrpEmpty.ElementType) as NoGrpEmpty;
+        set => SetElement(value, NoGrpEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>NoSelectEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:noSelect.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.NoSelectEmpty? NoSelectEmpty
+    /// <summary>Represents oac:noSelect. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public NoSelectEmpty? NoSelectEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.NoSelectEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.NoSelectEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.NoSelectEmpty.ElementType);
+        get => GetElement(NoSelectEmpty.ElementType) as NoSelectEmpty;
+        set => SetElement(value, NoSelectEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>NoRotEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:noRot.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.NoRotEmpty? NoRotEmpty
+    /// <summary>Represents oac:noRot. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public NoRotEmpty? NoRotEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.NoRotEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.NoRotEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.NoRotEmpty.ElementType);
+        get => GetElement(NoRotEmpty.ElementType) as NoRotEmpty;
+        set => SetElement(value, NoRotEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>NoChangeAspectEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:noChangeAspect.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.NoChangeAspectEmpty? NoChangeAspectEmpty
+    /// <summary>Represents oac:noChangeAspect. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public NoChangeAspectEmpty? NoChangeAspectEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.NoChangeAspectEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.NoChangeAspectEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.NoChangeAspectEmpty.ElementType);
+        get => GetElement(NoChangeAspectEmpty.ElementType) as NoChangeAspectEmpty;
+        set => SetElement(value, NoChangeAspectEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>NoMoveEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:noMove.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.NoMoveEmpty? NoMoveEmpty
+    /// <summary>Represents oac:noMove. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public NoMoveEmpty? NoMoveEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.NoMoveEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.NoMoveEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.NoMoveEmpty.ElementType);
+        get => GetElement(NoMoveEmpty.ElementType) as NoMoveEmpty;
+        set => SetElement(value, NoMoveEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>NoResizeEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:noResize.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.NoResizeEmpty? NoResizeEmpty
+    /// <summary>Represents oac:noResize. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public NoResizeEmpty? NoResizeEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.NoResizeEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.NoResizeEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.NoResizeEmpty.ElementType);
+        get => GetElement(NoResizeEmpty.ElementType) as NoResizeEmpty;
+        set => SetElement(value, NoResizeEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>NoEditPointsEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:noEditPoints.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.NoEditPointsEmpty? NoEditPointsEmpty
+    /// <summary>Represents oac:noEditPoints. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public NoEditPointsEmpty? NoEditPointsEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.NoEditPointsEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.NoEditPointsEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.NoEditPointsEmpty.ElementType);
+        get => GetElement(NoEditPointsEmpty.ElementType) as NoEditPointsEmpty;
+        set => SetElement(value, NoEditPointsEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>NoAdjustHandlesEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:noAdjustHandles.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.NoAdjustHandlesEmpty? NoAdjustHandlesEmpty
+    /// <summary>Represents oac:noAdjustHandles. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public NoAdjustHandlesEmpty? NoAdjustHandlesEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.NoAdjustHandlesEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.NoAdjustHandlesEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.NoAdjustHandlesEmpty.ElementType);
+        get => GetElement(NoAdjustHandlesEmpty.ElementType) as NoAdjustHandlesEmpty;
+        set => SetElement(value, NoAdjustHandlesEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>NoChangeArrowheadsEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:noChangeArrowheads.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.NoChangeArrowheadsEmpty? NoChangeArrowheadsEmpty
+    /// <summary>Represents oac:noChangeArrowheads. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public NoChangeArrowheadsEmpty? NoChangeArrowheadsEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.NoChangeArrowheadsEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.NoChangeArrowheadsEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.NoChangeArrowheadsEmpty.ElementType);
+        get => GetElement(NoChangeArrowheadsEmpty.ElementType) as NoChangeArrowheadsEmpty;
+        set => SetElement(value, NoChangeArrowheadsEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>NoChangeShapeTypeEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:noChangeShapeType.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.NoChangeShapeTypeEmpty? NoChangeShapeTypeEmpty
+    /// <summary>Represents oac:noChangeShapeType. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public NoChangeShapeTypeEmpty? NoChangeShapeTypeEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.NoChangeShapeTypeEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.NoChangeShapeTypeEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.NoChangeShapeTypeEmpty.ElementType);
+        get => GetElement(NoChangeShapeTypeEmpty.ElementType) as NoChangeShapeTypeEmpty;
+        set => SetElement(value, NoChangeShapeTypeEmpty.ElementType);
     }
 
     /// <inheritdoc/>
@@ -6852,40 +4929,28 @@ public partial class ResetNonVisualConnectorProps : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the CompressPictureProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:compressPicPr.</para>
 /// </summary>
 public partial class CompressPictureProps : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "compressPicPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_CompressPictureProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "compressPicPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_CompressPictureProps"));
 
-    /// <summary>
-    /// <para>removeCrop, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: removeCrop</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? RemoveCrop
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>useLocalDpi, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: useLocalDpi</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? UseLocalDpi
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>cstate, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: cstate</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlipCompressionValues>? Cstate
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlipCompressionValues>>();
@@ -6898,12 +4963,9 @@ public partial class CompressPictureProps : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<CompressPictureProps>()
-            .AddAttribute("removeCrop", a => a.RemoveCrop)
-            .AddAttribute("useLocalDpi", a => a.UseLocalDpi)
-            .AddAttribute("cstate", a => a.Cstate, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("removeCrop", _ => _.RemoveCrop)
+            .AddAttribute("useLocalDpi", _ => _.UseLocalDpi)
+            .AddAttribute("cstate", _ => _.Cstate, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
     }
 
     /// <inheritdoc/>
@@ -6911,130 +4973,91 @@ public partial class CompressPictureProps : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ModifyNonVisualPictureProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvPicPr.</para>
 /// </summary>
 public partial class ModifyNonVisualPictureProps : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvPicPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualPictureProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvPicPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualPictureProps"));
 
-    /// <summary>
-    /// <para>noGrp, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noGrp</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoGrp
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noSelect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noSelect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoSelect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noRot, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noRot</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoRot
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeAspect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeAspect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeAspect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noMove, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noMove</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoMove
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noResize, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noResize</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoResize
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noEditPoints, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noEditPoints</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoEditPoints
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noAdjustHandles, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noAdjustHandles</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoAdjustHandles
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeArrowheads, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeArrowheads</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeArrowheads
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeShapeType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeShapeType</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeShapeType
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noCrop, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noCrop</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoCrop
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>preferRelativeResize, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: preferRelativeResize</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? PreferRelativeResize
     {
         get => GetAttribute<BooleanValue>();
@@ -7047,18 +5070,18 @@ public partial class ModifyNonVisualPictureProps : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ModifyNonVisualPictureProps>()
-            .AddAttribute("noGrp", a => a.NoGrp)
-            .AddAttribute("noSelect", a => a.NoSelect)
-            .AddAttribute("noRot", a => a.NoRot)
-            .AddAttribute("noChangeAspect", a => a.NoChangeAspect)
-            .AddAttribute("noMove", a => a.NoMove)
-            .AddAttribute("noResize", a => a.NoResize)
-            .AddAttribute("noEditPoints", a => a.NoEditPoints)
-            .AddAttribute("noAdjustHandles", a => a.NoAdjustHandles)
-            .AddAttribute("noChangeArrowheads", a => a.NoChangeArrowheads)
-            .AddAttribute("noChangeShapeType", a => a.NoChangeShapeType)
-            .AddAttribute("noCrop", a => a.NoCrop)
-            .AddAttribute("preferRelativeResize", a => a.PreferRelativeResize);
+            .AddAttribute("noGrp", _ => _.NoGrp)
+            .AddAttribute("noSelect", _ => _.NoSelect)
+            .AddAttribute("noRot", _ => _.NoRot)
+            .AddAttribute("noChangeAspect", _ => _.NoChangeAspect)
+            .AddAttribute("noMove", _ => _.NoMove)
+            .AddAttribute("noResize", _ => _.NoResize)
+            .AddAttribute("noEditPoints", _ => _.NoEditPoints)
+            .AddAttribute("noAdjustHandles", _ => _.NoAdjustHandles)
+            .AddAttribute("noChangeArrowheads", _ => _.NoChangeArrowheads)
+            .AddAttribute("noChangeShapeType", _ => _.NoChangeShapeType)
+            .AddAttribute("noCrop", _ => _.NoCrop)
+            .AddAttribute("preferRelativeResize", _ => _.PreferRelativeResize);
     }
 
     /// <inheritdoc/>
@@ -7066,49 +5089,31 @@ public partial class ModifyNonVisualPictureProps : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ResetNonVisualPictureProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvPicPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.LfPrEmpty" /> <c>&lt;oac:lfPr></c></item>
 /// </list>
 /// </remarks>
 public partial class ResetNonVisualPictureProps : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvPicPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetNonVisualPictureProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvPicPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetNonVisualPictureProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the ResetNonVisualPictureProps class.
-    /// </summary>
     public ResetNonVisualPictureProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetNonVisualPictureProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetNonVisualPictureProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetNonVisualPictureProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetNonVisualPictureProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetNonVisualPictureProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ResetNonVisualPictureProps(string outerXml) : base(outerXml)
     {
     }
@@ -7118,24 +5123,18 @@ public partial class ResetNonVisualPictureProps : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.LfPrEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.LfPrEmpty());
+        builder.AddChild(LfPrEmpty.ElementType, static () => new LfPrEmpty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.LfPrEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(LfPrEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>LfPrEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:lfPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.LfPrEmpty? LfPrEmpty
+    /// <summary>Represents oac:lfPr. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public LfPrEmpty? LfPrEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.LfPrEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.LfPrEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.LfPrEmpty.ElementType);
+        get => GetElement(LfPrEmpty.ElementType) as LfPrEmpty;
+        set => SetElement(value, LfPrEmpty.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7143,50 +5142,31 @@ public partial class ResetNonVisualPictureProps : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the BoundRect Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:bounds.</para>
 /// </summary>
 public partial class BoundRect : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "bounds");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_BoundRect");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "bounds"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_BoundRect"));
 
-    /// <summary>
-    /// <para>l</para>
-    /// <para>Represents the following attribute in the schema: l</para>
-    /// </summary>
     public Int64Value? L
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>t</para>
-    /// <para>Represents the following attribute in the schema: t</para>
-    /// </summary>
     public Int64Value? T
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>r</para>
-    /// <para>Represents the following attribute in the schema: r</para>
-    /// </summary>
     public Int64Value? R
     {
         get => GetAttribute<Int64Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>b</para>
-    /// <para>Represents the following attribute in the schema: b</para>
-    /// </summary>
     public Int64Value? B
     {
         get => GetAttribute<Int64Value>();
@@ -7199,25 +5179,25 @@ public partial class BoundRect : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<BoundRect>()
-            .AddAttribute("l", a => a.L, aBuilder =>
+            .AddAttribute("l", _ => _.L, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             })
-            .AddAttribute("t", a => a.T, aBuilder =>
+            .AddAttribute("t", _ => _.T, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             })
-            .AddAttribute("r", a => a.R, aBuilder =>
+            .AddAttribute("r", _ => _.R, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             })
-            .AddAttribute("b", a => a.B, aBuilder =>
+            .AddAttribute("b", _ => _.B, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
             });
     }
 
@@ -7226,43 +5206,25 @@ public partial class BoundRect : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SVGBlipMonikerList Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:svgBlipMkLst.</para>
 /// </summary>
 public partial class SVGBlipMonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "svgBlipMkLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_SVGBlipMonikerList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "svgBlipMkLst"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_SVGBlipMonikerList"));
 
-    /// <summary>
-    /// Initializes a new instance of the SVGBlipMonikerList class.
-    /// </summary>
     public SVGBlipMonikerList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SVGBlipMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SVGBlipMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SVGBlipMonikerList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SVGBlipMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SVGBlipMonikerList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SVGBlipMonikerList(string outerXml) : base(outerXml)
     {
     }
@@ -7283,12 +5245,11 @@ public partial class SVGBlipMonikerList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the LinePropertiesType Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:lineProps.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.CustomDash" /> <c>&lt;a:custDash></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.GradientFill" /> <c>&lt;a:gradFill></c></item>
@@ -7306,75 +5267,46 @@ public partial class SVGBlipMonikerList : OpenXmlCompositeElement
 /// </remarks>
 public partial class LinePropertiesType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "lineProps");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_LineProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "lineProps"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_LineProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the LinePropertiesType class.
-    /// </summary>
     public LinePropertiesType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LinePropertiesType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LinePropertiesType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LinePropertiesType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public LinePropertiesType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the LinePropertiesType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public LinePropertiesType(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>line width</para>
-    /// <para>Represents the following attribute in the schema: w</para>
-    /// </summary>
+    /// <summary>line width. Represents w in the schema</summary>
     public Int32Value? Width
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>line cap</para>
-    /// <para>Represents the following attribute in the schema: cap</para>
-    /// </summary>
+    /// <summary>line cap. Represents cap in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.LineCapValues>? CapType
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.LineCapValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>compound line type</para>
-    /// <para>Represents the following attribute in the schema: cmpd</para>
-    /// </summary>
+    /// <summary>Represents cmpd in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.CompoundLineValues>? CompoundLineType
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.CompoundLineValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>pen alignment</para>
-    /// <para>Represents the following attribute in the schema: algn</para>
-    /// </summary>
+    /// <summary>pen alignment. Represents algn in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.PenAlignmentValues>? Alignment
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.PenAlignmentValues>>();
@@ -7399,22 +5331,10 @@ public partial class LinePropertiesType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.PresetDash.ElementType, static () => new OfficeOpenXml.Drawing.PresetDash());
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddElement<LinePropertiesType>()
-            .AddAttribute("w", a => a.Width, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (20116800L) });
-            })
-            .AddAttribute("cap", a => a.CapType, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("cmpd", a => a.CompoundLineType, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("algn", a => a.Alignment, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("w", _ => _.Width, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (20116800L) }))
+            .AddAttribute("cap", _ => _.CapType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("cmpd", _ => _.CompoundLineType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("algn", _ => _.Alignment, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Group, 0, 1)
@@ -7455,120 +5375,84 @@ public partial class LinePropertiesType : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ModifyNonVisualInkProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:cNvInkPr.</para>
 /// </summary>
 public partial class ModifyNonVisualInkProps : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvInkPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualInkProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvInkPr"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualInkProps"));
 
-    /// <summary>
-    /// <para>noGrp, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noGrp</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoGrp
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noSelect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noSelect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoSelect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noRot, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noRot</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoRot
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeAspect, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeAspect</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeAspect
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noMove, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noMove</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoMove
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noResize, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noResize</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoResize
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noEditPoints, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noEditPoints</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoEditPoints
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noAdjustHandles, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noAdjustHandles</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoAdjustHandles
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeArrowheads, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeArrowheads</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeArrowheads
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>noChangeShapeType, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: noChangeShapeType</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? NoChangeShapeType
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>isComment, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: isComment</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? IsComment
     {
         get => GetAttribute<BooleanValue>();
@@ -7581,17 +5465,17 @@ public partial class ModifyNonVisualInkProps : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<ModifyNonVisualInkProps>()
-            .AddAttribute("noGrp", a => a.NoGrp)
-            .AddAttribute("noSelect", a => a.NoSelect)
-            .AddAttribute("noRot", a => a.NoRot)
-            .AddAttribute("noChangeAspect", a => a.NoChangeAspect)
-            .AddAttribute("noMove", a => a.NoMove)
-            .AddAttribute("noResize", a => a.NoResize)
-            .AddAttribute("noEditPoints", a => a.NoEditPoints)
-            .AddAttribute("noAdjustHandles", a => a.NoAdjustHandles)
-            .AddAttribute("noChangeArrowheads", a => a.NoChangeArrowheads)
-            .AddAttribute("noChangeShapeType", a => a.NoChangeShapeType)
-            .AddAttribute("isComment", a => a.IsComment);
+            .AddAttribute("noGrp", _ => _.NoGrp)
+            .AddAttribute("noSelect", _ => _.NoSelect)
+            .AddAttribute("noRot", _ => _.NoRot)
+            .AddAttribute("noChangeAspect", _ => _.NoChangeAspect)
+            .AddAttribute("noMove", _ => _.NoMove)
+            .AddAttribute("noResize", _ => _.NoResize)
+            .AddAttribute("noEditPoints", _ => _.NoEditPoints)
+            .AddAttribute("noAdjustHandles", _ => _.NoAdjustHandles)
+            .AddAttribute("noChangeArrowheads", _ => _.NoChangeArrowheads)
+            .AddAttribute("noChangeShapeType", _ => _.NoChangeShapeType)
+            .AddAttribute("isComment", _ => _.IsComment);
     }
 
     /// <inheritdoc/>
@@ -7599,49 +5483,31 @@ public partial class ModifyNonVisualInkProps : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the HlinkClickHyperlinkProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:hlinkClick.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData" /> <c>&lt;oac:sndData></c></item>
 /// </list>
 /// </remarks>
 public partial class HlinkClickHyperlinkProps : OpenXmlHyperlinkPropsElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkClick");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_HyperlinkProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkClick"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_HyperlinkProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the HlinkClickHyperlinkProps class.
-    /// </summary>
     public HlinkClickHyperlinkProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HlinkClickHyperlinkProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HlinkClickHyperlinkProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HlinkClickHyperlinkProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HlinkClickHyperlinkProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HlinkClickHyperlinkProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public HlinkClickHyperlinkProps(string outerXml) : base(outerXml)
     {
     }
@@ -7653,7 +5519,7 @@ public partial class HlinkClickHyperlinkProps : OpenXmlHyperlinkPropsElement
         builder.Availability = FileFormatVersions.Office2016;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(SndDataImgData.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -7662,49 +5528,31 @@ public partial class HlinkClickHyperlinkProps : OpenXmlHyperlinkPropsElement
 }
 
 /// <summary>
-/// <para>Defines the HlinkHoverHyperlinkProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:hlinkHover.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData" /> <c>&lt;oac:sndData></c></item>
 /// </list>
 /// </remarks>
 public partial class HlinkHoverHyperlinkProps : OpenXmlHyperlinkPropsElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkHover");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_HyperlinkProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkHover"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_HyperlinkProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the HlinkHoverHyperlinkProps class.
-    /// </summary>
     public HlinkHoverHyperlinkProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HlinkHoverHyperlinkProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HlinkHoverHyperlinkProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HlinkHoverHyperlinkProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public HlinkHoverHyperlinkProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the HlinkHoverHyperlinkProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public HlinkHoverHyperlinkProps(string outerXml) : base(outerXml)
     {
     }
@@ -7716,7 +5564,7 @@ public partial class HlinkHoverHyperlinkProps : OpenXmlHyperlinkPropsElement
         builder.Availability = FileFormatVersions.Office2016;
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(SndDataImgData.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
@@ -7724,118 +5572,76 @@ public partial class HlinkHoverHyperlinkProps : OpenXmlHyperlinkPropsElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HlinkHoverHyperlinkProps>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlHyperlinkPropsElement Class.</para>
-/// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2016 and above.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData" /> <c>&lt;oac:sndData></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class OpenXmlHyperlinkPropsElement : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_HyperlinkProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_HyperlinkProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlHyperlinkPropsElement class.
-    /// </summary>
     protected OpenXmlHyperlinkPropsElement()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlHyperlinkPropsElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlHyperlinkPropsElement(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlHyperlinkPropsElement class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     protected OpenXmlHyperlinkPropsElement(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the OpenXmlHyperlinkPropsElement class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     protected OpenXmlHyperlinkPropsElement(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>source, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: source</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Source
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>action, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: action</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Action
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>tgtFrame, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: tgtFrame</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? TgtFrame
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>tooltip, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: tooltip</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? Tooltip
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>highlightClick, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: highlightClick</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? HighlightClick
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>endSnd, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: endSnd</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public BooleanValue? EndSnd
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sndName, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: sndName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public StringValue? SndName
     {
         get => GetAttribute<StringValue>();
@@ -7845,38 +5651,31 @@ public abstract partial class OpenXmlHyperlinkPropsElement : OpenXmlCompositeEle
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData());
+        builder.AddChild(SndDataImgData.ElementType, static () => new SndDataImgData());
         builder.AddElement<OpenXmlHyperlinkPropsElement>()
-            .AddAttribute("source", a => a.Source)
-            .AddAttribute("action", a => a.Action)
-            .AddAttribute("tgtFrame", a => a.TgtFrame)
-            .AddAttribute("tooltip", a => a.Tooltip)
-            .AddAttribute("highlightClick", a => a.HighlightClick)
-            .AddAttribute("endSnd", a => a.EndSnd)
-            .AddAttribute("sndName", a => a.SndName);
+            .AddAttribute("source", _ => _.Source)
+            .AddAttribute("action", _ => _.Action)
+            .AddAttribute("tgtFrame", _ => _.TgtFrame)
+            .AddAttribute("tooltip", _ => _.Tooltip)
+            .AddAttribute("highlightClick", _ => _.HighlightClick)
+            .AddAttribute("endSnd", _ => _.EndSnd)
+            .AddAttribute("sndName", _ => _.SndName);
     }
 
-    /// <summary>
-    /// <para>SndDataImgData.</para>
-    /// <para>Represents the following element tag in the schema: oac:sndData.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData? SndDataImgData
+    /// <summary>Represents oac:sndData. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public SndDataImgData? SndDataImgData
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.SndDataImgData.ElementType);
+        get => GetElement(SndDataImgData.ElementType) as SndDataImgData;
+        set => SetElement(value, SndDataImgData.ElementType);
     }
 }
 
 /// <summary>
-/// <para>Defines the ModifyHyperlinkProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:hlink.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.HlinkClickHyperlinkProps" /> <c>&lt;oac:hlinkClick></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverHyperlinkProps" /> <c>&lt;oac:hlinkHover></c></item>
@@ -7884,37 +5683,20 @@ public abstract partial class OpenXmlHyperlinkPropsElement : OpenXmlCompositeEle
 /// </remarks>
 public partial class ModifyHyperlinkProps : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlink");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyHyperlinkProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlink"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyHyperlinkProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyHyperlinkProps class.
-    /// </summary>
     public ModifyHyperlinkProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyHyperlinkProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ModifyHyperlinkProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyHyperlinkProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ModifyHyperlinkProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ModifyHyperlinkProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ModifyHyperlinkProps(string outerXml) : base(outerXml)
     {
     }
@@ -7924,39 +5706,27 @@ public partial class ModifyHyperlinkProps : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.HlinkClickHyperlinkProps.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.HlinkClickHyperlinkProps());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverHyperlinkProps.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverHyperlinkProps());
+        builder.AddChild(HlinkClickHyperlinkProps.ElementType, static () => new HlinkClickHyperlinkProps());
+        builder.AddChild(HlinkHoverHyperlinkProps.ElementType, static () => new HlinkHoverHyperlinkProps());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.HlinkClickHyperlinkProps.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverHyperlinkProps.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(HlinkClickHyperlinkProps.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(HlinkHoverHyperlinkProps.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>HlinkClickHyperlinkProps.</para>
-    /// <para>Represents the following element tag in the schema: oac:hlinkClick.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.HlinkClickHyperlinkProps? HlinkClickHyperlinkProps
+    /// <summary>Represents oac:hlinkClick. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public HlinkClickHyperlinkProps? HlinkClickHyperlinkProps
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.HlinkClickHyperlinkProps.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.HlinkClickHyperlinkProps;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.HlinkClickHyperlinkProps.ElementType);
+        get => GetElement(HlinkClickHyperlinkProps.ElementType) as HlinkClickHyperlinkProps;
+        set => SetElement(value, HlinkClickHyperlinkProps.ElementType);
     }
 
-    /// <summary>
-    /// <para>HlinkHoverHyperlinkProps.</para>
-    /// <para>Represents the following element tag in the schema: oac:hlinkHover.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverHyperlinkProps? HlinkHoverHyperlinkProps
+    /// <summary>Represents oac:hlinkHover. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public HlinkHoverHyperlinkProps? HlinkHoverHyperlinkProps
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverHyperlinkProps.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverHyperlinkProps;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverHyperlinkProps.ElementType);
+        get => GetElement(HlinkHoverHyperlinkProps.ElementType) as HlinkHoverHyperlinkProps;
+        set => SetElement(value, HlinkHoverHyperlinkProps.ElementType);
     }
 
     /// <inheritdoc/>
@@ -7964,12 +5734,11 @@ public partial class ModifyHyperlinkProps : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ResetHyperlinkProps Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:hlink.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.HlinkClickEmpty" /> <c>&lt;oac:hlinkClick></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverEmpty" /> <c>&lt;oac:hlinkHover></c></item>
@@ -7977,37 +5746,20 @@ public partial class ModifyHyperlinkProps : OpenXmlCompositeElement
 /// </remarks>
 public partial class ResetHyperlinkProps : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlink");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetHyperlinkProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlink"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResetHyperlinkProps"));
 
-    /// <summary>
-    /// Initializes a new instance of the ResetHyperlinkProps class.
-    /// </summary>
     public ResetHyperlinkProps()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetHyperlinkProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetHyperlinkProps(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetHyperlinkProps class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ResetHyperlinkProps(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ResetHyperlinkProps class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ResetHyperlinkProps(string outerXml) : base(outerXml)
     {
     }
@@ -8017,39 +5769,27 @@ public partial class ResetHyperlinkProps : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.HlinkClickEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.HlinkClickEmpty());
-        builder.AddChild(OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverEmpty.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverEmpty());
+        builder.AddChild(HlinkClickEmpty.ElementType, static () => new HlinkClickEmpty());
+        builder.AddChild(HlinkHoverEmpty.ElementType, static () => new HlinkHoverEmpty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.HlinkClickEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
+            new ElementParticle(HlinkClickEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(HlinkHoverEmpty.ElementType, 0, 1, version: FileFormatVersions.Office2016)
         };
     }
 
-    /// <summary>
-    /// <para>HlinkClickEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:hlinkClick.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.HlinkClickEmpty? HlinkClickEmpty
+    /// <summary>Represents oac:hlinkClick. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public HlinkClickEmpty? HlinkClickEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.HlinkClickEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.HlinkClickEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.HlinkClickEmpty.ElementType);
+        get => GetElement(HlinkClickEmpty.ElementType) as HlinkClickEmpty;
+        set => SetElement(value, HlinkClickEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>HlinkHoverEmpty.</para>
-    /// <para>Represents the following element tag in the schema: oac:hlinkHover.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command
-    /// </remarks>
-    public OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverEmpty? HlinkHoverEmpty
+    /// <summary>Represents oac:hlinkHover. xmlns:oac = http://schemas.microsoft.com/office/drawing/2013/main/command</summary>
+    public HlinkHoverEmpty? HlinkHoverEmpty
     {
-        get => GetElement(OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverEmpty.ElementType) as OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverEmpty;
-        set => SetElement(value, OfficeOpenXml.Office2016.Drawing.Command.HlinkHoverEmpty.ElementType);
+        get => GetElement(HlinkHoverEmpty.ElementType) as HlinkHoverEmpty;
+        set => SetElement(value, HlinkHoverEmpty.ElementType);
     }
 
     /// <inheritdoc/>
@@ -8057,30 +5797,21 @@ public partial class ResetHyperlinkProps : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TextCharRangeContext Class.</para>
 /// <para>This class is available in Office 2016 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is oac:context.</para>
 /// </summary>
 public partial class TextCharRangeContext : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "context");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TextCharRangeContext");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2013/main/command", "context"), new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TextCharRangeContext"));
 
-    /// <summary>
-    /// <para>len, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: len</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Len
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>hash, this property is only available in Office 2016 and later.</para>
-    /// <para>Represents the following attribute in the schema: hash</para>
-    /// </summary>
+    /// <summary>Only available in Office 2016 and later</summary>
     public UInt32Value? Hash
     {
         get => GetAttribute<UInt32Value>();
@@ -8093,26 +5824,17 @@ public partial class TextCharRangeContext : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddElement<TextCharRangeContext>()
-            .AddAttribute("len", a => a.Len)
-            .AddAttribute("hash", a => a.Hash, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("len", _ => _.Len)
+            .AddAttribute("hash", _ => _.Hash, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextCharRangeContext>(deep);
 }
 
-/// <summary>
-/// Defines the ResourceLinkage enumeration.
-/// </summary>
 public readonly record struct ResourceLinkage : IEnumValue, IEnumValueFactory<ResourceLinkage>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ResourceLinkage enum instance
-    /// </summary>
     public ResourceLinkage(string value) => _value = value;
     ResourceLinkage IEnumValueFactory<ResourceLinkage>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8125,33 +5847,15 @@ public readonly record struct ResourceLinkage : IEnumValue, IEnumValueFactory<Re
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "embed";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// embed.
-    /// <para>When the item is serialized out as xml, its value is "embed".</para>
-    /// </summary>
     public static ResourceLinkage Embed => new("embed");
-    /// <summary>
-    /// link.
-    /// <para>When the item is serialized out as xml, its value is "link".</para>
-    /// </summary>
     public static ResourceLinkage Link => new("link");
-    /// <summary>
-    /// linkAndEmbed.
-    /// <para>When the item is serialized out as xml, its value is "linkAndEmbed".</para>
-    /// </summary>
     public static ResourceLinkage LinkAndEmbed => new("linkAndEmbed");
 
 }
 
-/// <summary>
-/// Defines the DetachConnection enumeration.
-/// </summary>
 public readonly record struct DetachConnection : IEnumValue, IEnumValueFactory<DetachConnection>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new DetachConnection enum instance
-    /// </summary>
     public DetachConnection(string value) => _value = value;
     DetachConnection IEnumValueFactory<DetachConnection>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -8164,20 +5868,8 @@ public readonly record struct DetachConnection : IEnumValue, IEnumValueFactory<D
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "start";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
-    /// <summary>
-    /// start.
-    /// <para>When the item is serialized out as xml, its value is "start".</para>
-    /// </summary>
     public static DetachConnection Start => new("start");
-    /// <summary>
-    /// end.
-    /// <para>When the item is serialized out as xml, its value is "end".</para>
-    /// </summary>
     public static DetachConnection End => new("end");
-    /// <summary>
-    /// both.
-    /// <para>When the item is serialized out as xml, its value is "both".</para>
-    /// </summary>
     public static DetachConnection Both => new("both");
 
 }

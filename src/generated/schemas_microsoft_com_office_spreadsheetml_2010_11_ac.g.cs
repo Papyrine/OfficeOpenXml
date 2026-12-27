@@ -15,20 +15,14 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2013.ExcelAc;
 
 /// <summary>
-/// <para>Defines the AbsolutePath Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is x15ac:absPath.</para>
 /// </summary>
 public partial class AbsolutePath : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac", "absPath");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac", "CT_AbsolutePath");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac", "absPath"), new("http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac", "CT_AbsolutePath"));
 
-    /// <summary>
-    /// <para>url, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: url</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Url
     {
         get => GetAttribute<StringValue>();
@@ -41,10 +35,7 @@ public partial class AbsolutePath : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<AbsolutePath>()
-            .AddAttribute("url", a => a.Url, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("url", _ => _.Url, _ => _.AddValidator(RequiredValidator.Instance));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x15ac:url"), 1, 1000) { Application = ApplicationType.Excel, Version = FileFormatVersions.Office2013 });
     }
 

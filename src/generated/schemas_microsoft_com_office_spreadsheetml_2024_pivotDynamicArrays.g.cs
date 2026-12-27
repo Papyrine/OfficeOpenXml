@@ -15,7 +15,6 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotDynamicArrays;
 
 /// <summary>
-/// <para>Defines the PivotCacheDynamicArray Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlpda:pivotCacheDynamicArray.</para>
 /// </summary>
@@ -23,14 +22,9 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotDynamicArrays;
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
 public partial class PivotCacheDynamicArray : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays", "pivotCacheDynamicArray");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays", "CT_PivotCacheDynamicArray");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays", "pivotCacheDynamicArray"), new("http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays", "CT_PivotCacheDynamicArray"));
 
-    /// <summary>
-    /// <para>ref, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: ref</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? Ref
     {
         get => GetAttribute<StringValue>();
@@ -43,10 +37,7 @@ public partial class PivotCacheDynamicArray : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<PivotCacheDynamicArray>()
-            .AddAttribute("ref", a => a.Ref, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("ref", _ => _.Ref, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>

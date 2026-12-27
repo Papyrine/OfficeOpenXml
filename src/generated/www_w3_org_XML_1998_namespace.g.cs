@@ -14,15 +14,9 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml;
 
-/// <summary>
-/// Defines the SpaceProcessingModeValues enumeration.
-/// </summary>
 public readonly record struct SpaceProcessingModeValues : IEnumValue, IEnumValueFactory<SpaceProcessingModeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new SpaceProcessingModeValues enum instance
-    /// </summary>
     public SpaceProcessingModeValues(string value) => _value = value;
     SpaceProcessingModeValues IEnumValueFactory<SpaceProcessingModeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -34,15 +28,7 @@ public readonly record struct SpaceProcessingModeValues : IEnumValue, IEnumValue
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "default";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// default.
-    /// <para>When the item is serialized out as xml, its value is "default".</para>
-    /// </summary>
     public static SpaceProcessingModeValues Default => new("default");
-    /// <summary>
-    /// preserve.
-    /// <para>When the item is serialized out as xml, its value is "preserve".</para>
-    /// </summary>
     public static SpaceProcessingModeValues Preserve => new("preserve");
 
 }

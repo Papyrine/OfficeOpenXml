@@ -15,50 +15,32 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2021.MipLabelMetaData;
 
 /// <summary>
-/// <para>Defines the ClassificationLabelList Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is clbl:labelList.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationExtensionList" /> <c>&lt;clbl:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationLabel" /> <c>&lt;clbl:label></c></item>
+///   <item><see cref="ClassificationExtensionList" /> <c>&lt;clbl:extLst></c></item>
+///   <item><see cref="ClassificationLabel" /> <c>&lt;clbl:label></c></item>
 /// </list>
 /// </remarks>
 public partial class ClassificationLabelList : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "labelList");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "CT_ClassificationLabelList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "labelList"), new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "CT_ClassificationLabelList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationLabelList class.
-    /// </summary>
     public ClassificationLabelList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationLabelList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ClassificationLabelList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationLabelList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ClassificationLabelList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationLabelList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ClassificationLabelList(string outerXml) : base(outerXml)
     {
     }
@@ -68,12 +50,12 @@ public partial class ClassificationLabelList : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationLabel.ElementType, static () => new OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationLabel());
+        builder.AddChild(ClassificationExtensionList.ElementType, static () => new ClassificationExtensionList());
+        builder.AddChild(ClassificationLabel.ElementType, static () => new ClassificationLabel());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationLabel.ElementType, 0, 0, version: FileFormatVersions.Office2021),
-            new ElementParticle(OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+            new ElementParticle(ClassificationLabel.ElementType, 0, 0, version: FileFormatVersions.Office2021),
+            new ElementParticle(ClassificationExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
         };
     }
 
@@ -113,51 +95,30 @@ public partial class ClassificationLabelList : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the ClassificationExtension Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is clbl:ext.</para>
 /// </summary>
 public partial class ClassificationExtension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "ext");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "CT_ClassificationExtension");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "ext"), new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "CT_ClassificationExtension"));
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationExtension class.
-    /// </summary>
     public ClassificationExtension()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationExtension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ClassificationExtension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationExtension class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ClassificationExtension(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationExtension class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ClassificationExtension(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>uri, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: uri</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Uri
     {
         get => GetAttribute<StringValue>();
@@ -170,10 +131,10 @@ public partial class ClassificationExtension : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<ClassificationExtension>()
-            .AddAttribute("uri", a => a.Uri, aBuilder =>
+            .AddAttribute("uri", _ => _.Uri, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
@@ -186,100 +147,70 @@ public partial class ClassificationExtension : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ClassificationLabel Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is clbl:label.</para>
 /// </summary>
 public partial class ClassificationLabel : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "label");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "CT_ClassificationLabel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "label"), new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "CT_ClassificationLabel"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>enabled, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: enabled</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public BooleanValue? Enabled
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>setDate, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: setDate</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? SetDate
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>method, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: method</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Method
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>name, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>siteId, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: siteId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? SiteId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>actionId, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: actionId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? ActionId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>contentBits, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: contentBits</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public UInt32Value? ContentBits
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>removed, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: removed</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public BooleanValue? Removed
     {
         get => GetAttribute<BooleanValue>();
@@ -292,31 +223,19 @@ public partial class ClassificationLabel : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<ClassificationLabel>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("enabled", _ => _.Enabled, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("setDate", _ => _.SetDate)
+            .AddAttribute("method", _ => _.Method, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("name", _ => _.Name)
+            .AddAttribute("siteId", _ => _.SiteId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\\}") });
             })
-            .AddAttribute("enabled", a => a.Enabled, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("setDate", a => a.SetDate)
-            .AddAttribute("method", a => a.Method, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("name", a => a.Name)
-            .AddAttribute("siteId", a => a.SiteId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\\}") });
-            })
-            .AddAttribute("actionId", a => a.ActionId)
-            .AddAttribute("contentBits", a => a.ContentBits)
-            .AddAttribute("removed", a => a.Removed, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("actionId", _ => _.ActionId)
+            .AddAttribute("contentBits", _ => _.ContentBits)
+            .AddAttribute("removed", _ => _.Removed, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -324,49 +243,31 @@ public partial class ClassificationLabel : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ClassificationExtensionList Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is clbl:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationExtension" /> <c>&lt;clbl:ext></c></item>
+///   <item><see cref="ClassificationExtension" /> <c>&lt;clbl:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ClassificationExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "CT_ClassificationExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "extLst"), new("http://schemas.microsoft.com/office/2020/mipLabelMetadata", "CT_ClassificationExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationExtensionList class.
-    /// </summary>
     public ClassificationExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ClassificationExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ClassificationExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ClassificationExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ClassificationExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -376,10 +277,10 @@ public partial class ClassificationExtensionList : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationExtension.ElementType, static () => new OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationExtension());
+        builder.AddChild(ClassificationExtension.ElementType, static () => new ClassificationExtension());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationExtension.ElementType, 0, 0, version: FileFormatVersions.Office2021)
+            new ElementParticle(ClassificationExtension.ElementType, 0, 0, version: FileFormatVersions.Office2021)
         };
     }
 

@@ -15,64 +15,40 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.InkML;
 
-/// <summary>
-/// <para>Defines the Ink Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:ink.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:ink.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.InkML.Annotation" /> <c>&lt;inkml:annotation></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.AnnotationXml" /> <c>&lt;inkml:annotationXML></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Context" /> <c>&lt;inkml:context></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Definitions" /> <c>&lt;inkml:definitions></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Trace" /> <c>&lt;inkml:trace></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.TraceGroup" /> <c>&lt;inkml:traceGroup></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.TraceView" /> <c>&lt;inkml:traceView></c></item>
+///   <item><see cref="AnnotationXml" /> <c>&lt;inkml:annotationXML></c></item>
+///   <item><see cref="Context" /> <c>&lt;inkml:context></c></item>
+///   <item><see cref="Definitions" /> <c>&lt;inkml:definitions></c></item>
+///   <item><see cref="Trace" /> <c>&lt;inkml:trace></c></item>
+///   <item><see cref="TraceGroup" /> <c>&lt;inkml:traceGroup></c></item>
+///   <item><see cref="TraceView" /> <c>&lt;inkml:traceView></c></item>
 /// </list>
 /// </remarks>
 public partial class Ink : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "ink");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Ink");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "ink"), new("http://www.w3.org/2003/InkML", "CT_Ink"));
 
-    /// <summary>
-    /// Initializes a new instance of the Ink class.
-    /// </summary>
     public Ink()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Ink class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Ink(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Ink class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Ink(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Ink class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Ink(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>documentID</para>
-    /// <para>Represents the following attribute in the schema: documentID</para>
-    /// </summary>
+    /// <summary>Represents documentID in the schema</summary>
     public StringValue? DocumentId
     {
         get => GetAttribute<StringValue>();
@@ -84,26 +60,23 @@ public partial class Ink : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.InkML.Annotation.ElementType, static () => new OfficeOpenXml.InkML.Annotation());
-        builder.AddChild(OfficeOpenXml.InkML.AnnotationXml.ElementType, static () => new OfficeOpenXml.InkML.AnnotationXml());
-        builder.AddChild(OfficeOpenXml.InkML.Context.ElementType, static () => new OfficeOpenXml.InkML.Context());
-        builder.AddChild(OfficeOpenXml.InkML.Definitions.ElementType, static () => new OfficeOpenXml.InkML.Definitions());
-        builder.AddChild(OfficeOpenXml.InkML.Trace.ElementType, static () => new OfficeOpenXml.InkML.Trace());
-        builder.AddChild(OfficeOpenXml.InkML.TraceGroup.ElementType, static () => new OfficeOpenXml.InkML.TraceGroup());
-        builder.AddChild(OfficeOpenXml.InkML.TraceView.ElementType, static () => new OfficeOpenXml.InkML.TraceView());
+        builder.AddChild(AnnotationXml.ElementType, static () => new AnnotationXml());
+        builder.AddChild(Context.ElementType, static () => new Context());
+        builder.AddChild(Definitions.ElementType, static () => new Definitions());
+        builder.AddChild(Trace.ElementType, static () => new Trace());
+        builder.AddChild(TraceGroup.ElementType, static () => new TraceGroup());
+        builder.AddChild(TraceView.ElementType, static () => new TraceView());
         builder.AddElement<Ink>()
-            .AddAttribute("documentID", a => a.DocumentId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            });
+            .AddAttribute("documentID", _ => _.DocumentId, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
             new ElementParticle(OfficeOpenXml.InkML.Annotation.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.AnnotationXml.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Definitions.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Context.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Trace.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.TraceGroup.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.TraceView.ElementType, 0, 1)
+            new ElementParticle(AnnotationXml.ElementType, 0, 1),
+            new ElementParticle(Definitions.ElementType, 0, 1),
+            new ElementParticle(Context.ElementType, 0, 1),
+            new ElementParticle(Trace.ElementType, 0, 1),
+            new ElementParticle(TraceGroup.ElementType, 0, 1),
+            new ElementParticle(TraceView.ElementType, 0, 1)
         };
     }
 
@@ -111,51 +84,29 @@ public partial class Ink : OpenXmlPartRootElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Ink>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Bind Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:bind.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:bind.</summary>
 public partial class Bind : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "bind");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Bind");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "bind"), new("http://www.w3.org/2003/InkML", "CT_Bind"));
 
-    /// <summary>
-    /// <para>source</para>
-    /// <para>Represents the following attribute in the schema: source</para>
-    /// </summary>
     public StringValue? Source
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>target</para>
-    /// <para>Represents the following attribute in the schema: target</para>
-    /// </summary>
     public StringValue? Target
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>column</para>
-    /// <para>Represents the following attribute in the schema: column</para>
-    /// </summary>
     public StringValue? Column
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>variable</para>
-    /// <para>Represents the following attribute in the schema: variable</para>
-    /// </summary>
     public StringValue? Variable
     {
         get => GetAttribute<StringValue>();
@@ -167,38 +118,25 @@ public partial class Bind : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Bind>()
-            .AddAttribute("source", a => a.Source)
-            .AddAttribute("target", a => a.Target)
-            .AddAttribute("column", a => a.Column)
-            .AddAttribute("variable", a => a.Variable);
+            .AddAttribute("source", _ => _.Source)
+            .AddAttribute("target", _ => _.Target)
+            .AddAttribute("column", _ => _.Column)
+            .AddAttribute("variable", _ => _.Variable);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Bind>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Table Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:table.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:table.</summary>
 public partial class Table : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "table");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Table");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "table"), new("http://www.w3.org/2003/InkML", "CT_Table"));
 
-    /// <summary>
-    /// Initializes a new instance of the Table class.
-    /// </summary>
     public Table()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Table class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Table(string text) : base(text)
     {
     }
@@ -208,36 +146,22 @@ public partial class Table : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>apply</para>
-    /// <para>Represents the following attribute in the schema: apply</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.InkML.TableApplyValues>? Apply
+    public EnumValue<TableApplyValues>? Apply
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.InkML.TableApplyValues>>();
+        get => GetAttribute<EnumValue<TableApplyValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>interpolation</para>
-    /// <para>Represents the following attribute in the schema: interpolation</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.InkML.TableInterpolationValues>? Interpolation
+    public EnumValue<TableInterpolationValues>? Interpolation
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.InkML.TableInterpolationValues>>();
+        get => GetAttribute<EnumValue<TableInterpolationValues>>();
         set => SetAttribute(value);
     }
 
@@ -246,37 +170,24 @@ public partial class Table : OpenXmlLeafTextElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Table>()
-            .AddAttribute("xml:id", a => a.Id)
-            .AddAttribute("apply", a => a.Apply)
-            .AddAttribute("interpolation", a => a.Interpolation);
+            .AddAttribute("xml:id", _ => _.Id)
+            .AddAttribute("apply", _ => _.Apply)
+            .AddAttribute("interpolation", _ => _.Interpolation);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Table>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Matrix Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:matrix.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:matrix.</summary>
 public partial class Matrix : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "matrix");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Matrix");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "matrix"), new("http://www.w3.org/2003/InkML", "CT_Matrix"));
 
-    /// <summary>
-    /// Initializes a new instance of the Matrix class.
-    /// </summary>
     public Matrix()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Matrix class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Matrix(string text) : base(text)
     {
     }
@@ -286,13 +197,7 @@ public partial class Matrix : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -304,91 +209,56 @@ public partial class Matrix : OpenXmlLeafTextElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Matrix>()
-            .AddAttribute("xml:id", a => a.Id);
+            .AddAttribute("xml:id", _ => _.Id);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Matrix>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Mapping Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:mapping.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:mapping.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.InkML.Bind" /> <c>&lt;inkml:bind></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Mapping" /> <c>&lt;inkml:mapping></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Matrix" /> <c>&lt;inkml:matrix></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Table" /> <c>&lt;inkml:table></c></item>
+///   <item><see cref="Bind" /> <c>&lt;inkml:bind></c></item>
+///   <item><see cref="Mapping" /> <c>&lt;inkml:mapping></c></item>
+///   <item><see cref="Matrix" /> <c>&lt;inkml:matrix></c></item>
+///   <item><see cref="Table" /> <c>&lt;inkml:table></c></item>
 /// </list>
 /// </remarks>
 public partial class Mapping : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "mapping");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Mapping");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "mapping"), new("http://www.w3.org/2003/InkML", "CT_Mapping"));
 
-    /// <summary>
-    /// Initializes a new instance of the Mapping class.
-    /// </summary>
     public Mapping()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Mapping class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Mapping(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Mapping class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Mapping(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Mapping class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Mapping(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.InkML.MappingTypeValues>? Type
+    public EnumValue<MappingTypeValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.InkML.MappingTypeValues>>();
+        get => GetAttribute<EnumValue<MappingTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>mappingRef</para>
-    /// <para>Represents the following attribute in the schema: mappingRef</para>
-    /// </summary>
     public StringValue? MappingRef
     {
         get => GetAttribute<StringValue>();
@@ -399,31 +269,28 @@ public partial class Mapping : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.InkML.Bind.ElementType, static () => new OfficeOpenXml.InkML.Bind());
-        builder.AddChild(OfficeOpenXml.InkML.Mapping.ElementType, static () => new OfficeOpenXml.InkML.Mapping());
-        builder.AddChild(OfficeOpenXml.InkML.Matrix.ElementType, static () => new OfficeOpenXml.InkML.Matrix());
-        builder.AddChild(OfficeOpenXml.InkML.Table.ElementType, static () => new OfficeOpenXml.InkML.Table());
+        builder.AddChild(Bind.ElementType, static () => new Bind());
+        builder.AddChild(Mapping.ElementType, static () => new Mapping());
+        builder.AddChild(Matrix.ElementType, static () => new Matrix());
+        builder.AddChild(Table.ElementType, static () => new Table());
         builder.AddElement<Mapping>()
-            .AddAttribute("xml:id", a => a.Id)
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("mappingRef", a => a.MappingRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            });
+            .AddAttribute("xml:id", _ => _.Id)
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("mappingRef", _ => _.MappingRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.InkML.Bind.ElementType, 0, 0),
+                new ElementParticle(Bind.ElementType, 0, 0),
                 new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
                 {
-                    new ElementParticle(OfficeOpenXml.InkML.Table.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.InkML.Matrix.ElementType, 1, 1)
+                    new ElementParticle(Table.ElementType, 1, 1),
+                    new ElementParticle(Matrix.ElementType, 1, 1)
                 }
             },
             new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
-                new ElementParticle(OfficeOpenXml.InkML.Mapping.ElementType, 0, 0)
+                new ElementParticle(Mapping.ElementType, 0, 0)
             }
         };
     }
@@ -432,141 +299,82 @@ public partial class Mapping : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Mapping>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Channel Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:channel.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:channel.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.InkML.Mapping" /> <c>&lt;inkml:mapping></c></item>
+///   <item><see cref="Mapping" /> <c>&lt;inkml:mapping></c></item>
 /// </list>
 /// </remarks>
 public partial class Channel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "channel");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Channel");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "channel"), new("http://www.w3.org/2003/InkML", "CT_Channel"));
 
-    /// <summary>
-    /// Initializes a new instance of the Channel class.
-    /// </summary>
     public Channel()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Channel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Channel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Channel class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Channel(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Channel class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Channel(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.InkML.ChannelDataTypeValues>? Type
+    public EnumValue<ChannelDataTypeValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.InkML.ChannelDataTypeValues>>();
+        get => GetAttribute<EnumValue<ChannelDataTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>default</para>
-    /// <para>Represents the following attribute in the schema: default</para>
-    /// </summary>
     public StringValue? Default
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>min</para>
-    /// <para>Represents the following attribute in the schema: min</para>
-    /// </summary>
     public DecimalValue? Min
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>max</para>
-    /// <para>Represents the following attribute in the schema: max</para>
-    /// </summary>
     public DecimalValue? Max
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>orientation</para>
-    /// <para>Represents the following attribute in the schema: orientation</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.InkML.ChannelValueOrientationValues>? Orientation
+    public EnumValue<ChannelValueOrientationValues>? Orientation
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.InkML.ChannelValueOrientationValues>>();
+        get => GetAttribute<EnumValue<ChannelValueOrientationValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>respectTo</para>
-    /// <para>Represents the following attribute in the schema: respectTo</para>
-    /// </summary>
     public StringValue? RespectTo
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>units</para>
-    /// <para>Represents the following attribute in the schema: units</para>
-    /// </summary>
     public StringValue? Units
     {
         get => GetAttribute<StringValue>();
@@ -577,54 +385,51 @@ public partial class Channel : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.InkML.Mapping.ElementType, static () => new OfficeOpenXml.InkML.Mapping());
+        builder.AddChild(Mapping.ElementType, static () => new Mapping());
         builder.AddElement<Channel>()
-            .AddAttribute("xml:id", a => a.Id)
-            .AddAttribute("name", a => a.Name, aBuilder =>
+            .AddAttribute("xml:id", _ => _.Id)
+            .AddAttribute("name", _ => _.Name, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddUnion(union =>
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardChannelNameValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardChannelNameValues>>(EnumValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             })
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("default", a => a.Default, aBuilder =>
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("default", _ => _.Default, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
                     union.AddValidator<DecimalValue>(NumberValidator.Instance);
                     union.AddValidator<BooleanValue>(NumberValidator.Instance);
                 });
             })
-            .AddAttribute("min", a => a.Min)
-            .AddAttribute("max", a => a.Max)
-            .AddAttribute("orientation", a => a.Orientation)
-            .AddAttribute("respectTo", a => a.RespectTo, aBuilder =>
+            .AddAttribute("min", _ => _.Min)
+            .AddAttribute("max", _ => _.Max)
+            .AddAttribute("orientation", _ => _.Orientation)
+            .AddAttribute("respectTo", _ => _.RespectTo, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("units", _ => _.Units, _ =>
             {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("units", a => a.Units, aBuilder =>
-            {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardLengthUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerLengthUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardTimeUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerTimeUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardMassForceUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerMassForceUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardAngleUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerAngleUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardOtherUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerOtherUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardLengthUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerLengthUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardTimeUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerTimeUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardMassForceUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerMassForceUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardAngleUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerAngleUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardOtherUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerOtherUnitsValues>>(EnumValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.InkML.Mapping.ElementType, 0, 0)
+            new ElementParticle(Mapping.ElementType, 0, 0)
         };
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("inkml:units"), true, new string[] { "dev", "in", "cm", "deg", "rad", "s", "lb", "g" }) { Version = FileFormatVersions.Office2010 });
     }
@@ -633,50 +438,29 @@ public partial class Channel : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Channel>(deep);
 }
 
-/// <summary>
-/// <para>Defines the IntermittentChannels Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:intermittentChannels.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:intermittentChannels.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.InkML.Channel" /> <c>&lt;inkml:channel></c></item>
+///   <item><see cref="Channel" /> <c>&lt;inkml:channel></c></item>
 /// </list>
 /// </remarks>
 public partial class IntermittentChannels : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "intermittentChannels");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_IntermittentChannels");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "intermittentChannels"), new("http://www.w3.org/2003/InkML", "CT_IntermittentChannels"));
 
-    /// <summary>
-    /// Initializes a new instance of the IntermittentChannels class.
-    /// </summary>
     public IntermittentChannels()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IntermittentChannels class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public IntermittentChannels(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IntermittentChannels class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public IntermittentChannels(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the IntermittentChannels class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public IntermittentChannels(string outerXml) : base(outerXml)
     {
     }
@@ -685,10 +469,10 @@ public partial class IntermittentChannels : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.InkML.Channel.ElementType, static () => new OfficeOpenXml.InkML.Channel());
+        builder.AddChild(Channel.ElementType, static () => new Channel());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.InkML.Channel.ElementType, 0, 0)
+            new ElementParticle(Channel.ElementType, 0, 0)
         };
     }
 
@@ -696,51 +480,29 @@ public partial class IntermittentChannels : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<IntermittentChannels>(deep);
 }
 
-/// <summary>
-/// <para>Defines the ChannelProperty Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:channelProperty.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:channelProperty.</summary>
 public partial class ChannelProperty : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "channelProperty");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_ChannelProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "channelProperty"), new("http://www.w3.org/2003/InkML", "CT_ChannelProperty"));
 
-    /// <summary>
-    /// <para>channel</para>
-    /// <para>Represents the following attribute in the schema: channel</para>
-    /// </summary>
     public StringValue? Channel
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>value</para>
-    /// <para>Represents the following attribute in the schema: value</para>
-    /// </summary>
     public DecimalValue? Value
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>units</para>
-    /// <para>Represents the following attribute in the schema: units</para>
-    /// </summary>
     public StringValue? Units
     {
         get => GetAttribute<StringValue>();
@@ -752,42 +514,39 @@ public partial class ChannelProperty : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ChannelProperty>()
-            .AddAttribute("channel", a => a.Channel, aBuilder =>
+            .AddAttribute("channel", _ => _.Channel, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddUnion(union =>
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardChannelNameValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardChannelNameValues>>(EnumValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             })
-            .AddAttribute("name", a => a.Name, aBuilder =>
+            .AddAttribute("name", _ => _.Name, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddUnion(union =>
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardChannelPropertyNameValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardChannelPropertyNameValues>>(EnumValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             })
-            .AddAttribute("value", a => a.Value, aBuilder =>
+            .AddAttribute("value", _ => _.Value, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("units", _ => _.Units, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("units", a => a.Units, aBuilder =>
-            {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardLengthUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerLengthUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardTimeUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerTimeUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardMassForceUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerMassForceUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardAngleUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerAngleUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardOtherUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerOtherUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardLengthUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerLengthUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardTimeUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerTimeUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardMassForceUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerMassForceUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardAngleUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerAngleUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardOtherUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerOtherUnitsValues>>(EnumValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             });
@@ -798,62 +557,35 @@ public partial class ChannelProperty : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ChannelProperty>(deep);
 }
 
-/// <summary>
-/// <para>Defines the TraceFormat Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:traceFormat.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:traceFormat.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.InkML.Channel" /> <c>&lt;inkml:channel></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.IntermittentChannels" /> <c>&lt;inkml:intermittentChannels></c></item>
+///   <item><see cref="Channel" /> <c>&lt;inkml:channel></c></item>
+///   <item><see cref="IntermittentChannels" /> <c>&lt;inkml:intermittentChannels></c></item>
 /// </list>
 /// </remarks>
 public partial class TraceFormat : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "traceFormat");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_TraceFormat");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "traceFormat"), new("http://www.w3.org/2003/InkML", "CT_TraceFormat"));
 
-    /// <summary>
-    /// Initializes a new instance of the TraceFormat class.
-    /// </summary>
     public TraceFormat()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TraceFormat class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TraceFormat(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TraceFormat class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TraceFormat(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TraceFormat class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TraceFormat(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -864,14 +596,14 @@ public partial class TraceFormat : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.InkML.Channel.ElementType, static () => new OfficeOpenXml.InkML.Channel());
-        builder.AddChild(OfficeOpenXml.InkML.IntermittentChannels.ElementType, static () => new OfficeOpenXml.InkML.IntermittentChannels());
+        builder.AddChild(Channel.ElementType, static () => new Channel());
+        builder.AddChild(IntermittentChannels.ElementType, static () => new IntermittentChannels());
         builder.AddElement<TraceFormat>()
-            .AddAttribute("xml:id", a => a.Id);
+            .AddAttribute("xml:id", _ => _.Id);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.InkML.Channel.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.InkML.IntermittentChannels.ElementType, 0, 1)
+            new ElementParticle(Channel.ElementType, 0, 0),
+            new ElementParticle(IntermittentChannels.ElementType, 0, 1)
         };
     }
 
@@ -879,31 +611,17 @@ public partial class TraceFormat : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TraceFormat>(deep);
 }
 
-/// <summary>
-/// <para>Defines the SampleRate Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:sampleRate.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:sampleRate.</summary>
 public partial class SampleRate : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "sampleRate");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_SampleRate");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "sampleRate"), new("http://www.w3.org/2003/InkML", "CT_SampleRate"));
 
-    /// <summary>
-    /// <para>uniform</para>
-    /// <para>Represents the following attribute in the schema: uniform</para>
-    /// </summary>
     public BooleanValue? Uniform
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>value</para>
-    /// <para>Represents the following attribute in the schema: value</para>
-    /// </summary>
     public DecimalValue? Value
     {
         get => GetAttribute<DecimalValue>();
@@ -915,32 +633,19 @@ public partial class SampleRate : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<SampleRate>()
-            .AddAttribute("uniform", a => a.Uniform)
-            .AddAttribute("value", a => a.Value, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("uniform", _ => _.Uniform)
+            .AddAttribute("value", _ => _.Value, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SampleRate>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Latency Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:latency.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:latency.</summary>
 public partial class Latency : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "latency");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Latency");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "latency"), new("http://www.w3.org/2003/InkML", "CT_Latency"));
 
-    /// <summary>
-    /// <para>value</para>
-    /// <para>Represents the following attribute in the schema: value</para>
-    /// </summary>
     public DecimalValue? Value
     {
         get => GetAttribute<DecimalValue>();
@@ -952,61 +657,36 @@ public partial class Latency : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Latency>()
-            .AddAttribute("value", a => a.Value, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("value", _ => _.Value, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Latency>(deep);
 }
 
-/// <summary>
-/// <para>Defines the ActiveArea Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:activeArea.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:activeArea.</summary>
 public partial class ActiveArea : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "activeArea");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_ActiveArea");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "activeArea"), new("http://www.w3.org/2003/InkML", "CT_ActiveArea"));
 
-    /// <summary>
-    /// <para>size</para>
-    /// <para>Represents the following attribute in the schema: size</para>
-    /// </summary>
     public StringValue? Size
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>height</para>
-    /// <para>Represents the following attribute in the schema: height</para>
-    /// </summary>
     public DecimalValue? Height
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>width</para>
-    /// <para>Represents the following attribute in the schema: width</para>
-    /// </summary>
     public DecimalValue? Width
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>units</para>
-    /// <para>Represents the following attribute in the schema: units</para>
-    /// </summary>
     public StringValue? Units
     {
         get => GetAttribute<StringValue>();
@@ -1018,23 +698,23 @@ public partial class ActiveArea : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<ActiveArea>()
-            .AddAttribute("size", a => a.Size)
-            .AddAttribute("height", a => a.Height)
-            .AddAttribute("width", a => a.Width)
-            .AddAttribute("units", a => a.Units, aBuilder =>
+            .AddAttribute("size", _ => _.Size)
+            .AddAttribute("height", _ => _.Height)
+            .AddAttribute("width", _ => _.Width)
+            .AddAttribute("units", _ => _.Units, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardLengthUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerLengthUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardTimeUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerTimeUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardMassForceUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerMassForceUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardAngleUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerAngleUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardOtherUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerOtherUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardLengthUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerLengthUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardTimeUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerTimeUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardMassForceUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerMassForceUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardAngleUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerAngleUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardOtherUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerOtherUnitsValues>>(EnumValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             });
@@ -1045,41 +725,23 @@ public partial class ActiveArea : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ActiveArea>(deep);
 }
 
-/// <summary>
-/// <para>Defines the SourceProperty Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:srcProperty.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:srcProperty.</summary>
 public partial class SourceProperty : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "srcProperty");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_SrcProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "srcProperty"), new("http://www.w3.org/2003/InkML", "CT_SrcProperty"));
 
-    /// <summary>
-    /// <para>name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>value</para>
-    /// <para>Represents the following attribute in the schema: value</para>
-    /// </summary>
     public DecimalValue? Value
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>units</para>
-    /// <para>Represents the following attribute in the schema: units</para>
-    /// </summary>
     public StringValue? Units
     {
         get => GetAttribute<StringValue>();
@@ -1091,28 +753,22 @@ public partial class SourceProperty : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<SourceProperty>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
+            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("value", _ => _.Value, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("units", _ => _.Units, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("value", a => a.Value, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("units", a => a.Units, aBuilder =>
-            {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardLengthUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerLengthUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardTimeUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerTimeUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardMassForceUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerMassForceUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardAngleUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerAngleUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardOtherUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerOtherUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardLengthUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerLengthUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardTimeUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerTimeUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardMassForceUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerMassForceUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardAngleUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerAngleUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardOtherUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerOtherUnitsValues>>(EnumValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             });
@@ -1123,50 +779,29 @@ public partial class SourceProperty : OpenXmlLeafElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SourceProperty>(deep);
 }
 
-/// <summary>
-/// <para>Defines the ChannelProperties Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:channelProperties.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:channelProperties.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.InkML.ChannelProperty" /> <c>&lt;inkml:channelProperty></c></item>
+///   <item><see cref="ChannelProperty" /> <c>&lt;inkml:channelProperty></c></item>
 /// </list>
 /// </remarks>
 public partial class ChannelProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "channelProperties");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_ChannelProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "channelProperties"), new("http://www.w3.org/2003/InkML", "CT_ChannelProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the ChannelProperties class.
-    /// </summary>
     public ChannelProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChannelProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ChannelProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChannelProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ChannelProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ChannelProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ChannelProperties(string outerXml) : base(outerXml)
     {
     }
@@ -1175,10 +810,10 @@ public partial class ChannelProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.InkML.ChannelProperty.ElementType, static () => new OfficeOpenXml.InkML.ChannelProperty());
+        builder.AddChild(ChannelProperty.ElementType, static () => new ChannelProperty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.InkML.ChannelProperty.ElementType, 0, 0)
+            new ElementParticle(ChannelProperty.ElementType, 0, 0)
         };
     }
 
@@ -1186,28 +821,15 @@ public partial class ChannelProperties : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ChannelProperties>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Annotation Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:annotation.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:annotation.</summary>
 public partial class Annotation : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "annotation");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Annotation");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "annotation"), new("http://www.w3.org/2003/InkML", "CT_Annotation"));
 
-    /// <summary>
-    /// Initializes a new instance of the Annotation class.
-    /// </summary>
     public Annotation()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Annotation class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Annotation(string text) : base(text)
     {
     }
@@ -1217,20 +839,12 @@ public partial class Annotation : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
     public StringValue? Type
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>encoding</para>
-    /// <para>Represents the following attribute in the schema: encoding</para>
-    /// </summary>
     public StringValue? Encoding
     {
         get => GetAttribute<StringValue>();
@@ -1242,86 +856,53 @@ public partial class Annotation : OpenXmlLeafTextElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Annotation>()
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("encoding", a => a.Encoding);
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("encoding", _ => _.Encoding);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Annotation>(deep);
 }
 
-/// <summary>
-/// <para>Defines the AnnotationXml Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:annotationXML.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:annotationXML.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.EMMA.Emma" /> <c>&lt;emma:emma></c></item>
 /// </list>
 /// </remarks>
 public partial class AnnotationXml : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "annotationXML");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_AnnotationXML");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "annotationXML"), new("http://www.w3.org/2003/InkML", "CT_AnnotationXML"));
 
-    /// <summary>
-    /// Initializes a new instance of the AnnotationXml class.
-    /// </summary>
     public AnnotationXml()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AnnotationXml class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AnnotationXml(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AnnotationXml class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public AnnotationXml(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the AnnotationXml class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public AnnotationXml(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
     public StringValue? Type
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>encoding</para>
-    /// <para>Represents the following attribute in the schema: encoding</para>
-    /// </summary>
     public StringValue? Encoding
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>href</para>
-    /// <para>Represents the following attribute in the schema: href</para>
-    /// </summary>
     public StringValue? Href
     {
         get => GetAttribute<StringValue>();
@@ -1334,25 +915,16 @@ public partial class AnnotationXml : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.EMMA.Emma.ElementType, static () => new OfficeOpenXml.EMMA.Emma());
         builder.AddElement<AnnotationXml>()
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("encoding", a => a.Encoding)
-            .AddAttribute("href", a => a.Href, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            });
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("encoding", _ => _.Encoding)
+            .AddAttribute("href", _ => _.Href, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.EMMA.Emma.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Emma.</para>
-    /// <para>Represents the following element tag in the schema: emma:emma.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:emma = http://www.w3.org/2003/04/emma
-    /// </remarks>
+    /// <summary>Represents emma:emma. xmlns:emma = http://www.w3.org/2003/04/emma</summary>
     public OfficeOpenXml.EMMA.Emma? Emma
     {
         get => GetElement(OfficeOpenXml.EMMA.Emma.ElementType) as OfficeOpenXml.EMMA.Emma;
@@ -1363,79 +935,46 @@ public partial class AnnotationXml : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnnotationXml>(deep);
 }
 
-/// <summary>
-/// <para>Defines the BrushProperty Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:brushProperty.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:brushProperty.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.InkML.Annotation" /> <c>&lt;inkml:annotation></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.AnnotationXml" /> <c>&lt;inkml:annotationXML></c></item>
+///   <item><see cref="AnnotationXml" /> <c>&lt;inkml:annotationXML></c></item>
 /// </list>
 /// </remarks>
 public partial class BrushProperty : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "brushProperty");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_BrushProperty");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "brushProperty"), new("http://www.w3.org/2003/InkML", "CT_BrushProperty"));
 
-    /// <summary>
-    /// Initializes a new instance of the BrushProperty class.
-    /// </summary>
     public BrushProperty()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BrushProperty class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BrushProperty(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BrushProperty class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public BrushProperty(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the BrushProperty class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public BrushProperty(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>value</para>
-    /// <para>Represents the following attribute in the schema: value</para>
-    /// </summary>
     public StringValue? Value
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>units</para>
-    /// <para>Represents the following attribute in the schema: units</para>
-    /// </summary>
     public StringValue? Units
     {
         get => GetAttribute<StringValue>();
@@ -1447,50 +986,50 @@ public partial class BrushProperty : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.InkML.Annotation.ElementType, static () => new OfficeOpenXml.InkML.Annotation());
-        builder.AddChild(OfficeOpenXml.InkML.AnnotationXml.ElementType, static () => new OfficeOpenXml.InkML.AnnotationXml());
+        builder.AddChild(AnnotationXml.ElementType, static () => new AnnotationXml());
         builder.AddElement<BrushProperty>()
-            .AddAttribute("name", a => a.Name, aBuilder =>
+            .AddAttribute("name", _ => _.Name, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddUnion(union =>
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardBrushPropertyNameValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardBrushPropertyNameValues>>(EnumValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             })
-            .AddAttribute("value", a => a.Value, aBuilder =>
+            .AddAttribute("value", _ => _.Value, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddUnion(union =>
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddUnion(union =>
                 {
                     union.AddValidator<DecimalValue>(NumberValidator.Instance);
                     union.AddValidator<BooleanValue>(NumberValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.PenTipShapeValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.RasterOperationValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<PenTipShapeValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<RasterOperationValues>>(EnumValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             })
-            .AddAttribute("units", a => a.Units, aBuilder =>
+            .AddAttribute("units", _ => _.Units, _ =>
             {
-                aBuilder.AddUnion(union =>
+                _.AddUnion(union =>
                 {
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardLengthUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerLengthUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardTimeUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerTimeUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardMassForceUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerMassForceUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardAngleUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerAngleUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardOtherUnitsValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OfficeOpenXml.InkML.StandardPerOtherUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardLengthUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerLengthUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardTimeUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerTimeUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardMassForceUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerMassForceUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardAngleUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerAngleUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardOtherUnitsValues>>(EnumValidator.Instance);
+                    union.AddValidator<EnumValue<StandardPerOtherUnitsValues>>(EnumValidator.Instance);
                     union.AddValidator(StringValidator.Instance);
                 });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.InkML.Annotation.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.InkML.AnnotationXml.ElementType, 0, 0)
+            new ElementParticle(AnnotationXml.ElementType, 0, 0)
         };
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("inkml:units"), true, new string[] { "dev", "in", "cm", "deg", "rad", "s", "lb", "g" }) { Version = FileFormatVersions.Office2010 });
     }
@@ -1499,71 +1038,40 @@ public partial class BrushProperty : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BrushProperty>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Canvas Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:canvas.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:canvas.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.InkML.TraceFormat" /> <c>&lt;inkml:traceFormat></c></item>
 /// </list>
 /// </remarks>
 public partial class Canvas : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "canvas");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Canvas");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "canvas"), new("http://www.w3.org/2003/InkML", "CT_Canvas"));
 
-    /// <summary>
-    /// Initializes a new instance of the Canvas class.
-    /// </summary>
     public Canvas()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Canvas class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Canvas(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Canvas class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Canvas(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Canvas class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Canvas(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>traceFormatRef</para>
-    /// <para>Represents the following attribute in the schema: traceFormatRef</para>
-    /// </summary>
     public StringValue? TraceFormatRef
     {
         get => GetAttribute<StringValue>();
@@ -1574,101 +1082,61 @@ public partial class Canvas : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.InkML.TraceFormat.ElementType, static () => new OfficeOpenXml.InkML.TraceFormat());
+        builder.AddChild(TraceFormat.ElementType, static () => new TraceFormat());
         builder.AddElement<Canvas>()
-            .AddAttribute("xml:id", a => a.Id)
-            .AddAttribute("traceFormatRef", a => a.TraceFormatRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            });
+            .AddAttribute("xml:id", _ => _.Id)
+            .AddAttribute("traceFormatRef", _ => _.TraceFormatRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.InkML.TraceFormat.ElementType, 0, 1)
+            new ElementParticle(TraceFormat.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>TraceFormat.</para>
-    /// <para>Represents the following element tag in the schema: inkml:traceFormat.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.TraceFormat? TraceFormat
+    /// <summary>Represents inkml:traceFormat. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public TraceFormat? TraceFormat
     {
-        get => GetElement(OfficeOpenXml.InkML.TraceFormat.ElementType) as OfficeOpenXml.InkML.TraceFormat;
-        set => SetElement(value, OfficeOpenXml.InkML.TraceFormat.ElementType);
+        get => GetElement(TraceFormat.ElementType) as TraceFormat;
+        set => SetElement(value, TraceFormat.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Canvas>(deep);
 }
 
-/// <summary>
-/// <para>Defines the CanvasTransform Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:canvasTransform.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:canvasTransform.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.InkML.Mapping" /> <c>&lt;inkml:mapping></c></item>
+///   <item><see cref="Mapping" /> <c>&lt;inkml:mapping></c></item>
 /// </list>
 /// </remarks>
 public partial class CanvasTransform : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "canvasTransform");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_CanvasTransform");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "canvasTransform"), new("http://www.w3.org/2003/InkML", "CT_CanvasTransform"));
 
-    /// <summary>
-    /// Initializes a new instance of the CanvasTransform class.
-    /// </summary>
     public CanvasTransform()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CanvasTransform class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CanvasTransform(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CanvasTransform class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CanvasTransform(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CanvasTransform class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CanvasTransform(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>invertible</para>
-    /// <para>Represents the following attribute in the schema: invertible</para>
-    /// </summary>
     public BooleanValue? Invertible
     {
         get => GetAttribute<BooleanValue>();
@@ -1679,13 +1147,13 @@ public partial class CanvasTransform : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.InkML.Mapping.ElementType, static () => new OfficeOpenXml.InkML.Mapping());
+        builder.AddChild(Mapping.ElementType, static () => new Mapping());
         builder.AddElement<CanvasTransform>()
-            .AddAttribute("xml:id", a => a.Id)
-            .AddAttribute("invertible", a => a.Invertible);
+            .AddAttribute("xml:id", _ => _.Id)
+            .AddAttribute("invertible", _ => _.Invertible);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.InkML.Mapping.ElementType, 1, 2)
+            new ElementParticle(Mapping.ElementType, 1, 2)
         };
     }
 
@@ -1693,116 +1161,69 @@ public partial class CanvasTransform : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CanvasTransform>(deep);
 }
 
-/// <summary>
-/// <para>Defines the InkSource Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:inkSource.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:inkSource.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.InkML.ActiveArea" /> <c>&lt;inkml:activeArea></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.ChannelProperties" /> <c>&lt;inkml:channelProperties></c></item>
+///   <item><see cref="ChannelProperties" /> <c>&lt;inkml:channelProperties></c></item>
 ///   <item><see cref="OfficeOpenXml.InkML.Latency" /> <c>&lt;inkml:latency></c></item>
 ///   <item><see cref="OfficeOpenXml.InkML.SampleRate" /> <c>&lt;inkml:sampleRate></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.SourceProperty" /> <c>&lt;inkml:srcProperty></c></item>
+///   <item><see cref="SourceProperty" /> <c>&lt;inkml:srcProperty></c></item>
 ///   <item><see cref="OfficeOpenXml.InkML.TraceFormat" /> <c>&lt;inkml:traceFormat></c></item>
 /// </list>
 /// </remarks>
 public partial class InkSource : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "inkSource");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_InkSource");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "inkSource"), new("http://www.w3.org/2003/InkML", "CT_InkSource"));
 
-    /// <summary>
-    /// Initializes a new instance of the InkSource class.
-    /// </summary>
     public InkSource()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the InkSource class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public InkSource(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the InkSource class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public InkSource(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the InkSource class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public InkSource(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>manufacturer</para>
-    /// <para>Represents the following attribute in the schema: manufacturer</para>
-    /// </summary>
     public StringValue? Manufacturer
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>model</para>
-    /// <para>Represents the following attribute in the schema: model</para>
-    /// </summary>
     public StringValue? Model
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>serialNo</para>
-    /// <para>Represents the following attribute in the schema: serialNo</para>
-    /// </summary>
     public StringValue? SerialNo
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>specificationRef</para>
-    /// <para>Represents the following attribute in the schema: specificationRef</para>
-    /// </summary>
     public StringValue? SpecificationRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>description</para>
-    /// <para>Represents the following attribute in the schema: description</para>
-    /// </summary>
     public StringValue? Description
     {
         get => GetAttribute<StringValue>();
@@ -1813,159 +1234,98 @@ public partial class InkSource : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.InkML.ActiveArea.ElementType, static () => new OfficeOpenXml.InkML.ActiveArea());
-        builder.AddChild(OfficeOpenXml.InkML.ChannelProperties.ElementType, static () => new OfficeOpenXml.InkML.ChannelProperties());
-        builder.AddChild(OfficeOpenXml.InkML.Latency.ElementType, static () => new OfficeOpenXml.InkML.Latency());
-        builder.AddChild(OfficeOpenXml.InkML.SampleRate.ElementType, static () => new OfficeOpenXml.InkML.SampleRate());
-        builder.AddChild(OfficeOpenXml.InkML.SourceProperty.ElementType, static () => new OfficeOpenXml.InkML.SourceProperty());
-        builder.AddChild(OfficeOpenXml.InkML.TraceFormat.ElementType, static () => new OfficeOpenXml.InkML.TraceFormat());
+        builder.AddChild(ActiveArea.ElementType, static () => new ActiveArea());
+        builder.AddChild(ChannelProperties.ElementType, static () => new ChannelProperties());
+        builder.AddChild(Latency.ElementType, static () => new Latency());
+        builder.AddChild(SampleRate.ElementType, static () => new SampleRate());
+        builder.AddChild(SourceProperty.ElementType, static () => new SourceProperty());
+        builder.AddChild(TraceFormat.ElementType, static () => new TraceFormat());
         builder.AddElement<InkSource>()
-            .AddAttribute("xml:id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("manufacturer", a => a.Manufacturer)
-            .AddAttribute("model", a => a.Model)
-            .AddAttribute("serialNo", a => a.SerialNo)
-            .AddAttribute("specificationRef", a => a.SpecificationRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("description", a => a.Description);
+            .AddAttribute("xml:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("manufacturer", _ => _.Manufacturer)
+            .AddAttribute("model", _ => _.Model)
+            .AddAttribute("serialNo", _ => _.SerialNo)
+            .AddAttribute("specificationRef", _ => _.SpecificationRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("description", _ => _.Description);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.InkML.TraceFormat.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.InkML.SampleRate.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Latency.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.ActiveArea.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.SourceProperty.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.InkML.ChannelProperties.ElementType, 0, 1)
+            new ElementParticle(TraceFormat.ElementType, 1, 1),
+            new ElementParticle(SampleRate.ElementType, 0, 1),
+            new ElementParticle(Latency.ElementType, 0, 1),
+            new ElementParticle(ActiveArea.ElementType, 0, 1),
+            new ElementParticle(SourceProperty.ElementType, 0, 0),
+            new ElementParticle(ChannelProperties.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>TraceFormat.</para>
-    /// <para>Represents the following element tag in the schema: inkml:traceFormat.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.TraceFormat? TraceFormat
+    /// <summary>Represents inkml:traceFormat. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public TraceFormat? TraceFormat
     {
-        get => GetElement(OfficeOpenXml.InkML.TraceFormat.ElementType) as OfficeOpenXml.InkML.TraceFormat;
-        set => SetElement(value, OfficeOpenXml.InkML.TraceFormat.ElementType);
+        get => GetElement(TraceFormat.ElementType) as TraceFormat;
+        set => SetElement(value, TraceFormat.ElementType);
     }
 
-    /// <summary>
-    /// <para>SampleRate.</para>
-    /// <para>Represents the following element tag in the schema: inkml:sampleRate.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.SampleRate? SampleRate
+    /// <summary>Represents inkml:sampleRate. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public SampleRate? SampleRate
     {
-        get => GetElement(OfficeOpenXml.InkML.SampleRate.ElementType) as OfficeOpenXml.InkML.SampleRate;
-        set => SetElement(value, OfficeOpenXml.InkML.SampleRate.ElementType);
+        get => GetElement(SampleRate.ElementType) as SampleRate;
+        set => SetElement(value, SampleRate.ElementType);
     }
 
-    /// <summary>
-    /// <para>Latency.</para>
-    /// <para>Represents the following element tag in the schema: inkml:latency.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.Latency? Latency
+    /// <summary>Represents inkml:latency. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public Latency? Latency
     {
-        get => GetElement(OfficeOpenXml.InkML.Latency.ElementType) as OfficeOpenXml.InkML.Latency;
-        set => SetElement(value, OfficeOpenXml.InkML.Latency.ElementType);
+        get => GetElement(Latency.ElementType) as Latency;
+        set => SetElement(value, Latency.ElementType);
     }
 
-    /// <summary>
-    /// <para>ActiveArea.</para>
-    /// <para>Represents the following element tag in the schema: inkml:activeArea.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.ActiveArea? ActiveArea
+    /// <summary>Represents inkml:activeArea. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public ActiveArea? ActiveArea
     {
-        get => GetElement(OfficeOpenXml.InkML.ActiveArea.ElementType) as OfficeOpenXml.InkML.ActiveArea;
-        set => SetElement(value, OfficeOpenXml.InkML.ActiveArea.ElementType);
+        get => GetElement(ActiveArea.ElementType) as ActiveArea;
+        set => SetElement(value, ActiveArea.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<InkSource>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Brush Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:brush.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:brush.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.InkML.Annotation" /> <c>&lt;inkml:annotation></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.AnnotationXml" /> <c>&lt;inkml:annotationXML></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.BrushProperty" /> <c>&lt;inkml:brushProperty></c></item>
+///   <item><see cref="AnnotationXml" /> <c>&lt;inkml:annotationXML></c></item>
+///   <item><see cref="BrushProperty" /> <c>&lt;inkml:brushProperty></c></item>
 /// </list>
 /// </remarks>
 public partial class Brush : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "brush");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Brush");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "brush"), new("http://www.w3.org/2003/InkML", "CT_Brush"));
 
-    /// <summary>
-    /// Initializes a new instance of the Brush class.
-    /// </summary>
     public Brush()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Brush class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Brush(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Brush class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Brush(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Brush class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Brush(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>brushRef</para>
-    /// <para>Represents the following attribute in the schema: brushRef</para>
-    /// </summary>
     public StringValue? BrushRef
     {
         get => GetAttribute<StringValue>();
@@ -1977,19 +1337,16 @@ public partial class Brush : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.InkML.Annotation.ElementType, static () => new OfficeOpenXml.InkML.Annotation());
-        builder.AddChild(OfficeOpenXml.InkML.AnnotationXml.ElementType, static () => new OfficeOpenXml.InkML.AnnotationXml());
-        builder.AddChild(OfficeOpenXml.InkML.BrushProperty.ElementType, static () => new OfficeOpenXml.InkML.BrushProperty());
+        builder.AddChild(AnnotationXml.ElementType, static () => new AnnotationXml());
+        builder.AddChild(BrushProperty.ElementType, static () => new BrushProperty());
         builder.AddElement<Brush>()
-            .AddAttribute("xml:id", a => a.Id)
-            .AddAttribute("brushRef", a => a.BrushRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            });
+            .AddAttribute("xml:id", _ => _.Id)
+            .AddAttribute("brushRef", _ => _.BrushRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.InkML.Annotation.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.InkML.AnnotationXml.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.InkML.BrushProperty.ElementType, 0, 0)
+            new ElementParticle(AnnotationXml.ElementType, 0, 0),
+            new ElementParticle(BrushProperty.ElementType, 0, 0)
         };
     }
 
@@ -1997,64 +1354,36 @@ public partial class Brush : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Brush>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Timestamp Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:timestamp.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:timestamp.</summary>
 public partial class Timestamp : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "timestamp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Timestamp");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "timestamp"), new("http://www.w3.org/2003/InkML", "CT_Timestamp"));
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>time</para>
-    /// <para>Represents the following attribute in the schema: time</para>
-    /// </summary>
     public DecimalValue? Time
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>timestampRef</para>
-    /// <para>Represents the following attribute in the schema: timestampRef</para>
-    /// </summary>
     public StringValue? TimestampRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>timeString</para>
-    /// <para>Represents the following attribute in the schema: timeString</para>
-    /// </summary>
     public DateTimeValue? TimeString
     {
         get => GetAttribute<DateTimeValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>timeOffset</para>
-    /// <para>Represents the following attribute in the schema: timeOffset</para>
-    /// </summary>
     public DecimalValue? TimeOffset
     {
         get => GetAttribute<DecimalValue>();
@@ -2066,45 +1395,26 @@ public partial class Timestamp : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Timestamp>()
-            .AddAttribute("xml:id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("time", a => a.Time)
-            .AddAttribute("timestampRef", a => a.TimestampRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("timeString", a => a.TimeString)
-            .AddAttribute("timeOffset", a => a.TimeOffset);
+            .AddAttribute("xml:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("time", _ => _.Time)
+            .AddAttribute("timestampRef", _ => _.TimestampRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("timeString", _ => _.TimeString)
+            .AddAttribute("timeOffset", _ => _.TimeOffset);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Timestamp>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Trace Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:trace.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:trace.</summary>
 public partial class Trace : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "trace");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Trace");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "trace"), new("http://www.w3.org/2003/InkML", "CT_Trace"));
 
-    /// <summary>
-    /// Initializes a new instance of the Trace class.
-    /// </summary>
     public Trace()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Trace class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Trace(string text) : base(text)
     {
     }
@@ -2114,83 +1424,49 @@ public partial class Trace : OpenXmlLeafTextElement
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>type</para>
-    /// <para>Represents the following attribute in the schema: type</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.InkML.TraceTypeValues>? Type
+    public EnumValue<TraceTypeValues>? Type
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.InkML.TraceTypeValues>>();
+        get => GetAttribute<EnumValue<TraceTypeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>continuation</para>
-    /// <para>Represents the following attribute in the schema: continuation</para>
-    /// </summary>
-    public EnumValue<OfficeOpenXml.InkML.TraceContinuationValues>? Continuation
+    public EnumValue<TraceContinuationValues>? Continuation
     {
-        get => GetAttribute<EnumValue<OfficeOpenXml.InkML.TraceContinuationValues>>();
+        get => GetAttribute<EnumValue<TraceContinuationValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>priorRef</para>
-    /// <para>Represents the following attribute in the schema: priorRef</para>
-    /// </summary>
     public StringValue? PriorRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>contextRef</para>
-    /// <para>Represents the following attribute in the schema: contextRef</para>
-    /// </summary>
     public StringValue? ContextRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>brushRef</para>
-    /// <para>Represents the following attribute in the schema: brushRef</para>
-    /// </summary>
     public StringValue? BrushRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>duration</para>
-    /// <para>Represents the following attribute in the schema: duration</para>
-    /// </summary>
     public DecimalValue? Duration
     {
         get => GetAttribute<DecimalValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>timeOffset</para>
-    /// <para>Represents the following attribute in the schema: timeOffset</para>
-    /// </summary>
     public DecimalValue? TimeOffset
     {
         get => GetAttribute<DecimalValue>();
@@ -2202,107 +1478,63 @@ public partial class Trace : OpenXmlLeafTextElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddElement<Trace>()
-            .AddAttribute("xml:id", a => a.Id)
-            .AddAttribute("type", a => a.Type)
-            .AddAttribute("continuation", a => a.Continuation)
-            .AddAttribute("priorRef", a => a.PriorRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("contextRef", a => a.ContextRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("brushRef", a => a.BrushRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("duration", a => a.Duration)
-            .AddAttribute("timeOffset", a => a.TimeOffset);
+            .AddAttribute("xml:id", _ => _.Id)
+            .AddAttribute("type", _ => _.Type)
+            .AddAttribute("continuation", _ => _.Continuation)
+            .AddAttribute("priorRef", _ => _.PriorRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("contextRef", _ => _.ContextRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("brushRef", _ => _.BrushRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("duration", _ => _.Duration)
+            .AddAttribute("timeOffset", _ => _.TimeOffset);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Trace>(deep);
 }
 
-/// <summary>
-/// <para>Defines the TraceGroup Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:traceGroup.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:traceGroup.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.InkML.Annotation" /> <c>&lt;inkml:annotation></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.AnnotationXml" /> <c>&lt;inkml:annotationXML></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Trace" /> <c>&lt;inkml:trace></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.TraceGroup" /> <c>&lt;inkml:traceGroup></c></item>
+///   <item><see cref="AnnotationXml" /> <c>&lt;inkml:annotationXML></c></item>
+///   <item><see cref="Trace" /> <c>&lt;inkml:trace></c></item>
+///   <item><see cref="TraceGroup" /> <c>&lt;inkml:traceGroup></c></item>
 /// </list>
 /// </remarks>
 public partial class TraceGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "traceGroup");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_TraceGroup");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "traceGroup"), new("http://www.w3.org/2003/InkML", "CT_TraceGroup"));
 
-    /// <summary>
-    /// Initializes a new instance of the TraceGroup class.
-    /// </summary>
     public TraceGroup()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TraceGroup class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TraceGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TraceGroup class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TraceGroup(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TraceGroup class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TraceGroup(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>contextRef</para>
-    /// <para>Represents the following attribute in the schema: contextRef</para>
-    /// </summary>
     public StringValue? ContextRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>brushRef</para>
-    /// <para>Represents the following attribute in the schema: brushRef</para>
-    /// </summary>
     public StringValue? BrushRef
     {
         get => GetAttribute<StringValue>();
@@ -2314,25 +1546,19 @@ public partial class TraceGroup : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.InkML.Annotation.ElementType, static () => new OfficeOpenXml.InkML.Annotation());
-        builder.AddChild(OfficeOpenXml.InkML.AnnotationXml.ElementType, static () => new OfficeOpenXml.InkML.AnnotationXml());
-        builder.AddChild(OfficeOpenXml.InkML.Trace.ElementType, static () => new OfficeOpenXml.InkML.Trace());
-        builder.AddChild(OfficeOpenXml.InkML.TraceGroup.ElementType, static () => new OfficeOpenXml.InkML.TraceGroup());
+        builder.AddChild(AnnotationXml.ElementType, static () => new AnnotationXml());
+        builder.AddChild(Trace.ElementType, static () => new Trace());
+        builder.AddChild(TraceGroup.ElementType, static () => new TraceGroup());
         builder.AddElement<TraceGroup>()
-            .AddAttribute("xml:id", a => a.Id)
-            .AddAttribute("contextRef", a => a.ContextRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("brushRef", a => a.BrushRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            });
+            .AddAttribute("xml:id", _ => _.Id)
+            .AddAttribute("contextRef", _ => _.ContextRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("brushRef", _ => _.BrushRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
             new ElementParticle(OfficeOpenXml.InkML.Annotation.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.AnnotationXml.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Trace.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.TraceGroup.ElementType, 0, 1)
+            new ElementParticle(AnnotationXml.ElementType, 0, 1),
+            new ElementParticle(Trace.ElementType, 0, 1),
+            new ElementParticle(TraceGroup.ElementType, 0, 1)
         };
     }
 
@@ -2340,103 +1566,60 @@ public partial class TraceGroup : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TraceGroup>(deep);
 }
 
-/// <summary>
-/// <para>Defines the TraceView Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:traceView.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:traceView.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.InkML.Annotation" /> <c>&lt;inkml:annotation></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.AnnotationXml" /> <c>&lt;inkml:annotationXML></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.TraceView" /> <c>&lt;inkml:traceView></c></item>
+///   <item><see cref="AnnotationXml" /> <c>&lt;inkml:annotationXML></c></item>
+///   <item><see cref="TraceView" /> <c>&lt;inkml:traceView></c></item>
 /// </list>
 /// </remarks>
 public partial class TraceView : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "traceView");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_TraceView");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "traceView"), new("http://www.w3.org/2003/InkML", "CT_TraceView"));
 
-    /// <summary>
-    /// Initializes a new instance of the TraceView class.
-    /// </summary>
     public TraceView()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TraceView class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TraceView(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TraceView class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TraceView(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TraceView class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TraceView(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>contextRef</para>
-    /// <para>Represents the following attribute in the schema: contextRef</para>
-    /// </summary>
     public StringValue? ContextRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>traceDataRef</para>
-    /// <para>Represents the following attribute in the schema: traceDataRef</para>
-    /// </summary>
     public StringValue? TraceDataRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>from</para>
-    /// <para>Represents the following attribute in the schema: from</para>
-    /// </summary>
     public StringValue? From
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>to</para>
-    /// <para>Represents the following attribute in the schema: to</para>
-    /// </summary>
     public StringValue? To
     {
         get => GetAttribute<StringValue>();
@@ -2448,25 +1631,19 @@ public partial class TraceView : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.InkML.Annotation.ElementType, static () => new OfficeOpenXml.InkML.Annotation());
-        builder.AddChild(OfficeOpenXml.InkML.AnnotationXml.ElementType, static () => new OfficeOpenXml.InkML.AnnotationXml());
-        builder.AddChild(OfficeOpenXml.InkML.TraceView.ElementType, static () => new OfficeOpenXml.InkML.TraceView());
+        builder.AddChild(AnnotationXml.ElementType, static () => new AnnotationXml());
+        builder.AddChild(TraceView.ElementType, static () => new TraceView());
         builder.AddElement<TraceView>()
-            .AddAttribute("xml:id", a => a.Id)
-            .AddAttribute("contextRef", a => a.ContextRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("traceDataRef", a => a.TraceDataRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("from", a => a.From)
-            .AddAttribute("to", a => a.To);
+            .AddAttribute("xml:id", _ => _.Id)
+            .AddAttribute("contextRef", _ => _.ContextRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("traceDataRef", _ => _.TraceDataRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("from", _ => _.From)
+            .AddAttribute("to", _ => _.To);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
             new ElementParticle(OfficeOpenXml.InkML.Annotation.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.AnnotationXml.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.TraceView.ElementType, 0, 1)
+            new ElementParticle(AnnotationXml.ElementType, 0, 1),
+            new ElementParticle(TraceView.ElementType, 0, 1)
         };
     }
 
@@ -2474,13 +1651,9 @@ public partial class TraceView : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TraceView>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Context Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:context.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:context.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.InkML.Brush" /> <c>&lt;inkml:brush></c></item>
 ///   <item><see cref="OfficeOpenXml.InkML.Canvas" /> <c>&lt;inkml:canvas></c></item>
@@ -2492,118 +1665,68 @@ public partial class TraceView : OpenXmlCompositeElement
 /// </remarks>
 public partial class Context : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "context");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Context");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "context"), new("http://www.w3.org/2003/InkML", "CT_Context"));
 
-    /// <summary>
-    /// Initializes a new instance of the Context class.
-    /// </summary>
     public Context()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Context class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Context(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Context class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Context(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Context class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Context(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id</para>
-    /// <para>Represents the following attribute in the schema: xml:id</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xml=http://www.w3.org/XML/1998/namespace
-    /// </remarks>
+    /// <summary>Represents xml:id in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>contextRef</para>
-    /// <para>Represents the following attribute in the schema: contextRef</para>
-    /// </summary>
     public StringValue? ContextRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>canvasRef</para>
-    /// <para>Represents the following attribute in the schema: canvasRef</para>
-    /// </summary>
     public StringValue? CanvasRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>canvasTransformRef</para>
-    /// <para>Represents the following attribute in the schema: canvasTransformRef</para>
-    /// </summary>
     public StringValue? CanvasTransformRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>traceFormatRef</para>
-    /// <para>Represents the following attribute in the schema: traceFormatRef</para>
-    /// </summary>
+    /// <summary>Represents traceFormatRef in the schema</summary>
     public StringValue? TraceFromatRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>inkSourceRef</para>
-    /// <para>Represents the following attribute in the schema: inkSourceRef</para>
-    /// </summary>
     public StringValue? InkSourceRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>brushRef</para>
-    /// <para>Represents the following attribute in the schema: brushRef</para>
-    /// </summary>
     public StringValue? BrushRef
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>timestampRef</para>
-    /// <para>Represents the following attribute in the schema: timestampRef</para>
-    /// </summary>
     public StringValue? TimestampRef
     {
         get => GetAttribute<StringValue>();
@@ -2614,189 +1737,111 @@ public partial class Context : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.InkML.Brush.ElementType, static () => new OfficeOpenXml.InkML.Brush());
-        builder.AddChild(OfficeOpenXml.InkML.Canvas.ElementType, static () => new OfficeOpenXml.InkML.Canvas());
-        builder.AddChild(OfficeOpenXml.InkML.CanvasTransform.ElementType, static () => new OfficeOpenXml.InkML.CanvasTransform());
-        builder.AddChild(OfficeOpenXml.InkML.InkSource.ElementType, static () => new OfficeOpenXml.InkML.InkSource());
-        builder.AddChild(OfficeOpenXml.InkML.Timestamp.ElementType, static () => new OfficeOpenXml.InkML.Timestamp());
-        builder.AddChild(OfficeOpenXml.InkML.TraceFormat.ElementType, static () => new OfficeOpenXml.InkML.TraceFormat());
+        builder.AddChild(Brush.ElementType, static () => new Brush());
+        builder.AddChild(Canvas.ElementType, static () => new Canvas());
+        builder.AddChild(CanvasTransform.ElementType, static () => new CanvasTransform());
+        builder.AddChild(InkSource.ElementType, static () => new InkSource());
+        builder.AddChild(Timestamp.ElementType, static () => new Timestamp());
+        builder.AddChild(TraceFormat.ElementType, static () => new TraceFormat());
         builder.AddElement<Context>()
-            .AddAttribute("xml:id", a => a.Id)
-            .AddAttribute("contextRef", a => a.ContextRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("canvasRef", a => a.CanvasRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("canvasTransformRef", a => a.CanvasTransformRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("traceFormatRef", a => a.TraceFromatRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("inkSourceRef", a => a.InkSourceRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("brushRef", a => a.BrushRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("timestampRef", a => a.TimestampRef, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-            });
+            .AddAttribute("xml:id", _ => _.Id)
+            .AddAttribute("contextRef", _ => _.ContextRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("canvasRef", _ => _.CanvasRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("canvasTransformRef", _ => _.CanvasTransformRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("traceFormatRef", _ => _.TraceFromatRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("inkSourceRef", _ => _.InkSourceRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("brushRef", _ => _.BrushRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }))
+            .AddAttribute("timestampRef", _ => _.TimestampRef, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.InkML.Canvas.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.CanvasTransform.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.TraceFormat.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.InkSource.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Brush.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Timestamp.ElementType, 0, 1)
+            new ElementParticle(Canvas.ElementType, 0, 1),
+            new ElementParticle(CanvasTransform.ElementType, 0, 1),
+            new ElementParticle(TraceFormat.ElementType, 0, 1),
+            new ElementParticle(InkSource.ElementType, 0, 1),
+            new ElementParticle(Brush.ElementType, 0, 1),
+            new ElementParticle(Timestamp.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Canvas.</para>
-    /// <para>Represents the following element tag in the schema: inkml:canvas.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.Canvas? Canvas
+    /// <summary>Represents inkml:canvas. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public Canvas? Canvas
     {
-        get => GetElement(OfficeOpenXml.InkML.Canvas.ElementType) as OfficeOpenXml.InkML.Canvas;
-        set => SetElement(value, OfficeOpenXml.InkML.Canvas.ElementType);
+        get => GetElement(Canvas.ElementType) as Canvas;
+        set => SetElement(value, Canvas.ElementType);
     }
 
-    /// <summary>
-    /// <para>CanvasTransform.</para>
-    /// <para>Represents the following element tag in the schema: inkml:canvasTransform.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.CanvasTransform? CanvasTransform
+    /// <summary>Represents inkml:canvasTransform. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public CanvasTransform? CanvasTransform
     {
-        get => GetElement(OfficeOpenXml.InkML.CanvasTransform.ElementType) as OfficeOpenXml.InkML.CanvasTransform;
-        set => SetElement(value, OfficeOpenXml.InkML.CanvasTransform.ElementType);
+        get => GetElement(CanvasTransform.ElementType) as CanvasTransform;
+        set => SetElement(value, CanvasTransform.ElementType);
     }
 
-    /// <summary>
-    /// <para>TraceFormat.</para>
-    /// <para>Represents the following element tag in the schema: inkml:traceFormat.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.TraceFormat? TraceFormat
+    /// <summary>Represents inkml:traceFormat. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public TraceFormat? TraceFormat
     {
-        get => GetElement(OfficeOpenXml.InkML.TraceFormat.ElementType) as OfficeOpenXml.InkML.TraceFormat;
-        set => SetElement(value, OfficeOpenXml.InkML.TraceFormat.ElementType);
+        get => GetElement(TraceFormat.ElementType) as TraceFormat;
+        set => SetElement(value, TraceFormat.ElementType);
     }
 
-    /// <summary>
-    /// <para>InkSource.</para>
-    /// <para>Represents the following element tag in the schema: inkml:inkSource.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.InkSource? InkSource
+    /// <summary>Represents inkml:inkSource. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public InkSource? InkSource
     {
-        get => GetElement(OfficeOpenXml.InkML.InkSource.ElementType) as OfficeOpenXml.InkML.InkSource;
-        set => SetElement(value, OfficeOpenXml.InkML.InkSource.ElementType);
+        get => GetElement(InkSource.ElementType) as InkSource;
+        set => SetElement(value, InkSource.ElementType);
     }
 
-    /// <summary>
-    /// <para>Brush.</para>
-    /// <para>Represents the following element tag in the schema: inkml:brush.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.Brush? Brush
+    /// <summary>Represents inkml:brush. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public Brush? Brush
     {
-        get => GetElement(OfficeOpenXml.InkML.Brush.ElementType) as OfficeOpenXml.InkML.Brush;
-        set => SetElement(value, OfficeOpenXml.InkML.Brush.ElementType);
+        get => GetElement(Brush.ElementType) as Brush;
+        set => SetElement(value, Brush.ElementType);
     }
 
-    /// <summary>
-    /// <para>Timestamp.</para>
-    /// <para>Represents the following element tag in the schema: inkml:timestamp.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:inkml = http://www.w3.org/2003/InkML
-    /// </remarks>
-    public OfficeOpenXml.InkML.Timestamp? Timestamp
+    /// <summary>Represents inkml:timestamp. xmlns:inkml = http://www.w3.org/2003/InkML</summary>
+    public Timestamp? Timestamp
     {
-        get => GetElement(OfficeOpenXml.InkML.Timestamp.ElementType) as OfficeOpenXml.InkML.Timestamp;
-        set => SetElement(value, OfficeOpenXml.InkML.Timestamp.ElementType);
+        get => GetElement(Timestamp.ElementType) as Timestamp;
+        set => SetElement(value, Timestamp.ElementType);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Context>(deep);
 }
 
-/// <summary>
-/// <para>Defines the Definitions Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is inkml:definitions.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is inkml:definitions.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.InkML.Brush" /> <c>&lt;inkml:brush></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Canvas" /> <c>&lt;inkml:canvas></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.CanvasTransform" /> <c>&lt;inkml:canvasTransform></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Context" /> <c>&lt;inkml:context></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.InkSource" /> <c>&lt;inkml:inkSource></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Mapping" /> <c>&lt;inkml:mapping></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Timestamp" /> <c>&lt;inkml:timestamp></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.Trace" /> <c>&lt;inkml:trace></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.TraceFormat" /> <c>&lt;inkml:traceFormat></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.TraceGroup" /> <c>&lt;inkml:traceGroup></c></item>
-///   <item><see cref="OfficeOpenXml.InkML.TraceView" /> <c>&lt;inkml:traceView></c></item>
+///   <item><see cref="Brush" /> <c>&lt;inkml:brush></c></item>
+///   <item><see cref="Canvas" /> <c>&lt;inkml:canvas></c></item>
+///   <item><see cref="CanvasTransform" /> <c>&lt;inkml:canvasTransform></c></item>
+///   <item><see cref="Context" /> <c>&lt;inkml:context></c></item>
+///   <item><see cref="InkSource" /> <c>&lt;inkml:inkSource></c></item>
+///   <item><see cref="Mapping" /> <c>&lt;inkml:mapping></c></item>
+///   <item><see cref="Timestamp" /> <c>&lt;inkml:timestamp></c></item>
+///   <item><see cref="Trace" /> <c>&lt;inkml:trace></c></item>
+///   <item><see cref="TraceFormat" /> <c>&lt;inkml:traceFormat></c></item>
+///   <item><see cref="TraceGroup" /> <c>&lt;inkml:traceGroup></c></item>
+///   <item><see cref="TraceView" /> <c>&lt;inkml:traceView></c></item>
 /// </list>
 /// </remarks>
 public partial class Definitions : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "definitions");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Definitions");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://www.w3.org/2003/InkML", "definitions"), new("http://www.w3.org/2003/InkML", "CT_Definitions"));
 
-    /// <summary>
-    /// Initializes a new instance of the Definitions class.
-    /// </summary>
     public Definitions()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Definitions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Definitions(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Definitions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Definitions(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Definitions class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Definitions(string outerXml) : base(outerXml)
     {
     }
@@ -2805,30 +1850,30 @@ public partial class Definitions : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.InkML.Brush.ElementType, static () => new OfficeOpenXml.InkML.Brush());
-        builder.AddChild(OfficeOpenXml.InkML.Canvas.ElementType, static () => new OfficeOpenXml.InkML.Canvas());
-        builder.AddChild(OfficeOpenXml.InkML.CanvasTransform.ElementType, static () => new OfficeOpenXml.InkML.CanvasTransform());
-        builder.AddChild(OfficeOpenXml.InkML.Context.ElementType, static () => new OfficeOpenXml.InkML.Context());
-        builder.AddChild(OfficeOpenXml.InkML.InkSource.ElementType, static () => new OfficeOpenXml.InkML.InkSource());
-        builder.AddChild(OfficeOpenXml.InkML.Mapping.ElementType, static () => new OfficeOpenXml.InkML.Mapping());
-        builder.AddChild(OfficeOpenXml.InkML.Timestamp.ElementType, static () => new OfficeOpenXml.InkML.Timestamp());
-        builder.AddChild(OfficeOpenXml.InkML.Trace.ElementType, static () => new OfficeOpenXml.InkML.Trace());
-        builder.AddChild(OfficeOpenXml.InkML.TraceFormat.ElementType, static () => new OfficeOpenXml.InkML.TraceFormat());
-        builder.AddChild(OfficeOpenXml.InkML.TraceGroup.ElementType, static () => new OfficeOpenXml.InkML.TraceGroup());
-        builder.AddChild(OfficeOpenXml.InkML.TraceView.ElementType, static () => new OfficeOpenXml.InkML.TraceView());
+        builder.AddChild(Brush.ElementType, static () => new Brush());
+        builder.AddChild(Canvas.ElementType, static () => new Canvas());
+        builder.AddChild(CanvasTransform.ElementType, static () => new CanvasTransform());
+        builder.AddChild(Context.ElementType, static () => new Context());
+        builder.AddChild(InkSource.ElementType, static () => new InkSource());
+        builder.AddChild(Mapping.ElementType, static () => new Mapping());
+        builder.AddChild(Timestamp.ElementType, static () => new Timestamp());
+        builder.AddChild(Trace.ElementType, static () => new Trace());
+        builder.AddChild(TraceFormat.ElementType, static () => new TraceFormat());
+        builder.AddChild(TraceGroup.ElementType, static () => new TraceGroup());
+        builder.AddChild(TraceView.ElementType, static () => new TraceView());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
         {
-            new ElementParticle(OfficeOpenXml.InkML.Brush.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Canvas.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.CanvasTransform.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Context.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.InkSource.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Mapping.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Timestamp.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.Trace.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.TraceFormat.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.TraceGroup.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.InkML.TraceView.ElementType, 0, 1)
+            new ElementParticle(Brush.ElementType, 0, 1),
+            new ElementParticle(Canvas.ElementType, 0, 1),
+            new ElementParticle(CanvasTransform.ElementType, 0, 1),
+            new ElementParticle(Context.ElementType, 0, 1),
+            new ElementParticle(InkSource.ElementType, 0, 1),
+            new ElementParticle(Mapping.ElementType, 0, 1),
+            new ElementParticle(Timestamp.ElementType, 0, 1),
+            new ElementParticle(Trace.ElementType, 0, 1),
+            new ElementParticle(TraceFormat.ElementType, 0, 1),
+            new ElementParticle(TraceGroup.ElementType, 0, 1),
+            new ElementParticle(TraceView.ElementType, 0, 1)
         };
     }
 
@@ -2836,15 +1881,9 @@ public partial class Definitions : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Definitions>(deep);
 }
 
-/// <summary>
-/// Defines the ChannelDataTypeValues enumeration.
-/// </summary>
 public readonly record struct ChannelDataTypeValues : IEnumValue, IEnumValueFactory<ChannelDataTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ChannelDataTypeValues enum instance
-    /// </summary>
     public ChannelDataTypeValues(string value) => _value = value;
     ChannelDataTypeValues IEnumValueFactory<ChannelDataTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -2857,33 +1896,15 @@ public readonly record struct ChannelDataTypeValues : IEnumValue, IEnumValueFact
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "integer";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// integer.
-    /// <para>When the item is serialized out as xml, its value is "integer".</para>
-    /// </summary>
     public static ChannelDataTypeValues Integer => new("integer");
-    /// <summary>
-    /// decimal.
-    /// <para>When the item is serialized out as xml, its value is "decimal".</para>
-    /// </summary>
     public static ChannelDataTypeValues Decimal => new("decimal");
-    /// <summary>
-    /// boolean.
-    /// <para>When the item is serialized out as xml, its value is "boolean".</para>
-    /// </summary>
     public static ChannelDataTypeValues Boolean => new("boolean");
 
 }
 
-/// <summary>
-/// Defines the ChannelValueOrientationValues enumeration.
-/// </summary>
 public readonly record struct ChannelValueOrientationValues : IEnumValue, IEnumValueFactory<ChannelValueOrientationValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new ChannelValueOrientationValues enum instance
-    /// </summary>
     public ChannelValueOrientationValues(string value) => _value = value;
     ChannelValueOrientationValues IEnumValueFactory<ChannelValueOrientationValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -2895,28 +1916,16 @@ public readonly record struct ChannelValueOrientationValues : IEnumValue, IEnumV
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "+ve";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// +ve.
-    /// <para>When the item is serialized out as xml, its value is "+ve".</para>
-    /// </summary>
+    /// <summary>Represents "+ve" in the schema</summary>
     public static ChannelValueOrientationValues PlusVe => new("+ve");
-    /// <summary>
-    /// -ve.
-    /// <para>When the item is serialized out as xml, its value is "-ve".</para>
-    /// </summary>
+    /// <summary>Represents "-ve" in the schema</summary>
     public static ChannelValueOrientationValues MinusVe => new("-ve");
 
 }
 
-/// <summary>
-/// Defines the StandardChannelPropertyNameValues enumeration.
-/// </summary>
 public readonly record struct StandardChannelPropertyNameValues : IEnumValue, IEnumValueFactory<StandardChannelPropertyNameValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardChannelPropertyNameValues enum instance
-    /// </summary>
     public StandardChannelPropertyNameValues(string value) => _value = value;
     StandardChannelPropertyNameValues IEnumValueFactory<StandardChannelPropertyNameValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -2936,68 +1945,22 @@ public readonly record struct StandardChannelPropertyNameValues : IEnumValue, IE
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "threshold";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// threshold.
-    /// <para>When the item is serialized out as xml, its value is "threshold".</para>
-    /// </summary>
     public static StandardChannelPropertyNameValues Threshold => new("threshold");
-    /// <summary>
-    /// resolution.
-    /// <para>When the item is serialized out as xml, its value is "resolution".</para>
-    /// </summary>
     public static StandardChannelPropertyNameValues Resolution => new("resolution");
-    /// <summary>
-    /// quantization.
-    /// <para>When the item is serialized out as xml, its value is "quantization".</para>
-    /// </summary>
     public static StandardChannelPropertyNameValues Quantization => new("quantization");
-    /// <summary>
-    /// noise.
-    /// <para>When the item is serialized out as xml, its value is "noise".</para>
-    /// </summary>
     public static StandardChannelPropertyNameValues Noise => new("noise");
-    /// <summary>
-    /// accuracy.
-    /// <para>When the item is serialized out as xml, its value is "accuracy".</para>
-    /// </summary>
     public static StandardChannelPropertyNameValues Accuracy => new("accuracy");
-    /// <summary>
-    /// crossCoupling.
-    /// <para>When the item is serialized out as xml, its value is "crossCoupling".</para>
-    /// </summary>
     public static StandardChannelPropertyNameValues CrossCoupling => new("crossCoupling");
-    /// <summary>
-    /// skew.
-    /// <para>When the item is serialized out as xml, its value is "skew".</para>
-    /// </summary>
     public static StandardChannelPropertyNameValues Skew => new("skew");
-    /// <summary>
-    /// minBandwidth.
-    /// <para>When the item is serialized out as xml, its value is "minBandwidth".</para>
-    /// </summary>
     public static StandardChannelPropertyNameValues MinBandwidth => new("minBandwidth");
-    /// <summary>
-    /// peakRate.
-    /// <para>When the item is serialized out as xml, its value is "peakRate".</para>
-    /// </summary>
     public static StandardChannelPropertyNameValues PeakRate => new("peakRate");
-    /// <summary>
-    /// distortion.
-    /// <para>When the item is serialized out as xml, its value is "distortion".</para>
-    /// </summary>
     public static StandardChannelPropertyNameValues Distortion => new("distortion");
 
 }
 
-/// <summary>
-/// Defines the StandardBrushPropertyNameValues enumeration.
-/// </summary>
 public readonly record struct StandardBrushPropertyNameValues : IEnumValue, IEnumValueFactory<StandardBrushPropertyNameValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardBrushPropertyNameValues enum instance
-    /// </summary>
     public StandardBrushPropertyNameValues(string value) => _value = value;
     StandardBrushPropertyNameValues IEnumValueFactory<StandardBrushPropertyNameValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3016,63 +1979,21 @@ public readonly record struct StandardBrushPropertyNameValues : IEnumValue, IEnu
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "width";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// width.
-    /// <para>When the item is serialized out as xml, its value is "width".</para>
-    /// </summary>
     public static StandardBrushPropertyNameValues Width => new("width");
-    /// <summary>
-    /// height.
-    /// <para>When the item is serialized out as xml, its value is "height".</para>
-    /// </summary>
     public static StandardBrushPropertyNameValues Height => new("height");
-    /// <summary>
-    /// color.
-    /// <para>When the item is serialized out as xml, its value is "color".</para>
-    /// </summary>
     public static StandardBrushPropertyNameValues Color => new("color");
-    /// <summary>
-    /// transparency.
-    /// <para>When the item is serialized out as xml, its value is "transparency".</para>
-    /// </summary>
     public static StandardBrushPropertyNameValues Transparency => new("transparency");
-    /// <summary>
-    /// tip.
-    /// <para>When the item is serialized out as xml, its value is "tip".</para>
-    /// </summary>
     public static StandardBrushPropertyNameValues Tip => new("tip");
-    /// <summary>
-    /// rasterOp.
-    /// <para>When the item is serialized out as xml, its value is "rasterOp".</para>
-    /// </summary>
     public static StandardBrushPropertyNameValues RasterOp => new("rasterOp");
-    /// <summary>
-    /// antiAliased.
-    /// <para>When the item is serialized out as xml, its value is "antiAliased".</para>
-    /// </summary>
     public static StandardBrushPropertyNameValues AntiAliased => new("antiAliased");
-    /// <summary>
-    /// fitToCurve.
-    /// <para>When the item is serialized out as xml, its value is "fitToCurve".</para>
-    /// </summary>
     public static StandardBrushPropertyNameValues FitToCurve => new("fitToCurve");
-    /// <summary>
-    /// ignorePressure.
-    /// <para>When the item is serialized out as xml, its value is "ignorePressure".</para>
-    /// </summary>
     public static StandardBrushPropertyNameValues IgnorePressure => new("ignorePressure");
 
 }
 
-/// <summary>
-/// Defines the StandardChannelNameValues enumeration.
-/// </summary>
 public readonly record struct StandardChannelNameValues : IEnumValue, IEnumValueFactory<StandardChannelNameValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardChannelNameValues enum instance
-    /// </summary>
     public StandardChannelNameValues(string value) => _value = value;
     StandardChannelNameValues IEnumValueFactory<StandardChannelNameValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3116,188 +2037,80 @@ public readonly record struct StandardChannelNameValues : IEnumValue, IEnumValue
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "X";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// X.
-    /// <para>When the item is serialized out as xml, its value is "X".</para>
-    /// </summary>
+    /// <summary>Represents "X" in the schema</summary>
     public static StandardChannelNameValues XCoordinate => new("X");
-    /// <summary>
-    /// Y.
-    /// <para>When the item is serialized out as xml, its value is "Y".</para>
-    /// </summary>
+    /// <summary>Represents "Y" in the schema</summary>
     public static StandardChannelNameValues YCoordinate => new("Y");
-    /// <summary>
-    /// Z.
-    /// <para>When the item is serialized out as xml, its value is "Z".</para>
-    /// </summary>
+    /// <summary>Represents "Z" in the schema</summary>
     public static StandardChannelNameValues ZCoordinate => new("Z");
-    /// <summary>
-    /// F.
-    /// <para>When the item is serialized out as xml, its value is "F".</para>
-    /// </summary>
+    /// <summary>Represents "F" in the schema</summary>
     public static StandardChannelNameValues PenTipForce => new("F");
-    /// <summary>
-    /// TP.
-    /// <para>When the item is serialized out as xml, its value is "TP".</para>
-    /// </summary>
+    /// <summary>Represents "TP" in the schema</summary>
     public static StandardChannelNameValues TangentPressure => new("TP");
-    /// <summary>
-    /// BP.
-    /// <para>When the item is serialized out as xml, its value is "BP".</para>
-    /// </summary>
+    /// <summary>Represents "BP" in the schema</summary>
     public static StandardChannelNameValues ButtonPressure => new("BP");
-    /// <summary>
-    /// S.
-    /// <para>When the item is serialized out as xml, its value is "S".</para>
-    /// </summary>
+    /// <summary>Represents "S" in the schema</summary>
     public static StandardChannelNameValues TipSwitchState => new("S");
-    /// <summary>
-    /// B1.
-    /// <para>When the item is serialized out as xml, its value is "B1".</para>
-    /// </summary>
+    /// <summary>Represents "B1" in the schema</summary>
     public static StandardChannelNameValues SideButton1State => new("B1");
-    /// <summary>
-    /// B2.
-    /// <para>When the item is serialized out as xml, its value is "B2".</para>
-    /// </summary>
+    /// <summary>Represents "B2" in the schema</summary>
     public static StandardChannelNameValues SideButton2State => new("B2");
-    /// <summary>
-    /// B3.
-    /// <para>When the item is serialized out as xml, its value is "B3".</para>
-    /// </summary>
+    /// <summary>Represents "B3" in the schema</summary>
     public static StandardChannelNameValues SideButton3State => new("B3");
-    /// <summary>
-    /// B4.
-    /// <para>When the item is serialized out as xml, its value is "B4".</para>
-    /// </summary>
+    /// <summary>Represents "B4" in the schema</summary>
     public static StandardChannelNameValues SideButton4State => new("B4");
-    /// <summary>
-    /// E.
-    /// <para>When the item is serialized out as xml, its value is "E".</para>
-    /// </summary>
+    /// <summary>Represents "E" in the schema</summary>
     public static StandardChannelNameValues PenInverted => new("E");
-    /// <summary>
-    /// OTx.
-    /// <para>When the item is serialized out as xml, its value is "OTx".</para>
-    /// </summary>
+    /// <summary>Represents "OTx" in the schema</summary>
     public static StandardChannelNameValues TiltAlongXAxis => new("OTx");
-    /// <summary>
-    /// OTy.
-    /// <para>When the item is serialized out as xml, its value is "OTy".</para>
-    /// </summary>
+    /// <summary>Represents "OTy" in the schema</summary>
     public static StandardChannelNameValues TiltAlongYAxis => new("OTy");
-    /// <summary>
-    /// OA.
-    /// <para>When the item is serialized out as xml, its value is "OA".</para>
-    /// </summary>
+    /// <summary>Represents "OA" in the schema</summary>
     public static StandardChannelNameValues PenAzimuthAngle => new("OA");
-    /// <summary>
-    /// OE.
-    /// <para>When the item is serialized out as xml, its value is "OE".</para>
-    /// </summary>
+    /// <summary>Represents "OE" in the schema</summary>
     public static StandardChannelNameValues PenElevationAngle => new("OE");
-    /// <summary>
-    /// OR.
-    /// <para>When the item is serialized out as xml, its value is "OR".</para>
-    /// </summary>
+    /// <summary>Represents "OR" in the schema</summary>
     public static StandardChannelNameValues PexAxisRotation => new("OR");
-    /// <summary>
-    /// RP.
-    /// <para>When the item is serialized out as xml, its value is "RP".</para>
-    /// </summary>
+    /// <summary>Represents "RP" in the schema</summary>
     public static StandardChannelNameValues PitchRotation => new("RP");
-    /// <summary>
-    /// RR.
-    /// <para>When the item is serialized out as xml, its value is "RR".</para>
-    /// </summary>
+    /// <summary>Represents "RR" in the schema</summary>
     public static StandardChannelNameValues RollRotation => new("RR");
-    /// <summary>
-    /// RY.
-    /// <para>When the item is serialized out as xml, its value is "RY".</para>
-    /// </summary>
+    /// <summary>Represents "RY" in the schema</summary>
     public static StandardChannelNameValues YawRotation => new("RY");
-    /// <summary>
-    /// C.
-    /// <para>When the item is serialized out as xml, its value is "C".</para>
-    /// </summary>
+    /// <summary>Represents "C" in the schema</summary>
     public static StandardChannelNameValues ColorValue => new("C");
-    /// <summary>
-    /// CR.
-    /// <para>When the item is serialized out as xml, its value is "CR".</para>
-    /// </summary>
+    /// <summary>Represents "CR" in the schema</summary>
     public static StandardChannelNameValues RedColorValue => new("CR");
-    /// <summary>
-    /// CG.
-    /// <para>When the item is serialized out as xml, its value is "CG".</para>
-    /// </summary>
+    /// <summary>Represents "CG" in the schema</summary>
     public static StandardChannelNameValues GreenColorValue => new("CG");
-    /// <summary>
-    /// CB.
-    /// <para>When the item is serialized out as xml, its value is "CB".</para>
-    /// </summary>
+    /// <summary>Represents "CB" in the schema</summary>
     public static StandardChannelNameValues BlueColorValue => new("CB");
-    /// <summary>
-    /// CC.
-    /// <para>When the item is serialized out as xml, its value is "CC".</para>
-    /// </summary>
+    /// <summary>Represents "CC" in the schema</summary>
     public static StandardChannelNameValues CyanColorValue => new("CC");
-    /// <summary>
-    /// CM.
-    /// <para>When the item is serialized out as xml, its value is "CM".</para>
-    /// </summary>
+    /// <summary>Represents "CM" in the schema</summary>
     public static StandardChannelNameValues MegentaColorValue => new("CM");
-    /// <summary>
-    /// CY.
-    /// <para>When the item is serialized out as xml, its value is "CY".</para>
-    /// </summary>
+    /// <summary>Represents "CY" in the schema</summary>
     public static StandardChannelNameValues YellowColorValue => new("CY");
-    /// <summary>
-    /// CK.
-    /// <para>When the item is serialized out as xml, its value is "CK".</para>
-    /// </summary>
+    /// <summary>Represents "CK" in the schema</summary>
     public static StandardChannelNameValues BlackColorValue => new("CK");
-    /// <summary>
-    /// W.
-    /// <para>When the item is serialized out as xml, its value is "W".</para>
-    /// </summary>
+    /// <summary>Represents "W" in the schema</summary>
     public static StandardChannelNameValues StrokesWidth => new("W");
-    /// <summary>
-    /// T.
-    /// <para>When the item is serialized out as xml, its value is "T".</para>
-    /// </summary>
+    /// <summary>Represents "T" in the schema</summary>
     public static StandardChannelNameValues Time => new("T");
-    /// <summary>
-    /// SN.
-    /// <para>When the item is serialized out as xml, its value is "SN".</para>
-    /// </summary>
+    /// <summary>Represents "SN" in the schema</summary>
     public static StandardChannelNameValues SerialNumber => new("SN");
-    /// <summary>
-    /// TW.
-    /// <para>When the item is serialized out as xml, its value is "TW".</para>
-    /// </summary>
+    /// <summary>Represents "TW" in the schema</summary>
     public static StandardChannelNameValues TouchWidth => new("TW");
-    /// <summary>
-    /// TH.
-    /// <para>When the item is serialized out as xml, its value is "TH".</para>
-    /// </summary>
+    /// <summary>Represents "TH" in the schema</summary>
     public static StandardChannelNameValues TouchHeight => new("TH");
-    /// <summary>
-    /// TC.
-    /// <para>When the item is serialized out as xml, its value is "TC".</para>
-    /// </summary>
+    /// <summary>Represents "TC" in the schema</summary>
     public static StandardChannelNameValues FingerTouch => new("TC");
 
 }
 
-/// <summary>
-/// Defines the StandardLengthUnitsValues enumeration.
-/// </summary>
 public readonly record struct StandardLengthUnitsValues : IEnumValue, IEnumValueFactory<StandardLengthUnitsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardLengthUnitsValues enum instance
-    /// </summary>
     public StandardLengthUnitsValues(string value) => _value = value;
     StandardLengthUnitsValues IEnumValueFactory<StandardLengthUnitsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3315,58 +2128,26 @@ public readonly record struct StandardLengthUnitsValues : IEnumValue, IEnumValue
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "m";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// m.
-    /// <para>When the item is serialized out as xml, its value is "m".</para>
-    /// </summary>
+    /// <summary>Represents "m" in the schema</summary>
     public static StandardLengthUnitsValues Meter => new("m");
-    /// <summary>
-    /// cm.
-    /// <para>When the item is serialized out as xml, its value is "cm".</para>
-    /// </summary>
+    /// <summary>Represents "cm" in the schema</summary>
     public static StandardLengthUnitsValues Centimeter => new("cm");
-    /// <summary>
-    /// mm.
-    /// <para>When the item is serialized out as xml, its value is "mm".</para>
-    /// </summary>
+    /// <summary>Represents "mm" in the schema</summary>
     public static StandardLengthUnitsValues Millimeter => new("mm");
-    /// <summary>
-    /// in.
-    /// <para>When the item is serialized out as xml, its value is "in".</para>
-    /// </summary>
+    /// <summary>Represents "in" in the schema</summary>
     public static StandardLengthUnitsValues Inche => new("in");
-    /// <summary>
-    /// pt.
-    /// <para>When the item is serialized out as xml, its value is "pt".</para>
-    /// </summary>
+    /// <summary>Represents "pt" in the schema</summary>
     public static StandardLengthUnitsValues Point => new("pt");
-    /// <summary>
-    /// pc.
-    /// <para>When the item is serialized out as xml, its value is "pc".</para>
-    /// </summary>
+    /// <summary>Represents "pc" in the schema</summary>
     public static StandardLengthUnitsValues Pica => new("pc");
-    /// <summary>
-    /// em.
-    /// <para>When the item is serialized out as xml, its value is "em".</para>
-    /// </summary>
     public static StandardLengthUnitsValues Em => new("em");
-    /// <summary>
-    /// ex.
-    /// <para>When the item is serialized out as xml, its value is "ex".</para>
-    /// </summary>
     public static StandardLengthUnitsValues Ex => new("ex");
 
 }
 
-/// <summary>
-/// Defines the StandardPerLengthUnitsValues enumeration.
-/// </summary>
 public readonly record struct StandardPerLengthUnitsValues : IEnumValue, IEnumValueFactory<StandardPerLengthUnitsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardPerLengthUnitsValues enum instance
-    /// </summary>
     public StandardPerLengthUnitsValues(string value) => _value = value;
     StandardPerLengthUnitsValues IEnumValueFactory<StandardPerLengthUnitsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3384,58 +2165,28 @@ public readonly record struct StandardPerLengthUnitsValues : IEnumValue, IEnumVa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "1/m";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// 1/m.
-    /// <para>When the item is serialized out as xml, its value is "1/m".</para>
-    /// </summary>
+    /// <summary>Represents "1/m" in the schema</summary>
     public static StandardPerLengthUnitsValues PerMeter => new("1/m");
-    /// <summary>
-    /// 1/cm.
-    /// <para>When the item is serialized out as xml, its value is "1/cm".</para>
-    /// </summary>
+    /// <summary>Represents "1/cm" in the schema</summary>
     public static StandardPerLengthUnitsValues PerCentimeter => new("1/cm");
-    /// <summary>
-    /// 1/mm.
-    /// <para>When the item is serialized out as xml, its value is "1/mm".</para>
-    /// </summary>
+    /// <summary>Represents "1/mm" in the schema</summary>
     public static StandardPerLengthUnitsValues PerMillimeter => new("1/mm");
-    /// <summary>
-    /// 1/in.
-    /// <para>When the item is serialized out as xml, its value is "1/in".</para>
-    /// </summary>
+    /// <summary>Represents "1/in" in the schema</summary>
     public static StandardPerLengthUnitsValues PerInche => new("1/in");
-    /// <summary>
-    /// 1/pt.
-    /// <para>When the item is serialized out as xml, its value is "1/pt".</para>
-    /// </summary>
+    /// <summary>Represents "1/pt" in the schema</summary>
     public static StandardPerLengthUnitsValues PerPoint => new("1/pt");
-    /// <summary>
-    /// 1/pc.
-    /// <para>When the item is serialized out as xml, its value is "1/pc".</para>
-    /// </summary>
+    /// <summary>Represents "1/pc" in the schema</summary>
     public static StandardPerLengthUnitsValues PerPica => new("1/pc");
-    /// <summary>
-    /// 1/em.
-    /// <para>When the item is serialized out as xml, its value is "1/em".</para>
-    /// </summary>
+    /// <summary>Represents "1/em" in the schema</summary>
     public static StandardPerLengthUnitsValues PerEm => new("1/em");
-    /// <summary>
-    /// 1/ex.
-    /// <para>When the item is serialized out as xml, its value is "1/ex".</para>
-    /// </summary>
+    /// <summary>Represents "1/ex" in the schema</summary>
     public static StandardPerLengthUnitsValues PerEx => new("1/ex");
 
 }
 
-/// <summary>
-/// Defines the StandardTimeUnitsValues enumeration.
-/// </summary>
 public readonly record struct StandardTimeUnitsValues : IEnumValue, IEnumValueFactory<StandardTimeUnitsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardTimeUnitsValues enum instance
-    /// </summary>
     public StandardTimeUnitsValues(string value) => _value = value;
     StandardTimeUnitsValues IEnumValueFactory<StandardTimeUnitsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3447,28 +2198,16 @@ public readonly record struct StandardTimeUnitsValues : IEnumValue, IEnumValueFa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "s";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// s.
-    /// <para>When the item is serialized out as xml, its value is "s".</para>
-    /// </summary>
+    /// <summary>Represents "s" in the schema</summary>
     public static StandardTimeUnitsValues Second => new("s");
-    /// <summary>
-    /// ms.
-    /// <para>When the item is serialized out as xml, its value is "ms".</para>
-    /// </summary>
+    /// <summary>Represents "ms" in the schema</summary>
     public static StandardTimeUnitsValues Millisecond => new("ms");
 
 }
 
-/// <summary>
-/// Defines the StandardPerTimeUnitsValues enumeration.
-/// </summary>
 public readonly record struct StandardPerTimeUnitsValues : IEnumValue, IEnumValueFactory<StandardPerTimeUnitsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardPerTimeUnitsValues enum instance
-    /// </summary>
     public StandardPerTimeUnitsValues(string value) => _value = value;
     StandardPerTimeUnitsValues IEnumValueFactory<StandardPerTimeUnitsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3480,28 +2219,16 @@ public readonly record struct StandardPerTimeUnitsValues : IEnumValue, IEnumValu
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "1/s";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// 1/s.
-    /// <para>When the item is serialized out as xml, its value is "1/s".</para>
-    /// </summary>
+    /// <summary>Represents "1/s" in the schema</summary>
     public static StandardPerTimeUnitsValues PerSecond => new("1/s");
-    /// <summary>
-    /// 1/ms.
-    /// <para>When the item is serialized out as xml, its value is "1/ms".</para>
-    /// </summary>
+    /// <summary>Represents "1/ms" in the schema</summary>
     public static StandardPerTimeUnitsValues PerMillisecond => new("1/ms");
 
 }
 
-/// <summary>
-/// Defines the StandardMassForceUnitsValues enumeration.
-/// </summary>
 public readonly record struct StandardMassForceUnitsValues : IEnumValue, IEnumValueFactory<StandardMassForceUnitsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardMassForceUnitsValues enum instance
-    /// </summary>
     public StandardMassForceUnitsValues(string value) => _value = value;
     StandardMassForceUnitsValues IEnumValueFactory<StandardMassForceUnitsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3516,43 +2243,22 @@ public readonly record struct StandardMassForceUnitsValues : IEnumValue, IEnumVa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "Kg";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// Kg.
-    /// <para>When the item is serialized out as xml, its value is "Kg".</para>
-    /// </summary>
+    /// <summary>Represents "Kg" in the schema</summary>
     public static StandardMassForceUnitsValues Kilogram => new("Kg");
-    /// <summary>
-    /// g.
-    /// <para>When the item is serialized out as xml, its value is "g".</para>
-    /// </summary>
+    /// <summary>Represents "g" in the schema</summary>
     public static StandardMassForceUnitsValues Gram => new("g");
-    /// <summary>
-    /// mg.
-    /// <para>When the item is serialized out as xml, its value is "mg".</para>
-    /// </summary>
+    /// <summary>Represents "mg" in the schema</summary>
     public static StandardMassForceUnitsValues Milligram => new("mg");
-    /// <summary>
-    /// N.
-    /// <para>When the item is serialized out as xml, its value is "N".</para>
-    /// </summary>
+    /// <summary>Represents "N" in the schema</summary>
     public static StandardMassForceUnitsValues Newton => new("N");
-    /// <summary>
-    /// lb.
-    /// <para>When the item is serialized out as xml, its value is "lb".</para>
-    /// </summary>
+    /// <summary>Represents "lb" in the schema</summary>
     public static StandardMassForceUnitsValues Pond => new("lb");
 
 }
 
-/// <summary>
-/// Defines the StandardPerMassForceUnitsValues enumeration.
-/// </summary>
 public readonly record struct StandardPerMassForceUnitsValues : IEnumValue, IEnumValueFactory<StandardPerMassForceUnitsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardPerMassForceUnitsValues enum instance
-    /// </summary>
     public StandardPerMassForceUnitsValues(string value) => _value = value;
     StandardPerMassForceUnitsValues IEnumValueFactory<StandardPerMassForceUnitsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3567,43 +2273,22 @@ public readonly record struct StandardPerMassForceUnitsValues : IEnumValue, IEnu
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "1/Kg";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// 1/Kg.
-    /// <para>When the item is serialized out as xml, its value is "1/Kg".</para>
-    /// </summary>
+    /// <summary>Represents "1/Kg" in the schema</summary>
     public static StandardPerMassForceUnitsValues PerKilogram => new("1/Kg");
-    /// <summary>
-    /// 1/g.
-    /// <para>When the item is serialized out as xml, its value is "1/g".</para>
-    /// </summary>
+    /// <summary>Represents "1/g" in the schema</summary>
     public static StandardPerMassForceUnitsValues PerGram => new("1/g");
-    /// <summary>
-    /// 1/mg.
-    /// <para>When the item is serialized out as xml, its value is "1/mg".</para>
-    /// </summary>
+    /// <summary>Represents "1/mg" in the schema</summary>
     public static StandardPerMassForceUnitsValues PerMilligram => new("1/mg");
-    /// <summary>
-    /// 1/N.
-    /// <para>When the item is serialized out as xml, its value is "1/N".</para>
-    /// </summary>
+    /// <summary>Represents "1/N" in the schema</summary>
     public static StandardPerMassForceUnitsValues PerNewton => new("1/N");
-    /// <summary>
-    /// 1/lb.
-    /// <para>When the item is serialized out as xml, its value is "1/lb".</para>
-    /// </summary>
+    /// <summary>Represents "1/lb" in the schema</summary>
     public static StandardPerMassForceUnitsValues PerPond => new("1/lb");
 
 }
 
-/// <summary>
-/// Defines the StandardAngleUnitsValues enumeration.
-/// </summary>
 public readonly record struct StandardAngleUnitsValues : IEnumValue, IEnumValueFactory<StandardAngleUnitsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardAngleUnitsValues enum instance
-    /// </summary>
     public StandardAngleUnitsValues(string value) => _value = value;
     StandardAngleUnitsValues IEnumValueFactory<StandardAngleUnitsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3615,28 +2300,16 @@ public readonly record struct StandardAngleUnitsValues : IEnumValue, IEnumValueF
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "deg";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// deg.
-    /// <para>When the item is serialized out as xml, its value is "deg".</para>
-    /// </summary>
+    /// <summary>Represents "deg" in the schema</summary>
     public static StandardAngleUnitsValues Degree => new("deg");
-    /// <summary>
-    /// rad.
-    /// <para>When the item is serialized out as xml, its value is "rad".</para>
-    /// </summary>
+    /// <summary>Represents "rad" in the schema</summary>
     public static StandardAngleUnitsValues Radian => new("rad");
 
 }
 
-/// <summary>
-/// Defines the StandardPerAngleUnitsValues enumeration.
-/// </summary>
 public readonly record struct StandardPerAngleUnitsValues : IEnumValue, IEnumValueFactory<StandardPerAngleUnitsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardPerAngleUnitsValues enum instance
-    /// </summary>
     public StandardPerAngleUnitsValues(string value) => _value = value;
     StandardPerAngleUnitsValues IEnumValueFactory<StandardPerAngleUnitsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3648,28 +2321,16 @@ public readonly record struct StandardPerAngleUnitsValues : IEnumValue, IEnumVal
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "1/deg";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// 1/deg.
-    /// <para>When the item is serialized out as xml, its value is "1/deg".</para>
-    /// </summary>
+    /// <summary>Represents "1/deg" in the schema</summary>
     public static StandardPerAngleUnitsValues PerDegree => new("1/deg");
-    /// <summary>
-    /// 1/rad.
-    /// <para>When the item is serialized out as xml, its value is "1/rad".</para>
-    /// </summary>
+    /// <summary>Represents "1/rad" in the schema</summary>
     public static StandardPerAngleUnitsValues PerRadian => new("1/rad");
 
 }
 
-/// <summary>
-/// Defines the StandardOtherUnitsValues enumeration.
-/// </summary>
 public readonly record struct StandardOtherUnitsValues : IEnumValue, IEnumValueFactory<StandardOtherUnitsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardOtherUnitsValues enum instance
-    /// </summary>
     public StandardOtherUnitsValues(string value) => _value = value;
     StandardOtherUnitsValues IEnumValueFactory<StandardOtherUnitsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3682,33 +2343,17 @@ public readonly record struct StandardOtherUnitsValues : IEnumValue, IEnumValueF
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "%";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// %.
-    /// <para>When the item is serialized out as xml, its value is "%".</para>
-    /// </summary>
+    /// <summary>Represents "%" in the schema</summary>
     public static StandardOtherUnitsValues Percentage => new("%");
-    /// <summary>
-    /// dev.
-    /// <para>When the item is serialized out as xml, its value is "dev".</para>
-    /// </summary>
+    /// <summary>Represents "dev" in the schema</summary>
     public static StandardOtherUnitsValues DeviceResolution => new("dev");
-    /// <summary>
-    /// none.
-    /// <para>When the item is serialized out as xml, its value is "none".</para>
-    /// </summary>
     public static StandardOtherUnitsValues None => new("none");
 
 }
 
-/// <summary>
-/// Defines the StandardPerOtherUnitsValues enumeration.
-/// </summary>
 public readonly record struct StandardPerOtherUnitsValues : IEnumValue, IEnumValueFactory<StandardPerOtherUnitsValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new StandardPerOtherUnitsValues enum instance
-    /// </summary>
     public StandardPerOtherUnitsValues(string value) => _value = value;
     StandardPerOtherUnitsValues IEnumValueFactory<StandardPerOtherUnitsValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3720,28 +2365,16 @@ public readonly record struct StandardPerOtherUnitsValues : IEnumValue, IEnumVal
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "1/%";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// 1/%.
-    /// <para>When the item is serialized out as xml, its value is "1/%".</para>
-    /// </summary>
+    /// <summary>Represents "1/%" in the schema</summary>
     public static StandardPerOtherUnitsValues PerPercentage => new("1/%");
-    /// <summary>
-    /// 1/dev.
-    /// <para>When the item is serialized out as xml, its value is "1/dev".</para>
-    /// </summary>
+    /// <summary>Represents "1/dev" in the schema</summary>
     public static StandardPerOtherUnitsValues PerDeviceResolution => new("1/dev");
 
 }
 
-/// <summary>
-/// Defines the TraceTypeValues enumeration.
-/// </summary>
 public readonly record struct TraceTypeValues : IEnumValue, IEnumValueFactory<TraceTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TraceTypeValues enum instance
-    /// </summary>
     public TraceTypeValues(string value) => _value = value;
     TraceTypeValues IEnumValueFactory<TraceTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3754,33 +2387,15 @@ public readonly record struct TraceTypeValues : IEnumValue, IEnumValueFactory<Tr
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "penDown";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// penDown.
-    /// <para>When the item is serialized out as xml, its value is "penDown".</para>
-    /// </summary>
     public static TraceTypeValues PenDown => new("penDown");
-    /// <summary>
-    /// penUp.
-    /// <para>When the item is serialized out as xml, its value is "penUp".</para>
-    /// </summary>
     public static TraceTypeValues PenUp => new("penUp");
-    /// <summary>
-    /// indeterminate.
-    /// <para>When the item is serialized out as xml, its value is "indeterminate".</para>
-    /// </summary>
     public static TraceTypeValues Indeterminate => new("indeterminate");
 
 }
 
-/// <summary>
-/// Defines the TraceContinuationValues enumeration.
-/// </summary>
 public readonly record struct TraceContinuationValues : IEnumValue, IEnumValueFactory<TraceContinuationValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TraceContinuationValues enum instance
-    /// </summary>
     public TraceContinuationValues(string value) => _value = value;
     TraceContinuationValues IEnumValueFactory<TraceContinuationValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3793,33 +2408,15 @@ public readonly record struct TraceContinuationValues : IEnumValue, IEnumValueFa
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "begin";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// begin.
-    /// <para>When the item is serialized out as xml, its value is "begin".</para>
-    /// </summary>
     public static TraceContinuationValues Begin => new("begin");
-    /// <summary>
-    /// end.
-    /// <para>When the item is serialized out as xml, its value is "end".</para>
-    /// </summary>
     public static TraceContinuationValues End => new("end");
-    /// <summary>
-    /// middle.
-    /// <para>When the item is serialized out as xml, its value is "middle".</para>
-    /// </summary>
     public static TraceContinuationValues Middle => new("middle");
 
 }
 
-/// <summary>
-/// Defines the RasterOperationValues enumeration.
-/// </summary>
 public readonly record struct RasterOperationValues : IEnumValue, IEnumValueFactory<RasterOperationValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new RasterOperationValues enum instance
-    /// </summary>
     public RasterOperationValues(string value) => _value = value;
     RasterOperationValues IEnumValueFactory<RasterOperationValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3845,98 +2442,28 @@ public readonly record struct RasterOperationValues : IEnumValue, IEnumValueFact
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "black";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// black.
-    /// <para>When the item is serialized out as xml, its value is "black".</para>
-    /// </summary>
     public static RasterOperationValues Black => new("black");
-    /// <summary>
-    /// notMergePen.
-    /// <para>When the item is serialized out as xml, its value is "notMergePen".</para>
-    /// </summary>
     public static RasterOperationValues NotMergePen => new("notMergePen");
-    /// <summary>
-    /// maskNotPen.
-    /// <para>When the item is serialized out as xml, its value is "maskNotPen".</para>
-    /// </summary>
     public static RasterOperationValues MaskNotPen => new("maskNotPen");
-    /// <summary>
-    /// notCopyPen.
-    /// <para>When the item is serialized out as xml, its value is "notCopyPen".</para>
-    /// </summary>
     public static RasterOperationValues NotCopyPen => new("notCopyPen");
-    /// <summary>
-    /// maskPenNot.
-    /// <para>When the item is serialized out as xml, its value is "maskPenNot".</para>
-    /// </summary>
     public static RasterOperationValues MaskPenNot => new("maskPenNot");
-    /// <summary>
-    /// not.
-    /// <para>When the item is serialized out as xml, its value is "not".</para>
-    /// </summary>
     public static RasterOperationValues Not => new("not");
-    /// <summary>
-    /// xOrPen.
-    /// <para>When the item is serialized out as xml, its value is "xOrPen".</para>
-    /// </summary>
     public static RasterOperationValues XOrPen => new("xOrPen");
-    /// <summary>
-    /// notMaskPen.
-    /// <para>When the item is serialized out as xml, its value is "notMaskPen".</para>
-    /// </summary>
     public static RasterOperationValues NotMaskPen => new("notMaskPen");
-    /// <summary>
-    /// maskPen.
-    /// <para>When the item is serialized out as xml, its value is "maskPen".</para>
-    /// </summary>
     public static RasterOperationValues MaskPen => new("maskPen");
-    /// <summary>
-    /// notXOrPen.
-    /// <para>When the item is serialized out as xml, its value is "notXOrPen".</para>
-    /// </summary>
     public static RasterOperationValues NotXOrPen => new("notXOrPen");
-    /// <summary>
-    /// noOperation.
-    /// <para>When the item is serialized out as xml, its value is "noOperation".</para>
-    /// </summary>
     public static RasterOperationValues NoOperation => new("noOperation");
-    /// <summary>
-    /// mergeNotPen.
-    /// <para>When the item is serialized out as xml, its value is "mergeNotPen".</para>
-    /// </summary>
     public static RasterOperationValues MergeNotPen => new("mergeNotPen");
-    /// <summary>
-    /// copyPen.
-    /// <para>When the item is serialized out as xml, its value is "copyPen".</para>
-    /// </summary>
     public static RasterOperationValues CopyPen => new("copyPen");
-    /// <summary>
-    /// mergePenNot.
-    /// <para>When the item is serialized out as xml, its value is "mergePenNot".</para>
-    /// </summary>
     public static RasterOperationValues MergePenNot => new("mergePenNot");
-    /// <summary>
-    /// mergePen.
-    /// <para>When the item is serialized out as xml, its value is "mergePen".</para>
-    /// </summary>
     public static RasterOperationValues MergePen => new("mergePen");
-    /// <summary>
-    /// white.
-    /// <para>When the item is serialized out as xml, its value is "white".</para>
-    /// </summary>
     public static RasterOperationValues White => new("white");
 
 }
 
-/// <summary>
-/// Defines the PenTipShapeValues enumeration.
-/// </summary>
 public readonly record struct PenTipShapeValues : IEnumValue, IEnumValueFactory<PenTipShapeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new PenTipShapeValues enum instance
-    /// </summary>
     public PenTipShapeValues(string value) => _value = value;
     PenTipShapeValues IEnumValueFactory<PenTipShapeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3949,33 +2476,15 @@ public readonly record struct PenTipShapeValues : IEnumValue, IEnumValueFactory<
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "ellipse";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// ellipse.
-    /// <para>When the item is serialized out as xml, its value is "ellipse".</para>
-    /// </summary>
     public static PenTipShapeValues Ellipse => new("ellipse");
-    /// <summary>
-    /// rectangle.
-    /// <para>When the item is serialized out as xml, its value is "rectangle".</para>
-    /// </summary>
     public static PenTipShapeValues Rectangle => new("rectangle");
-    /// <summary>
-    /// drop.
-    /// <para>When the item is serialized out as xml, its value is "drop".</para>
-    /// </summary>
     public static PenTipShapeValues Drop => new("drop");
 
 }
 
-/// <summary>
-/// Defines the MappingTypeValues enumeration.
-/// </summary>
 public readonly record struct MappingTypeValues : IEnumValue, IEnumValueFactory<MappingTypeValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new MappingTypeValues enum instance
-    /// </summary>
     public MappingTypeValues(string value) => _value = value;
     MappingTypeValues IEnumValueFactory<MappingTypeValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -3991,48 +2500,19 @@ public readonly record struct MappingTypeValues : IEnumValue, IEnumValueFactory<
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "identity";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// identity.
-    /// <para>When the item is serialized out as xml, its value is "identity".</para>
-    /// </summary>
     public static MappingTypeValues Identity => new("identity");
-    /// <summary>
-    /// lookup.
-    /// <para>When the item is serialized out as xml, its value is "lookup".</para>
-    /// </summary>
     public static MappingTypeValues Lookup => new("lookup");
-    /// <summary>
-    /// affine.
-    /// <para>When the item is serialized out as xml, its value is "affine".</para>
-    /// </summary>
     public static MappingTypeValues Affine => new("affine");
-    /// <summary>
-    /// mathml.
-    /// <para>When the item is serialized out as xml, its value is "mathml".</para>
-    /// </summary>
+    /// <summary>Represents "mathml" in the schema</summary>
     public static MappingTypeValues MathML => new("mathml");
-    /// <summary>
-    /// product.
-    /// <para>When the item is serialized out as xml, its value is "product".</para>
-    /// </summary>
     public static MappingTypeValues Product => new("product");
-    /// <summary>
-    /// unknown.
-    /// <para>When the item is serialized out as xml, its value is "unknown".</para>
-    /// </summary>
     public static MappingTypeValues Unknown => new("unknown");
 
 }
 
-/// <summary>
-/// Defines the TableApplyValues enumeration.
-/// </summary>
 public readonly record struct TableApplyValues : IEnumValue, IEnumValueFactory<TableApplyValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TableApplyValues enum instance
-    /// </summary>
     public TableApplyValues(string value) => _value = value;
     TableApplyValues IEnumValueFactory<TableApplyValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -4044,28 +2524,14 @@ public readonly record struct TableApplyValues : IEnumValue, IEnumValueFactory<T
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "absolute";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// absolute.
-    /// <para>When the item is serialized out as xml, its value is "absolute".</para>
-    /// </summary>
     public static TableApplyValues Absolute => new("absolute");
-    /// <summary>
-    /// relative.
-    /// <para>When the item is serialized out as xml, its value is "relative".</para>
-    /// </summary>
     public static TableApplyValues Relative => new("relative");
 
 }
 
-/// <summary>
-/// Defines the TableInterpolationValues enumeration.
-/// </summary>
 public readonly record struct TableInterpolationValues : IEnumValue, IEnumValueFactory<TableInterpolationValues>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TableInterpolationValues enum instance
-    /// </summary>
     public TableInterpolationValues(string value) => _value = value;
     TableInterpolationValues IEnumValueFactory<TableInterpolationValues>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -4080,30 +2546,10 @@ public readonly record struct TableInterpolationValues : IEnumValue, IEnumValueF
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "floor";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-    /// <summary>
-    /// floor.
-    /// <para>When the item is serialized out as xml, its value is "floor".</para>
-    /// </summary>
     public static TableInterpolationValues Floor => new("floor");
-    /// <summary>
-    /// middle.
-    /// <para>When the item is serialized out as xml, its value is "middle".</para>
-    /// </summary>
     public static TableInterpolationValues Middle => new("middle");
-    /// <summary>
-    /// ceiling.
-    /// <para>When the item is serialized out as xml, its value is "ceiling".</para>
-    /// </summary>
     public static TableInterpolationValues Ceiling => new("ceiling");
-    /// <summary>
-    /// linear.
-    /// <para>When the item is serialized out as xml, its value is "linear".</para>
-    /// </summary>
     public static TableInterpolationValues Linear => new("linear");
-    /// <summary>
-    /// cubic.
-    /// <para>When the item is serialized out as xml, its value is "cubic".</para>
-    /// </summary>
     public static TableInterpolationValues Cubic => new("cubic");
 
 }

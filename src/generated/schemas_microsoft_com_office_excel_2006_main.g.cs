@@ -15,13 +15,9 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.Excel;
 
-/// <summary>
-/// <para>Defines the Macrosheet Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xne:macrosheet.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is xne:macrosheet.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.AutoFilter" /> <c>&lt;x:autoFilter></c></item>
 ///   <item><see cref="OfficeOpenXml.Spreadsheet.Columns" /> <c>&lt;x:cols></c></item>
@@ -54,37 +50,20 @@ namespace OfficeOpenXml.Office.Excel;
 /// </remarks>
 public partial class Macrosheet : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/excel/2006/main", "macrosheet");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Macrosheet");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "macrosheet"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Macrosheet"));
 
-    /// <summary>
-    /// Initializes a new instance of the Macrosheet class.
-    /// </summary>
     public Macrosheet()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Macrosheet class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Macrosheet(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Macrosheet class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Macrosheet(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Macrosheet class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Macrosheet(string outerXml) : base(outerXml)
     {
     }
@@ -152,52 +131,28 @@ public partial class Macrosheet : OpenXmlPartRootElement
         };
     }
 
-    /// <summary>
-    /// <para>Sheet Properties.</para>
-    /// <para>Represents the following element tag in the schema: x:sheetPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:sheetPr. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.SheetProperties? SheetProperties
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.SheetProperties.ElementType) as OfficeOpenXml.Spreadsheet.SheetProperties;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>Macro Sheet Dimensions.</para>
-    /// <para>Represents the following element tag in the schema: x:dimension.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:dimension. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.SheetDimension? SheetDimension
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.SheetDimension.ElementType) as OfficeOpenXml.Spreadsheet.SheetDimension;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetDimension.ElementType);
     }
 
-    /// <summary>
-    /// <para>Macro Sheet Views.</para>
-    /// <para>Represents the following element tag in the schema: x:sheetViews.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Macro Sheet Views. Represents x:sheetViews. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.SheetViews? SheetViews
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.SheetViews.ElementType) as OfficeOpenXml.Spreadsheet.SheetViews;
         set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetViews.ElementType);
     }
 
-    /// <summary>
-    /// <para>Sheet Format Properties.</para>
-    /// <para>Represents the following element tag in the schema: x:sheetFormatPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-    /// </remarks>
+    /// <summary>Represents x:sheetFormatPr. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
     public OfficeOpenXml.Spreadsheet.SheetFormatProperties? SheetFormatProperties
     {
         get => GetElement(OfficeOpenXml.Spreadsheet.SheetFormatProperties.ElementType) as OfficeOpenXml.Spreadsheet.SheetFormatProperties;
@@ -239,13 +194,9 @@ public partial class Macrosheet : OpenXmlPartRootElement
     }
 }
 
-/// <summary>
-/// <para>Worksheet Sort Map.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xne:worksheetSortMap.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is xne:worksheetSortMap.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office.Excel.ColumnSortMap" /> <c>&lt;xne:colSortMap></c></item>
 ///   <item><see cref="OfficeOpenXml.Office.Excel.RowSortMap" /> <c>&lt;xne:rowSortMap></c></item>
@@ -253,37 +204,20 @@ public partial class Macrosheet : OpenXmlPartRootElement
 /// </remarks>
 public partial class WorksheetSortMap : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/excel/2006/main", "worksheetSortMap");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/excel/2006/main", "CT_WorksheetSortMap");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "worksheetSortMap"), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_WorksheetSortMap"));
 
-    /// <summary>
-    /// Initializes a new instance of the WorksheetSortMap class.
-    /// </summary>
     public WorksheetSortMap()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WorksheetSortMap class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WorksheetSortMap(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WorksheetSortMap class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public WorksheetSortMap(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the WorksheetSortMap class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public WorksheetSortMap(string outerXml) : base(outerXml)
     {
     }
@@ -292,39 +226,27 @@ public partial class WorksheetSortMap : OpenXmlPartRootElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Office.Excel.ColumnSortMap.ElementType, static () => new OfficeOpenXml.Office.Excel.ColumnSortMap());
-        builder.AddChild(OfficeOpenXml.Office.Excel.RowSortMap.ElementType, static () => new OfficeOpenXml.Office.Excel.RowSortMap());
+        builder.AddChild(ColumnSortMap.ElementType, static () => new ColumnSortMap());
+        builder.AddChild(RowSortMap.ElementType, static () => new RowSortMap());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Excel.RowSortMap.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Office.Excel.ColumnSortMap.ElementType, 0, 1)
+            new ElementParticle(RowSortMap.ElementType, 0, 1),
+            new ElementParticle(ColumnSortMap.ElementType, 0, 1)
         };
     }
 
-    /// <summary>
-    /// <para>Row Sort Map.</para>
-    /// <para>Represents the following element tag in the schema: xne:rowSortMap.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
-    public OfficeOpenXml.Office.Excel.RowSortMap? RowSortMap
+    /// <summary>Represents xne:rowSortMap. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
+    public RowSortMap? RowSortMap
     {
-        get => GetElement(OfficeOpenXml.Office.Excel.RowSortMap.ElementType) as OfficeOpenXml.Office.Excel.RowSortMap;
-        set => SetElement(value, OfficeOpenXml.Office.Excel.RowSortMap.ElementType);
+        get => GetElement(RowSortMap.ElementType) as RowSortMap;
+        set => SetElement(value, RowSortMap.ElementType);
     }
 
-    /// <summary>
-    /// <para>Column Sort Map.</para>
-    /// <para>Represents the following element tag in the schema: xne:colSortMap.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-    /// </remarks>
-    public OfficeOpenXml.Office.Excel.ColumnSortMap? ColumnSortMap
+    /// <summary>Represents xne:colSortMap. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
+    public ColumnSortMap? ColumnSortMap
     {
-        get => GetElement(OfficeOpenXml.Office.Excel.ColumnSortMap.ElementType) as OfficeOpenXml.Office.Excel.ColumnSortMap;
-        set => SetElement(value, OfficeOpenXml.Office.Excel.ColumnSortMap.ElementType);
+        get => GetElement(ColumnSortMap.ElementType) as ColumnSortMap;
+        set => SetElement(value, ColumnSortMap.ElementType);
     }
 
     /// <inheritdoc/>
@@ -363,27 +285,17 @@ public partial class WorksheetSortMap : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the ReferenceSequence Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xne:sqref.</para>
 /// </summary>
 public partial class ReferenceSequence : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/excel/2006/main", "sqref");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/excel/2006/main", "ST_Sqref");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "sqref"), new("http://schemas.microsoft.com/office/excel/2006/main", "ST_Sqref"));
 
-    /// <summary>
-    /// Initializes a new instance of the ReferenceSequence class.
-    /// </summary>
     public ReferenceSequence()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ReferenceSequence class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public ReferenceSequence(string text) : base(text)
     {
     }
@@ -406,27 +318,17 @@ public partial class ReferenceSequence : OpenXmlLeafTextElement
 }
 
 /// <summary>
-/// <para>Defines the Formula Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xne:f.</para>
 /// </summary>
 public partial class Formula : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/excel/2006/main", "f");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Formula");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "f"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Formula"));
 
-    /// <summary>
-    /// Initializes a new instance of the Formula class.
-    /// </summary>
     public Formula()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Formula class with the specified text content.
-    /// </summary>
-    /// <param name="text">Specifies the text content of the element.</param>
     public Formula(string text) : base(text)
     {
     }
@@ -447,68 +349,40 @@ public partial class Formula : OpenXmlLeafTextElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Formula>(deep);
 }
 
-/// <summary>
-/// <para>Row Sort Map.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xne:rowSortMap.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is xne:rowSortMap.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Excel.RowSortMapItem" /> <c>&lt;xne:row></c></item>
+///   <item><see cref="RowSortMapItem" /> <c>&lt;xne:row></c></item>
 /// </list>
 /// </remarks>
 public partial class RowSortMap : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/excel/2006/main", "rowSortMap");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/excel/2006/main", "CT_RowSortMap");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "rowSortMap"), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_RowSortMap"));
 
-    /// <summary>
-    /// Initializes a new instance of the RowSortMap class.
-    /// </summary>
     public RowSortMap()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RowSortMap class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RowSortMap(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RowSortMap class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RowSortMap(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RowSortMap class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RowSortMap(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Reference</para>
-    /// <para>Represents the following attribute in the schema: ref</para>
-    /// </summary>
+    /// <summary>Reference</summary>
     public StringValue? Ref
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Count</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -519,19 +393,13 @@ public partial class RowSortMap : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Office.Excel.RowSortMapItem.ElementType, static () => new OfficeOpenXml.Office.Excel.RowSortMapItem());
+        builder.AddChild(RowSortMapItem.ElementType, static () => new RowSortMapItem());
         builder.AddElement<RowSortMap>()
-            .AddAttribute("ref", a => a.Ref, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("count", a => a.Count, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MaxInclusive = (536870910L) });
-            });
+            .AddAttribute("ref", _ => _.Ref, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(new NumberValidator() { MaxInclusive = (536870910L) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Excel.RowSortMapItem.ElementType, 1, 536870910)
+            new ElementParticle(RowSortMapItem.ElementType, 1, 536870910)
         };
     }
 
@@ -539,68 +407,40 @@ public partial class RowSortMap : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RowSortMap>(deep);
 }
 
-/// <summary>
-/// <para>Column Sort Map.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xne:colSortMap.</para>
-/// </summary>
+/// <summary>When the object is serialized out as xml, it's qualified name is xne:colSortMap.</summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Excel.ColumnSortMapItem" /> <c>&lt;xne:col></c></item>
+///   <item><see cref="ColumnSortMapItem" /> <c>&lt;xne:col></c></item>
 /// </list>
 /// </remarks>
 public partial class ColumnSortMap : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/excel/2006/main", "colSortMap");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/excel/2006/main", "CT_ColSortMap");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "colSortMap"), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_ColSortMap"));
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnSortMap class.
-    /// </summary>
     public ColumnSortMap()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnSortMap class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColumnSortMap(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnSortMap class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ColumnSortMap(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ColumnSortMap class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ColumnSortMap(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Reference</para>
-    /// <para>Represents the following attribute in the schema: ref</para>
-    /// </summary>
+    /// <summary>Reference</summary>
     public StringValue? Ref
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Count</para>
-    /// <para>Represents the following attribute in the schema: count</para>
-    /// </summary>
     public UInt32Value? Count
     {
         get => GetAttribute<UInt32Value>();
@@ -611,19 +451,13 @@ public partial class ColumnSortMap : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.Office.Excel.ColumnSortMapItem.ElementType, static () => new OfficeOpenXml.Office.Excel.ColumnSortMapItem());
+        builder.AddChild(ColumnSortMapItem.ElementType, static () => new ColumnSortMapItem());
         builder.AddElement<ColumnSortMap>()
-            .AddAttribute("ref", a => a.Ref, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("count", a => a.Count, aBuilder =>
-            {
-                aBuilder.AddValidator(new NumberValidator() { MaxInclusive = (536870910L) });
-            });
+            .AddAttribute("ref", _ => _.Ref, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(new NumberValidator() { MaxInclusive = (536870910L) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office.Excel.ColumnSortMapItem.ElementType, 1, 536870910)
+            new ElementParticle(ColumnSortMapItem.ElementType, 1, 536870910)
         };
     }
 
@@ -633,14 +467,11 @@ public partial class ColumnSortMap : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>Row.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xne:row.</para>
 /// </summary>
 public partial class RowSortMapItem : SortMapItemType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/excel/2006/main", "row");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/excel/2006/main", "CT_SortMapItem");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "row"), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_SortMapItem"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -654,14 +485,11 @@ public partial class RowSortMapItem : SortMapItemType
 
 /// <summary>
 /// <para>Column.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xne:col.</para>
 /// </summary>
 public partial class ColumnSortMapItem : SortMapItemType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/excel/2006/main", "col");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/excel/2006/main", "CT_SortMapItem");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "col"), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_SortMapItem"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -673,31 +501,18 @@ public partial class ColumnSortMapItem : SortMapItemType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnSortMapItem>(deep);
 }
 
-/// <summary>
-/// <para>Defines the SortMapItemType Class.</para>
-/// <para>This class is available in Office 2007 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
 public abstract partial class SortMapItemType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/excel/2006/main", "CT_SortMapItem");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_SortMapItem"));
 
-    /// <summary>
-    /// <para>New Value</para>
-    /// <para>Represents the following attribute in the schema: newVal</para>
-    /// </summary>
+    /// <summary>New Value</summary>
     public UInt32Value? NewVal
     {
         get => GetAttribute<UInt32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Old Value</para>
-    /// <para>Represents the following attribute in the schema: oldVal</para>
-    /// </summary>
+    /// <summary>Old Value</summary>
     public UInt32Value? OldVal
     {
         get => GetAttribute<UInt32Value>();
@@ -708,13 +523,7 @@ public abstract partial class SortMapItemType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<SortMapItemType>()
-            .AddAttribute("newVal", a => a.NewVal, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("oldVal", a => a.OldVal, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("newVal", _ => _.NewVal, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("oldVal", _ => _.OldVal, _ => _.AddValidator(RequiredValidator.Instance));
     }
 }

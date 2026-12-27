@@ -15,20 +15,14 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2010.Drawing.LegacyCompatibility;
 
 /// <summary>
-/// <para>Defines the CompatibilityShape Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is com14:compatSp.</para>
 /// </summary>
 public partial class CompatibilityShape : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2010/compatibility", "compatSp");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2010/compatibility", "CT_CompatShape");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/compatibility", "compatSp"), new("http://schemas.microsoft.com/office/drawing/2010/compatibility", "CT_CompatShape"));
 
-    /// <summary>
-    /// <para>spid, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: spid</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later. Represents spid in the schema</summary>
     public StringValue? ShapeId
     {
         get => GetAttribute<StringValue>();
@@ -41,10 +35,10 @@ public partial class CompatibilityShape : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<CompatibilityShape>()
-            .AddAttribute("spid", a => a.ShapeId, aBuilder =>
+            .AddAttribute("spid", _ => _.ShapeId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true) });
             });
     }
 

@@ -16,50 +16,32 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2021.DocumentTasks;
 
 /// <summary>
-/// <para>Defines the Tasks Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Tasks.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.ExtensionList" /> <c>&lt;t:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.Task" /> <c>&lt;t:Task></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;t:extLst></c></item>
+///   <item><see cref="Task" /> <c>&lt;t:Task></c></item>
 /// </list>
 /// </remarks>
 public partial class Tasks : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Tasks");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_Tasks");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Tasks"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_Tasks"));
 
-    /// <summary>
-    /// Initializes a new instance of the Tasks class.
-    /// </summary>
     public Tasks()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Tasks class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Tasks(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Tasks class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Tasks(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Tasks class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Tasks(string outerXml) : base(outerXml)
     {
     }
@@ -69,12 +51,12 @@ public partial class Tasks : OpenXmlPartRootElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.Task.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.Task());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(Task.ElementType, static () => new Task());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.Task.ElementType, 0, 0, version: FileFormatVersions.Office2021),
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+            new ElementParticle(Task.ElementType, 0, 0, version: FileFormatVersions.Office2021),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
         };
     }
 
@@ -114,12 +96,11 @@ public partial class Tasks : OpenXmlPartRootElement
 }
 
 /// <summary>
-/// <para>Defines the Task Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Task.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.ExtensionList" /> <c>&lt;t:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor" /> <c>&lt;t:Anchor></c></item>
@@ -128,45 +109,25 @@ public partial class Tasks : OpenXmlPartRootElement
 /// </remarks>
 public partial class Task : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Task");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_Task");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Task"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_Task"));
 
-    /// <summary>
-    /// Initializes a new instance of the Task class.
-    /// </summary>
     public Task()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Task class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Task(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Task class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Task(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Task class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Task(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -178,60 +139,42 @@ public partial class Task : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskHistory.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskHistory());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(TaskAnchor.ElementType, static () => new TaskAnchor());
+        builder.AddChild(TaskHistory.ElementType, static () => new TaskHistory());
         builder.AddElement<Task>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskHistory.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+            new ElementParticle(TaskAnchor.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            new ElementParticle(TaskHistory.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
         };
     }
 
-    /// <summary>
-    /// <para>TaskAnchor.</para>
-    /// <para>Represents the following element tag in the schema: t:Anchor.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks
-    /// </remarks>
-    public OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor? TaskAnchor
+    /// <summary>Represents t:Anchor. xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks</summary>
+    public TaskAnchor? TaskAnchor
     {
-        get => GetElement(OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor.ElementType) as OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor;
-        set => SetElement(value, OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor.ElementType);
+        get => GetElement(TaskAnchor.ElementType) as TaskAnchor;
+        set => SetElement(value, TaskAnchor.ElementType);
     }
 
-    /// <summary>
-    /// <para>TaskHistory.</para>
-    /// <para>Represents the following element tag in the schema: t:History.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks
-    /// </remarks>
-    public OfficeOpenXml.Office2021.DocumentTasks.TaskHistory? TaskHistory
+    /// <summary>Represents t:History. xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks</summary>
+    public TaskHistory? TaskHistory
     {
-        get => GetElement(OfficeOpenXml.Office2021.DocumentTasks.TaskHistory.ElementType) as OfficeOpenXml.Office2021.DocumentTasks.TaskHistory;
-        set => SetElement(value, OfficeOpenXml.Office2021.DocumentTasks.TaskHistory.ElementType);
+        get => GetElement(TaskHistory.ElementType) as TaskHistory;
+        set => SetElement(value, TaskHistory.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: t:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks
-    /// </remarks>
-    public OfficeOpenXml.Office2021.DocumentTasks.ExtensionList? ExtensionList
+    /// <summary>Represents t:extLst. xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType) as OfficeOpenXml.Office2021.DocumentTasks.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -239,49 +182,31 @@ public partial class Task : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the ExtensionList Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:extLst.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2021.OfficeExtLst.Extension" /> <c>&lt;oel:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "extLst");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2019/extlst", "CT_ExtensionList");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "extLst"), new("http://schemas.microsoft.com/office/2019/extlst", "CT_ExtensionList"));
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class.
-    /// </summary>
     public ExtensionList()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ExtensionList class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ExtensionList(string outerXml) : base(outerXml)
     {
     }
@@ -303,12 +228,11 @@ public partial class ExtensionList : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TaskAnchor Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Anchor.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.ExtensionList" /> <c>&lt;t:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.CommentAnchor" /> <c>&lt;t:Comment></c></item>
@@ -316,37 +240,20 @@ public partial class ExtensionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class TaskAnchor : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Anchor");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskAnchor");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Anchor"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskAnchor"));
 
-    /// <summary>
-    /// Initializes a new instance of the TaskAnchor class.
-    /// </summary>
     public TaskAnchor()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskAnchor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskAnchor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskAnchor class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskAnchor(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskAnchor class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TaskAnchor(string outerXml) : base(outerXml)
     {
     }
@@ -356,39 +263,27 @@ public partial class TaskAnchor : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.CommentAnchor.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.CommentAnchor());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(CommentAnchor.ElementType, static () => new CommentAnchor());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.CommentAnchor.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+            new ElementParticle(CommentAnchor.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
         };
     }
 
-    /// <summary>
-    /// <para>CommentAnchor.</para>
-    /// <para>Represents the following element tag in the schema: t:Comment.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks
-    /// </remarks>
-    public OfficeOpenXml.Office2021.DocumentTasks.CommentAnchor? CommentAnchor
+    /// <summary>Represents t:Comment. xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks</summary>
+    public CommentAnchor? CommentAnchor
     {
-        get => GetElement(OfficeOpenXml.Office2021.DocumentTasks.CommentAnchor.ElementType) as OfficeOpenXml.Office2021.DocumentTasks.CommentAnchor;
-        set => SetElement(value, OfficeOpenXml.Office2021.DocumentTasks.CommentAnchor.ElementType);
+        get => GetElement(CommentAnchor.ElementType) as CommentAnchor;
+        set => SetElement(value, CommentAnchor.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: t:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks
-    /// </remarks>
-    public OfficeOpenXml.Office2021.DocumentTasks.ExtensionList? ExtensionList
+    /// <summary>Represents t:extLst. xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks</summary>
+    public ExtensionList? ExtensionList
     {
-        get => GetElement(OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType) as OfficeOpenXml.Office2021.DocumentTasks.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType);
+        get => GetElement(ExtensionList.ElementType) as ExtensionList;
+        set => SetElement(value, ExtensionList.ElementType);
     }
 
     /// <inheritdoc/>
@@ -396,49 +291,31 @@ public partial class TaskAnchor : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TaskHistory Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:History.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskHistoryEvent" /> <c>&lt;t:Event></c></item>
+///   <item><see cref="TaskHistoryEvent" /> <c>&lt;t:Event></c></item>
 /// </list>
 /// </remarks>
 public partial class TaskHistory : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "History");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskHistory");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "History"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskHistory"));
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistory class.
-    /// </summary>
     public TaskHistory()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistory class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskHistory(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistory class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskHistory(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistory class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TaskHistory(string outerXml) : base(outerXml)
     {
     }
@@ -448,10 +325,10 @@ public partial class TaskHistory : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskHistoryEvent.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskHistoryEvent());
+        builder.AddChild(TaskHistoryEvent.ElementType, static () => new TaskHistoryEvent());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskHistoryEvent.ElementType, 0, 0, version: FileFormatVersions.Office2021)
+            new ElementParticle(TaskHistoryEvent.ElementType, 0, 0, version: FileFormatVersions.Office2021)
         };
     }
 
@@ -460,80 +337,56 @@ public partial class TaskHistory : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TaskHistoryEvent Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Event.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.ExtensionList" /> <c>&lt;t:extLst></c></item>
+///   <item><see cref="ExtensionList" /> <c>&lt;t:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor" /> <c>&lt;t:Anchor></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskCreateEventInfo" /> <c>&lt;t:Create></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskDeleteEventInfo" /> <c>&lt;t:Delete></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskPriorityEventInfo" /> <c>&lt;t:Priority></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskProgressEventInfo" /> <c>&lt;t:Progress></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskScheduleEventInfo" /> <c>&lt;t:Schedule></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskTitleEventInfo" /> <c>&lt;t:SetTitle></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskUnassignAll" /> <c>&lt;t:UnassignAll></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskUndeleteEventInfo" /> <c>&lt;t:Undelete></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskUndo" /> <c>&lt;t:Undo></c></item>
+///   <item><see cref="TaskCreateEventInfo" /> <c>&lt;t:Create></c></item>
+///   <item><see cref="TaskDeleteEventInfo" /> <c>&lt;t:Delete></c></item>
+///   <item><see cref="TaskPriorityEventInfo" /> <c>&lt;t:Priority></c></item>
+///   <item><see cref="TaskProgressEventInfo" /> <c>&lt;t:Progress></c></item>
+///   <item><see cref="TaskScheduleEventInfo" /> <c>&lt;t:Schedule></c></item>
+///   <item><see cref="TaskTitleEventInfo" /> <c>&lt;t:SetTitle></c></item>
+///   <item><see cref="TaskUnassignAll" /> <c>&lt;t:UnassignAll></c></item>
+///   <item><see cref="TaskUndeleteEventInfo" /> <c>&lt;t:Undelete></c></item>
+///   <item><see cref="TaskUndo" /> <c>&lt;t:Undo></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.AttributionTaskUser" /> <c>&lt;t:Attribution></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.AssignTaskUser" /> <c>&lt;t:Assign></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.DocumentTasks.UnassignTaskUser" /> <c>&lt;t:Unassign></c></item>
+///   <item><see cref="AssignTaskUser" /> <c>&lt;t:Assign></c></item>
+///   <item><see cref="UnassignTaskUser" /> <c>&lt;t:Unassign></c></item>
 /// </list>
 /// </remarks>
 public partial class TaskHistoryEvent : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Event");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskHistoryEvent");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Event"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskHistoryEvent"));
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistoryEvent class.
-    /// </summary>
     public TaskHistoryEvent()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistoryEvent class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskHistoryEvent(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistoryEvent class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TaskHistoryEvent(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TaskHistoryEvent class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TaskHistoryEvent(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>time, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: time</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public DateTimeValue? Time
     {
         get => GetAttribute<DateTimeValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -545,76 +398,61 @@ public partial class TaskHistoryEvent : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskCreateEventInfo.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskCreateEventInfo());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskDeleteEventInfo.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskDeleteEventInfo());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskPriorityEventInfo.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskPriorityEventInfo());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskProgressEventInfo.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskProgressEventInfo());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskScheduleEventInfo.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskScheduleEventInfo());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskTitleEventInfo.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskTitleEventInfo());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskUnassignAll.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskUnassignAll());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskUndeleteEventInfo.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskUndeleteEventInfo());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.TaskUndo.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.TaskUndo());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.AttributionTaskUser.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.AttributionTaskUser());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.AssignTaskUser.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.AssignTaskUser());
-        builder.AddChild(OfficeOpenXml.Office2021.DocumentTasks.UnassignTaskUser.ElementType, static () => new OfficeOpenXml.Office2021.DocumentTasks.UnassignTaskUser());
+        builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
+        builder.AddChild(TaskAnchor.ElementType, static () => new TaskAnchor());
+        builder.AddChild(TaskCreateEventInfo.ElementType, static () => new TaskCreateEventInfo());
+        builder.AddChild(TaskDeleteEventInfo.ElementType, static () => new TaskDeleteEventInfo());
+        builder.AddChild(TaskPriorityEventInfo.ElementType, static () => new TaskPriorityEventInfo());
+        builder.AddChild(TaskProgressEventInfo.ElementType, static () => new TaskProgressEventInfo());
+        builder.AddChild(TaskScheduleEventInfo.ElementType, static () => new TaskScheduleEventInfo());
+        builder.AddChild(TaskTitleEventInfo.ElementType, static () => new TaskTitleEventInfo());
+        builder.AddChild(TaskUnassignAll.ElementType, static () => new TaskUnassignAll());
+        builder.AddChild(TaskUndeleteEventInfo.ElementType, static () => new TaskUndeleteEventInfo());
+        builder.AddChild(TaskUndo.ElementType, static () => new TaskUndo());
+        builder.AddChild(AttributionTaskUser.ElementType, static () => new AttributionTaskUser());
+        builder.AddChild(AssignTaskUser.ElementType, static () => new AssignTaskUser());
+        builder.AddChild(UnassignTaskUser.ElementType, static () => new UnassignTaskUser());
         builder.AddElement<TaskHistoryEvent>()
-            .AddAttribute("time", a => a.Time, aBuilder =>
+            .AddAttribute("time", _ => _.Time, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
             });
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.AttributionTaskUser.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            new ElementParticle(AttributionTaskUser.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+            new ElementParticle(TaskAnchor.ElementType, 0, 1, version: FileFormatVersions.Office2021),
             new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
             {
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.AssignTaskUser.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.UnassignTaskUser.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskCreateEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskTitleEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskScheduleEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskProgressEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskPriorityEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskDeleteEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskUndeleteEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskUnassignAll.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.TaskUndo.ElementType, 1, 1, version: FileFormatVersions.Office2021)
+                new ElementParticle(AssignTaskUser.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(UnassignTaskUser.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(TaskCreateEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(TaskTitleEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(TaskScheduleEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(TaskProgressEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(TaskPriorityEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(TaskDeleteEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(TaskUndeleteEventInfo.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(TaskUnassignAll.ElementType, 1, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(TaskUndo.ElementType, 1, 1, version: FileFormatVersions.Office2021)
             },
-            new ElementParticle(OfficeOpenXml.Office2021.DocumentTasks.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
         };
     }
 
-    /// <summary>
-    /// <para>AttributionTaskUser.</para>
-    /// <para>Represents the following element tag in the schema: t:Attribution.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks
-    /// </remarks>
-    public OfficeOpenXml.Office2021.DocumentTasks.AttributionTaskUser? AttributionTaskUser
+    /// <summary>Represents t:Attribution. xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks</summary>
+    public AttributionTaskUser? AttributionTaskUser
     {
-        get => GetElement(OfficeOpenXml.Office2021.DocumentTasks.AttributionTaskUser.ElementType) as OfficeOpenXml.Office2021.DocumentTasks.AttributionTaskUser;
-        set => SetElement(value, OfficeOpenXml.Office2021.DocumentTasks.AttributionTaskUser.ElementType);
+        get => GetElement(AttributionTaskUser.ElementType) as AttributionTaskUser;
+        set => SetElement(value, AttributionTaskUser.ElementType);
     }
 
-    /// <summary>
-    /// <para>TaskAnchor.</para>
-    /// <para>Represents the following element tag in the schema: t:Anchor.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks
-    /// </remarks>
-    public OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor? TaskAnchor
+    /// <summary>Represents t:Anchor. xmlns:t = http://schemas.microsoft.com/office/tasks/2019/documenttasks</summary>
+    public TaskAnchor? TaskAnchor
     {
-        get => GetElement(OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor.ElementType) as OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor;
-        set => SetElement(value, OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor.ElementType);
+        get => GetElement(TaskAnchor.ElementType) as TaskAnchor;
+        set => SetElement(value, TaskAnchor.ElementType);
     }
 
     /// <inheritdoc/>
@@ -622,15 +460,12 @@ public partial class TaskHistoryEvent : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the AttributionTaskUser Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Attribution.</para>
 /// </summary>
 public partial class AttributionTaskUser : OpenXmlTaskUserElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Attribution");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUser");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Attribution"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUser"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -644,15 +479,12 @@ public partial class AttributionTaskUser : OpenXmlTaskUserElement
 }
 
 /// <summary>
-/// <para>Defines the AssignTaskUser Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Assign.</para>
 /// </summary>
 public partial class AssignTaskUser : OpenXmlTaskUserElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Assign");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUser");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Assign"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUser"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -666,15 +498,12 @@ public partial class AssignTaskUser : OpenXmlTaskUserElement
 }
 
 /// <summary>
-/// <para>Defines the UnassignTaskUser Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Unassign.</para>
 /// </summary>
 public partial class UnassignTaskUser : OpenXmlTaskUserElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Unassign");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUser");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Unassign"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUser"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -687,41 +516,26 @@ public partial class UnassignTaskUser : OpenXmlTaskUserElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnassignTaskUser>(deep);
 }
 
-/// <summary>
-/// <para>Defines the OpenXmlTaskUserElement Class.</para>
-/// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2021 and above.</summary>
 public abstract partial class OpenXmlTaskUserElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUser");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUser"));
 
-    /// <summary>
-    /// <para>userId, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: userId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? UserId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>userName, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: userName</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? UserName
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>userProvider, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: userProvider</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? UserProvider
     {
         get => GetAttribute<StringValue>();
@@ -732,31 +546,19 @@ public abstract partial class OpenXmlTaskUserElement : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<OpenXmlTaskUserElement>()
-            .AddAttribute("userId", a => a.UserId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("userName", a => a.UserName, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("userProvider", a => a.UserProvider, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("userId", _ => _.UserId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("userName", _ => _.UserName, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("userProvider", _ => _.UserProvider, _ => _.AddValidator(RequiredValidator.Instance));
     }
 }
 
 /// <summary>
-/// <para>Defines the TaskCreateEventInfo Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Create.</para>
 /// </summary>
 public partial class TaskCreateEventInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Create");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskCreateEventInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Create"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskCreateEventInfo"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -770,20 +572,14 @@ public partial class TaskCreateEventInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskTitleEventInfo Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:SetTitle.</para>
 /// </summary>
 public partial class TaskTitleEventInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "SetTitle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskTitleEventInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "SetTitle"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskTitleEventInfo"));
 
-    /// <summary>
-    /// <para>title, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: title</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Title
     {
         get => GetAttribute<StringValue>();
@@ -796,10 +592,7 @@ public partial class TaskTitleEventInfo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<TaskTitleEventInfo>()
-            .AddAttribute("title", a => a.Title, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("title", _ => _.Title, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>
@@ -807,30 +600,21 @@ public partial class TaskTitleEventInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskScheduleEventInfo Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Schedule.</para>
 /// </summary>
 public partial class TaskScheduleEventInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Schedule");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskScheduleEventInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Schedule"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskScheduleEventInfo"));
 
-    /// <summary>
-    /// <para>startDate, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: startDate</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public DateTimeValue? StartDate
     {
         get => GetAttribute<DateTimeValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>dueDate, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: dueDate</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public DateTimeValue? DueDate
     {
         get => GetAttribute<DateTimeValue>();
@@ -843,8 +627,8 @@ public partial class TaskScheduleEventInfo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<TaskScheduleEventInfo>()
-            .AddAttribute("startDate", a => a.StartDate)
-            .AddAttribute("dueDate", a => a.DueDate);
+            .AddAttribute("startDate", _ => _.StartDate)
+            .AddAttribute("dueDate", _ => _.DueDate);
     }
 
     /// <inheritdoc/>
@@ -852,20 +636,14 @@ public partial class TaskScheduleEventInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskProgressEventInfo Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Progress.</para>
 /// </summary>
 public partial class TaskProgressEventInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Progress");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskProgressEventInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Progress"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskProgressEventInfo"));
 
-    /// <summary>
-    /// <para>percentComplete, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: percentComplete</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public Int32Value? PercentComplete
     {
         get => GetAttribute<Int32Value>();
@@ -878,10 +656,10 @@ public partial class TaskProgressEventInfo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<TaskProgressEventInfo>()
-            .AddAttribute("percentComplete", a => a.PercentComplete, aBuilder =>
+            .AddAttribute("percentComplete", _ => _.PercentComplete, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
             });
     }
 
@@ -890,20 +668,14 @@ public partial class TaskProgressEventInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskPriorityEventInfo Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Priority.</para>
 /// </summary>
 public partial class TaskPriorityEventInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Priority");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskPriorityEventInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Priority"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskPriorityEventInfo"));
 
-    /// <summary>
-    /// <para>value, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: value</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public Int32Value? Value
     {
         get => GetAttribute<Int32Value>();
@@ -916,10 +688,10 @@ public partial class TaskPriorityEventInfo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<TaskPriorityEventInfo>()
-            .AddAttribute("value", a => a.Value, aBuilder =>
+            .AddAttribute("value", _ => _.Value, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
             });
     }
 
@@ -928,15 +700,12 @@ public partial class TaskPriorityEventInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskDeleteEventInfo Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Delete.</para>
 /// </summary>
 public partial class TaskDeleteEventInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Delete");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskDeleteEventInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Delete"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskDeleteEventInfo"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -950,15 +719,12 @@ public partial class TaskDeleteEventInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskUndeleteEventInfo Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Undelete.</para>
 /// </summary>
 public partial class TaskUndeleteEventInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Undelete");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUndeleteEventInfo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Undelete"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUndeleteEventInfo"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -972,15 +738,12 @@ public partial class TaskUndeleteEventInfo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskUnassignAll Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:UnassignAll.</para>
 /// </summary>
 public partial class TaskUnassignAll : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "UnassignAll");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUnassignAll");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "UnassignAll"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUnassignAll"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -994,20 +757,14 @@ public partial class TaskUnassignAll : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the TaskUndo Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Undo.</para>
 /// </summary>
 public partial class TaskUndo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Undo");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUndo");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Undo"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_TaskUndo"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -1020,10 +777,10 @@ public partial class TaskUndo : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<TaskUndo>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
+            .AddAttribute("id", _ => _.Id, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
             });
     }
 
@@ -1032,20 +789,14 @@ public partial class TaskUndo : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the CommentAnchor Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is t:Comment.</para>
 /// </summary>
 public partial class CommentAnchor : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Comment");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_CommentAnchor");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "Comment"), new("http://schemas.microsoft.com/office/tasks/2019/documenttasks", "CT_CommentAnchor"));
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
@@ -1058,10 +809,7 @@ public partial class CommentAnchor : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<CommentAnchor>()
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>

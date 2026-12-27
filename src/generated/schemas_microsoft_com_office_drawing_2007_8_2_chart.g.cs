@@ -16,12 +16,11 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2010.Drawing.Charts;
 
 /// <summary>
-/// <para>Defines the PivotOptions Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:pivotOptions.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Drawing.Charts.DropZoneFilter" /> <c>&lt;c14:dropZoneFilter></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Drawing.Charts.DropZoneCategories" /> <c>&lt;c14:dropZoneCategories></c></item>
@@ -32,37 +31,20 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts;
 /// </remarks>
 public partial class PivotOptions : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "pivotOptions");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_PivotOptions");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "pivotOptions"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_PivotOptions"));
 
-    /// <summary>
-    /// Initializes a new instance of the PivotOptions class.
-    /// </summary>
     public PivotOptions()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotOptions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotOptions(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotOptions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public PivotOptions(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the PivotOptions class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public PivotOptions(string outerXml) : base(outerXml)
     {
     }
@@ -72,84 +54,54 @@ public partial class PivotOptions : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneFilter.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Charts.DropZoneFilter());
-        builder.AddChild(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneCategories.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Charts.DropZoneCategories());
-        builder.AddChild(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneData.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Charts.DropZoneData());
-        builder.AddChild(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneSeries.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Charts.DropZoneSeries());
-        builder.AddChild(OfficeOpenXml.Office2010.Drawing.Charts.DropZonesVisible.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Charts.DropZonesVisible());
+        builder.AddChild(DropZoneFilter.ElementType, static () => new DropZoneFilter());
+        builder.AddChild(DropZoneCategories.ElementType, static () => new DropZoneCategories());
+        builder.AddChild(DropZoneData.ElementType, static () => new DropZoneData());
+        builder.AddChild(DropZoneSeries.ElementType, static () => new DropZoneSeries());
+        builder.AddChild(DropZonesVisible.ElementType, static () => new DropZonesVisible());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneFilter.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneCategories.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneData.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneSeries.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Drawing.Charts.DropZonesVisible.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(DropZoneFilter.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(DropZoneCategories.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(DropZoneData.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(DropZoneSeries.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(DropZonesVisible.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>DropZoneFilter.</para>
-    /// <para>Represents the following element tag in the schema: c14:dropZoneFilter.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Drawing.Charts.DropZoneFilter? DropZoneFilter
+    /// <summary>Represents c14:dropZoneFilter. xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart</summary>
+    public DropZoneFilter? DropZoneFilter
     {
-        get => GetElement(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneFilter.ElementType) as OfficeOpenXml.Office2010.Drawing.Charts.DropZoneFilter;
-        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.Charts.DropZoneFilter.ElementType);
+        get => GetElement(DropZoneFilter.ElementType) as DropZoneFilter;
+        set => SetElement(value, DropZoneFilter.ElementType);
     }
 
-    /// <summary>
-    /// <para>DropZoneCategories.</para>
-    /// <para>Represents the following element tag in the schema: c14:dropZoneCategories.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Drawing.Charts.DropZoneCategories? DropZoneCategories
+    /// <summary>Represents c14:dropZoneCategories. xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart</summary>
+    public DropZoneCategories? DropZoneCategories
     {
-        get => GetElement(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneCategories.ElementType) as OfficeOpenXml.Office2010.Drawing.Charts.DropZoneCategories;
-        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.Charts.DropZoneCategories.ElementType);
+        get => GetElement(DropZoneCategories.ElementType) as DropZoneCategories;
+        set => SetElement(value, DropZoneCategories.ElementType);
     }
 
-    /// <summary>
-    /// <para>DropZoneData.</para>
-    /// <para>Represents the following element tag in the schema: c14:dropZoneData.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Drawing.Charts.DropZoneData? DropZoneData
+    /// <summary>Represents c14:dropZoneData. xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart</summary>
+    public DropZoneData? DropZoneData
     {
-        get => GetElement(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneData.ElementType) as OfficeOpenXml.Office2010.Drawing.Charts.DropZoneData;
-        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.Charts.DropZoneData.ElementType);
+        get => GetElement(DropZoneData.ElementType) as DropZoneData;
+        set => SetElement(value, DropZoneData.ElementType);
     }
 
-    /// <summary>
-    /// <para>DropZoneSeries.</para>
-    /// <para>Represents the following element tag in the schema: c14:dropZoneSeries.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Drawing.Charts.DropZoneSeries? DropZoneSeries
+    /// <summary>Represents c14:dropZoneSeries. xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart</summary>
+    public DropZoneSeries? DropZoneSeries
     {
-        get => GetElement(OfficeOpenXml.Office2010.Drawing.Charts.DropZoneSeries.ElementType) as OfficeOpenXml.Office2010.Drawing.Charts.DropZoneSeries;
-        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.Charts.DropZoneSeries.ElementType);
+        get => GetElement(DropZoneSeries.ElementType) as DropZoneSeries;
+        set => SetElement(value, DropZoneSeries.ElementType);
     }
 
-    /// <summary>
-    /// <para>DropZonesVisible.</para>
-    /// <para>Represents the following element tag in the schema: c14:dropZonesVisible.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Drawing.Charts.DropZonesVisible? DropZonesVisible
+    /// <summary>Represents c14:dropZonesVisible. xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart</summary>
+    public DropZonesVisible? DropZonesVisible
     {
-        get => GetElement(OfficeOpenXml.Office2010.Drawing.Charts.DropZonesVisible.ElementType) as OfficeOpenXml.Office2010.Drawing.Charts.DropZonesVisible;
-        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.Charts.DropZonesVisible.ElementType);
+        get => GetElement(DropZonesVisible.ElementType) as DropZonesVisible;
+        set => SetElement(value, DropZonesVisible.ElementType);
     }
 
     /// <inheritdoc/>
@@ -157,12 +109,11 @@ public partial class PivotOptions : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the SketchOptions Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:sketchOptions.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Drawing.Charts.InSketchMode" /> <c>&lt;c14:inSketchMode></c></item>
 ///   <item><see cref="OfficeOpenXml.Office2010.Drawing.Charts.ShowSketchButton" /> <c>&lt;c14:showSketchBtn></c></item>
@@ -170,37 +121,20 @@ public partial class PivotOptions : OpenXmlCompositeElement
 /// </remarks>
 public partial class SketchOptions : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "sketchOptions");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_SketchOptions");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "sketchOptions"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_SketchOptions"));
 
-    /// <summary>
-    /// Initializes a new instance of the SketchOptions class.
-    /// </summary>
     public SketchOptions()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SketchOptions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SketchOptions(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SketchOptions class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public SketchOptions(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the SketchOptions class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public SketchOptions(string outerXml) : base(outerXml)
     {
     }
@@ -210,39 +144,27 @@ public partial class SketchOptions : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Drawing.Charts.InSketchMode.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Charts.InSketchMode());
-        builder.AddChild(OfficeOpenXml.Office2010.Drawing.Charts.ShowSketchButton.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Charts.ShowSketchButton());
+        builder.AddChild(InSketchMode.ElementType, static () => new InSketchMode());
+        builder.AddChild(ShowSketchButton.ElementType, static () => new ShowSketchButton());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Drawing.Charts.InSketchMode.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Drawing.Charts.ShowSketchButton.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(InSketchMode.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(ShowSketchButton.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>InSketchMode.</para>
-    /// <para>Represents the following element tag in the schema: c14:inSketchMode.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Drawing.Charts.InSketchMode? InSketchMode
+    /// <summary>Represents c14:inSketchMode. xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart</summary>
+    public InSketchMode? InSketchMode
     {
-        get => GetElement(OfficeOpenXml.Office2010.Drawing.Charts.InSketchMode.ElementType) as OfficeOpenXml.Office2010.Drawing.Charts.InSketchMode;
-        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.Charts.InSketchMode.ElementType);
+        get => GetElement(InSketchMode.ElementType) as InSketchMode;
+        set => SetElement(value, InSketchMode.ElementType);
     }
 
-    /// <summary>
-    /// <para>ShowSketchButton.</para>
-    /// <para>Represents the following element tag in the schema: c14:showSketchBtn.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Drawing.Charts.ShowSketchButton? ShowSketchButton
+    /// <summary>Represents c14:showSketchBtn. xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart</summary>
+    public ShowSketchButton? ShowSketchButton
     {
-        get => GetElement(OfficeOpenXml.Office2010.Drawing.Charts.ShowSketchButton.ElementType) as OfficeOpenXml.Office2010.Drawing.Charts.ShowSketchButton;
-        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.Charts.ShowSketchButton.ElementType);
+        get => GetElement(ShowSketchButton.ElementType) as ShowSketchButton;
+        set => SetElement(value, ShowSketchButton.ElementType);
     }
 
     /// <inheritdoc/>
@@ -250,49 +172,31 @@ public partial class SketchOptions : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the InvertSolidFillFormat Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:invertSolidFillFmt.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Office2010.Drawing.Charts.ShapeProperties" /> <c>&lt;c14:spPr></c></item>
 /// </list>
 /// </remarks>
 public partial class InvertSolidFillFormat : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "invertSolidFillFmt");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_InvertSolidFillFmt");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "invertSolidFillFmt"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_InvertSolidFillFmt"));
 
-    /// <summary>
-    /// Initializes a new instance of the InvertSolidFillFormat class.
-    /// </summary>
     public InvertSolidFillFormat()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the InvertSolidFillFormat class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public InvertSolidFillFormat(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the InvertSolidFillFormat class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public InvertSolidFillFormat(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the InvertSolidFillFormat class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public InvertSolidFillFormat(string outerXml) : base(outerXml)
     {
     }
@@ -302,24 +206,18 @@ public partial class InvertSolidFillFormat : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddChild(OfficeOpenXml.Office2010.Drawing.Charts.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Charts.ShapeProperties());
+        builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2010.Drawing.Charts.ShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+            new ElementParticle(ShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
         };
     }
 
-    /// <summary>
-    /// <para>ShapeProperties.</para>
-    /// <para>Represents the following element tag in the schema: c14:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart
-    /// </remarks>
-    public OfficeOpenXml.Office2010.Drawing.Charts.ShapeProperties? ShapeProperties
+    /// <summary>Represents c14:spPr. xmlns:c14 = http://schemas.microsoft.com/office/drawing/2007/8/2/chart</summary>
+    public ShapeProperties? ShapeProperties
     {
-        get => GetElement(OfficeOpenXml.Office2010.Drawing.Charts.ShapeProperties.ElementType) as OfficeOpenXml.Office2010.Drawing.Charts.ShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.Charts.ShapeProperties.ElementType);
+        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
+        set => SetElement(value, ShapeProperties.ElementType);
     }
 
     /// <inheritdoc/>
@@ -327,20 +225,14 @@ public partial class InvertSolidFillFormat : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the Style Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:style.</para>
 /// </summary>
 public partial class Style : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "style");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_Style");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "style"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_Style"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public ByteValue? Val
     {
         get => GetAttribute<ByteValue>();
@@ -353,10 +245,10 @@ public partial class Style : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<Style>()
-            .AddAttribute("val", a => a.Val, aBuilder =>
+            .AddAttribute("val", _ => _.Val, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (101L), MaxInclusive = (148L) });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new NumberValidator() { MinInclusive = (101L), MaxInclusive = (148L) });
             });
     }
 
@@ -365,12 +257,11 @@ public partial class Style : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ShapeProperties Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:spPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.CustomGeometry" /> <c>&lt;a:custGeom></c></item>
@@ -391,45 +282,25 @@ public partial class Style : OpenXmlLeafElement
 /// </remarks>
 public partial class ShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "spPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "spPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class.
-    /// </summary>
     public ShapeProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ShapeProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Black and White Mode</para>
-    /// <para>Represents the following attribute in the schema: bwMode</para>
-    /// </summary>
+    /// <summary>Represents bwMode in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
@@ -457,10 +328,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
         builder.AddElement<ShapeProperties>()
-            .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
@@ -499,13 +367,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>2D Transform for Individual Objects.</para>
-    /// <para>Represents the following element tag in the schema: a:xfrm.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>2D Transform for Individual Objects. Represents a:xfrm. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Transform2D? Transform2D
     {
         get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
@@ -517,15 +379,12 @@ public partial class ShapeProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the DropZoneFilter Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:dropZoneFilter.</para>
 /// </summary>
 public partial class DropZoneFilter : BooleanFalseType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "dropZoneFilter");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "dropZoneFilter"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -539,15 +398,12 @@ public partial class DropZoneFilter : BooleanFalseType
 }
 
 /// <summary>
-/// <para>Defines the DropZoneCategories Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:dropZoneCategories.</para>
 /// </summary>
 public partial class DropZoneCategories : BooleanFalseType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "dropZoneCategories");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "dropZoneCategories"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -561,15 +417,12 @@ public partial class DropZoneCategories : BooleanFalseType
 }
 
 /// <summary>
-/// <para>Defines the DropZoneData Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:dropZoneData.</para>
 /// </summary>
 public partial class DropZoneData : BooleanFalseType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "dropZoneData");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "dropZoneData"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -583,15 +436,12 @@ public partial class DropZoneData : BooleanFalseType
 }
 
 /// <summary>
-/// <para>Defines the DropZoneSeries Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:dropZoneSeries.</para>
 /// </summary>
 public partial class DropZoneSeries : BooleanFalseType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "dropZoneSeries");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "dropZoneSeries"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -605,15 +455,12 @@ public partial class DropZoneSeries : BooleanFalseType
 }
 
 /// <summary>
-/// <para>Defines the DropZonesVisible Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:dropZonesVisible.</para>
 /// </summary>
 public partial class DropZonesVisible : BooleanFalseType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "dropZonesVisible");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "dropZonesVisible"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -627,15 +474,12 @@ public partial class DropZonesVisible : BooleanFalseType
 }
 
 /// <summary>
-/// <para>Defines the InSketchMode Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:inSketchMode.</para>
 /// </summary>
 public partial class InSketchMode : BooleanFalseType
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "inSketchMode");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "inSketchMode"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -648,21 +492,12 @@ public partial class InSketchMode : BooleanFalseType
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<InSketchMode>(deep);
 }
 
-/// <summary>
-/// <para>Defines the BooleanFalseType Class.</para>
-/// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-/// </summary>
+/// <summary>This class is available in Office 2010 and above.</summary>
 public abstract partial class BooleanFalseType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanFalse"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Val
     {
         get => GetAttribute<BooleanValue>();
@@ -673,25 +508,19 @@ public abstract partial class BooleanFalseType : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.AddElement<BooleanFalseType>()
-            .AddAttribute("val", a => a.Val);
+            .AddAttribute("val", _ => _.Val);
     }
 }
 
 /// <summary>
-/// <para>Defines the ShowSketchButton Class.</para>
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is c14:showSketchBtn.</para>
 /// </summary>
 public partial class ShowSketchButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "showSketchBtn");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanTrue");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "showSketchBtn"), new("http://schemas.microsoft.com/office/drawing/2007/8/2/chart", "CT_BooleanTrue"));
 
-    /// <summary>
-    /// <para>val, this property is only available in Office 2010 and later.</para>
-    /// <para>Represents the following attribute in the schema: val</para>
-    /// </summary>
+    /// <summary>Only available in Office 2010 and later</summary>
     public BooleanValue? Val
     {
         get => GetAttribute<BooleanValue>();
@@ -704,7 +533,7 @@ public partial class ShowSketchButton : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddElement<ShowSketchButton>()
-            .AddAttribute("val", a => a.Val);
+            .AddAttribute("val", _ => _.Val);
     }
 
     /// <inheritdoc/>

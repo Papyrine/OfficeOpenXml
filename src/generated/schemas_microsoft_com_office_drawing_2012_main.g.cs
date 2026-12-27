@@ -15,50 +15,35 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2013.Drawing;
 
 /// <summary>
-/// <para>Defines the BackgroundProperties Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is a15:backgroundPr.</para>
 /// </summary>
 public partial class BackgroundProperties : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2012/main", "backgroundPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2012/main", "CT_BackgroundPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/main", "backgroundPr"), new("http://schemas.microsoft.com/office/drawing/2012/main", "CT_BackgroundPr"));
 
-    /// <summary>
-    /// <para>bwMode, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: bwMode</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents bwMode in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? Mode
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>bwPure, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: bwPure</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents bwPure in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? Pure
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>bwNormal, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: bwNormal</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents bwNormal in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? Normal
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>targetScreenSize, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: targetScreenSize</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public EnumValue<OfficeOpenXml.Office2013.Drawing.TargetScreenSize>? TargetScreenSize
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Office2013.Drawing.TargetScreenSize>>();
@@ -71,22 +56,10 @@ public partial class BackgroundProperties : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<BackgroundProperties>()
-            .AddAttribute("bwMode", a => a.Mode, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("bwPure", a => a.Pure, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("bwNormal", a => a.Normal, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("targetScreenSize", a => a.TargetScreenSize, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("bwMode", _ => _.Mode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("bwPure", _ => _.Pure, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("bwNormal", _ => _.Normal, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
+            .AddAttribute("targetScreenSize", _ => _.TargetScreenSize, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
     }
 
     /// <inheritdoc/>
@@ -94,20 +67,14 @@ public partial class BackgroundProperties : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the NonVisualGroupProperties Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is a15:nonVisualGroupProps.</para>
 /// </summary>
 public partial class NonVisualGroupProperties : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2012/main", "nonVisualGroupProps");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2012/main", "CT_NonVisualGroupProps");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/main", "nonVisualGroupProps"), new("http://schemas.microsoft.com/office/drawing/2012/main", "CT_NonVisualGroupProps"));
 
-    /// <summary>
-    /// <para>isLegacyGroup, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: isLegacyGroup</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? IsLegacyGroup
     {
         get => GetAttribute<BooleanValue>();
@@ -120,7 +87,7 @@ public partial class NonVisualGroupProperties : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<NonVisualGroupProperties>()
-            .AddAttribute("isLegacyGroup", a => a.IsLegacyGroup);
+            .AddAttribute("isLegacyGroup", _ => _.IsLegacyGroup);
     }
 
     /// <inheritdoc/>
@@ -128,40 +95,28 @@ public partial class NonVisualGroupProperties : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the ObjectProperties Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is a15:objectPr.</para>
 /// </summary>
 public partial class ObjectProperties : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2012/main", "objectPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2012/main", "CT_ObjectPr");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/main", "objectPr"), new("http://schemas.microsoft.com/office/drawing/2012/main", "CT_ObjectPr"));
 
-    /// <summary>
-    /// <para>objectId, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: objectId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents objectId in the schema</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>isActiveX, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: isActiveX</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? IsActiveX
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>linkType, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: linkType</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? LinkType
     {
         get => GetAttribute<StringValue>();
@@ -174,9 +129,9 @@ public partial class ObjectProperties : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<ObjectProperties>()
-            .AddAttribute("objectId", a => a.Id)
-            .AddAttribute("isActiveX", a => a.IsActiveX)
-            .AddAttribute("linkType", a => a.LinkType);
+            .AddAttribute("objectId", _ => _.Id)
+            .AddAttribute("isActiveX", _ => _.IsActiveX)
+            .AddAttribute("linkType", _ => _.LinkType);
     }
 
     /// <inheritdoc/>
@@ -184,130 +139,91 @@ public partial class ObjectProperties : OpenXmlLeafElement
 }
 
 /// <summary>
-/// <para>Defines the SignatureLine Class.</para>
 /// <para>This class is available in Office 2013 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is a15:signatureLine.</para>
 /// </summary>
 public partial class SignatureLine : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2012/main", "signatureLine");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2012/main", "CT_SignatureLine");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/main", "signatureLine"), new("http://schemas.microsoft.com/office/drawing/2012/main", "CT_SignatureLine"));
 
-    /// <summary>
-    /// <para>isSignatureLine, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: isSignatureLine</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? IsSignatureLine
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>id, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: id</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? Id
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>provId, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: provId</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents provId in the schema</summary>
     public StringValue? ProviderId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>signingInstructionsSet, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: signingInstructionsSet</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? SigningInstructionsSet
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>allowComments, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: allowComments</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? AllowComments
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>showSignDate, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: showSignDate</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public BooleanValue? ShowSignDate
     {
         get => GetAttribute<BooleanValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>suggestedSigner, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: suggestedSigner</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? SuggestedSigner
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>suggestedSigner2, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: suggestedSigner2</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? SuggestedSigner2
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>suggestedSignerEmail, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: suggestedSignerEmail</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? SuggestedSignerEmail
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>signingInstructions, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: signingInstructions</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later</summary>
     public StringValue? SigningInstructions
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>addlXml, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: addlXml</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents addlXml in the schema</summary>
     public StringValue? AdditionalXml
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>sigProvUrl, this property is only available in Office 2013 and later.</para>
-    /// <para>Represents the following attribute in the schema: sigProvUrl</para>
-    /// </summary>
+    /// <summary>Only available in Office 2013 and later. Represents sigProvUrl in the schema</summary>
     public StringValue? SignatureProviderUrl
     {
         get => GetAttribute<StringValue>();
@@ -320,39 +236,27 @@ public partial class SignatureLine : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddElement<SignatureLine>()
-            .AddAttribute("isSignatureLine", a => a.IsSignatureLine)
-            .AddAttribute("id", a => a.Id, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("provId", a => a.ProviderId, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("signingInstructionsSet", a => a.SigningInstructionsSet)
-            .AddAttribute("allowComments", a => a.AllowComments)
-            .AddAttribute("showSignDate", a => a.ShowSignDate)
-            .AddAttribute("suggestedSigner", a => a.SuggestedSigner)
-            .AddAttribute("suggestedSigner2", a => a.SuggestedSigner2)
-            .AddAttribute("suggestedSignerEmail", a => a.SuggestedSignerEmail)
-            .AddAttribute("signingInstructions", a => a.SigningInstructions)
-            .AddAttribute("addlXml", a => a.AdditionalXml)
-            .AddAttribute("sigProvUrl", a => a.SignatureProviderUrl);
+            .AddAttribute("isSignatureLine", _ => _.IsSignatureLine)
+            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
+            .AddAttribute("provId", _ => _.ProviderId, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
+            .AddAttribute("signingInstructionsSet", _ => _.SigningInstructionsSet)
+            .AddAttribute("allowComments", _ => _.AllowComments)
+            .AddAttribute("showSignDate", _ => _.ShowSignDate)
+            .AddAttribute("suggestedSigner", _ => _.SuggestedSigner)
+            .AddAttribute("suggestedSigner2", _ => _.SuggestedSigner2)
+            .AddAttribute("suggestedSignerEmail", _ => _.SuggestedSignerEmail)
+            .AddAttribute("signingInstructions", _ => _.SigningInstructions)
+            .AddAttribute("addlXml", _ => _.AdditionalXml)
+            .AddAttribute("sigProvUrl", _ => _.SignatureProviderUrl);
     }
 
     /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SignatureLine>(deep);
 }
 
-/// <summary>
-/// Defines the TargetScreenSize enumeration.
-/// </summary>
 public readonly record struct TargetScreenSize : IEnumValue, IEnumValueFactory<TargetScreenSize>
 {
     private readonly string? _value;
-    /// <summary>
-    /// Creates a new TargetScreenSize enum instance
-    /// </summary>
     public TargetScreenSize(string value) => _value = value;
     TargetScreenSize IEnumValueFactory<TargetScreenSize>.Create(string name) => new(name);
     bool IEnumValue.IsValid => InternalValue switch
@@ -373,60 +277,27 @@ public readonly record struct TargetScreenSize : IEnumValue, IEnumValueFactory<T
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "544x376";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
-    /// <summary>
-    /// 544x376.
-    /// <para>When the item is serialized out as xml, its value is "544x376".</para>
-    /// </summary>
+    /// <summary>Represents "544x376" in the schema</summary>
     public static TargetScreenSize Sz544x376 => new("544x376");
-    /// <summary>
-    /// 640x480.
-    /// <para>When the item is serialized out as xml, its value is "640x480".</para>
-    /// </summary>
+    /// <summary>Represents "640x480" in the schema</summary>
     public static TargetScreenSize Sz640x480 => new("640x480");
-    /// <summary>
-    /// 720x512.
-    /// <para>When the item is serialized out as xml, its value is "720x512".</para>
-    /// </summary>
+    /// <summary>Represents "720x512" in the schema</summary>
     public static TargetScreenSize Sz720x512 => new("720x512");
-    /// <summary>
-    /// 800x600.
-    /// <para>When the item is serialized out as xml, its value is "800x600".</para>
-    /// </summary>
+    /// <summary>Represents "800x600" in the schema</summary>
     public static TargetScreenSize Sz800x600 => new("800x600");
-    /// <summary>
-    /// 1024x768.
-    /// <para>When the item is serialized out as xml, its value is "1024x768".</para>
-    /// </summary>
+    /// <summary>Represents "1024x768" in the schema</summary>
     public static TargetScreenSize Sz1024x768 => new("1024x768");
-    /// <summary>
-    /// 1152x882.
-    /// <para>When the item is serialized out as xml, its value is "1152x882".</para>
-    /// </summary>
+    /// <summary>Represents "1152x882" in the schema</summary>
     public static TargetScreenSize Sz1152x882 => new("1152x882");
-    /// <summary>
-    /// 1152x900.
-    /// <para>When the item is serialized out as xml, its value is "1152x900".</para>
-    /// </summary>
+    /// <summary>Represents "1152x900" in the schema</summary>
     public static TargetScreenSize Sz1152x900 => new("1152x900");
-    /// <summary>
-    /// 1280x1024.
-    /// <para>When the item is serialized out as xml, its value is "1280x1024".</para>
-    /// </summary>
+    /// <summary>Represents "1280x1024" in the schema</summary>
     public static TargetScreenSize Sz1280x1024 => new("1280x1024");
-    /// <summary>
-    /// 1600x1200.
-    /// <para>When the item is serialized out as xml, its value is "1600x1200".</para>
-    /// </summary>
+    /// <summary>Represents "1600x1200" in the schema</summary>
     public static TargetScreenSize Sz1600x1200 => new("1600x1200");
-    /// <summary>
-    /// 1800x1440.
-    /// <para>When the item is serialized out as xml, its value is "1800x1440".</para>
-    /// </summary>
+    /// <summary>Represents "1800x1440" in the schema</summary>
     public static TargetScreenSize Sz1800x1440 => new("1800x1440");
-    /// <summary>
-    /// 1920x1200.
-    /// <para>When the item is serialized out as xml, its value is "1920x1200".</para>
-    /// </summary>
+    /// <summary>Represents "1920x1200" in the schema</summary>
     public static TargetScreenSize Sz1920x1200 => new("1920x1200");
 
 }

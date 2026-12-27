@@ -15,49 +15,31 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2021.Excel.RichValueRefreshIntervals;
 
 /// <summary>
-/// <para>Defines the RichValueRefreshIntervals Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrvr:refreshIntervals.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Excel.RichValueRefreshIntervals.RichValueRefreshInterval" /> <c>&lt;xlrvr:refreshInterval></c></item>
+///   <item><see cref="RichValueRefreshInterval" /> <c>&lt;xlrvr:refreshInterval></c></item>
 /// </list>
 /// </remarks>
 public partial class RichValueRefreshIntervals : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "refreshIntervals");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "CT_RichValueRefreshIntervals");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "refreshIntervals"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "CT_RichValueRefreshIntervals"));
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueRefreshIntervals class.
-    /// </summary>
     public RichValueRefreshIntervals()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueRefreshIntervals class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueRefreshIntervals(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueRefreshIntervals class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public RichValueRefreshIntervals(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the RichValueRefreshIntervals class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public RichValueRefreshIntervals(string outerXml) : base(outerXml)
     {
     }
@@ -67,10 +49,10 @@ public partial class RichValueRefreshIntervals : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddChild(OfficeOpenXml.Office2021.Excel.RichValueRefreshIntervals.RichValueRefreshInterval.ElementType, static () => new OfficeOpenXml.Office2021.Excel.RichValueRefreshIntervals.RichValueRefreshInterval());
+        builder.AddChild(RichValueRefreshInterval.ElementType, static () => new RichValueRefreshInterval());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.Office2021.Excel.RichValueRefreshIntervals.RichValueRefreshInterval.ElementType, 1, 0, version: FileFormatVersions.Office2021)
+            new ElementParticle(RichValueRefreshInterval.ElementType, 1, 0, version: FileFormatVersions.Office2021)
         };
     }
 
@@ -79,40 +61,28 @@ public partial class RichValueRefreshIntervals : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the RichValueRefreshInterval Class.</para>
 /// <para>This class is available in Office 2021 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is xlrvr:refreshInterval.</para>
 /// </summary>
 public partial class RichValueRefreshInterval : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "refreshInterval");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "CT_RichValueRefreshInterval");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "refreshInterval"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "CT_RichValueRefreshInterval"));
 
-    /// <summary>
-    /// <para>resourceIdInt, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: resourceIdInt</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public Int32Value? ResourceIdInt
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>resourceIdStr, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: resourceIdStr</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public StringValue? ResourceIdStr
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>interval, this property is only available in Office 2021 and later.</para>
-    /// <para>Represents the following attribute in the schema: interval</para>
-    /// </summary>
+    /// <summary>Only available in Office 2021 and later</summary>
     public Int32Value? Interval
     {
         get => GetAttribute<Int32Value>();
@@ -125,12 +95,9 @@ public partial class RichValueRefreshInterval : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddElement<RichValueRefreshInterval>()
-            .AddAttribute("resourceIdInt", a => a.ResourceIdInt)
-            .AddAttribute("resourceIdStr", a => a.ResourceIdStr)
-            .AddAttribute("interval", a => a.Interval, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            });
+            .AddAttribute("resourceIdInt", _ => _.ResourceIdInt)
+            .AddAttribute("resourceIdStr", _ => _.ResourceIdStr)
+            .AddAttribute("interval", _ => _.Interval, _ => _.AddValidator(RequiredValidator.Instance));
     }
 
     /// <inheritdoc/>

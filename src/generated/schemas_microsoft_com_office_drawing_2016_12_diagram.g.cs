@@ -16,12 +16,11 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office2019.Drawing.Diagram12;
 
 /// <summary>
-/// <para>Defines the ShapeProperties Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm1612:spPr.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.CustomGeometry" /> <c>&lt;a:custGeom></c></item>
@@ -42,45 +41,25 @@ namespace OfficeOpenXml.Office2019.Drawing.Diagram12;
 /// </remarks>
 public partial class ShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2016/12/diagram", "spPr");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2016/12/diagram", "spPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties"));
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class.
-    /// </summary>
     public ShapeProperties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the ShapeProperties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public ShapeProperties(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Black and White Mode</para>
-    /// <para>Represents the following attribute in the schema: bwMode</para>
-    /// </summary>
+    /// <summary>Represents bwMode in the schema</summary>
     public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
     {
         get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
@@ -108,10 +87,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
         builder.AddElement<ShapeProperties>()
-            .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
-            {
-                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
@@ -150,13 +126,7 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>2D Transform for Individual Objects.</para>
-    /// <para>Represents the following element tag in the schema: a:xfrm.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>2D Transform for Individual Objects. Represents a:xfrm. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Transform2D? Transform2D
     {
         get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
@@ -168,12 +138,11 @@ public partial class ShapeProperties : OpenXmlCompositeElement
 }
 
 /// <summary>
-/// <para>Defines the TextListStyleType Class.</para>
 /// <para>This class is available in Office 2019 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is dgm1612:lstStyle.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.DefaultParagraphProperties" /> <c>&lt;a:defPPr></c></item>
@@ -190,37 +159,20 @@ public partial class ShapeProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class TextListStyleType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2016/12/diagram", "lstStyle");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextListStyle");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2016/12/diagram", "lstStyle"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextListStyle"));
 
-    /// <summary>
-    /// Initializes a new instance of the TextListStyleType class.
-    /// </summary>
     public TextListStyleType()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextListStyleType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextListStyleType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextListStyleType class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public TextListStyleType(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the TextListStyleType class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public TextListStyleType(string outerXml) : base(outerXml)
     {
     }
@@ -257,143 +209,77 @@ public partial class TextListStyleType : OpenXmlCompositeElement
         };
     }
 
-    /// <summary>
-    /// <para>Default Paragraph Style.</para>
-    /// <para>Represents the following element tag in the schema: a:defPPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:defPPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.DefaultParagraphProperties? DefaultParagraphProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.DefaultParagraphProperties.ElementType) as OfficeOpenXml.Drawing.DefaultParagraphProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.DefaultParagraphProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>List Level 1 Text Style.</para>
-    /// <para>Represents the following element tag in the schema: a:lvl1pPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lvl1pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Level1ParagraphProperties? Level1ParagraphProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.Level1ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level1ParagraphProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.Level1ParagraphProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>List Level 2 Text Style.</para>
-    /// <para>Represents the following element tag in the schema: a:lvl2pPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lvl2pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Level2ParagraphProperties? Level2ParagraphProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.Level2ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level2ParagraphProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.Level2ParagraphProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>List Level 3 Text Style.</para>
-    /// <para>Represents the following element tag in the schema: a:lvl3pPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lvl3pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Level3ParagraphProperties? Level3ParagraphProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.Level3ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level3ParagraphProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.Level3ParagraphProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>List Level 4 Text Style.</para>
-    /// <para>Represents the following element tag in the schema: a:lvl4pPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lvl4pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Level4ParagraphProperties? Level4ParagraphProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.Level4ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level4ParagraphProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.Level4ParagraphProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>List Level 5 Text Style.</para>
-    /// <para>Represents the following element tag in the schema: a:lvl5pPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lvl5pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Level5ParagraphProperties? Level5ParagraphProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.Level5ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level5ParagraphProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.Level5ParagraphProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>List Level 6 Text Style.</para>
-    /// <para>Represents the following element tag in the schema: a:lvl6pPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lvl6pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Level6ParagraphProperties? Level6ParagraphProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.Level6ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level6ParagraphProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.Level6ParagraphProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>List Level 7 Text Style.</para>
-    /// <para>Represents the following element tag in the schema: a:lvl7pPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lvl7pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Level7ParagraphProperties? Level7ParagraphProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.Level7ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level7ParagraphProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.Level7ParagraphProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>List Level 8 Text Style.</para>
-    /// <para>Represents the following element tag in the schema: a:lvl8pPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lvl8pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Level8ParagraphProperties? Level8ParagraphProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.Level8ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level8ParagraphProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.Level8ParagraphProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>List Level 9 Text Style.</para>
-    /// <para>Represents the following element tag in the schema: a:lvl9pPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:lvl9pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.Level9ParagraphProperties? Level9ParagraphProperties
     {
         get => GetElement(OfficeOpenXml.Drawing.Level9ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level9ParagraphProperties;
         set => SetElement(value, OfficeOpenXml.Drawing.Level9ParagraphProperties.ElementType);
     }
 
-    /// <summary>
-    /// <para>ExtensionList.</para>
-    /// <para>Represents the following element tag in the schema: a:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-    /// </remarks>
+    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
     public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
     {
         get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;

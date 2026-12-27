@@ -17,48 +17,30 @@ namespace OfficeOpenXml.CustomProperties;
 
 /// <summary>
 /// <para>Custom File Properties.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is op:Properties.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.CustomProperties.CustomDocumentProperty" /> <c>&lt;op:property></c></item>
+///   <item><see cref="CustomDocumentProperty" /> <c>&lt;op:property></c></item>
 /// </list>
 /// </remarks>
 public partial class Properties : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "Properties");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "CT_Properties");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "Properties"), new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "CT_Properties"));
 
-    /// <summary>
-    /// Initializes a new instance of the Properties class.
-    /// </summary>
     public Properties()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Properties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Properties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Properties class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public Properties(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the Properties class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public Properties(string outerXml) : base(outerXml)
     {
     }
@@ -67,10 +49,10 @@ public partial class Properties : OpenXmlPartRootElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(OfficeOpenXml.CustomProperties.CustomDocumentProperty.ElementType, static () => new OfficeOpenXml.CustomProperties.CustomDocumentProperty());
+        builder.AddChild(CustomDocumentProperty.ElementType, static () => new CustomDocumentProperty());
         builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            new ElementParticle(OfficeOpenXml.CustomProperties.CustomDocumentProperty.ElementType, 0, 0)
+            new ElementParticle(CustomDocumentProperty.ElementType, 0, 0)
         };
     }
 
@@ -111,11 +93,10 @@ public partial class Properties : OpenXmlPartRootElement
 
 /// <summary>
 /// <para>Custom File Property.</para>
-/// <para>This class is available in Office 2007 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is op:property.</para>
 /// </summary>
 /// <remarks>
-/// <para>The following table lists the possible child types:</para>
+/// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.VariantTypes.VTArray" /> <c>&lt;vt:array></c></item>
 ///   <item><see cref="OfficeOpenXml.VariantTypes.VTClipboardData" /> <c>&lt;vt:cf></c></item>
@@ -155,75 +136,46 @@ public partial class Properties : OpenXmlPartRootElement
 /// </remarks>
 public partial class CustomDocumentProperty : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "property");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "CT_Property");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "property"), new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "CT_Property"));
 
-    /// <summary>
-    /// Initializes a new instance of the CustomDocumentProperty class.
-    /// </summary>
     public CustomDocumentProperty()
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CustomDocumentProperty class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CustomDocumentProperty(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CustomDocumentProperty class with the specified child elements.
-    /// </summary>
-    /// <param name="childElements">Specifies the child elements.</param>
     public CustomDocumentProperty(params OpenXmlElement[] childElements) : base(childElements)
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of the CustomDocumentProperty class from outer XML.
-    /// </summary>
-    /// <param name="outerXml">Specifies the outer XML of the element.</param>
     public CustomDocumentProperty(string outerXml) : base(outerXml)
     {
     }
 
-    /// <summary>
-    /// <para>Format ID</para>
-    /// <para>Represents the following attribute in the schema: fmtid</para>
-    /// </summary>
+    /// <summary>Represents fmtid in the schema</summary>
     public StringValue? FormatId
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Property ID</para>
-    /// <para>Represents the following attribute in the schema: pid</para>
-    /// </summary>
+    /// <summary>Represents pid in the schema</summary>
     public Int32Value? PropertyId
     {
         get => GetAttribute<Int32Value>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Custom File Property Name</para>
-    /// <para>Represents the following attribute in the schema: name</para>
-    /// </summary>
+    /// <summary>Custom File Property Name</summary>
     public StringValue? Name
     {
         get => GetAttribute<StringValue>();
         set => SetAttribute(value);
     }
 
-    /// <summary>
-    /// <para>Bookmark Link Target</para>
-    /// <para>Represents the following attribute in the schema: linkTarget</para>
-    /// </summary>
+    /// <summary>Bookmark Link Target</summary>
     public StringValue? LinkTarget
     {
         get => GetAttribute<StringValue>();
@@ -269,17 +221,14 @@ public partial class CustomDocumentProperty : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt64());
         builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedShort());
         builder.AddElement<CustomDocumentProperty>()
-            .AddAttribute("fmtid", a => a.FormatId, aBuilder =>
+            .AddAttribute("fmtid", _ => _.FormatId, _ =>
             {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-                aBuilder.AddValidator(new StringValidator() { Pattern = ("\\s*\\{[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}\\}\\s*") });
+                _.AddValidator(RequiredValidator.Instance);
+                _.AddValidator(new StringValidator() { Pattern = ("\\s*\\{[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}\\}\\s*") });
             })
-            .AddAttribute("pid", a => a.PropertyId, aBuilder =>
-            {
-                aBuilder.AddValidator(RequiredValidator.Instance);
-            })
-            .AddAttribute("name", a => a.Name)
-            .AddAttribute("linkTarget", a => a.LinkTarget);
+            .AddAttribute("pid", _ => _.PropertyId, _ => _.AddValidator(RequiredValidator.Instance))
+            .AddAttribute("name", _ => _.Name)
+            .AddAttribute("linkTarget", _ => _.LinkTarget);
         builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
         {
             new ElementParticle(OfficeOpenXml.VariantTypes.VTVector.ElementType, 1, 1),
@@ -321,442 +270,238 @@ public partial class CustomDocumentProperty : OpenXmlCompositeElement
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("op:name"), false, null));
     }
 
-    /// <summary>
-    /// <para>Vector.</para>
-    /// <para>Represents the following element tag in the schema: vt:vector.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:vector. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTVector? VTVector
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTVector.ElementType) as OfficeOpenXml.VariantTypes.VTVector;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTVector.ElementType);
     }
 
-    /// <summary>
-    /// <para>Array.</para>
-    /// <para>Represents the following element tag in the schema: vt:array.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:array. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTArray? VTArray
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTArray.ElementType) as OfficeOpenXml.VariantTypes.VTArray;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTArray.ElementType);
     }
 
-    /// <summary>
-    /// <para>Binary Blob.</para>
-    /// <para>Represents the following element tag in the schema: vt:blob.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:blob. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTBlob? VTBlob
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTBlob.ElementType) as OfficeOpenXml.VariantTypes.VTBlob;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTBlob.ElementType);
     }
 
-    /// <summary>
-    /// <para>Binary Blob Object.</para>
-    /// <para>Represents the following element tag in the schema: vt:oblob.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:oblob. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTOBlob? VTOBlob
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTOBlob.ElementType) as OfficeOpenXml.VariantTypes.VTOBlob;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTOBlob.ElementType);
     }
 
-    /// <summary>
-    /// <para>Empty.</para>
-    /// <para>Represents the following element tag in the schema: vt:empty.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:empty. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTEmpty? VTEmpty
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTEmpty.ElementType) as OfficeOpenXml.VariantTypes.VTEmpty;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTEmpty.ElementType);
     }
 
-    /// <summary>
-    /// <para>Null.</para>
-    /// <para>Represents the following element tag in the schema: vt:null.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:null. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTNull? VTNull
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTNull.ElementType) as OfficeOpenXml.VariantTypes.VTNull;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTNull.ElementType);
     }
 
-    /// <summary>
-    /// <para>1-Byte Signed Integer.</para>
-    /// <para>Represents the following element tag in the schema: vt:i1.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:i1. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTByte? VTByte
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTByte.ElementType) as OfficeOpenXml.VariantTypes.VTByte;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTByte.ElementType);
     }
 
-    /// <summary>
-    /// <para>2-Byte Signed Integer.</para>
-    /// <para>Represents the following element tag in the schema: vt:i2.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:i2. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTShort? VTShort
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTShort.ElementType) as OfficeOpenXml.VariantTypes.VTShort;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTShort.ElementType);
     }
 
-    /// <summary>
-    /// <para>4-Byte Signed Integer.</para>
-    /// <para>Represents the following element tag in the schema: vt:i4.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:i4. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTInt32? VTInt32
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTInt32.ElementType) as OfficeOpenXml.VariantTypes.VTInt32;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTInt32.ElementType);
     }
 
-    /// <summary>
-    /// <para>8-Byte Signed Integer.</para>
-    /// <para>Represents the following element tag in the schema: vt:i8.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:i8. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTInt64? VTInt64
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTInt64.ElementType) as OfficeOpenXml.VariantTypes.VTInt64;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTInt64.ElementType);
     }
 
-    /// <summary>
-    /// <para>Integer.</para>
-    /// <para>Represents the following element tag in the schema: vt:int.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:int. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTInteger? VTInteger
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTInteger.ElementType) as OfficeOpenXml.VariantTypes.VTInteger;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTInteger.ElementType);
     }
 
-    /// <summary>
-    /// <para>1-Byte Unsigned Integer.</para>
-    /// <para>Represents the following element tag in the schema: vt:ui1.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:ui1. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTUnsignedByte? VTUnsignedByte
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedByte;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType);
     }
 
-    /// <summary>
-    /// <para>2-Byte Unsigned Integer.</para>
-    /// <para>Represents the following element tag in the schema: vt:ui2.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:ui2. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTUnsignedShort? VTUnsignedShort
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedShort;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType);
     }
 
-    /// <summary>
-    /// <para>4-Byte Unsigned Integer.</para>
-    /// <para>Represents the following element tag in the schema: vt:ui4.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:ui4. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTUnsignedInt32? VTUnsignedInt32
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInt32;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType);
     }
 
-    /// <summary>
-    /// <para>8-Byte Unsigned Integer.</para>
-    /// <para>Represents the following element tag in the schema: vt:ui8.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:ui8. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTUnsignedInt64? VTUnsignedInt64
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInt64;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType);
     }
 
-    /// <summary>
-    /// <para>Unsigned Integer.</para>
-    /// <para>Represents the following element tag in the schema: vt:uint.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:uint. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTUnsignedInteger? VTUnsignedInteger
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInteger;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType);
     }
 
-    /// <summary>
-    /// <para>4-Byte Real Number.</para>
-    /// <para>Represents the following element tag in the schema: vt:r4.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:r4. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTFloat? VTFloat
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTFloat.ElementType) as OfficeOpenXml.VariantTypes.VTFloat;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTFloat.ElementType);
     }
 
-    /// <summary>
-    /// <para>8-Byte Real Number.</para>
-    /// <para>Represents the following element tag in the schema: vt:r8.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:r8. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTDouble? VTDouble
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTDouble.ElementType) as OfficeOpenXml.VariantTypes.VTDouble;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTDouble.ElementType);
     }
 
-    /// <summary>
-    /// <para>Decimal.</para>
-    /// <para>Represents the following element tag in the schema: vt:decimal.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:decimal. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTDecimal? VTDecimal
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTDecimal.ElementType) as OfficeOpenXml.VariantTypes.VTDecimal;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTDecimal.ElementType);
     }
 
-    /// <summary>
-    /// <para>LPSTR.</para>
-    /// <para>Represents the following element tag in the schema: vt:lpstr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:lpstr. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTLPSTR? VTLPSTR
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType) as OfficeOpenXml.VariantTypes.VTLPSTR;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTLPSTR.ElementType);
     }
 
-    /// <summary>
-    /// <para>LPWSTR.</para>
-    /// <para>Represents the following element tag in the schema: vt:lpwstr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:lpwstr. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTLPWSTR? VTLPWSTR
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType) as OfficeOpenXml.VariantTypes.VTLPWSTR;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType);
     }
 
-    /// <summary>
-    /// <para>Basic String.</para>
-    /// <para>Represents the following element tag in the schema: vt:bstr.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:bstr. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTBString? VTBString
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTBString.ElementType) as OfficeOpenXml.VariantTypes.VTBString;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTBString.ElementType);
     }
 
-    /// <summary>
-    /// <para>Date and Time.</para>
-    /// <para>Represents the following element tag in the schema: vt:date.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:date. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTDate? VTDate
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTDate.ElementType) as OfficeOpenXml.VariantTypes.VTDate;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTDate.ElementType);
     }
 
-    /// <summary>
-    /// <para>File Time.</para>
-    /// <para>Represents the following element tag in the schema: vt:filetime.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:filetime. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTFileTime? VTFileTime
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTFileTime.ElementType) as OfficeOpenXml.VariantTypes.VTFileTime;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTFileTime.ElementType);
     }
 
-    /// <summary>
-    /// <para>Boolean.</para>
-    /// <para>Represents the following element tag in the schema: vt:bool.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:bool. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTBool? VTBool
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTBool.ElementType) as OfficeOpenXml.VariantTypes.VTBool;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTBool.ElementType);
     }
 
-    /// <summary>
-    /// <para>Currency.</para>
-    /// <para>Represents the following element tag in the schema: vt:cy.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:cy. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTCurrency? VTCurrency
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTCurrency.ElementType) as OfficeOpenXml.VariantTypes.VTCurrency;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTCurrency.ElementType);
     }
 
-    /// <summary>
-    /// <para>Error Status Code.</para>
-    /// <para>Represents the following element tag in the schema: vt:error.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:error. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTError? VTError
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTError.ElementType) as OfficeOpenXml.VariantTypes.VTError;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTError.ElementType);
     }
 
-    /// <summary>
-    /// <para>Binary Stream.</para>
-    /// <para>Represents the following element tag in the schema: vt:stream.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:stream. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTStreamData? VTStreamData
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTStreamData;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTStreamData.ElementType);
     }
 
-    /// <summary>
-    /// <para>Binary Stream Object.</para>
-    /// <para>Represents the following element tag in the schema: vt:ostream.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:ostream. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTOStreamData? VTOStreamData
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTOStreamData;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTOStreamData.ElementType);
     }
 
-    /// <summary>
-    /// <para>Binary Storage.</para>
-    /// <para>Represents the following element tag in the schema: vt:storage.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:storage. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTStorage? VTStorage
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTStorage.ElementType) as OfficeOpenXml.VariantTypes.VTStorage;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTStorage.ElementType);
     }
 
-    /// <summary>
-    /// <para>Binary Storage Object.</para>
-    /// <para>Represents the following element tag in the schema: vt:ostorage.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:ostorage. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTOStorage? VTOStorage
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTOStorage.ElementType) as OfficeOpenXml.VariantTypes.VTOStorage;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTOStorage.ElementType);
     }
 
-    /// <summary>
-    /// <para>Binary Versioned Stream.</para>
-    /// <para>Represents the following element tag in the schema: vt:vstream.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:vstream. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTVStreamData? VTVStreamData
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTVStreamData;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTVStreamData.ElementType);
     }
 
-    /// <summary>
-    /// <para>Class ID.</para>
-    /// <para>Represents the following element tag in the schema: vt:clsid.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:clsid. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTClassId? VTClassId
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTClassId.ElementType) as OfficeOpenXml.VariantTypes.VTClassId;
         set => SetElement(value, OfficeOpenXml.VariantTypes.VTClassId.ElementType);
     }
 
-    /// <summary>
-    /// <para>Clipboard Data.</para>
-    /// <para>Represents the following element tag in the schema: vt:cf.</para>
-    /// </summary>
-    /// <remarks>
-    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-    /// </remarks>
+    /// <summary>Represents vt:cf. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
     public OfficeOpenXml.VariantTypes.VTClipboardData? VTClipboardData
     {
         get => GetElement(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType) as OfficeOpenXml.VariantTypes.VTClipboardData;

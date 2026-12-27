@@ -15,20 +15,14 @@ using System.IO.Packaging;
 namespace OfficeOpenXml.Office.Drawing.Y2022.ImageFormula;
 
 /// <summary>
-/// <para>Defines the ImageFormula Class.</para>
 /// <para>This class is available in Microsoft365 and above.</para>
 /// <para>When the object is serialized out as xml, it's qualified name is aif:imageFormula.</para>
 /// </summary>
 public partial class ImageFormula : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2022/imageformula", "imageFormula");
-    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2022/imageformula", "CT_ImageFormula");
-    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2022/imageformula", "imageFormula"), new("http://schemas.microsoft.com/office/drawing/2022/imageformula", "CT_ImageFormula"));
 
-    /// <summary>
-    /// <para>formula, this property is only available in Microsoft365 and later.</para>
-    /// <para>Represents the following attribute in the schema: formula</para>
-    /// </summary>
+    /// <summary>Only available in Microsoft365 and later</summary>
     public StringValue? Formula
     {
         get => GetAttribute<StringValue>();
@@ -41,7 +35,7 @@ public partial class ImageFormula : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddElement<ImageFormula>()
-            .AddAttribute("formula", a => a.Formula);
+            .AddAttribute("formula", _ => _.Formula);
     }
 
     /// <inheritdoc/>
