@@ -84,17 +84,7 @@ public class OpenXmlDomTestBase
             throw new ArgumentNullException(nameof(path));
         }
 
-        XElement element;
-        using (var stream = part.GetStream())
-        using (var reader = XmlReader.Create(stream))
-        {
-            element = XElement.Load(reader);
-        }
-
-        if (element is null)
-        {
-            throw new("Failed to load element from specified part.");
-        }
+        var element = GetXml(part);
 
         var elementTypeList = new List<string>();
         var elementPositionList = new List<string>();
@@ -127,13 +117,35 @@ public class OpenXmlDomTestBase
         return targetElement;
     }
 
+    static readonly ConditionalWeakTable<OpenXmlPart, XElement> readOnlyXml = new();
+
+    // Parsing a part takes much longer than finding an element in it, and some tests convert every element of a part.
+    // Other tests save the part between two conversions, so its XML is only kept when the package is read-only.
+    static XElement GetXml(OpenXmlPart part)
+    {
+        if (part.OpenXmlPackage.FileOpenAccess == FileAccess.Read)
+        {
+            return readOnlyXml.GetValue(part, LoadXml);
+        }
+
+        return LoadXml(part);
+    }
+
+    static XElement LoadXml(OpenXmlPart part)
+    {
+        using var stream = part.GetStream();
+        using var reader = XmlReader.Create(stream);
+
+        return XElement.Load(reader);
+    }
+
     /// <summary>
     /// covert the OpenXmlElement to an XElement. the OpenXmlElement's path will be calculated first,
     /// then XElement will be retrieved from the path calculated
     /// </summary>
     /// <param name="part">the part that the OpenXmlElement exists in</param>
     /// <param name="element">the OpenXmlElement need to be converted</param>
-    /// <returns>the corresponding <see cref="XElement"/></returns>
+    /// <returns>the corresponding <see cref="XElement"/>. Don't change it, because other calls can return it too</returns>
     internal static XElement ConvertToXElement(OpenXmlPart part, OpenXmlElement element)
     {
         var path = GetElementPath(element);
