@@ -24,9 +24,9 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 1. Decisions
 
-- [ ] **Invalid XML characters ([#2064]).** Saving text that contains one, such as `\u0002`, throws an `ArgumentException`. Should saving remove them by default, only when asked, or not at all? Suggested: by default, using the existing `XmlChars` and not the pull request's own sanitizer. The downside is that characters disappear without an error.
-- [ ] **Default namespaces ([#2180]).** Saving `<workbook xmlns="...">` turns it into `<x:workbook xmlns:x="...">`. Should `OpenSettings.PreserveDefaultNamespace` be added, and should it be on by default? Matters less than it did, because parts that weren't changed now keep their exact content. Suggested: decide after section 4, which changes the same code. The bug it exposed, a root element that ignored its own prefix, is fixed and didn't need this decision.
-- [ ] **Breaking schema changes.** Take [#1906] and [#1860] before 1.0.0, or not at all? Suggested: take both.
+- [ ] **Invalid XML characters ([#2064]).** Saving text that contains one, such as `\u0002`, throws an `ArgumentException`. Should saving remove them by default, only when asked, or not at all? Suggested: by default, using the existing `XmlChars` and not the pull request's own sanitizer. The downside is that characters disappear without an error. Decide before 1.0.0, because it changes what saving does.
+- [ ] **Default namespaces ([#2180]).** Saving `<workbook xmlns="...">` turns it into `<x:workbook xmlns:x="...">`. Should `OpenSettings.PreserveDefaultNamespace` be added, and should it be on by default? Matters less than it did, because parts that weren't changed now keep their exact content. Suggested: decide before 1.0.0, if it would be on by default. The work in section 4 that changed the same code is done, so nothing holds this up. The bug it exposed, a root element that ignored its own prefix, is fixed and didn't need this decision.
+- [ ] **Breaking schema changes.** Take [#1906], [#1941] and [#1860] before 1.0.0, or not at all? Suggested: take all three, in that order. [#1906] is well defined, [#1941] loses equations but needs the first item of section 5, and nothing is lost without [#1860].
 - [ ] **Offer fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Should they be reported, or sent as pull requests? Suggested: start with the lost text of comments (`780e4400`) and the lost edits to list values, because both lose data without an error. `docs/Differences.md` links the commit of each. A search on 2026-12-25 found no issue or pull request for those two, or for the crash in `HexBinaryValue.Create`. The other fixes weren't searched for.
 
 ## 2. Bug fixes
@@ -138,9 +138,9 @@ Dependabot is paused here, so these don't arrive on their own.
 
 Do these in order.
 
-0.1.0 was published on 2026-12-25, from the tag `0.1.0`. Releasing a version is described in the CI section of [claude.md](claude.md).
+The latest version on NuGet is 0.3.0. 0.1.0, the first, was published on 2026-12-25. Releasing a version is described in the CI section of [claude.md](claude.md).
 
-- [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906] and [#1941]. This doesn't have to come before the items below.
+- [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906], [#1941] and [#1860]. This doesn't have to come before the items below.
   - Set the version in `Directory.Build.props` and add it to `changelog.md`. Pushing the tag `1.0.0` publishes it.
   - Push `main` first and wait for the Build and AOT workflows. The run of the tag builds and tests again before it publishes, but a tag on a commit that fails has to be moved.
   - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and change the version in the upgrade guide. Leave it unset until then: with 0.1.0 as the baseline, the breaking changes that 1.0.0 is for would fail the build.
@@ -148,6 +148,9 @@ Do these in order.
 - [ ] **Make the repository VerifyTests/Verify.OfficeOpenXml public.** `Verify.OfficeOpenXml` 1.0.0 is on NuGet, but its repository is still internal. Parchment uses it in place of `Verify.OpenXml`, which only accepts documents from `DocumentFormat.OpenXml`.
   - It is a copy of [Verify.OpenXml](https://github.com/VerifyTests/Verify.OpenXml) 2.2.3, so a fix in one is usually needed in the other.
 - [ ] **Decide what happens to OpenXmlKit.** Suggested: now that Parchment has moved, in 9.0.0, deprecate it on NuGet with `OfficeOpenXml` as the replacement, and link to the guide from its readme.
+- [ ] **Verify the pages of Parchment's `NaughtyStringsTests` again.** Since Parchment `c5829d3`, these six tests only verify the document, not its page images or page text. Morph 2.0.0 draws characters that a font lacks with fonts installed on the computer, so the pages differed between this computer and CI. Low priority, because the documents are still verified in full.
+  - `VerifyOfficeOpenXml.FontDirectory` limits Morph to the fonts in one directory, but it applies to every test, and a font that isn't there throws. So it needs a directory with every font that Parchment's tests use, or a setting for one test in Verify.OfficeOpenXml.
+  - Any other test whose text has characters its font lacks can fail on CI in the same way.
 
 ## 8. Cleanup and CI
 
