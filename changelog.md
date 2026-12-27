@@ -2,6 +2,15 @@
 
 The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Html` packages. Versions before 1.0.0 can have breaking changes.
 
+## 0.4.0
+
+- Using anything in `OfficeOpenXml.Linq.P188`, the names of the elements of modern PowerPoint comments, no longer throws a `TypeInitializationException`.
+- Copying a null `Base64BinaryValue` with `new Base64BinaryValue(source)` now throws an `ArgumentNullException`, as the other simple types do. It gave an empty value before.
+- Some parameters that already accepted null are now also marked as nullable, such as the attributes of `OpenXmlWriter.WriteStartElement` and the namespace of `OpenXmlElement.GetAttribute`. What they do with null is the same. A class that overrides one of these methods gets a nullable warning until its parameters are marked as nullable too.
+- The compiler now only warns that the result of `RemoveChild` can be null when the child to remove can be. It always did before. `ReplaceChild` on an `OpenXmlElement` never got that warning, and now gets it when the child to replace can be null.
+- On .NET Framework, `OfficeOpenXml` now depends on the `Microsoft.Bcl.HashCode` package. It had no dependencies there before.
+- `OfficeOpenXml.Html` has no changes of its own.
+
 ## 0.3.0
 
 - Reading, creating, changing and validating documents takes less time and memory. Compared with `DocumentFormat.OpenXml` 3.5.1, reading a document took 42% to 76% less time and 16% to 58% less memory, creating one 15% to 24% less time, and validating one 29% less time. Changing a document and saving it took 23% to 61% less time, except that adding a slide to a presentation took the same.
