@@ -43,8 +43,6 @@ public class Row
     /// </summary>
     public Row AddCell(Action<Cell> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(AddCell());
         return this;
     }
@@ -63,8 +61,6 @@ public class Row
     /// </summary>
     public Row Cell(Width width, Action<Cell> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         var cell = AddCell();
         cell.Format.Width = width;
         configure(cell);
@@ -106,8 +102,6 @@ public class Row
     /// </summary>
     public Row Formatting(Action<RowFormat> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(Format);
         return this;
     }

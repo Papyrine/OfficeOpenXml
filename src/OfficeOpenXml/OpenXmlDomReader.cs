@@ -19,8 +19,6 @@ public class OpenXmlDomReader : OpenXmlReader
     /// <param name="openXmlElement">The OpenXmlElement to read.</param>
     public OpenXmlDomReader(OpenXmlElement openXmlElement)
     {
-        ArgumentNullException.ThrowIfNull(openXmlElement);
-
         rootElement = openXmlElement;
         elementState = ElementState.Null;
 
@@ -36,8 +34,6 @@ public class OpenXmlDomReader : OpenXmlReader
     public OpenXmlDomReader(OpenXmlElement openXmlElement, bool readMiscNodes)
         : base(readMiscNodes)
     {
-        ArgumentNullException.ThrowIfNull(openXmlElement);
-
         rootElement = openXmlElement;
         elementState = ElementState.Null;
 

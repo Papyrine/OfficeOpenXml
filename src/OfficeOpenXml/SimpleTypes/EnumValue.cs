@@ -51,16 +51,7 @@ public class EnumValue<T> : OpenXmlSimpleValue<T>
     /// <returns>
     /// The converted enum value.
     /// </returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is <c>null</c>.</exception>
-    public static implicit operator T(EnumValue<T> value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static implicit operator T(EnumValue<T> value) => value.Value;
 
     /// <summary>
     /// Initializes a new <see cref="EnumValue{T}"/> class by converting the supplied enum

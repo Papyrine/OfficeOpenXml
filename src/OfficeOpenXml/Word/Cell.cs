@@ -50,8 +50,6 @@ public class Cell
     /// </summary>
     public Cell AddParagraph(Action<Paragraph> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(AddParagraph());
         return this;
     }
@@ -93,8 +91,6 @@ public class Cell
     /// </summary>
     public Cell AddTable(Action<Table> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(AddTable());
         return this;
     }
@@ -140,8 +136,6 @@ public class Cell
     /// </summary>
     public Cell Formatting(Action<CellFormat> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(Format);
         return this;
     }

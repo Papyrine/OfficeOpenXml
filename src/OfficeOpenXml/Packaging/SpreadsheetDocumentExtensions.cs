@@ -11,10 +11,5 @@ public static class SpreadsheetDocumentExtensions
     /// <summary>
     /// Sets up the <paramref name="spreadsheet"/> to ignore any <see cref="CalculationChainPart"/> relationships if the part is not there.
     /// </summary>
-    public static void IgnoreCalculationChainPartRelationship(this SpreadsheetDocument spreadsheet)
-    {
-        ArgumentNullException.ThrowIfNull(spreadsheet);
-
-        spreadsheet.IgnoreRelationship(CalculationChainPart.RelationshipTypeConstant);
-    }
+    public static void IgnoreCalculationChainPartRelationship(this SpreadsheetDocument spreadsheet) => spreadsheet.IgnoreRelationship(CalculationChainPart.RelationshipTypeConstant);
 }

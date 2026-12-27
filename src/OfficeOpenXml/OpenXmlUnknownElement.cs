@@ -34,8 +34,6 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
     public OpenXmlUnknownElement(string name)
         : this()
     {
-        ArgumentNullException.ThrowIfNull(name);
-
         var parsed = PrefixName.Parse(name);
 
         prefix = parsed.Prefix;
@@ -51,8 +49,6 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
     public OpenXmlUnknownElement(string qualifiedName, string namespaceUri)
         : this()
     {
-        ArgumentNullException.ThrowIfNull(qualifiedName);
-
         var parsed = PrefixName.Parse(qualifiedName);
 
         prefix = parsed.Prefix;
@@ -75,8 +71,6 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
     public OpenXmlUnknownElement(string? prefix, string localName, string? namespaceUri)
         : this()
     {
-        ArgumentNullException.ThrowIfNull(localName);
-
         prefix ??= string.Empty;
 
         namespaceUri ??= string.Empty;
@@ -159,8 +153,6 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
     /// <inheritdoc/>
     public override void WriteTo(XmlWriter xmlWriter)
     {
-        ArgumentNullException.ThrowIfNull(xmlWriter);
-
         if (XmlParsed)
         {
             xmlWriter.WriteStartElement(Prefix, LocalName, NamespaceUri);

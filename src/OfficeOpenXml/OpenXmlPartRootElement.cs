@@ -23,12 +23,7 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     /// Initializes a new instance of the OpenXmlPartRootElement class using the supplied OpenXmlPart.
     /// </summary>
     /// <param name="openXmlPart">The OpenXmlPart class.</param>
-    protected OpenXmlPartRootElement(OpenXmlPart openXmlPart)
-    {
-        ArgumentNullException.ThrowIfNull(openXmlPart);
-
-        LoadFromPart(openXmlPart);
-    }
+    protected OpenXmlPartRootElement(OpenXmlPart openXmlPart) => LoadFromPart(openXmlPart);
 
     /// <summary>
     /// Initializes a new instance of the OpenXmlPartRootElement class using the supplied outer XML.
@@ -80,8 +75,6 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     /// <exception cref="InvalidDataException">Thrown when the part contains an incorrect root element.</exception>
     internal void LoadFromPart(OpenXmlPart openXmlPart)
     {
-        ArgumentNullException.ThrowIfNull(openXmlPart);
-
         // Accessed before stream as it may cause the stream to reload
         var strictRelationshipFound = openXmlPart.OpenXmlPackage.StrictRelationshipFound;
 
@@ -186,8 +179,6 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     /// </summary>
     internal void SaveToPart(OpenXmlPart openXmlPart)
     {
-        ArgumentNullException.ThrowIfNull(openXmlPart);
-
         // If we're saving the existing root to the the part, we don't need to unload the root as they're already equal
         using var partStream = openXmlPart.GetStream(FileMode.Create, unloadRootOnChange: !ReferenceEquals(this, openXmlPart.PartRootElement));
 
@@ -284,8 +275,6 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     /// </param>
     public override void WriteTo(XmlWriter xmlWriter)
     {
-        ArgumentNullException.ThrowIfNull(xmlWriter);
-
         if (XmlParsed)
         {
             // check the namespace mapping defined in this node first. because till now xmlWriter don't know the mapping defined in the current node.

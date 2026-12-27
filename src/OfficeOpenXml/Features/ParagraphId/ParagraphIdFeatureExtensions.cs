@@ -46,8 +46,6 @@ public static class ParagraphIdFeatureExtensions
     /// <param name="doc">Document to add generator to.</param>
     public static void AddParagraphIdGeneratorFeature(this WordprocessingDocument doc)
     {
-        ArgumentNullException.ThrowIfNull(doc);
-
         if (doc.Features.Get<IParagraphIdGeneratorFeature>() is null)
         {
             doc.AddRandomNumberGeneratorFeature();

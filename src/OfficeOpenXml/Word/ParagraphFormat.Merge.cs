@@ -8,8 +8,6 @@ public partial class ParagraphFormat
     /// </summary>
     public void MergeFrom(ParagraphFormat higher)
     {
-        ArgumentNullException.ThrowIfNull(higher);
-
         Alignment = higher.Alignment ?? Alignment;
         LeftIndent = higher.LeftIndent ?? LeftIndent;
         RightIndent = higher.RightIndent ?? RightIndent;

@@ -59,12 +59,7 @@ public static class OpenXmlPartRootXElementExtensions
     /// <seealso cref="GetXElement"/>
     /// <seealso cref="SetXDocument"/>
     /// <seealso cref="SaveXDocument"/>
-    public static XDocument GetXDocument(this OpenXmlPart part)
-    {
-        ArgumentNullException.ThrowIfNull(part);
-
-        return part.GetOpenXmlPartRootXElementFeature().Document;
-    }
+    public static XDocument GetXDocument(this OpenXmlPart part) => part.GetOpenXmlPartRootXElementFeature().Document;
 
     /// <summary>
     /// Gets an <see cref="XElement"/> representation of the <paramref name="part"/>.
@@ -87,12 +82,7 @@ public static class OpenXmlPartRootXElementExtensions
     /// <seealso cref="GetXDocument"/>
     /// <seealso cref="SetXElement"/>
     /// <seealso cref="SaveXElement"/>
-    public static XElement? GetXElement(this OpenXmlPart part)
-    {
-        ArgumentNullException.ThrowIfNull(part);
-
-        return part.GetOpenXmlPartRootXElementFeature().Root;
-    }
+    public static XElement? GetXElement(this OpenXmlPart part) => part.GetOpenXmlPartRootXElementFeature().Root;
 
     /// <summary>
     /// Gets a value indicating whether the root <see cref="XElement"/> is loaded from the part
@@ -103,12 +93,7 @@ public static class OpenXmlPartRootXElementExtensions
     /// <see langword="true"/>, if the current root <see cref="XElement"/> is loaded from the part or it has been set;
     /// <see langword="false"/>, otherwise.
     /// </returns>
-    public static bool IsRootXElementLoaded(this OpenXmlPart part)
-    {
-        ArgumentNullException.ThrowIfNull(part);
-
-        return part.GetOpenXmlPartRootXElementFeature().IsRootXElementLoaded;
-    }
+    public static bool IsRootXElementLoaded(this OpenXmlPart part) => part.GetOpenXmlPartRootXElementFeature().IsRootXElementLoaded;
 
     /// <summary>
     /// Sets the <see cref="OpenXmlPart"/>'s <see cref="XDocument"/> to the given XDocument,
@@ -119,12 +104,7 @@ public static class OpenXmlPartRootXElementExtensions
     /// <param name="document">The <see cref="XDocument"/>.</param>
     /// <seealso cref="GetXDocument"/>
     /// <seealso cref="SaveXDocument"/>
-    public static void SetXDocument(this OpenXmlPart part, XDocument document)
-    {
-        ArgumentNullException.ThrowIfNull(part);
-
-        part.GetOpenXmlPartRootXElementFeature().Document = document;
-    }
+    public static void SetXDocument(this OpenXmlPart part, XDocument document) => part.GetOpenXmlPartRootXElementFeature().Document = document;
 
     /// <summary>
     /// Sets the <see cref="OpenXmlPart"/>'s root <see cref="XElement"/> to the given XElement,
@@ -139,12 +119,7 @@ public static class OpenXmlPartRootXElementExtensions
     /// <param name="element">The <see cref="XElement"/>.</param>
     /// <seealso cref="GetXElement"/>
     /// <seealso cref="SaveXElement"/>
-    public static void SetXElement(this OpenXmlPart part, XElement element)
-    {
-        ArgumentNullException.ThrowIfNull(part);
-
-        part.GetOpenXmlPartRootXElementFeature().Root = element;
-    }
+    public static void SetXElement(this OpenXmlPart part, XElement element) => part.GetOpenXmlPartRootXElementFeature().Root = element;
 
     /// <summary>
     /// Saves the current <see cref="XDocument"/> to the part if it and its <see cref="XDocument.Root"/>
@@ -160,12 +135,7 @@ public static class OpenXmlPartRootXElementExtensions
     /// <see langword="true"/>, if the current <see cref="XDocument"/> was saved to the part;
     /// <see langword="false"/>, otherwise.
     /// </returns>
-    public static bool SaveXDocument(this OpenXmlPart part)
-    {
-        ArgumentNullException.ThrowIfNull(part);
-
-        return part.GetOpenXmlPartRootXElementFeature().Save();
-    }
+    public static bool SaveXDocument(this OpenXmlPart part) => part.GetOpenXmlPartRootXElementFeature().Save();
 
     /// <summary>
     /// Saves the current <see cref="XDocument"/> to the part if it and its <see cref="XDocument.Root"/>
@@ -181,10 +151,5 @@ public static class OpenXmlPartRootXElementExtensions
     /// <see langword="true"/>, if the current <see cref="XDocument"/> was saved to the part;
     /// <see langword="false"/>, otherwise.
     /// </returns>
-    public static bool SaveXElement(this OpenXmlPart part)
-    {
-        ArgumentNullException.ThrowIfNull(part);
-
-        return part.GetOpenXmlPartRootXElementFeature().Save();
-    }
+    public static bool SaveXElement(this OpenXmlPart part) => part.GetOpenXmlPartRootXElementFeature().Save();
 }

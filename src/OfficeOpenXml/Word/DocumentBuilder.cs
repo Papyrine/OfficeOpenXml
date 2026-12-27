@@ -214,8 +214,6 @@ public class DocumentBuilder
     /// </summary>
     public DocumentBuilder ListItem(ListDefinition list, int depth = 0)
     {
-        ArgumentNullException.ThrowIfNull(list);
-
         ParagraphFormat.List = list.At(depth);
         return this;
     }

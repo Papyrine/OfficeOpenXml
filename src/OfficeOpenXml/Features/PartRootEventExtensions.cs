@@ -14,8 +14,6 @@ public static class PartRootEventExtensions
     /// <param name="container">Container to add the feature to.</param>
     public static void AddPartRootEventsFeature(this OpenXmlPartContainer container)
     {
-        ArgumentNullException.ThrowIfNull(container);
-
         if (container.Features.Get<IPartRootEventsFeature>() is null)
         {
             container.Features.Set<IPartRootEventsFeature>(new PartRootEventsFeature());

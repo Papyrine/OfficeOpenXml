@@ -13,8 +13,6 @@ static class OpenXmlElementExtensionMethods
     /// <returns>The position index in same type element in parent.</returns>
     internal static int GetXPathIndex(this OpenXmlElement element)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         if (element.Parent is null)
         {
             return 1;
@@ -71,12 +69,7 @@ static class OpenXmlElementExtensionMethods
     /// </summary>
     /// <param name="element">The element.</param>
     /// <returns>The part in which the element is in. Returns null if not in a part.</returns>
-    internal static OpenXmlPart? GetPart(this OpenXmlElement element)
-    {
-        ArgumentNullException.ThrowIfNull(element);
-
-        return element.GetPartRootElement()?.OpenXmlPart;
-    }
+    internal static OpenXmlPart? GetPart(this OpenXmlElement element) => element.GetPartRootElement()?.OpenXmlPart;
 
     /// <summary>
     /// Gets the URI of the part the element is in.

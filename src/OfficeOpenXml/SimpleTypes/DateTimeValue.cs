@@ -54,16 +54,7 @@ public class DateTimeValue : OpenXmlComparableSimpleValue<DateTime>
     /// <returns>
     /// The converted <see cref="DateTime"/> value.
     /// </returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is <c>null</c>.</exception>
-    public static implicit operator DateTime(DateTimeValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToDateTime(value);
-    }
+    public static implicit operator DateTime(DateTimeValue value) => ToDateTime(value);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DateTimeValue"/> class by implicitly
@@ -89,15 +80,7 @@ public class DateTimeValue : OpenXmlComparableSimpleValue<DateTime>
     /// A <see cref="DateTimeValue"/> object used to retrieve a <see cref="DateTime"/> value representation.
     /// </param>
     /// <returns>A <see cref="DateTime"/> value that represents a <see cref="DateTimeValue"/> object.</returns>
-    public static DateTime ToDateTime(DateTimeValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static DateTime ToDateTime(DateTimeValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new DateTimeValue(this);
 }

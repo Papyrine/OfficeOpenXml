@@ -131,8 +131,6 @@ public class CellFormat :
     /// </summary>
     public void CopyFrom(CellFormat other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         Width = other.Width;
         ColumnSpan = other.ColumnSpan;
         VerticalMerge = other.VerticalMerge;

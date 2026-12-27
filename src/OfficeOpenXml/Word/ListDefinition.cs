@@ -48,8 +48,6 @@ public class ListDefinition
     /// </summary>
     public ListDefinition Level(int depth, Action<ListLevel> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(levels[depth]);
         return this;
     }
@@ -59,8 +57,6 @@ public class ListDefinition
     /// </summary>
     public ListDefinition EachLevel(Action<ListLevel> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         foreach (var level in levels)
         {
             configure(level);

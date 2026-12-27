@@ -58,8 +58,6 @@ public abstract class BlockContainer
     /// </remarks>
     public void Append(Table table)
     {
-        ArgumentNullException.ThrowIfNull(table);
-
         AppendBlock(table.Element);
         tables.Add(table);
     }
@@ -69,8 +67,6 @@ public abstract class BlockContainer
     /// </summary>
     public void Append(Paragraph paragraph)
     {
-        ArgumentNullException.ThrowIfNull(paragraph);
-
         AppendBlock(paragraph.Element);
         paragraphs.Add(paragraph);
     }

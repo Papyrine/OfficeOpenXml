@@ -14,13 +14,6 @@ public class XmlConvertingReaderTests
     const string randomNamespace = "NotKnownNamespace";
 
     [Test]
-    public void ThrowsOnNullReader()
-    {
-        Assert.ThrowsExactly<ArgumentNullException>("baseReader", () => new XmlConvertingReader(null!, null!, true));
-        Assert.ThrowsExactly<ArgumentNullException>("baseReader", () => new XmlConvertingReader(null!, null!, false));
-    }
-
-    [Test]
     [Arguments(true)]
     [Arguments(false)]
     public async Task SetsProperties(bool strictRelationshipFound)

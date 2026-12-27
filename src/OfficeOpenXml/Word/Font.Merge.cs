@@ -15,8 +15,6 @@ public partial class Font
     /// </remarks>
     public void MergeFrom(Font higher)
     {
-        ArgumentNullException.ThrowIfNull(higher);
-
         NameAscii = higher.NameAscii ?? NameAscii;
         NameHighAnsi = higher.NameHighAnsi ?? NameHighAnsi;
         NameComplexScript = higher.NameComplexScript ?? NameComplexScript;

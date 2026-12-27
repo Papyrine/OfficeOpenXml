@@ -197,10 +197,6 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         var part = target.OpenXmlPart;
 
         await Assert.That(container.GetIdOfPart(part)).IsNotNull();
-        Assert.ThrowsExactly<ArgumentNullException>(() => container.ChangeIdOfPart(part, null!));
-
-        await Assert.That(container.GetIdOfPart(part)).IsNotNull();
-        Assert.ThrowsExactly<ArgumentNullException>(() => container.ChangeIdOfPart(null!, "newId"));
 
         // Change Id of Part } with Non-SubPart.
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => container.ChangeIdOfPart(container, "newId"));

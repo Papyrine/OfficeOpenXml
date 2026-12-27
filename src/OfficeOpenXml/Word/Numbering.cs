@@ -123,8 +123,6 @@ public class Numbering
     /// </summary>
     public ListDefinition Add(Action<ListDefinition> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         var levels = new List<ListLevel>();
         for (var depth = 0; depth < levelCount; depth++)
         {
@@ -146,8 +144,6 @@ public class Numbering
     /// </remarks>
     public ListDefinition Restart(ListDefinition definition)
     {
-        ArgumentNullException.ThrowIfNull(definition);
-
         var copy = new ListDefinition(definition.AbstractId, AllocateNumberingId(), [.. definition.Levels]);
         pending.Add(new(copy, CreateAbstract: false));
         return copy;

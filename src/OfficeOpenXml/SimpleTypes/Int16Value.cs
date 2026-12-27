@@ -48,16 +48,7 @@ public class Int16Value : OpenXmlComparableSimpleValue<short>
     /// </summary>
     /// <param name="value">The <see cref="Int16Value"/> to convert.</param>
     /// <returns>The converted <see cref="short"/> value.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is <c>null</c>.</exception>
-    public static implicit operator short(Int16Value value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToInt16(value);
-    }
+    public static implicit operator short(Int16Value value) => ToInt16(value);
 
     /// <summary>
     /// Implicitly converts an <see cref="short"/> value to a <see cref="Int16Value"/> instance.
@@ -80,15 +71,7 @@ public class Int16Value : OpenXmlComparableSimpleValue<short>
     /// An <see cref="Int16Value"/> object to retrieve an <see cref="short"/> representation.
     /// </param>
     /// <returns>An <see cref="short"/> value that represents an <see cref="Int16Value"/> object.</returns>
-    public static short ToInt16(Int16Value value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static short ToInt16(Int16Value value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new Int16Value(this);
 }

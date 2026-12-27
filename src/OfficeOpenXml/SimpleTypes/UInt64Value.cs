@@ -49,16 +49,7 @@ public class UInt64Value : OpenXmlComparableSimpleValue<ulong>
     /// </summary>
     /// <param name="value">The <see cref="UInt64Value"/> object to convert.</param>
     /// <returns>The converted <see cref="ulong"/> value.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is <c>null</c>.</exception>
-    public static implicit operator ulong(UInt64Value value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToUInt64(value);
-    }
+    public static implicit operator ulong(UInt64Value value) => ToUInt64(value);
 
     /// <summary>
     /// Implicitly converts a specified <see cref="ulong"/> value to a <see cref="UInt64Value"/> class.
@@ -81,15 +72,7 @@ public class UInt64Value : OpenXmlComparableSimpleValue<ulong>
     /// A <see cref="UInt64Value"/> object used to retrieve a <see cref="ulong"/> representation.
     /// </param>
     /// <returns>A <see cref="ulong"/> value that represents a <see cref="UInt64Value"/> object.</returns>
-    public static ulong ToUInt64(UInt64Value value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static ulong ToUInt64(UInt64Value value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new UInt64Value(this);
 }

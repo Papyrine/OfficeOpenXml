@@ -193,13 +193,7 @@ public class OpenXmlMiscNode : OpenXmlElement
     internal override void WriteContentTo(XmlWriter w) => throw new NotImplementedException(ExceptionMessages.NonImplemented);
 
     /// <inheritdoc/>
-    public override void WriteTo(XmlWriter xmlWriter)
-    {
-        ArgumentNullException.ThrowIfNull(xmlWriter);
-
-        // write out the raw xml
-        xmlWriter.WriteRaw(RawOuterXml);
-    }
+    public override void WriteTo(XmlWriter xmlWriter) => xmlWriter.WriteRaw(RawOuterXml);
 
     /// <inheritdoc/>
     private protected override void LazyLoad(XmlReader xmlReader, OpenXmlElementContext? context) => Populate(xmlReader, OpenXmlLoadMode.Full, context);

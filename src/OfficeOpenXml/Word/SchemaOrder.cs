@@ -36,9 +36,6 @@ public static partial class SchemaOrder
     /// </remarks>
     public static void Place(OpenXmlCompositeElement parent, OpenXmlElement child)
     {
-        ArgumentNullException.ThrowIfNull(parent);
-        ArgumentNullException.ThrowIfNull(child);
-
         foreach (var existing in parent.ChildElements.ToList())
         {
             if (existing.LocalName == child.LocalName &&
@@ -79,9 +76,6 @@ public static partial class SchemaOrder
     /// </summary>
     public static int IndexOf(OpenXmlElement parent, OpenXmlElement child)
     {
-        ArgumentNullException.ThrowIfNull(parent);
-        ArgumentNullException.ThrowIfNull(child);
-
         var sequence = SequenceFor(parent);
         if (sequence == null)
         {

@@ -86,15 +86,7 @@ public class StringValue : OpenXmlComparableSimpleReference<string>
     /// A <see cref="StringValue"/> object used to retrieve a <see cref="string"/> value representation.
     /// </param>
     /// <returns>A <see cref="string"/> value that represents a <see cref="StringValue"/> object.</returns>
-    public static string? ToString(StringValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static string? ToString(StringValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new StringValue(this);
 }

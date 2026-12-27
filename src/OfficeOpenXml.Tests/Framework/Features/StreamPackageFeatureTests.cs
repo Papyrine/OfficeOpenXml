@@ -9,9 +9,6 @@ namespace OfficeOpenXml.Features.Tests;
 public class StreamPackageFeatureTests
 {
     [Test]
-    public void NoNull() => Assert.ThrowsExactly<ArgumentNullException>(() => new StreamPackageFeature(null!, PackageOpenMode.Read));
-
-    [Test]
     public void StreamMustBeReadable()
     {
         // Arrange

@@ -65,8 +65,6 @@ public class TableLook :
     /// </summary>
     public void CopyFrom(TableLook other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         FirstRow = other.FirstRow;
         LastRow = other.LastRow;
         FirstColumn = other.FirstColumn;

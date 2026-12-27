@@ -89,8 +89,6 @@ public static class OpenXmlPartExtensions
     /// <returns>IEnumerable<OpenXmlPart> of parts in the pass-in <paramref name="root"/>.</returns>
     public static IEnumerable<OpenXmlPart> DescendantParts(this OpenXmlPartContainer root)
     {
-        ArgumentNullException.ThrowIfNull(root);
-
         var parts = new List<OpenXmlPart>();
         var uriList = new List<string>();
 
@@ -131,8 +129,6 @@ public static class OpenXmlPartExtensions
     /// <returns>return true if it has non-null root element, otherwise return false.</returns>
     public static bool IsReflectable(this OpenXmlPart part)
     {
-        ArgumentNullException.ThrowIfNull(part);
-
         if (part.IsBibliographyPart() || part.IsAdditionalCharacteristicsPart() || part.IsInkPart())
         {
             return true;
@@ -151,8 +147,6 @@ public static class OpenXmlPartExtensions
     /// <returns>Return Root element of the pass-in part</returns>
     public static OpenXmlPartRootElement? RootElement(this OpenXmlPart part)
     {
-        ArgumentNullException.ThrowIfNull(part);
-
         if (part is CustomXmlPart)
         {
             using var stream = part.GetStream();

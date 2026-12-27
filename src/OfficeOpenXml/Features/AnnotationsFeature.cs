@@ -13,8 +13,6 @@ class AnnotationsFeature
     /// <param name="annotation">The annotation to add to this collection.</param>
     public void AddAnnotation(object annotation)
     {
-        ArgumentNullException.ThrowIfNull(annotation);
-
         if (annotations is null)
         {
             annotations = annotation is object[] ? new[] { annotation } : annotation;
@@ -78,8 +76,6 @@ class AnnotationsFeature
     /// <returns>The first annotation object with the specified type.</returns>
     public object? Annotation(Type type)
     {
-        ArgumentNullException.ThrowIfNull(type);
-
         if (annotations is not null)
         {
             if (this.annotations is not object?[] annotations)
@@ -142,8 +138,6 @@ class AnnotationsFeature
 
     public IEnumerable<object> Annotations(Type type)
     {
-        ArgumentNullException.ThrowIfNull(type);
-
         if (annotations is not null)
         {
             if (this.annotations is not object?[] annotations)
@@ -221,8 +215,6 @@ class AnnotationsFeature
 
     public void RemoveAnnotations(Type type)
     {
-        ArgumentNullException.ThrowIfNull(type);
-
         if (annotations is not null)
         {
             if (this.annotations is not object?[] annotations)

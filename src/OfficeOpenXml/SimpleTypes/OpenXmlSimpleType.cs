@@ -19,12 +19,7 @@ public abstract class OpenXmlSimpleType : ICloneable
     /// Initializes a new instance of the OpenXmlSimpleType class.
     /// </summary>
     /// <param name="source">The source OpenXmlSimpleType.</param>
-    protected OpenXmlSimpleType(OpenXmlSimpleType source)
-    {
-        ArgumentNullException.ThrowIfNull(source);
-
-        TextValue = source.TextValue;
-    }
+    protected OpenXmlSimpleType(OpenXmlSimpleType source) => TextValue = source.TextValue;
 
     /// <summary>
     /// Gets or sets the internal raw text value.

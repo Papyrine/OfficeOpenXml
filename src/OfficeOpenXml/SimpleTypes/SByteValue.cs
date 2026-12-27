@@ -49,16 +49,7 @@ public class SByteValue : OpenXmlComparableSimpleValue<sbyte>
     /// </summary>
     /// <param name="value">The <see cref="SByteValue"/> to convert.</param>
     /// <returns>The converted <see cref="sbyte"/> value.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is <c>null</c>.</exception>
-    public static implicit operator sbyte(SByteValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToSByte(value);
-    }
+    public static implicit operator sbyte(SByteValue value) => ToSByte(value);
 
     /// <summary>
     /// Implicitly converts the specified <see cref="sbyte"/> value to an <see cref="SByteValue"/> instance.
@@ -81,15 +72,7 @@ public class SByteValue : OpenXmlComparableSimpleValue<sbyte>
     /// An <see cref="SByteValue"/> object to retrieve an <see cref="sbyte"/> representation.
     /// </param>
     /// <returns>An <see cref="sbyte"/> value that represents an <see cref="SByteValue"/> object.</returns>
-    public static sbyte ToSByte(SByteValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static sbyte ToSByte(SByteValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new SByteValue(this);
 }

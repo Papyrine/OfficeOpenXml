@@ -15,8 +15,6 @@ public static class SharedParagraphIdFeatureExtensions
     /// <returns>The existing or new shared collection.</returns>
     public static ISharedFeature<IParagraphIdCollectionFeature> AddSharedParagraphIdFeature(this WordprocessingDocument doc)
     {
-        ArgumentNullException.ThrowIfNull(doc);
-
         var existingShared = doc.Features.Get<ISharedFeature<IParagraphIdCollectionFeature>>();
 
         if (existingShared is not null)
@@ -46,9 +44,6 @@ public static class SharedParagraphIdFeatureExtensions
     [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposal")]
     public static ISharedFeature<IParagraphIdCollectionFeature> Add(this ISharedFeature<IParagraphIdCollectionFeature> shared, WordprocessingDocument doc)
     {
-        ArgumentNullException.ThrowIfNull(shared);
-        ArgumentNullException.ThrowIfNull(doc);
-
         doc.AddPackageEventsFeature();
         doc.AddParagraphIdFeature();
 
@@ -71,9 +66,6 @@ public static class SharedParagraphIdFeatureExtensions
     /// <returns></returns>
     public static ISharedFeature<IParagraphIdCollectionFeature> Add(this ISharedFeature<IParagraphIdCollectionFeature> shared, IEnumerable<string> paragraphIds)
     {
-        ArgumentNullException.ThrowIfNull(shared);
-        ArgumentNullException.ThrowIfNull(paragraphIds);
-
         shared.Add(new ParagraphIdCollectionFeature(paragraphIds));
         return shared;
     }

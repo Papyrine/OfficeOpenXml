@@ -49,16 +49,7 @@ public class UInt16Value : OpenXmlComparableSimpleValue<ushort>
     /// </summary>
     /// <param name="value">The <see cref="UInt16Value"/> to convert.</param>
     /// <returns>The converted <see cref="ushort"/> value.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is <c>null</c>.</exception>
-    public static implicit operator ushort(UInt16Value value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToUInt16(value);
-    }
+    public static implicit operator ushort(UInt16Value value) => ToUInt16(value);
 
     /// <summary>
     /// Implicitly converts a <see cref="ushort"/> value to a <see cref="UInt16Value"/> class.
@@ -81,15 +72,7 @@ public class UInt16Value : OpenXmlComparableSimpleValue<ushort>
     /// A <see cref="UInt16Value"/> object to retrieve a <see cref="ushort"/> representation.
     /// </param>
     /// <returns>A <see cref="ushort"/> value that represents a <see cref="UInt16Value"/> object.</returns>
-    public static ushort ToUInt16(UInt16Value value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static ushort ToUInt16(UInt16Value value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new UInt16Value(this);
 }

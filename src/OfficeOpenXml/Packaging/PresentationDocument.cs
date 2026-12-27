@@ -72,7 +72,6 @@ public partial class PresentationDocument
     /// <param name="path">The path and file name of the target PresentationDocument.</param>
     /// <param name="type">The type of the PresentationDocument.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "path" is null reference.</exception>
     public static PresentationDocument Create(string path, PresentationDocumentType type)
         => Create(path, type, true);
 
@@ -82,7 +81,6 @@ public partial class PresentationDocument
     /// <param name="stream">The IO stream on which to create the PresentationDocument.</param>
     /// <param name="type">The type of the PresentationDocument.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "stream" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "stream" is not opened with Write access.</exception>
     public static PresentationDocument Create(Stream stream, PresentationDocumentType type)
         => Create(stream, type, true);
@@ -93,7 +91,6 @@ public partial class PresentationDocument
     /// <param name="package">The specified OpenXml package.</param>
     /// <param name="type">The type of the PresentationDocument.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "package" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "package" is not opened with Write access.</exception>
     public static PresentationDocument Create(Package package, PresentationDocumentType type)
         => Create(package, type, true);
@@ -105,7 +102,6 @@ public partial class PresentationDocument
     /// <param name="type">The type of the PresentationDocument.</param>
     /// <param name="autoSave">Whether to auto save the created document.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "path" is null reference.</exception>
     public static PresentationDocument Create(string path, PresentationDocumentType type, bool autoSave)
         => CreateDefaultBuilder()
             .Use(package =>
@@ -123,7 +119,6 @@ public partial class PresentationDocument
     /// <param name="type">The type of the PresentationDocument.</param>
     /// <param name="autoSave">Whether to auto save the created document.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "stream" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "stream" is not opened with Write access.</exception>
     public static PresentationDocument Create(Stream stream, PresentationDocumentType type, bool autoSave)
         => CreateDefaultBuilder()
@@ -142,7 +137,6 @@ public partial class PresentationDocument
     /// <param name="type">The type of the PresentationDocument.</param>
     /// <param name="autoSave">Whether to auto save the created document.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "package" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "package" is not opened with Write access.</exception>
     public static PresentationDocument Create(Package package, PresentationDocumentType type, bool autoSave)
         => CreateDefaultBuilder()
@@ -160,15 +154,11 @@ public partial class PresentationDocument
     /// </summary>
     /// <param name="path">The path and file name of the template.</param>
     /// <returns>The new PresentationDocument based on the template.</returns>
-    public static PresentationDocument CreateFromTemplate(string path)
-    {
-        ArgumentNullException.ThrowIfNull(path);
-
-        return CreateDefaultBuilder()
+    public static PresentationDocument CreateFromTemplate(string path) =>
+        CreateDefaultBuilder()
             .Build()
             .WithTemplate(path, PresentationDocumentType.Presentation)
             .Open();
-    }
 
     /// <summary>
     /// Creates a new instance of the PresentationDocument class from the specified file.
@@ -176,7 +166,6 @@ public partial class PresentationDocument
     /// <param name="path">The path and file name of the target PresentationDocument.</param>
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "path" is null reference.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML PresentationDocument.</exception>
     public static PresentationDocument Open(string path, bool isEditable)
         => Open(path, isEditable, new());
@@ -187,7 +176,6 @@ public partial class PresentationDocument
     /// <param name="stream">The IO stream on which to open the PresentationDocument.</param>
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "stream" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "stream" is not opened with Read (ReadWrite) access.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML PresentationDocument.</exception>
     public static PresentationDocument Open(Stream stream, bool isEditable)
@@ -198,7 +186,6 @@ public partial class PresentationDocument
     /// </summary>
     /// <param name="package">The specified OpenXml package.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "package" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "package" is not opened with Read (ReadWrite) access.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML PresentationDocument.</exception>
     public static PresentationDocument Open(Package package)
@@ -211,7 +198,6 @@ public partial class PresentationDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "path" is null reference.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML PresentationDocument.</exception>
     /// <exception cref="ArgumentException">Thrown when specified to process the markup compatibility but the given target FileFormatVersion is incorrect.</exception>
     public static PresentationDocument Open(string path, bool isEditable, OpenSettings openSettings)
@@ -227,7 +213,6 @@ public partial class PresentationDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "stream" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "stream" is not opened with Read (ReadWrite) access.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML PresentationDocument.</exception>
     /// <exception cref="ArgumentException">Thrown when specified to process the markup compatibility but the given target FileFormatVersion is incorrect.</exception>
@@ -243,7 +228,6 @@ public partial class PresentationDocument
     /// <param name="package">The specified OpenXml package.</param>
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>A new instance of PresentationDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when package is a null reference.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when package is not opened with read access.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not a valid Open XML document.</exception>
     /// <exception cref="ArgumentException">Thrown when specified to process the markup compatibility but the given target FileFormatVersion is incorrect.</exception>
@@ -328,12 +312,9 @@ public partial class PresentationDocument
     /// <returns>The added part.</returns>
     /// <exception cref="OpenXmlPackageException">When the part is not allowed to be referenced by this part.</exception>
     /// <exception cref="ArgumentOutOfRangeException">When the part is fixed content type and the passed in contentType does not match the defined content type.</exception>
-    /// <exception cref="ArgumentNullException">Thrown when "contentType" is null reference.</exception>
     /// <remarks>Mainly used for adding not-fixed content type part - ImagePart, etc.</remarks>
     public override T AddNewPart<T>(string contentType, string? id)
     {
-        ArgumentNullException.ThrowIfNull(contentType);
-
         if (typeof(PresentationPart).GetTypeInfo().IsAssignableFrom(typeof(T).GetTypeInfo()) && contentType != Features.GetRequired<IMainPartFeature>().ContentType)
         {
             throw new OpenXmlPackageException(ExceptionMessages.ErrorContentType);

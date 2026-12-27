@@ -142,8 +142,6 @@ public class TableFormat :
     /// </summary>
     public void CopyFrom(TableFormat other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         StyleId = other.StyleId;
         Width = other.Width;
         Alignment = other.Alignment;

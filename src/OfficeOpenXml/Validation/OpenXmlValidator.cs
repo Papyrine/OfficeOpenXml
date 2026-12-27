@@ -65,7 +65,6 @@ public class OpenXmlValidator
     /// </summary>
     /// <param name="openXmlPackage">The target <see cref="OpenXmlPackage"/>.</param>
     /// <returns>A set of validation errors.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when the <paramref name="openXmlPackage"/> parameter is null.</exception>
     public IEnumerable<ValidationErrorInfo> Validate(OpenXmlPackage openXmlPackage)
         => Validate(openXmlPackage, default);
 
@@ -75,11 +74,8 @@ public class OpenXmlValidator
     /// <param name="openXmlPackage">The target <see cref="OpenXmlPackage"/>.</param>
     /// <param name="token">Cancellation token</param>
     /// <returns>A set of validation errors.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when the <paramref name="openXmlPackage"/> parameter is null.</exception>
     public IEnumerable<ValidationErrorInfo> Validate(OpenXmlPackage openXmlPackage, Cancel token = default)
     {
-        ArgumentNullException.ThrowIfNull(openXmlPackage);
-
         if (openXmlPackage.OpenSettings.MarkupCompatibilityProcessSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess &&
             openXmlPackage.OpenSettings.MarkupCompatibilityProcessSettings.TargetFileFormatVersions != FileFormat)
         {
@@ -99,7 +95,6 @@ public class OpenXmlValidator
     /// </summary>
     /// <param name="openXmlPart">The target OpenXmlPart.</param>
     /// <returns>A set of validation errors.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when the <paramref name="openXmlPart"/> parameter is null.</exception>
     /// <exception cref="InvalidOperationException">Throw when the specified part is not a defined part in the specified <see cref="FileFormat"/> version.</exception>
     public IEnumerable<ValidationErrorInfo> Validate(OpenXmlPart openXmlPart)
         => Validate(openXmlPart, default);
@@ -110,12 +105,9 @@ public class OpenXmlValidator
     /// <param name="openXmlPart">The target OpenXmlPart.</param>
     /// <param name="token">Cancellation token</param>
     /// <returns>A set of validation errors.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when the <paramref name="openXmlPart"/> parameter is null.</exception>
     /// <exception cref="InvalidOperationException">Throw when the specified part is not a defined part in the specified <see cref="FileFormat"/> version.</exception>
     public IEnumerable<ValidationErrorInfo> Validate(OpenXmlPart openXmlPart, Cancel token = default)
     {
-        ArgumentNullException.ThrowIfNull(openXmlPart);
-
         var openXmlPackage = openXmlPart.OpenXmlPackage;
         if (openXmlPackage.OpenSettings.MarkupCompatibilityProcessSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess &&
             openXmlPackage.OpenSettings.MarkupCompatibilityProcessSettings.TargetFileFormatVersions != FileFormat)
@@ -138,7 +130,6 @@ public class OpenXmlValidator
     /// </summary>
     /// <param name="openXmlElement">The target OpenXmlElement.</param>
     /// <returns>A set of validation errors.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when the <paramref name="openXmlElement"/> parameter is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the <paramref name="openXmlElement"/> is type of <see cref="OpenXmlUnknownElement"/>, <see cref="OpenXmlMiscNode"/>, <see cref="AlternateContent"/>, <see cref="AlternateContentChoice"/> or <see cref="AlternateContentFallback"/>.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the <paramref name="openXmlElement"/> is not defined in the specified <see cref="FileFormat"/>.</exception>
     public IEnumerable<ValidationErrorInfo> Validate(OpenXmlElement openXmlElement)
@@ -150,13 +141,10 @@ public class OpenXmlValidator
     /// <param name="openXmlElement">The target OpenXmlElement.</param>
     /// <param name="token">Cancellation token</param>
     /// <returns>A set of validation errors.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when the <paramref name="openXmlElement"/> parameter is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the <paramref name="openXmlElement"/> is type of <see cref="OpenXmlUnknownElement"/>, <see cref="OpenXmlMiscNode"/>, <see cref="AlternateContent"/>, <see cref="AlternateContentChoice"/> or <see cref="AlternateContentFallback"/>.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the <paramref name="openXmlElement"/> is not defined in the specified <see cref="FileFormat"/>.</exception>
     public IEnumerable<ValidationErrorInfo> Validate(OpenXmlElement openXmlElement, Cancel token = default)
     {
-        ArgumentNullException.ThrowIfNull(openXmlElement);
-
         if (openXmlElement is OpenXmlUnknownElement)
         {
             throw new ArgumentOutOfRangeException(nameof(openXmlElement), ExceptionMessages.CannotValidateUnknownElement);

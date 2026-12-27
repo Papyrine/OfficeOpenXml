@@ -41,8 +41,6 @@ public static class XmlChars
     /// </remarks>
     public static string Strip(string value)
     {
-        ArgumentNullException.ThrowIfNull(value);
-
         var suspect = IndexOfSuspect(value);
         if (suspect < 0)
         {

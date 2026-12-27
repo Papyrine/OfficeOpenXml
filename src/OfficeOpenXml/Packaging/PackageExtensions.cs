@@ -17,11 +17,5 @@ public static class PackageExtensions
     /// </summary>
     /// <param name="package">Current package.</param>
     /// <returns>The underlying <see cref="IPackage"/>.</returns>
-    /// <exception cref="ArgumentNullException">If <paramref name="package"/> is <c>null</c>.</exception>
-    public static IPackage GetPackage(this OpenXmlPackage package)
-    {
-        ArgumentNullException.ThrowIfNull(package);
-
-        return package.Features.GetRequired<IPackageFeature>().Package;
-    }
+    public static IPackage GetPackage(this OpenXmlPackage package) => package.Features.GetRequired<IPackageFeature>().Package;
 }

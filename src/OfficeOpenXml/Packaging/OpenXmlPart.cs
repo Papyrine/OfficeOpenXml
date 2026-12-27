@@ -23,9 +23,6 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
 
     internal void Load(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent, Uri uriTarget, string id)
     {
-        ArgumentNullException.ThrowIfNull(uriTarget);
-        ArgumentNullException.ThrowIfNull(id);
-
         SetPackage(openXmlPackage, parent);
 
         IPackagePart? part;
@@ -268,12 +265,9 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
     /// The stream of the part will be truncated at first.
     /// </summary>
     /// <param name="sourceStream">The source stream to be read from.</param>
-    /// <exception cref="ArgumentNullException">Thrown when "sourceStream" is a null reference.</exception>
     public void FeedData(Stream sourceStream)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(sourceStream);
 
         using var targetStream = GetStream(FileMode.Create);
         sourceStream.CopyTo(targetStream);
@@ -387,8 +381,6 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
     internal sealed override void FindAllReachableParts(IDictionary<OpenXmlPart, bool> reachableParts)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(reachableParts);
 
         reachableParts.Add(this, false);
         foreach (var part in ChildrenRelationshipParts.Parts)

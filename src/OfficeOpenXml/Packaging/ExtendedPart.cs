@@ -33,14 +33,11 @@ public class ExtendedPart : OpenXmlPart
     /// <param name="subPart">The part to be added.</param>
     /// <param name="rId">A unique relationship identifier. null to create new id.</param>
     /// <returns>The added part. May diff with the passed in part.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "subPart" is null reference.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is no allowed to be added.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when one instance of same type part already exists and multiple instance of that type is not allowed.</exception>
     internal override OpenXmlPart AddPartFrom(OpenXmlPart subPart, string? rId)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(subPart);
 
         if (subPart.OpenXmlPackage == InternalOpenXmlPackage)
         {
@@ -70,8 +67,6 @@ public class ExtendedPart : OpenXmlPart
     internal override void InitPart(OpenXmlPart newPart, string contentType, string? id)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(contentType);
 
         if (contentType.Length == 0)
         {

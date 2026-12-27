@@ -182,8 +182,6 @@ public partial class ParagraphFormat :
     /// </summary>
     public void CopyFrom(ParagraphFormat other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         StyleId = other.StyleId;
         Alignment = other.Alignment;
         LeftIndent = other.LeftIndent;

@@ -46,16 +46,7 @@ public class BooleanValue : OpenXmlComparableSimpleValue<bool>
     /// </summary>
     /// <param name="value">The <see cref="BooleanValue"/> to convert.</param>
     /// <returns>The converted <see cref="bool"/> value.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is null.</exception>
-    public static implicit operator bool(BooleanValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToBoolean(value);
-    }
+    public static implicit operator bool(BooleanValue value) => ToBoolean(value);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BooleanValue"/> class by implicitly
@@ -79,15 +70,7 @@ public class BooleanValue : OpenXmlComparableSimpleValue<bool>
     /// A <see cref="BooleanValue"/> object to retrieve a <see cref="bool"/> representation.
     /// </param>
     /// <returns>A <see cref="bool"/> value that represents a <see cref="BooleanValue"/> object.</returns>
-    public static bool ToBoolean(BooleanValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static bool ToBoolean(BooleanValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new BooleanValue(this);
 }

@@ -108,8 +108,6 @@ public class Run
     /// </summary>
     public Run AppendElement(OpenXmlElement child)
     {
-        ArgumentNullException.ThrowIfNull(child);
-
         element.AppendChild(child);
         PartRelationships.MoveInto(child);
         return this;
@@ -192,8 +190,6 @@ public class Run
     /// </summary>
     public Run Formatting(Action<Font> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(Font);
         return this;
     }

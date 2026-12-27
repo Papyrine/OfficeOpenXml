@@ -44,13 +44,10 @@ public abstract class OpenXmlPartContainer
     /// Deletes the specified reference relationship.
     /// </summary>
     /// <param name="referenceRelationship">The reference relationship to be deleted.</param>
-    /// <exception cref="ArgumentNullException">Thrown when "referenceRelationship" is null reference.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the reference relationship is not referenced by this part.</exception>
     public void DeleteReferenceRelationship(ReferenceRelationship referenceRelationship)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(referenceRelationship);
 
         if (referenceRelationship.Id is null || referenceRelationship.Container != this)
         {
@@ -69,13 +66,10 @@ public abstract class OpenXmlPartContainer
     /// Deletes the specified reference relationship.
     /// </summary>
     /// <param name="id">The relationship ID of the ReferenceRelationship.</param>
-    /// <exception cref="ArgumentNullException">Thrown when the "id" parameter is null.</exception>
     /// <exception cref="KeyNotFoundException">Thrown when there is no ReferenceRelationship with the specified relationship ID.</exception>
     public void DeleteReferenceRelationship(string id)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(id);
 
         if (Features.GetRequired<IReferenceRelationshipsFeature>().Remove(id))
         {
@@ -90,13 +84,10 @@ public abstract class OpenXmlPartContainer
     /// </summary>
     /// <param name="id">The relationship ID of the ReferenceRelationship.</param>
     /// <returns>Returns the ReferenceRelationship which has the relationship ID. </returns>
-    /// <exception cref="ArgumentNullException">Thrown when the "id" parameter is null.</exception>
     /// <exception cref="KeyNotFoundException">Thrown when there is no ReferenceRelationship with the specified relationship ID.</exception>
     public ReferenceRelationship GetReferenceRelationship(string id)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(id);
 
         if (Features.GetRequired<IReferenceRelationshipsFeature>().TryGetRelationship(id, out var existing))
         {
@@ -130,13 +121,9 @@ public abstract class OpenXmlPartContainer
     /// <param name="relationshipType">The relationship type.</param>
     /// <param name="externalUri">The external URI.</param>
     /// <returns>An ExternalRelationship with the relationship ID. </returns>
-    /// <exception cref="ArgumentNullException">Thrown when "relationshipType" or the "externalUri" is null reference.</exception>
     public ExternalRelationship AddExternalRelationship(string relationshipType, Uri externalUri)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(relationshipType);
-        ArgumentNullException.ThrowIfNull(externalUri);
 
         if (relationshipType == HyperlinkRelationship.RelationshipTypeConst)
         {
@@ -154,15 +141,10 @@ public abstract class OpenXmlPartContainer
     /// <param name="externalUri">The external URI.</param>
     /// <param name="id">The desired relationship ID. </param>
     /// <returns>An ExternalRelationship with the relationship ID. </returns>
-    /// <exception cref="ArgumentNullException">Thrown when "relationshipType" or the "externalUri" is null reference.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the relationship type is hyperlink relationship type (http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink). </exception>
     public ExternalRelationship AddExternalRelationship(string relationshipType, Uri externalUri, string id)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(relationshipType);
-        ArgumentNullException.ThrowIfNull(externalUri);
-        ArgumentNullException.ThrowIfNull(id);
 
         if (relationshipType == HyperlinkRelationship.RelationshipTypeConst)
         {
@@ -176,13 +158,10 @@ public abstract class OpenXmlPartContainer
     /// Deletes the specified external relationship.
     /// </summary>
     /// <param name="externalRelationship">The external relationship to be deleted.</param>
-    /// <exception cref="ArgumentNullException">Thrown when "externalRelationship" is null reference.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the external relationship is not referenced by this part.</exception>
     public void DeleteExternalRelationship(ExternalRelationship externalRelationship)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(externalRelationship);
 
         if (externalRelationship.Id is null || externalRelationship.Container != this)
         {
@@ -201,12 +180,9 @@ public abstract class OpenXmlPartContainer
     /// Deletes the specified ExternalRelationship.
     /// </summary>
     /// <param name="id">The relationship ID of the ExternalRelationship.</param>
-    /// <exception cref="ArgumentNullException">Thrown when the "id" parameter is null.</exception>
     /// <exception cref="KeyNotFoundException">Thrown when there is no ExternalRelationship with the specified relationship ID.</exception>
     public void DeleteExternalRelationship(string id)
     {
-        ArgumentNullException.ThrowIfNull(id);
-
         if (Features.GetRequired<IReferenceRelationshipsFeature>().Remove(id))
         {
             return;
@@ -220,16 +196,13 @@ public abstract class OpenXmlPartContainer
     /// </summary>
     /// <param name="id">The relationship ID of the ExternalRelationship.</param>
     /// <returns>Returns the ExternalRelationship which has the relationship ID. </returns>
-    /// <exception cref="ArgumentNullException">Thrown when the "id" parameter is null.</exception>
     /// <exception cref="KeyNotFoundException">Thrown when there is no ExternalRelationship with the specified relationship ID.</exception>
     public ExternalRelationship GetExternalRelationship(string id)
         => GetRelationship<ExternalRelationship>(id, ExceptionMessages.NoSpecifiedExternalRelationship);
 
-    T GetRelationship<T>(string? id, string errorMessage)
+    T GetRelationship<T>(string id, string errorMessage)
         where T : ReferenceRelationship
     {
-        ArgumentNullException.ThrowIfNull(id);
-
         if (Features.GetRequired<IReferenceRelationshipsFeature>().TryGetRelationship(id, out var existing))
         {
             if (existing is T t)
@@ -263,12 +236,9 @@ public abstract class OpenXmlPartContainer
     /// <param name="hyperlinkUri">The URI of the hyperlink.</param>
     /// <param name="isExternal">Is the hyperlink external to the <see cref="OpenXmlPackage"/>.</param>
     /// <returns>An HyperlinkRelationship with the relationship ID. </returns>
-    /// <exception cref="ArgumentNullException">Thrown when "hyperlinkUri" is null reference.</exception>
     public HyperlinkRelationship AddHyperlinkRelationship(Uri hyperlinkUri, bool isExternal)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(hyperlinkUri);
 
         return Features.GetRequired<IReferenceRelationshipsFeature>().CreateHyperLink(hyperlinkUri, isExternal);
     }
@@ -280,13 +250,9 @@ public abstract class OpenXmlPartContainer
     /// <param name="isExternal">Is the hyperlink external to the <see cref="OpenXmlPackage"/>.</param>
     /// <param name="id">The desired relationship ID. </param>
     /// <returns>An HyperlinkRelationship with the relationship ID. </returns>
-    /// <exception cref="ArgumentNullException">Thrown when "hyperlinkUri" or "id" is null reference.</exception>
     public HyperlinkRelationship AddHyperlinkRelationship(Uri hyperlinkUri, bool isExternal, string id)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(hyperlinkUri);
-        ArgumentNullException.ThrowIfNull(id);
 
         return Features.GetRequired<IReferenceRelationshipsFeature>().CreateHyperLink(hyperlinkUri, isExternal, id);
     }
@@ -312,14 +278,11 @@ public abstract class OpenXmlPartContainer
     /// </summary>
     /// <param name="mediaDataPart">The target <see cref="MediaDataPart"/> of the reference relationship.</param>
     /// <returns>An new <see cref="DataPartReferenceRelationship"/>. </returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="mediaDataPart"/> is null reference.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the specified <paramref name="mediaDataPart"/> is not in this document.</exception>
     internal T AddDataPartReferenceRelationship<T>(MediaDataPart mediaDataPart)
         where T : DataPartReferenceRelationship
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(mediaDataPart);
 
         if (mediaDataPart.OpenXmlPackage != InternalOpenXmlPackage)
         {
@@ -335,16 +298,11 @@ public abstract class OpenXmlPartContainer
     /// <param name="mediaDataPart">The target <see cref="MediaDataPart"/> of the reference relationship.</param>
     /// <param name="id">The desired relationship ID. </param>
     /// <returns>An new <see cref="DataPartReferenceRelationship"/> with the relationship ID. </returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="mediaDataPart"/> is null reference.</exception>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="id"/> is null reference.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the specified <paramref name="mediaDataPart"/> is not in this document.</exception>
     internal T AddDataPartReferenceRelationship<T>(MediaDataPart mediaDataPart, string id)
         where T : DataPartReferenceRelationship
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(mediaDataPart);
-        ArgumentNullException.ThrowIfNull(id);
 
         if (mediaDataPart.OpenXmlPackage != InternalOpenXmlPackage)
         {
@@ -366,11 +324,8 @@ public abstract class OpenXmlPartContainer
     /// </summary>
     /// <param name="dataPartReferenceRelationship">The <see cref="DataPartReferenceRelationship"/>.</param>
     /// <returns>The same <see cref="DataPartReferenceRelationship"/>. </returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="dataPartReferenceRelationship"/> is null reference.</exception>
     internal DataPartReferenceRelationship AddDataPartReferenceRelationship(DataPartReferenceRelationship dataPartReferenceRelationship)
     {
-        ArgumentNullException.ThrowIfNull(dataPartReferenceRelationship);
-
         var dataPart = dataPartReferenceRelationship.DataPart;
 
         return Features.GetRequired<IReferenceRelationshipsFeature>()
@@ -407,8 +362,6 @@ public abstract class OpenXmlPartContainer
     {
         ThrowIfObjectDisposed();
 
-        ArgumentNullException.ThrowIfNull(id);
-
         if (ChildrenRelationshipParts.TryGetPart(id, out var part))
         {
             return part;
@@ -428,8 +381,6 @@ public abstract class OpenXmlPartContainer
     {
         ThrowIfObjectDisposed();
 
-        ArgumentNullException.ThrowIfNull(id);
-
         return ChildrenRelationshipParts.TryGetPart(id, out part);
     }
 
@@ -438,13 +389,10 @@ public abstract class OpenXmlPartContainer
     /// </summary>
     /// <param name="part">The part.</param>
     /// <returns>The relationship ID of the part.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "part" is null reference.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part does not exist.</exception>
     public string GetIdOfPart(OpenXmlPart part)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(part);
 
         if (ChildrenRelationshipParts.Contains(part))
         {
@@ -466,15 +414,11 @@ public abstract class OpenXmlPartContainer
     /// <param name="part">The target part.</param>
     /// <param name="newRelationshipId">The new relationship ID of the part.</param>
     /// <returns>The old relationship ID of the part.</returns>
-    /// <exception cref="ArgumentNullException">Throw when "part" is null reference or the newRelationshipId is null reference.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part does not exist under this part.</exception>
     /// <exception cref="ArgumentException">Thrown when the specified relationship id is already used by another part.</exception>
     public string ChangeIdOfPart(OpenXmlPart part, string newRelationshipId)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(part);
-        ArgumentNullException.ThrowIfNull(newRelationshipId);
 
         if (newRelationshipId.Length == 0)
         {
@@ -523,7 +467,6 @@ public abstract class OpenXmlPartContainer
     /// <typeparam name="T">Derived class from OpenXmlPart.</typeparam>
     /// <param name="part">The part to be added to the document.</param>
     /// <returns>The part added to the document. This is different from the passed in part.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "part" is null reference.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is not allowed to be added.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when one instance of the same type part already exists and multiple instances of that type are not allowed.</exception>
     public virtual T AddPart<T>(T part)
@@ -537,30 +480,21 @@ public abstract class OpenXmlPartContainer
     /// <param name="part">The part to be added to the document.</param>
     /// <param name="id">A unique relationship identifier.</param>
     /// <returns>The part added to the document. This is different from the passed in part.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "part" or the "id" is null reference.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is not allowed to be added.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when one instance of same type part already exists and multiple instances of that type are not allowed.</exception>
     public virtual T AddPart<T>(T part, string id)
-        where T : OpenXmlPart
-    {
-        ArgumentNullException.ThrowIfNull(id);
-
-        return (T)AddPartFrom(part, id);
-    }
+        where T : OpenXmlPart => (T)AddPartFrom(part, id);
 
     /// <summary>
     /// Adds a relationship for the specified part to this part.
     /// </summary>
     /// <param name="targetPart">The part to add relationship for.</param>
     /// <returns>A unique relationship identifier.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "part" or the "id" is null reference.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is no allowed to be added.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when one instance of same type part already exists and multiple instance of that type is not allowed.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the <paramref name="targetPart"/> and this part are not in the same OpenXmlPackage.</exception>
     public string CreateRelationshipToPart(OpenXmlPart targetPart)
     {
-        ArgumentNullException.ThrowIfNull(targetPart);
-
         if (!IsInSamePackage(targetPart))
         {
             throw new InvalidOperationException(ExceptionMessages.PartNotInSamePackage);
@@ -578,15 +512,11 @@ public abstract class OpenXmlPartContainer
     /// <param name="targetPart">The part to add a relationship for.</param>
     /// <param name="id">A unique relationship identifier.</param>
     /// <returns>A unique relationship identifier.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "part" or the "id" is null reference.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is no allowed to be added.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when one instance of same type part already exists and multiple instance of that type is not allowed.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the <paramref name="targetPart"/> and this part are not in the same OpenXmlPackage.</exception>
     public string CreateRelationshipToPart(OpenXmlPart targetPart, string id)
     {
-        ArgumentNullException.ThrowIfNull(targetPart);
-        ArgumentNullException.ThrowIfNull(id);
-
         if (!IsInSamePackage(targetPart))
         {
             throw new InvalidOperationException(ExceptionMessages.PartNotInSamePackage);
@@ -628,15 +558,9 @@ public abstract class OpenXmlPartContainer
     /// <returns>The added part.</returns>
     /// <exception cref="OpenXmlPackageException">When the part is not allowed to be referenced by this part.</exception>
     /// <exception cref="ArgumentOutOfRangeException">When the part is fixed content type and the passed in contentType does not match the defined content type.</exception>
-    /// <exception cref="ArgumentNullException">Thrown when "contentType" is null reference.</exception>
     /// <remarks>Mainly used for adding not-fixed content type part - ImagePart, etc</remarks>
     public virtual T AddNewPart<T>(string contentType, string? id = null)
-        where T : OpenXmlPart
-    {
-        ArgumentNullException.ThrowIfNull(contentType);
-
-        return AddNewPartInternal<T>(contentType, id);
-    }
+        where T : OpenXmlPart => AddNewPartInternal<T>(contentType, id);
 
     /// <summary>
     /// Adds an extended part ( Application specific part ).
@@ -659,10 +583,6 @@ public abstract class OpenXmlPartContainer
     {
         ThrowIfObjectDisposed();
 
-        ArgumentNullException.ThrowIfNull(relationshipType);
-        ArgumentNullException.ThrowIfNull(contentType);
-        ArgumentNullException.ThrowIfNull(targetExt);
-
         var child = new ExtendedPart(relationshipType);
 
         child.CreateInternal(InternalOpenXmlPackage, ThisOpenXmlPart, contentType, targetExt);
@@ -677,12 +597,9 @@ public abstract class OpenXmlPartContainer
     /// </summary>
     /// <param name="id">The relationship ID of the part to be deleted.</param>
     /// <returns>True if the part is successfully removed; otherwise, false. This method also returns false if the part was not found.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "id" is null reference.</exception>
     public bool DeletePart(string id)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(id);
 
         return DeletePartCore(id);
     }
@@ -721,13 +638,10 @@ public abstract class OpenXmlPartContainer
     /// Deletes all the parts which are in the passed in collection from the document.
     /// </summary>
     /// <param name="partsToBeDeleted">The parts to be deleted.</param>
-    /// <exception cref="ArgumentNullException">Thrown when "partsToBeDeleted" is null reference.</exception>
     public void DeleteParts<T>(IEnumerable<T> partsToBeDeleted)
         where T : OpenXmlPart
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(partsToBeDeleted);
 
         var relationshipIds = new List<string>();
 
@@ -940,8 +854,6 @@ public abstract class OpenXmlPartContainer
     {
         ThrowIfObjectDisposed();
 
-        ArgumentNullException.ThrowIfNull(contentType);
-
         if (contentType.Length == 0)
         {
             throw new ArgumentException(ExceptionMessages.StringArgumentEmptyException);
@@ -980,14 +892,11 @@ public abstract class OpenXmlPartContainer
     /// <param name="subPart">The part to be added.</param>
     /// <param name="rId">A unique relationship identifier. null to create new id.</param>
     /// <returns>The added part. May diff with the passed in part.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "subPart" is null reference.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is no allowed to be added.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when one instance of same type part already exists and multiple instance of that type is not allowed.</exception>
     internal virtual OpenXmlPart AddPartFrom(OpenXmlPart subPart, string? rId)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(subPart);
 
         if (subPart.OpenXmlPackage == InternalOpenXmlPackage)
         {
@@ -1043,10 +952,7 @@ public abstract class OpenXmlPartContainer
     /// <param name="part"></param>
     /// <param name="rId">A unique relationship identifier.</param>
     /// <returns>The part added to the parent. Different with the passed in part.</returns>
-    internal OpenXmlPart SetSubPart(OpenXmlPart part, string? rId)
-    {
-        ArgumentNullException.ThrowIfNull(part);
-
+    internal OpenXmlPart SetSubPart(OpenXmlPart part, string? rId) =>
         // only one part has the same relationshipType allowed
         // delete the old one
         // OpenXmlPart child = this.GetSubPart(part.RelationshipType);
@@ -1057,8 +963,7 @@ public abstract class OpenXmlPartContainer
         //    // TODO: should we throw?
         //    this.DeletePart(child);
         // }
-        return AddSubPart(part, rId);
-    }
+        AddSubPart(part, rId);
 
     /// <summary>
     /// Adds the part to the parent.
@@ -1068,8 +973,6 @@ public abstract class OpenXmlPartContainer
     /// <returns>The part added to the parent. Different with the passed in part.</returns>
     internal OpenXmlPart AddSubPart(OpenXmlPart part, string? rId)
     {
-        ArgumentNullException.ThrowIfNull(part);
-
         // check if part is shared
         if (part.OpenXmlPackage == InternalOpenXmlPackage)
         {
@@ -1378,8 +1281,6 @@ public abstract class OpenXmlPartContainer
     {
         ThrowIfObjectDisposed();
 
-        ArgumentNullException.ThrowIfNull(relationshipType);
-
         // there should be only one part of this type
         foreach (var part in ChildrenRelationshipParts.Parts)
         {
@@ -1411,8 +1312,6 @@ public abstract class OpenXmlPartContainer
     internal bool IsChildPart(OpenXmlPart part)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(part);
 
         if (part.OpenXmlPackage != InternalOpenXmlPackage)
         {

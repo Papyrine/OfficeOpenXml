@@ -64,8 +64,6 @@ public class Border :
     /// </summary>
     public void CopyFrom(Border other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         Style = other.Style;
         Width = other.Width;
         Color = other.Color;

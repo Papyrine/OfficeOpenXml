@@ -60,8 +60,6 @@ public class Shading :
     /// </summary>
     public void CopyFrom(Shading other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         BackgroundColor = other.BackgroundColor;
         PatternColor = other.PatternColor;
         Pattern = other.Pattern;

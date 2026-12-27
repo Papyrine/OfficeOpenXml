@@ -17,12 +17,7 @@ public static class Commons
     /// <param name="commentsPart">Target comment include commentsPart</param>
     /// <param name="commentID">Comment ID</param>
     /// <returns>Comment Object</returns>
-    public static Comment GetComment(WordprocessingCommentsPart commentsPart, string commentID)
-    {
-        ArgumentNullException.ThrowIfNull(commentsPart);
-
-        return commentsPart.Comments!.Descendants<Comment>().Single(_ => _.Id == commentID);
-    }
+    public static Comment GetComment(WordprocessingCommentsPart commentsPart, string commentID) => commentsPart.Comments!.Descendants<Comment>().Single(_ => _.Id == commentID);
 
     /// <summary>
     /// CommentEx object, Get support method.

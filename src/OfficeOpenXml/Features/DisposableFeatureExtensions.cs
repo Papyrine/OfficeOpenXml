@@ -11,11 +11,5 @@ public static class DisposableFeatureExtensions
     /// <summary>
     /// Register a disposable for dispose.
     /// </summary>
-    public static void Register(this IDisposableFeature feature, IDisposable disposable)
-    {
-        ArgumentNullException.ThrowIfNull(feature);
-        ArgumentNullException.ThrowIfNull(disposable);
-
-        feature.Register(disposable.Dispose);
-    }
+    public static void Register(this IDisposableFeature feature, IDisposable disposable) => feature.Register(disposable.Dispose);
 }

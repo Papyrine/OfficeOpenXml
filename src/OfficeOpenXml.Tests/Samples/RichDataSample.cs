@@ -18,8 +18,6 @@ public static class RichDataSample
 {
     public static void InsertRichData(string xlsxPath)
     {
-        ArgumentNullException.ThrowIfNull(xlsxPath);
-
         using var spreadsheetDocument = SpreadsheetDocument.Open(xlsxPath, true);
         var workbookPart = spreadsheetDocument.WorkbookPart!;
 

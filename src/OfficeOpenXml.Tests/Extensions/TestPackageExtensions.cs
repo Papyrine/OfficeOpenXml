@@ -12,8 +12,6 @@ public static class TestPackageExtensions
     /// <returns>Return main part of current package.</returns>
     public static OpenXmlPart MainPart(this OpenXmlPackage package)
     {
-        ArgumentNullException.ThrowIfNull(package);
-
         OpenXmlPart? part = package switch
         {
             WordprocessingDocument word => word.MainDocumentPart,

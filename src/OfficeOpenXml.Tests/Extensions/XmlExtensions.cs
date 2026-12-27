@@ -10,9 +10,6 @@ public static class XmlExtensions
 
     public static bool Compare(this XElement left, XElement right)
     {
-        ArgumentNullException.ThrowIfNull(left);
-        ArgumentNullException.ThrowIfNull(right);
-
         // Verify namespace
         if (left.Name.Namespace != right.Name.Namespace || left.Name.LocalName != right.Name.LocalName)
         {

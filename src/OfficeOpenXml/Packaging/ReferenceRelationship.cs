@@ -16,8 +16,6 @@ public abstract class ReferenceRelationship
     /// <param name="packageRelationship">The source PackageRelationship.</param>
     internal protected ReferenceRelationship(PackageRelationship packageRelationship)
     {
-        ArgumentNullException.ThrowIfNull(packageRelationship);
-
         RelationshipType = packageRelationship.RelationshipType;
         Uri = packageRelationship.TargetUri;
         IsExternal = packageRelationship.TargetMode == TargetMode.External;
@@ -33,8 +31,6 @@ public abstract class ReferenceRelationship
     /// <param name="isExternal">A value that indicates whether the target of the relationship is Internal or External to the Package.</param>
     internal protected ReferenceRelationship(Uri targetUri, bool isExternal, string relationshipType, string id)
     {
-        ArgumentNullException.ThrowIfNull(targetUri);
-
         RelationshipType = relationshipType;
         Uri = targetUri;
         Id = id;

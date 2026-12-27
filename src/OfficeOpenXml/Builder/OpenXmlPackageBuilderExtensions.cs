@@ -13,35 +13,20 @@ static class OpenXmlPackageBuilderExtensions
     /// </summary>
     [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
     public static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, Stream stream, PackageOpenMode mode)
-        where TPackage : OpenXmlPackage
-    {
-        ArgumentNullException.ThrowIfNull(builder);
-
-        return builder.Create(new StreamPackageFeature(stream, mode));
-    }
+        where TPackage : OpenXmlPackage => builder.Create(new StreamPackageFeature(stream, mode));
 
     /// <summary>
     /// Opens the <paramref name="file"/> with the given <paramref name="mode"/>.
     /// </summary>
     [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
     public static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, string file, PackageOpenMode mode)
-        where TPackage : OpenXmlPackage
-    {
-        ArgumentNullException.ThrowIfNull(builder);
-
-        return builder.Create(new FilePackageFeature(file, mode));
-    }
+        where TPackage : OpenXmlPackage => builder.Create(new FilePackageFeature(file, mode));
 
     /// <summary>
     /// Opens the <paramref name="package"/>.
     /// </summary>
     public static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, System.IO.Packaging.Package package)
-        where TPackage : OpenXmlPackage
-    {
-        ArgumentNullException.ThrowIfNull(builder);
-
-        return builder.Create(new PackageFeature(package));
-    }
+        where TPackage : OpenXmlPackage => builder.Create(new PackageFeature(package));
 
     internal static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, string file, bool isEditing)
         where TPackage : OpenXmlPackage
@@ -75,13 +60,7 @@ static class OpenXmlPackageBuilderExtensions
     /// Adds the <paramref name="middleware"/> to the builder for initializing a package.
     /// </summary>
     public static IPackageBuilder<TPackage> Use<TPackage>(this IPackageBuilder<TPackage> builder, Action<TPackage, PackageDelegate<TPackage>> middleware)
-        where TPackage : OpenXmlPackage
-    {
-        ArgumentNullException.ThrowIfNull(builder);
-        ArgumentNullException.ThrowIfNull(middleware);
-
-        return builder.Use(next => _ => middleware(_, next));
-    }
+        where TPackage : OpenXmlPackage => builder.Use(next => _ => middleware(_, next));
 
     internal static IPackageBuilder<TPackage> UseSettings<TPackage>(this IPackageBuilder<TPackage> builder, OpenSettings settings)
        where TPackage : OpenXmlPackage

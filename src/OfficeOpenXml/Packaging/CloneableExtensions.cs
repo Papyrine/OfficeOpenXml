@@ -30,13 +30,7 @@ public static class CloneableExtensions
     /// <param name="stream">The IO stream on which to open the OpenXml package.</param>
     /// <returns>The cloned OpenXml package.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Stream stream)
-        where TPackage : OpenXmlPackage
-    {
-        ArgumentNullException.ThrowIfNull(openXmlPackage);
-        ArgumentNullException.ThrowIfNull(stream);
-
-        return openXmlPackage.Clone(stream, openXmlPackage.FileOpenAccess == FileAccess.ReadWrite, openXmlPackage.OpenSettings);
-    }
+        where TPackage : OpenXmlPackage => openXmlPackage.Clone(stream, openXmlPackage.FileOpenAccess == FileAccess.ReadWrite, openXmlPackage.OpenSettings);
 
     /// <summary>
     /// Creates a clone of this OpenXml package, opened on the given stream.
@@ -48,13 +42,7 @@ public static class CloneableExtensions
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>The cloned OpenXml package.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Stream stream, bool isEditable)
-        where TPackage : OpenXmlPackage
-    {
-        ArgumentNullException.ThrowIfNull(openXmlPackage);
-        ArgumentNullException.ThrowIfNull(stream);
-
-        return openXmlPackage.Clone(stream, isEditable, openXmlPackage.OpenSettings);
-    }
+        where TPackage : OpenXmlPackage => openXmlPackage.Clone(stream, isEditable, openXmlPackage.OpenSettings);
 
     /// <summary>
     /// Creates a clone of this OpenXml package, opened on the given stream.
@@ -65,19 +53,14 @@ public static class CloneableExtensions
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>The cloned OpenXml package.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Stream stream, bool isEditable, OpenSettings openSettings)
-        where TPackage : OpenXmlPackage
-    {
-        ArgumentNullException.ThrowIfNull(openXmlPackage);
-        ArgumentNullException.ThrowIfNull(stream);
-
-        return openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
+        where TPackage : OpenXmlPackage =>
+        openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
             .Create()
             .UseSettings(openSettings)
             .Build()
             .Open(stream, PackageOpenMode.Create)
             .CopyFrom(openXmlPackage)
             .Reload(isEditable);
-    }
 
     internal static void Clone<TPackage>(this TPackage source, TPackage destination)
         where TPackage : OpenXmlPackage
@@ -95,8 +78,6 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, string path)
         where TPackage : OpenXmlPackage
     {
-        ArgumentNullException.ThrowIfNull(openXmlPackage);
-
         if (string.IsNullOrEmpty(path))
         {
             throw new ArgumentException($"'{nameof(path)}' cannot be null or empty.", nameof(path));
@@ -118,8 +99,6 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, string path, bool isEditable)
         where TPackage : OpenXmlPackage
     {
-        ArgumentNullException.ThrowIfNull(openXmlPackage);
-
         if (string.IsNullOrEmpty(path))
         {
             throw new ArgumentException($"'{nameof(path)}' cannot be null or empty.", nameof(path));
@@ -138,19 +117,14 @@ public static class CloneableExtensions
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>The cloned document.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, string path, bool isEditable, OpenSettings? openSettings)
-        where TPackage : OpenXmlPackage
-    {
-        ArgumentNullException.ThrowIfNull(openXmlPackage);
-        ArgumentNullException.ThrowIfNull(path);
-
-        return openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
+        where TPackage : OpenXmlPackage =>
+        openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
               .Create()
               .UseSettings(openSettings ?? new())
               .Build()
               .Open(path, PackageOpenMode.Create)
               .CopyFrom(openXmlPackage)
               .Reload(isEditable);
-    }
 
     /// <summary>
     /// Creates a clone of this OpenXml package, opened on the specified instance
@@ -161,13 +135,7 @@ public static class CloneableExtensions
     /// <param name="package">The specified instance of Package.</param>
     /// <returns>The cloned OpenXml package.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Package package)
-        where TPackage : OpenXmlPackage
-    {
-        ArgumentNullException.ThrowIfNull(openXmlPackage);
-        ArgumentNullException.ThrowIfNull(package);
-
-        return openXmlPackage.Clone(package, openXmlPackage.OpenSettings);
-    }
+        where TPackage : OpenXmlPackage => openXmlPackage.Clone(package, openXmlPackage.OpenSettings);
 
     /// <summary>
     /// Creates a clone of this OpenXml package, opened on the specified instance
@@ -178,18 +146,13 @@ public static class CloneableExtensions
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>The cloned OpenXml package.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Package package, OpenSettings? openSettings)
-        where TPackage : OpenXmlPackage
-    {
-        ArgumentNullException.ThrowIfNull(openXmlPackage);
-        ArgumentNullException.ThrowIfNull(package);
-
-        return openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
+        where TPackage : OpenXmlPackage =>
+        openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
               .Create()
               .UseSettings(openSettings ?? new())
               .Build()
               .Open(package)
               .CopyFrom(openXmlPackage);
-    }
 
     static TPackage CopyFrom<TPackage>(this TPackage destination, TPackage source, OpenSettings? settings = null)
         where TPackage : OpenXmlPackage

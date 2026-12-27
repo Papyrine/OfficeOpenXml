@@ -42,8 +42,6 @@ public readonly record struct ImageInfo(ImageFormat Format, int WidthPixels, int
     /// </summary>
     public static bool TryRead(byte[] bytes, out ImageInfo info)
     {
-        ArgumentNullException.ThrowIfNull(bytes);
-
         info = default;
         if (bytes.Length < 24)
         {

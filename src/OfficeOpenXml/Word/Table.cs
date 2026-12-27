@@ -62,8 +62,6 @@ public class Table
     /// </summary>
     public Table AddRow(Action<Row> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(AddRow());
         return this;
     }
@@ -79,8 +77,6 @@ public class Table
     /// </summary>
     public Table Row(params string?[] cells)
     {
-        ArgumentNullException.ThrowIfNull(cells);
-
         var row = AddRow();
         foreach (var cell in cells)
         {
@@ -95,8 +91,6 @@ public class Table
     /// </summary>
     public Table HeaderRow(params string?[] cells)
     {
-        ArgumentNullException.ThrowIfNull(cells);
-
         var row = AddRow();
         row.Header();
         foreach (var cell in cells)
@@ -149,8 +143,6 @@ public class Table
     /// </summary>
     public Table Formatting(Action<TableFormat> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(Format);
         return this;
     }

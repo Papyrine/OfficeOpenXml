@@ -8,13 +8,6 @@ namespace OfficeOpenXml.Packaging.Tests;
 
 public class OpenXmlPartReaderTests
 {
-    [Test]
-    public void ThrowsNull()
-    {
-        Assert.ThrowsExactly<ArgumentNullException>(() => new OpenXmlPartReader(null!));
-        Assert.ThrowsExactly<ArgumentNullException>(() => new OpenXmlPartReader(null!, true));
-    }
-
     [Arguments("<?xml version='1.0' encoding='UTF-8' standalone='yes'?><root/>", "UTF-8", true)]
     [Arguments("<?xml version='1.0' encoding='UTF-32' standalone='yes'?><root/>", "UTF-32", true)]
     [Arguments("<?xml version='1.0' standalone='yes'?><root/>", null, true)]

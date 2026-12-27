@@ -164,16 +164,7 @@ public abstract class OpenXmlSimpleValue<T> : OpenXmlSimpleType
     /// </summary>
     /// <param name="xmlAttribute">The OpenXmlSimpleValue instance.</param>
     /// <returns>The internal value in the OpenXmlSimpleValue class.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when xmlAttribute is null.</exception>
-    public static implicit operator T(OpenXmlSimpleValue<T> xmlAttribute)
-    {
-        if (xmlAttribute is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return xmlAttribute.Value;
-    }
+    public static implicit operator T(OpenXmlSimpleValue<T> xmlAttribute) => xmlAttribute.Value;
 
     /// <inheritdoc />
     public override bool Equals(object? obj)

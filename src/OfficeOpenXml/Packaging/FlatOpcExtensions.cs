@@ -32,8 +32,6 @@ public static class FlatOpcExtensions
     /// </summary>
     public static XDocument ToFlatOpcDocument(this OpenXmlPackage openXmlPackage)
     {
-        ArgumentNullException.ThrowIfNull(openXmlPackage);
-
         XProcessingInstruction? instruction = default;
 
         if (openXmlPackage.Features.Get<IProgrammaticIdentifierFeature>() is { ProgramId: { } progId })

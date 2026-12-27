@@ -28,8 +28,6 @@ public static class OpenXmlElementFunctionalExtensions
     public static TElement With<TElement>(this TElement element, object? content)
         where TElement : OpenXmlElement
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         AddContent(element, content);
         return element;
     }

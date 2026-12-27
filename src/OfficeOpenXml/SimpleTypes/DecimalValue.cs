@@ -56,16 +56,7 @@ public class DecimalValue : OpenXmlComparableSimpleValue<decimal>
     /// <returns>
     /// The converted <see cref="decimal"/> value.
     /// </returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is null.</exception>
-    public static implicit operator decimal(DecimalValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToDecimal(value);
-    }
+    public static implicit operator decimal(DecimalValue value) => ToDecimal(value);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DecimalValue"/> class by implicitly
@@ -91,15 +82,7 @@ public class DecimalValue : OpenXmlComparableSimpleValue<decimal>
     /// A <see cref="DecimalValue"/> object to use to retrieve a <see cref="decimal"/> representation.
     /// </param>
     /// <returns>A <see cref="decimal"/> value that represents a <see cref="DecimalValue"/> object.</returns>
-    public static decimal ToDecimal(DecimalValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static decimal ToDecimal(DecimalValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new DecimalValue(this);
 }

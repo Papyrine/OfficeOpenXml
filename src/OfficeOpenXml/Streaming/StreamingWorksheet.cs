@@ -57,8 +57,6 @@ public sealed class StreamingWorksheet
     /// </exception>
     public async ValueTask WriteRowAsync(Row row, Cancel cancel = default)
     {
-        ArgumentNullException.ThrowIfNull(row);
-
         ThrowIfCompleted();
         document.ThrowIfFinished();
         cancel.ThrowIfCancellationRequested();

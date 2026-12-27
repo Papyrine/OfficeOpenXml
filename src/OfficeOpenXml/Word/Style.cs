@@ -211,8 +211,6 @@ public class Style
     /// </summary>
     public Style Conditional(TableStyleArea area, Action<TableStyleConditional> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(Conditional(area));
         return this;
     }

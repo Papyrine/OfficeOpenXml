@@ -166,8 +166,6 @@ public class Borders :
     /// </summary>
     public void CopyFrom(Borders other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         Top.CopyFrom(other.Top);
         Bottom.CopyFrom(other.Bottom);
         Left.CopyFrom(other.Left);

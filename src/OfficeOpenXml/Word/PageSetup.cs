@@ -187,8 +187,6 @@ public class PageSetup :
     /// </summary>
     public void CopyFrom(PageSetup other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         PageWidth = other.PageWidth;
         PageHeight = other.PageHeight;
         Orientation = other.Orientation;

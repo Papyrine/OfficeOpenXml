@@ -26,8 +26,6 @@ public static class Bookmarks
     /// </remarks>
     public static string Sanitise(string name)
     {
-        ArgumentNullException.ThrowIfNull(name);
-
         var builder = new StringBuilder(name.Length);
         foreach (var character in name)
         {
@@ -79,8 +77,6 @@ public static class Bookmarks
     /// </summary>
     public static bool IsValid(string name)
     {
-        ArgumentNullException.ThrowIfNull(name);
-
         if (name.Length is 0 or > MaxLength ||
             !char.IsLetter(name[0]))
         {

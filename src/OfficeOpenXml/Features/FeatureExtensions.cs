@@ -16,8 +16,6 @@ public static class FeatureExtensions
     /// <returns>The available feature.</returns>
     public static TFeature GetRequired<TFeature>(this IFeatureCollection features)
     {
-        ArgumentNullException.ThrowIfNull(features);
-
         if (features.Get<TFeature>() is TFeature feature)
         {
             return feature;

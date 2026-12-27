@@ -341,9 +341,6 @@ public class OpenXmlPackageTests
     }
 
     [Test]
-    public void IsEncryptedOfficeFile_ThrowsArgumentNullException_ForNullStream() => Assert.ThrowsExactly<ArgumentNullException>(() => OpenXmlPackage.IsEncryptedOfficeFile((Stream) null!));
-
-    [Test]
     public void IsEncryptedOfficeFile_ThrowsArgumentException_ForUnseekableStream()
     {
         var unseekable = new UnseekableStream();

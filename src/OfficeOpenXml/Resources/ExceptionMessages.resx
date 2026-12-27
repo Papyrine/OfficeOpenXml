@@ -183,9 +183,6 @@
   <data name="HyperlinkRelationshipIsNotReferenced" xml:space="preserve">
     <value>The specified ExternalRelationship is not referenced by this part.</value>
   </data>
-  <data name="ImplicitConversionExceptionOnNull" xml:space="preserve">
-    <value>Error in implicit conversion. Cannot convert null object.</value>
-  </data>
   <data name="InnerXmlCannotBeSet" xml:space="preserve">
     <value>This OpenXmlElement's InnerXml cannot be set.</value>
   </data>

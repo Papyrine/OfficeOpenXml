@@ -148,14 +148,6 @@ public class OpenXmlElementFunctionalExtensionsTests
     }
 
     [Test]
-    public void With_NullOpenXmlElement_ArgumentNullExceptionThrown()
-    {
-        Paragraph? paragraph = null;
-
-        Assert.ThrowsExactly<ArgumentNullException>(() => paragraph!.With(new Run()));
-    }
-
-    [Test]
     public async Task With_WildMix_Success()
     {
         var attributeList = GetParagraphAttributes();

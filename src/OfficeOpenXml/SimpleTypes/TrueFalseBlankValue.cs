@@ -39,15 +39,7 @@ public class TrueFalseBlankValue : OpenXmlComparableSimpleValue<bool>
     /// </summary>
     /// <param name="value">The source <see cref="TrueFalseBlankValue"/> to convert.</param>
     /// <returns>The converted <see cref="bool"/> value.</returns>
-    public static implicit operator bool(TrueFalseBlankValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToBoolean(value);
-    }
+    public static implicit operator bool(TrueFalseBlankValue value) => ToBoolean(value);
 
     /// <summary>
     /// Implicitly converts a <see cref="bool"/> value to a TrueFalsBlankValue value.
@@ -68,15 +60,7 @@ public class TrueFalseBlankValue : OpenXmlComparableSimpleValue<bool>
     /// </summary>
     /// <param name="value">A <see cref="TrueFalseBlankValue"/> object to retrieve an internal <see cref="bool"/> representation.</param>
     /// <returns>A <see cref="bool"/> value that represents a <see cref="TrueFalseBlankValue"/> object.</returns>
-    public static bool ToBoolean(TrueFalseBlankValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static bool ToBoolean(TrueFalseBlankValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new TrueFalseBlankValue(this);
 

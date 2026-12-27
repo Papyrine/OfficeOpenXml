@@ -386,15 +386,6 @@ internal class ExceptionMessages {
     }
     
     /// <summary>
-    ///   Looks up a localized string similar to Error in implicit conversion. Cannot convert null object..
-    /// </summary>
-    internal static string ImplicitConversionExceptionOnNull {
-        get {
-            return ResourceManager.GetString("ImplicitConversionExceptionOnNull", resourceCulture);
-        }
-    }
-    
-    /// <summary>
     ///   Looks up a localized string similar to This OpenXmlElement&apos;s InnerXml cannot be set..
     /// </summary>
     internal static string InnerXmlCannotBeSet {

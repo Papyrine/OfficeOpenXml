@@ -113,8 +113,6 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     {
         ThrowIfObjectDisposed();
 
-        ArgumentNullException.ThrowIfNull(part);
-
         if (Features.Get<IMainPartFeature>() is { } mainPart && part.RelationshipType == mainPart.RelationshipType && part.ContentType != mainPart.ContentType)
         {
             throw new ArgumentOutOfRangeException(ExceptionMessages.MainPartIsDifferent);
@@ -140,12 +138,9 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     /// </summary>
     /// <param name="contentType">The content type of the new <see cref="MediaDataPart"/> part.</param>
     /// <returns>The added <see cref="MediaDataPart"/> part.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="contentType"/> is a null reference.</exception>
     public MediaDataPart CreateMediaDataPart(string contentType)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(contentType);
 
         var mediaDataPart = new MediaDataPart(InternalOpenXmlPackage, contentType, extension: null);
 
@@ -160,14 +155,9 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     /// <param name="contentType">The content type of the new <see cref="MediaDataPart"/> part.</param>
     /// <param name="extension">The part name extension (.dat, etc.) of the new <see cref="MediaDataPart"/> part.</param>
     /// <returns>The added <see cref="MediaDataPart"/> part.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="contentType"/> is a null reference.</exception>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="extension"/> is a null reference.</exception>
     public MediaDataPart CreateMediaDataPart(string contentType, string extension)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(contentType);
-        ArgumentNullException.ThrowIfNull(extension);
 
         var mediaDataPart = new MediaDataPart(InternalOpenXmlPackage, contentType, extension);
 
@@ -201,8 +191,6 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     public bool DeletePart(DataPart dataPart)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(dataPart);
 
         if (dataPart.OpenXmlPackage != this)
         {
@@ -456,8 +444,6 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     {
         ThrowIfObjectDisposed();
 
-        ArgumentNullException.ThrowIfNull(reachableParts);
-
         foreach (var part in ChildrenRelationshipParts.Parts)
         {
             if (!reachableParts.ContainsKey(part))
@@ -562,7 +548,6 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     /// <returns>
     /// <c>true</c> if the stream is an encrypted Office file (either OLE Compound File or contains an encrypted package part); otherwise, <c>false</c>.
     /// </returns>
-    /// <exception cref="ArgumentNullException">Thrown if <paramref name="inputStream"/> is null.</exception>
     /// <exception cref="ArgumentException">Thrown if <paramref name="inputStream"/> is not seekable.</exception>
     /// <remarks>
     /// This method checks for the OLE Compound File signature at the start of the stream, which is used for encrypted Office files.
@@ -571,8 +556,6 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     /// </remarks>
     public static bool IsEncryptedOfficeFile(Stream inputStream)
     {
-        ArgumentNullException.ThrowIfNull(inputStream);
-
         if (!inputStream.CanSeek)
         {
             throw new ArgumentException("Stream must be seekable.");
@@ -625,14 +608,11 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     /// <returns>
     /// <c>true</c> if the file is an encrypted Office file (either OLE Compound File or contains an encrypted package part); otherwise, <c>false</c>.
     /// </returns>
-    /// <exception cref="ArgumentNullException">Thrown if <paramref name="filePath"/> is null.</exception>
     /// <remarks>
     /// This method opens the file at the specified path and checks its contents using <see cref="IsEncryptedOfficeFile(Stream)"/>.
     /// </remarks>
     public static bool IsEncryptedOfficeFile(string filePath)
     {
-        ArgumentNullException.ThrowIfNull(filePath);
-
         using var fileStream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
         return IsEncryptedOfficeFile(fileStream);
     }

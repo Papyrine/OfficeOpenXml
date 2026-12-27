@@ -18,8 +18,6 @@ class StreamPackageFeature : PackageFeatureBase,
 
     public StreamPackageFeature(Stream stream, PackageOpenMode openMode, bool isOwned = false)
     {
-        ArgumentNullException.ThrowIfNull(stream);
-
         if (!stream.CanRead)
         {
             throw new OpenXmlPackageException(ExceptionMessages.StreamAccessModeShouldRead);

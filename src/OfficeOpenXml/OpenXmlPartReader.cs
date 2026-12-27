@@ -44,12 +44,7 @@ public class OpenXmlPartReader : OpenXmlReader
     {
     }
 
-    static Stream GetPartStream(OpenXmlPart? openXmlPart)
-    {
-        ArgumentNullException.ThrowIfNull(openXmlPart);
-
-        return openXmlPart.GetStream(FileMode.Open);
-    }
+    static Stream GetPartStream(OpenXmlPart openXmlPart) => openXmlPart.GetStream(FileMode.Open);
 
     /// <summary>
     /// Initializes a new instance of the OpenXmlPartReader class using the supplied OpenXmlPart and Boolean values.
@@ -88,8 +83,6 @@ public class OpenXmlPartReader : OpenXmlReader
     public OpenXmlPartReader(Stream partStream, IFeatureCollection features, OpenXmlPartReaderOptions options)
         : base(options.ReadMiscellaneousNodes)
     {
-        ArgumentNullException.ThrowIfNull(partStream);
-
         resolver = features.GetRequired<IOpenXmlNamespaceResolver>();
         rootElements = features.GetRequired<IRootElementFeature>();
         xmlReader = CreateReader(partStream, options.CloseStream, options.MaxCharactersInPart, ignoreWhitespace: options.IgnoreWhitespace, out standalone, out encoding);

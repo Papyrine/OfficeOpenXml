@@ -63,12 +63,7 @@ public class OnOffValue : OpenXmlComparableSimpleValue<bool>
     /// </summary>
     /// <param name="value">The <see cref="OnOffValue"/> object to convert.</param>
     /// <returns>The converted <see cref="bool"/> value.</returns>
-    public static implicit operator bool(OnOffValue value)
-    {
-        ArgumentNullException.ThrowIfNull(value);
-
-        return ToBoolean(value);
-    }
+    public static implicit operator bool(OnOffValue value) => ToBoolean(value);
 
     /// <summary>
     /// Implicitly converts a <see cref="bool"/> value to an <see cref="OnOffValue"/> value.
@@ -89,13 +84,5 @@ public class OnOffValue : OpenXmlComparableSimpleValue<bool>
     /// </summary>
     /// <param name="value">A <see cref="OnOffValue"/> object to retrieve an internal <see cref="bool"/> representation.</param>
     /// <returns>A <see cref="bool"/> value that represents a <see cref="OnOffValue"/> object.</returns>
-    public static bool ToBoolean(OnOffValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static bool ToBoolean(OnOffValue value) => value.Value;
 }

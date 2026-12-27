@@ -92,8 +92,6 @@ public class Styles :
     /// </summary>
     public Style Add(StyleKind kind, string id, string? name, Action<Style> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         var style = Add(kind, id, name);
         configure(style);
         return style;
@@ -124,8 +122,6 @@ public class Styles :
     /// </summary>
     public Styles EnsureBuiltIn(params BuiltInStyle[] styles)
     {
-        ArgumentNullException.ThrowIfNull(styles);
-
         foreach (var style in styles)
         {
             EnsureBuiltIn(style);

@@ -88,8 +88,6 @@ public class RowFormat :
     /// </summary>
     public void CopyFrom(RowFormat other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         Height = other.Height;
         HeightRule = other.HeightRule;
         IsHeader = other.IsHeader;

@@ -54,16 +54,7 @@ public class IntegerValue : OpenXmlComparableSimpleValue<long>
     /// <returns>
     /// The converted <see cref="long"/> value.
     /// </returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is <c>null</c>.</exception>
-    public static implicit operator long(IntegerValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToInt64(value);
-    }
+    public static implicit operator long(IntegerValue value) => ToInt64(value);
 
     /// <summary>
     /// Implicitly converts the specified <see cref="long"/> value to an <see cref="IntegerValue"/> class.
@@ -86,15 +77,7 @@ public class IntegerValue : OpenXmlComparableSimpleValue<long>
     /// An <see cref="IntegerValue"/> object used to retrieve an <see cref="long"/> representation.
     /// </param>
     /// <returns>An <see cref="long"/> value that represents an <see cref="IntegerValue"/> object.</returns>
-    public static long ToInt64(IntegerValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static long ToInt64(IntegerValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new IntegerValue(this);
 }

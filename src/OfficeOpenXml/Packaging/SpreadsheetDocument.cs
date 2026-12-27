@@ -72,7 +72,6 @@ public partial class SpreadsheetDocument
     /// <param name="path">The path and file name of the target SpreadsheetDocument.</param>
     /// <param name="type">The type of the SpreadsheetDocument.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "path" is null reference.</exception>
     public static SpreadsheetDocument Create(string path, SpreadsheetDocumentType type)
         => Create(path, type, true);
 
@@ -82,7 +81,6 @@ public partial class SpreadsheetDocument
     /// <param name="stream">The IO stream on which to create the SpreadsheetDocument.</param>
     /// <param name="type">The type of the SpreadsheetDocument.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "stream" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "stream" is not opened with Write access.</exception>
     public static SpreadsheetDocument Create(Stream stream, SpreadsheetDocumentType type)
         => Create(stream, type, true);
@@ -93,7 +91,6 @@ public partial class SpreadsheetDocument
     /// <param name="package">The specified OpenXml package.</param>
     /// <param name="type">The type of the SpreadsheetDocument.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "package" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "package" is not opened with Write access.</exception>
     public static SpreadsheetDocument Create(Package package, SpreadsheetDocumentType type)
         => Create(package, type, true);
@@ -105,7 +102,6 @@ public partial class SpreadsheetDocument
     /// <param name="type">The type of the SpreadsheetDocument.</param>
     /// <param name="autoSave">Whether to auto save the created document.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "path" is null reference.</exception>
     public static SpreadsheetDocument Create(string path, SpreadsheetDocumentType type, bool autoSave)
         => CreateDefaultBuilder()
             .Use(package =>
@@ -123,7 +119,6 @@ public partial class SpreadsheetDocument
     /// <param name="type">The type of the SpreadsheetDocument.</param>
     /// <param name="autoSave">Whether to auto save the created document.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "stream" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "stream" is not opened with Write access.</exception>
     public static SpreadsheetDocument Create(Stream stream, SpreadsheetDocumentType type, bool autoSave)
         => CreateDefaultBuilder()
@@ -142,7 +137,6 @@ public partial class SpreadsheetDocument
     /// <param name="type">The type of the SpreadsheetDocument.</param>
     /// <param name="autoSave">Whether to auto save the created document.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "package" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "package" is not opened with Write access.</exception>
     public static SpreadsheetDocument Create(Package package, SpreadsheetDocumentType type, bool autoSave)
         => CreateDefaultBuilder()
@@ -160,15 +154,11 @@ public partial class SpreadsheetDocument
     /// </summary>
     /// <param name="path">The path and file name of the template.</param>
     /// <returns>The new SpreadsheetDocument based on and linked to the template.</returns>
-    public static SpreadsheetDocument CreateFromTemplate(string path)
-    {
-        ArgumentNullException.ThrowIfNull(path);
-
-        return CreateDefaultBuilder()
+    public static SpreadsheetDocument CreateFromTemplate(string path) =>
+        CreateDefaultBuilder()
             .Build()
             .WithTemplate(path, SpreadsheetDocumentType.Workbook)
             .Open();
-    }
 
     /// <summary>
     /// Creates a new instance of the SpreadsheetDocument class from the specified file.
@@ -177,7 +167,6 @@ public partial class SpreadsheetDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "path" is null reference.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML SpreadsheetDocument.</exception>
     /// <exception cref="ArgumentException">Thrown when specified to process the markup compatibility but the given target FileFormatVersion is incorrect.</exception>
     public static SpreadsheetDocument Open(string path, bool isEditable, OpenSettings openSettings)
@@ -193,7 +182,6 @@ public partial class SpreadsheetDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "stream" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "stream" is not opened with Read (ReadWrite) access.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML SpreadsheetDocument.</exception>
     /// <exception cref="ArgumentException">Thrown when specified to process the markup compatibility but the given target FileFormatVersion is incorrect.</exception>
@@ -209,7 +197,6 @@ public partial class SpreadsheetDocument
     /// <param name="package">The specified OpenXml package.</param>
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when package is a null reference.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when package is not opened with read access.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not a valid Open XML document.</exception>
     /// <exception cref="ArgumentException">Thrown when specified to process the markup compatibility but the given target FileFormatVersion is incorrect.</exception>
@@ -225,7 +212,6 @@ public partial class SpreadsheetDocument
     /// <param name="path">The path and file name of the target SpreadsheetDocument.</param>
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "path" is null reference.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML SpreadsheetDocument.</exception>
     public static SpreadsheetDocument Open(string path, bool isEditable)
         => Open(path, isEditable, new());
@@ -236,7 +222,6 @@ public partial class SpreadsheetDocument
     /// <param name="stream">The IO stream on which to open the SpreadsheetDocument.</param>
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "stream" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "stream" is not opened with Read (ReadWrite) access.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML SpreadsheetDocument.</exception>
     public static SpreadsheetDocument Open(Stream stream, bool isEditable)
@@ -247,7 +232,6 @@ public partial class SpreadsheetDocument
     /// </summary>
     /// <param name="package">The specified OpenXml package.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when "package" is null reference.</exception>
     /// <exception cref="IOException">Thrown when "package" is not opened with Read (ReadWrite) access.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML SpreadsheetDocument.</exception>
     public static SpreadsheetDocument Open(Package package)
@@ -273,12 +257,9 @@ public partial class SpreadsheetDocument
     /// <returns>The added part.</returns>
     /// <exception cref="OpenXmlPackageException">When the part is not allowed to be referenced by this part.</exception>
     /// <exception cref="ArgumentOutOfRangeException">When the part is fixed content type and the passed in contentType does not match the defined content type.</exception>
-    /// <exception cref="ArgumentNullException">Thrown when "contentType" is null reference.</exception>
     /// <remarks>Mainly used for adding not-fixed content type part - ImagePart, etc.</remarks>
     public override T AddNewPart<T>(string contentType, string? id)
     {
-        ArgumentNullException.ThrowIfNull(contentType);
-
         if (typeof(WorkbookPart).GetTypeInfo().IsAssignableFrom(typeof(T).GetTypeInfo()) && contentType != Features.GetRequired<IMainPartFeature>().ContentType)
         {
             throw new OpenXmlPackageException(ExceptionMessages.ErrorContentType);

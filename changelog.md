@@ -5,7 +5,8 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 ## 0.4.0
 
 - Using anything in `OfficeOpenXml.Linq.P188`, the names of the elements of modern PowerPoint comments, no longer throws a `TypeInitializationException`.
-- Copying a null `Base64BinaryValue` with `new Base64BinaryValue(source)` now throws an `ArgumentNullException`, as the other simple types do. It gave an empty value before.
+- Copying a null `Base64BinaryValue` with `new Base64BinaryValue(source)` now throws, as the other simple types do. It gave an empty value before.
+- A parameter that isn't marked as nullable is no longer checked for null. The compiler already warns about passing null to it when nullable is enabled, so enable that. Without it, null usually causes a `NullReferenceException` where it was an `ArgumentNullException`, or an `InvalidOperationException` when a null simple type such as `BooleanValue` is converted to its value. It can also go unnoticed until later.
 - Some parameters that already accepted null are now also marked as nullable, such as the attributes of `OpenXmlWriter.WriteStartElement` and the namespace of `OpenXmlElement.GetAttribute`. What they do with null is the same. A class that overrides one of these methods gets a nullable warning until its parameters are marked as nullable too.
 - The compiler now only warns that the result of `RemoveChild` can be null when the child to remove can be. It always did before. `ReplaceChild` on an `OpenXmlElement` never got that warning, and now gets it when the child to replace can be null.
 - On .NET Framework, `OfficeOpenXml` now depends on the `Microsoft.Bcl.HashCode` package. It had no dependencies there before.

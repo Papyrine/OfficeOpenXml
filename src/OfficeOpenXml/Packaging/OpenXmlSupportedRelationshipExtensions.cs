@@ -32,8 +32,6 @@ public static class OpenXmlSupportedRelationshipExtensions
     static T DoInitPart<T>(OpenXmlPartContainer parent, T childPart, string contentType, string? id = null)
         where T : OpenXmlPart
     {
-        ArgumentNullException.ThrowIfNull(parent);
-
         parent.InitPart(childPart, contentType, id);
 
         return childPart;

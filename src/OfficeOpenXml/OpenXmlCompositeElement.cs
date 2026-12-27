@@ -35,8 +35,6 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     protected OpenXmlCompositeElement(IEnumerable<OpenXmlElement> childrenElements)
         : this()
     {
-        ArgumentNullException.ThrowIfNull(childrenElements);
-
         foreach (var child in childrenElements)
         {
             AppendChild(child);
@@ -50,8 +48,6 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     protected OpenXmlCompositeElement(params OpenXmlElement[] childrenElements)
         : this()
     {
-        ArgumentNullException.ThrowIfNull(childrenElements);
-
         foreach (var child in childrenElements)
         {
             AppendChild(child);
@@ -525,8 +521,6 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         {
             return null;
         }
-
-        ArgumentNullException.ThrowIfNull(newChild);
 
         if (oldChild.Parent != this)
         {

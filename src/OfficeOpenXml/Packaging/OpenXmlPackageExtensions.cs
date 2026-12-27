@@ -13,8 +13,6 @@ public static class OpenXmlPackageExtensions
     /// </summary>
     public static IEnumerable<OpenXmlPart> GetAllParts(this OpenXmlPackage package)
     {
-        ArgumentNullException.ThrowIfNull(package);
-
         var visited = new HashSet<OpenXmlPart>();
         var queue = new Queue<OpenXmlPart>();
 

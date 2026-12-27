@@ -89,12 +89,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         objA.InnerText = specialValuetrue;
         await SimpleValueValidTest(objA, true, specialValuetrue);
 
-        objA = null;
-        await Assert.That(() => new BooleanValue(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (bool) objA!; }).Throws<InvalidOperationException>();
-
         objA = new()
         {
             InnerText = invalidValueFalse
@@ -183,12 +177,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
-        objA = null;
-        await Assert.That(() => new ByteValue(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (byte) objA!; }).Throws<InvalidOperationException>();
-
         objA = new()
         {
             InnerText = invalidValue
@@ -240,12 +228,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         objB = objA;
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
-
-        objA = null;
-        await Assert.That(() => new SByteValue(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (sbyte) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -299,12 +281,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
-        objA = null;
-        await Assert.That(() => new UInt16Value(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (ushort) objA!; }).Throws<InvalidOperationException>();
-
         objA = new()
         {
             InnerText = invalidValue
@@ -356,12 +332,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         objB = objA;
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
-
-        objA = null;
-        await Assert.That(() => new UInt32Value(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (uint) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -415,12 +385,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
-        objA = null;
-        await Assert.That(() => new Int32Value(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (int) objA!; }).Throws<InvalidOperationException>();
-
         objA = new()
         {
             InnerText = invalidValue
@@ -472,12 +436,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         objB = objA;
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
-
-        objA = null;
-        await Assert.That(() => new UInt64Value(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (ulong) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -534,12 +492,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
             await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
         }
 
-        objA = null;
-        await Assert.That(() => new Int64Value(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (long) objA!; }).Throws<InvalidOperationException>();
-
         objA = new()
         {
             InnerText = invalidValue
@@ -594,12 +546,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
             await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
             await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
         }
-
-        objA = null;
-        await Assert.That(() => new IntegerValue(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (long) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -663,12 +609,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         objB = objA;
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
-
-        objA = null;
-        await Assert.That(() => new DecimalValue(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (decimal) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -767,12 +707,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         objB = objA;
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
-
-        objA = null;
-        await Assert.That(() => new SingleValue(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (float) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -905,12 +839,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
-        objA = null;
-        await Assert.That(() => new DoubleValue(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (double) objA!; }).Throws<InvalidOperationException>();
-
         objA = new()
         {
             InnerText = invalidStringValue
@@ -1000,12 +928,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         objB = objA;
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
-
-        objA = null;
-        await Assert.That(() => new DateTimeValue(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (DateTime) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {

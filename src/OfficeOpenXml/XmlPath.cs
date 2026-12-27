@@ -18,8 +18,6 @@ public class XmlPath
     /// </param>
     public XmlPath(OpenXmlElement element)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         PartUri = element.GetPartUri();
         XPath = TryBuildXPath(GetElements(element), out var namespaces);
 
@@ -40,8 +38,6 @@ public class XmlPath
     /// <param name="part">The <see cref="OpenXmlPart"/>.</param>
     public XmlPath(OpenXmlPart part)
     {
-        ArgumentNullException.ThrowIfNull(part);
-
         PartUri = part.Uri;
         XPath = string.Empty;
 

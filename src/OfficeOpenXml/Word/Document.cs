@@ -107,8 +107,6 @@ public sealed partial class Document :
     /// </remarks>
     public static Document OpenForAppend(byte[] bytes)
     {
-        ArgumentNullException.ThrowIfNull(bytes);
-
         var stream = new MemoryStream();
         stream.Write(bytes, 0, bytes.Length);
         stream.Position = 0;

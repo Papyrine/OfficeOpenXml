@@ -96,8 +96,6 @@ public sealed class OpenXmlPackageWriter :
     /// </summary>
     public OpenXmlPartEntry CreatePart(Uri partUri, string contentType)
     {
-        ArgumentNullException.ThrowIfNull(partUri);
-
         ThrowIfFinished();
 
         currentEntry?.Dispose();
@@ -122,12 +120,7 @@ public sealed class OpenXmlPackageWriter :
     /// Creates a new part, writes the given element tree as its content,
     /// and closes the part in one call.
     /// </summary>
-    public void WritePart(Uri partUri, string contentType, OpenXmlElement rootElement, IEnumerable<PartRelationship>? relationships = null)
-    {
-        ArgumentNullException.ThrowIfNull(rootElement);
-
-        WriteXmlPart(partUri, contentType, rootElement.WriteTo, relationships);
-    }
+    public void WritePart(Uri partUri, string contentType, OpenXmlElement rootElement, IEnumerable<PartRelationship>? relationships = null) => WriteXmlPart(partUri, contentType, rootElement.WriteTo, relationships);
 
     internal void WriteXmlPart(Uri partUri, string contentType, Action<XmlWriter> write, IEnumerable<PartRelationship>? relationships = null)
     {

@@ -125,12 +125,9 @@ public class DataPart
     /// The stream of the part will be truncated at first.
     /// </summary>
     /// <param name="sourceStream">The source stream to be read from.</param>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="sourceStream"/> is a null reference.</exception>
     public void FeedData(Stream sourceStream)
     {
         ThrowIfObjectDisposed();
-
-        ArgumentNullException.ThrowIfNull(sourceStream);
 
         using var targetStream = GetStream(FileMode.Create);
         sourceStream.CopyTo(targetStream);
@@ -222,12 +219,6 @@ public class DataPart
     // create a new part in this package
     private protected DataPart(OpenXmlPackage openXmlPackage, string contentType, Uri partUri)
     {
-        // openXmlPackage, parent can not be all null
-        if (openXmlPackage is null)
-        {
-            throw new ArgumentNullException(ExceptionMessages.PackageRelatedArgumentNullException);
-        }
-
         // set the openXmlPackage so ThrowIfObjectDisposed( ) do not throw.
         this.openXmlPackage = openXmlPackage;
 

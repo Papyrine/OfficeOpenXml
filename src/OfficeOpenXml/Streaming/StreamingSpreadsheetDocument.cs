@@ -104,8 +104,6 @@ public sealed class StreamingSpreadsheetDocument : IAsyncDisposable
     /// </exception>
     public StreamingWorksheet StartWorksheet(WorksheetPart part, bool holdRows = false)
     {
-        ArgumentNullException.ThrowIfNull(part);
-
         ThrowIfFinished();
 
         if (!ReferenceEquals(part.OpenXmlPackage, Document))

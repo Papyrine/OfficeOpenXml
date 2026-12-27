@@ -92,12 +92,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         objA = new();
         await Assert.That(() => { objA.Value = invalidValue3i; }).Throws<ArgumentOutOfRangeException>();
 
-        objA = null;
-        await Assert.That(() => new EnumValue<HeaderFooterValues>(objA!)).Throws<ArgumentNullException>();
-
-        objA = null;
-        await Assert.That(() => { _ = (HeaderFooterValues) objA!; }).Throws<InvalidOperationException>();
-
         objA = new()
         {
             InnerText = invalidNum0
@@ -204,9 +198,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         objB = objA;
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
-
-        objA = null;
-        await Assert.That(() => new ListValue<StringValue>(objA!)).Throws<ArgumentNullException>();
     }
 
     static async Task SimpleValueValidTest1<T>(ListValue<T> oxObj, List<T> expectedValue, string expectedText)
@@ -226,13 +217,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     }
 
     static bool IsSequenceEqual<T1>(ICollection<T1> items, IEnumerable<T1> listB)
-        where T1 : OpenXmlSimpleType, new()
-    {
-        ArgumentNullException.ThrowIfNull(items);
-        ArgumentNullException.ThrowIfNull(listB);
-
-        return items.Select(_ => _.ToString()).SequenceEqual(listB.Select(_ => _.ToString()));
-    }
+        where T1 : OpenXmlSimpleType, new() => items.Select(_ => _.ToString()).SequenceEqual(listB.Select(_ => _.ToString()));
 
     #endregion ListValue
 
@@ -379,9 +364,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         objB = objA;
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
-
-        objA = null;
-        await Assert.That(() => new Base64BinaryValue(objA!)).Throws<ArgumentNullException>();
     }
 
     static async Task SimpleValueValidTest1(Base64BinaryValue oxObj, string expectedValue, string expectedText)
@@ -462,9 +444,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         objB = objA;
         await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
-
-        objA = null;
-        await Assert.That(() => new HexBinaryValue(objA!)).Throws<ArgumentNullException>();
     }
 
     static async Task SimpleValueValidTest(HexBinaryValue oxObj, string expectedValue, string expectedText)
@@ -554,9 +533,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleTypeValueValidTest(objA, true, validValueOn);
         objA.InnerText = validValueOff;
         await SimpleTypeValueValidTest(objA, false, validValueOff);
-
-        objA = null;
-        await Assert.That(() => new OnOffValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = objA;
@@ -660,9 +636,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleTypeValueValidTest(objA, true, validValueTrue);
         objA.InnerText = validValueBlank;
         await SimpleTypeValueValidTest(objA, false, validValueBlank);
-
-        objA = null;
-        await Assert.That(() => new TrueFalseBlankValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
         var val = objA;

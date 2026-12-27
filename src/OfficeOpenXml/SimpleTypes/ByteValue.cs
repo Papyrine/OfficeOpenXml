@@ -56,16 +56,7 @@ public class ByteValue : OpenXmlComparableSimpleValue<byte>
     /// <returns>
     /// The converted <see cref="byte"/> value.
     /// </returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is null.</exception>
-    public static implicit operator byte(ByteValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToByte(value);
-    }
+    public static implicit operator byte(ByteValue value) => ToByte(value);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ByteValue"/> class by implicitly converting
@@ -91,15 +82,7 @@ public class ByteValue : OpenXmlComparableSimpleValue<byte>
     /// A <see cref="ByteValue"/> object to retrieve a <see cref="byte"/> value representation.
     /// </param>
     /// <returns>A <see cref="byte"/> value that represents a <see cref="ByteValue"/> object.</returns>
-    public static byte ToByte(ByteValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static byte ToByte(ByteValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new ByteValue(this);
 }

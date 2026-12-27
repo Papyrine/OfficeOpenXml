@@ -14,8 +14,6 @@ public static class PartEventFeatureExtensions
     /// <param name="package">Package to add the feature to.</param>
     public static void AddPartEventsFeature(this OpenXmlPackage package)
     {
-        ArgumentNullException.ThrowIfNull(package);
-
         if (package.Features.Get<IPartEventsFeature>() is null)
         {
             package.Features.Set<IPartEventsFeature>(new PartEventsFeature());

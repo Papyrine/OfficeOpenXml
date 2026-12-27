@@ -18,8 +18,6 @@ public class WordprocessingDocumentTests : DocumentTests<WordprocessingDocument>
 
     protected override void DuplicateMainPart(WordprocessingDocument source, WordprocessingDocument result)
     {
-        ArgumentNullException.ThrowIfNull(source);
-
         var part = result.AddMainDocumentPart();
         part.Document = (Document)source.MainDocumentPart!.Document!.CloneNode(true);
     }

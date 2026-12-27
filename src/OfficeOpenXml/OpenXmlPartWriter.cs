@@ -29,9 +29,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="encoding">The encoding for the XML stream.</param>
     public OpenXmlPartWriter(OpenXmlPart openXmlPart, Encoding encoding)
     {
-        ArgumentNullException.ThrowIfNull(openXmlPart);
-        ArgumentNullException.ThrowIfNull(encoding);
-
         var partStream = openXmlPart.GetStream(FileMode.Create);
         var settings = new XmlWriterSettings
         {
@@ -49,9 +46,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="settings">The settings for the OpenXmlPartWriter.</param>
     public OpenXmlPartWriter(OpenXmlPart openXmlPart, OpenXmlPartWriterSettings settings)
     {
-        ArgumentNullException.ThrowIfNull(openXmlPart);
-        ArgumentNullException.ThrowIfNull(settings);
-
         var partStream = openXmlPart.GetStream(FileMode.Create);
         XmlWriterSettings xmlWriterSettings = new()
         {
@@ -81,9 +75,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="encoding">The encoding for the XML stream.</param>
     public OpenXmlPartWriter(Stream partStream, Encoding encoding)
     {
-        ArgumentNullException.ThrowIfNull(partStream);
-        ArgumentNullException.ThrowIfNull(encoding);
-
         var settings = new XmlWriterSettings
         {
             CloseOutput = false,
@@ -100,9 +91,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="settings">The settings for the OpenXmlPartWriter.</param>
     public OpenXmlPartWriter(Stream partStream, OpenXmlPartWriterSettings settings)
     {
-        ArgumentNullException.ThrowIfNull(partStream);
-        ArgumentNullException.ThrowIfNull(settings);
-
         XmlWriterSettings xmlWriterSettings = new()
         {
             CloseOutput = settings.CloseOutput,
@@ -142,24 +130,14 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// Writes out a start element tag of the current element of the OpenXmlReader. And write all the attributes of the element.
     /// </summary>
     /// <param name="elementReader">The OpenXmlReader to read from. </param>
-    public override void WriteStartElement(OpenXmlReader elementReader)
-    {
-        ArgumentNullException.ThrowIfNull(elementReader);
-
-        WriteStartElement(elementReader, elementReader.Attributes, elementReader.NamespaceDeclarations);
-    }
+    public override void WriteStartElement(OpenXmlReader elementReader) => WriteStartElement(elementReader, elementReader.Attributes, elementReader.NamespaceDeclarations);
 
     /// <summary>
     /// Writes out a start element tag of the current element of the OpenXmlReader. And write the attributes in attributes.
     /// </summary>
     /// <param name="elementReader">The OpenXmlReader to read from. </param>
     /// <param name="attributes">The attributes to be written, can be null if no attributes.</param>
-    public override void WriteStartElement(OpenXmlReader elementReader, IEnumerable<OpenXmlAttribute>? attributes)
-    {
-        ArgumentNullException.ThrowIfNull(elementReader);
-
-        WriteStartElement(elementReader, attributes, elementReader.NamespaceDeclarations);
-    }
+    public override void WriteStartElement(OpenXmlReader elementReader, IEnumerable<OpenXmlAttribute>? attributes) => WriteStartElement(elementReader, attributes, elementReader.NamespaceDeclarations);
 
     /// <summary>
     /// Writes out a start element tag of the current element of the OpenXmlReader. And write the attributes in attributes.
@@ -169,8 +147,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="namespaceDeclarations">The namespace declarations to be written, can be null if no namespace declarations.</param>
     public override void WriteStartElement(OpenXmlReader elementReader, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations)
     {
-        ArgumentNullException.ThrowIfNull(elementReader);
-
         if (elementReader.IsEndElement)
         {
             throw new ArgumentOutOfRangeException(nameof(elementReader));
@@ -219,8 +195,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="elementObject">The OpenXmlElement object to be written.</param>
     public override void WriteStartElement(OpenXmlElement elementObject)
     {
-        ArgumentNullException.ThrowIfNull(elementObject);
-
         if (elementObject is OpenXmlMiscNode)
         {
             throw new ArgumentOutOfRangeException(nameof(elementObject));
@@ -248,12 +222,7 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// </summary>
     /// <param name="elementObject">The OpenXmlElement object to be written.</param>
     /// <param name="attributes">The attributes to be written, can be null if no attributes.</param>
-    public override void WriteStartElement(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute>? attributes)
-    {
-        ArgumentNullException.ThrowIfNull(elementObject);
-
-        WriteStartElement(elementObject, attributes, elementObject.NamespaceDeclarations);
-    }
+    public override void WriteStartElement(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute>? attributes) => WriteStartElement(elementObject, attributes, elementObject.NamespaceDeclarations);
 
     /// <summary>
     /// Writes out a start tag of the element. And write the attributes in attributes. The attributes of the element will be omitted.
@@ -263,8 +232,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="namespaceDeclarations">The namespace declarations to be written, can be null if no namespace declarations.</param>
     public override void WriteStartElement(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations)
     {
-        ArgumentNullException.ThrowIfNull(elementObject);
-
         if (elementObject is OpenXmlMiscNode)
         {
             throw new ArgumentOutOfRangeException(nameof(elementObject));
@@ -339,8 +306,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="elementObject">The OpenXmlElement object to be written.</param>
     public override void WriteElement(OpenXmlElement elementObject)
     {
-        ArgumentNullException.ThrowIfNull(elementObject);
-
         ThrowIfObjectDisposed();
 
         elementObject.WriteTo(xmlWriter);
@@ -389,8 +354,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="elementObject">The OpenXmlElement object to be written.</param>
     public async override Task WriteStartElementAsync(OpenXmlElement elementObject)
     {
-        ArgumentNullException.ThrowIfNull(elementObject);
-
         if (elementObject is OpenXmlMiscNode)
         {
             throw new ArgumentOutOfRangeException(nameof(elementObject));
@@ -424,12 +387,7 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// </summary>
     /// <param name="elementObject">The OpenXmlElement object to be written.</param>
     /// <param name="attributes">The attributes to be written, can be null if no attributes.</param>
-    public override Task WriteStartElementAsync(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute>? attributes)
-    {
-        ArgumentNullException.ThrowIfNull(elementObject);
-
-        return WriteStartElementAsync(elementObject, attributes, elementObject.NamespaceDeclarations);
-    }
+    public override Task WriteStartElementAsync(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute>? attributes) => WriteStartElementAsync(elementObject, attributes, elementObject.NamespaceDeclarations);
 
     /// <summary>
     /// Asynchronously writes out a start tag of the element. And write the attributes in attributes. The attributes of the element will be omitted.
@@ -439,8 +397,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="namespaceDeclarations">The namespace declarations to be written, can be null if no namespace declarations.</param>
     public async override Task WriteStartElementAsync(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations)
     {
-        ArgumentNullException.ThrowIfNull(elementObject);
-
         if (elementObject is OpenXmlMiscNode)
         {
             throw new ArgumentOutOfRangeException(nameof(elementObject));
@@ -495,8 +451,6 @@ public class OpenXmlPartWriter : OpenXmlWriter
     /// <param name="elementObject">The OpenXmlElement object to be written.</param>
     public async override Task WriteElementAsync(OpenXmlElement elementObject)
     {
-        ArgumentNullException.ThrowIfNull(elementObject);
-
         ThrowIfObjectDisposed();
 
         await WriteStartElementAsync(elementObject).ConfigureAwait(true);

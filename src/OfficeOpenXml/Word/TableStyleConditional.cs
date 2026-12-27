@@ -67,8 +67,6 @@ public class TableStyleConditional :
     /// </summary>
     public void CopyFrom(TableStyleConditional other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         Font.CopyFrom(other.Font);
         ParagraphFormat.CopyFrom(other.ParagraphFormat);
         TableFormat.CopyFrom(other.TableFormat);

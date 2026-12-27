@@ -16,8 +16,6 @@ public static class RandomNumberGeneratorFeatureExtensions
     [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposable on package")]
     public static void AddRandomNumberGeneratorFeature(this OpenXmlPackage package)
     {
-        ArgumentNullException.ThrowIfNull(package);
-
         if (package.Features.Get<IRandomNumberGeneratorFeature>() is null)
         {
             var feature = new RandomNumberGeneratorFeature();

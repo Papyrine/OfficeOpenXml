@@ -199,7 +199,6 @@ public class ElementTreeTests
         await Assert.That(parent.AddChild(null, throwOnError: false)).IsFalse();
         await Assert.That(Names(parent)).IsEqualTo("1");
 
-        Assert.ThrowsExactly<ArgumentNullException>(() => parent.ReplaceChild(null!, child));
         Assert.ThrowsExactly<ArgumentNullException>(() => parent.AddChild(null));
     }
 

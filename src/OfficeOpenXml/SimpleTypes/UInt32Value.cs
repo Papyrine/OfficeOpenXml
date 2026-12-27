@@ -49,16 +49,7 @@ public class UInt32Value : OpenXmlComparableSimpleValue<uint>
     /// </summary>
     /// <param name="value">The <see cref="UInt32Value"/> class to convert.</param>
     /// <returns>The converted <see cref="uint"/> value.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is <c>null</c>.</exception>
-    public static implicit operator uint(UInt32Value value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToUInt32(value);
-    }
+    public static implicit operator uint(UInt32Value value) => ToUInt32(value);
 
     /// <summary>
     /// Implicitly converts a specified <see cref="uint"/> value to a <see cref="UInt32Value"/> class.
@@ -81,15 +72,7 @@ public class UInt32Value : OpenXmlComparableSimpleValue<uint>
     /// A <see cref="UInt32Value"/> object used to retrieve a <see cref="uint"/> value representation.
     /// </param>
     /// <returns>A <see cref="uint"/> value that represents a <see cref="UInt32Value"/> object.</returns>
-    public static uint ToUInt32(UInt32Value value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static uint ToUInt32(UInt32Value value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new UInt32Value(this);
 }

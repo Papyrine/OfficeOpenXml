@@ -131,15 +131,7 @@ public class Base64BinaryValue : StringValue
     /// A <see cref="Base64BinaryValue"/> object used to retrieve a <see cref="string"/> value representation.
     /// </param>
     /// <returns>A <see cref="string"/> value that represents a <see cref="Base64BinaryValue"/> object.</returns>
-    public static string? ToString(Base64BinaryValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static string? ToString(Base64BinaryValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new Base64BinaryValue(this);
 }

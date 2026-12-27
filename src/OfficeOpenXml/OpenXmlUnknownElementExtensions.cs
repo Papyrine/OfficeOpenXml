@@ -16,12 +16,7 @@ public static class OpenXmlUnknownElementExtensions
     /// <param name="container">Container to create unknown element from.</param>
     /// <param name="outerXml">The outer XML of the element.</param>
     /// <returns>A new OpenXmlUnknownElement class.</returns>
-    public static OpenXmlUnknownElement CreateUnknownElement(this OpenXmlPartContainer container, string outerXml)
-    {
-        ArgumentNullException.ThrowIfNull(container);
-
-        return CreateOpenXmlUnknownElement(container.Features, outerXml);
-    }
+    public static OpenXmlUnknownElement CreateUnknownElement(this OpenXmlPartContainer container, string outerXml) => CreateOpenXmlUnknownElement(container.Features, outerXml);
 
     internal static OpenXmlUnknownElement CreateOpenXmlUnknownElement(IFeatureCollection features, string outerXml)
     {

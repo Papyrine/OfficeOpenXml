@@ -37,7 +37,6 @@ public class OpenXmlDomTestBase
     static string GetElementPath(OpenXmlElement element)
     {
         // Log.Comment("get the current element position path");
-        ArgumentNullException.ThrowIfNull(element);
 
         var path = new StringBuilder();
 
@@ -59,11 +58,6 @@ public class OpenXmlDomTestBase
     /// <param name="path">the result element path</param>
     static void GetSameLevelPath(OpenXmlElement element, ref StringBuilder path)
     {
-        if (element is null || path is null)
-        {
-            throw new ArgumentNullException("element|path");
-        }
-
         var position = 0;
 
         var walker = element.PreviousSibling();
@@ -85,8 +79,6 @@ public class OpenXmlDomTestBase
     /// <returns>The <see cref="XElement"/> retrieved from the path</returns>
     static XElement GetXmlElement(string path, OpenXmlPart part)
     {
-        ArgumentNullException.ThrowIfNull(part);
-
         if (string.IsNullOrEmpty(path))
         {
             throw new ArgumentNullException(nameof(path));
@@ -144,11 +136,6 @@ public class OpenXmlDomTestBase
     /// <returns>the corresponding <see cref="XElement"/></returns>
     internal static XElement ConvertToXElement(OpenXmlPart part, OpenXmlElement element)
     {
-        if (part is null || element is null)
-        {
-            throw new ArgumentNullException("part | element");
-        }
-
         var path = GetElementPath(element);
 
         return GetXmlElement(path, part);
@@ -536,8 +523,6 @@ public class OpenXmlDomTestBase
     /// <returns>Return value of <paramref name="PendOp"/></returns>
     internal static async Task<OpenXmlElement> PendOperation(PendChild<OpenXmlElement> pendOp, OpenXmlElement pendee)
     {
-        ArgumentNullException.ThrowIfNull(pendOp);
-
         var result = pendOp(pendee);
 
         await Assert.That(ReferenceEquals(result, pendee)).IsTrue().Because("Returned element is NOT reference equal to pass-in one!");
@@ -646,11 +631,6 @@ public class OpenXmlDomTestBase
     /// <returns>Return value of <paramref name="insertOp"/></returns>
     internal static async Task<OpenXmlElement> InsertOperation(InsertChild<OpenXmlElement> insertOp, OpenXmlElement insertee, OpenXmlElement? refChild)
     {
-        if (insertOp is null || insertee is null)
-        {
-            throw new ArgumentNullException("insertOp|insertee");
-        }
-
         var result = insertOp(insertee, refChild);
 
         await Assert.That(ReferenceEquals(result, insertee)).IsTrue().Because("two elements are not the same");
@@ -2115,12 +2095,7 @@ public class OpenXmlDomTestBase
     /// verify if the specified element has no child element.
     /// </summary>
     /// <param name="targetElement">the element to be checked</param>
-    internal static async Task VerifyNoChildren(XElement targetElement)
-    {
-        ArgumentNullException.ThrowIfNull(targetElement);
-
-        await Assert.That(targetElement.HasElements).IsFalse().Because("Not all children are removed");
-    }
+    internal static async Task VerifyNoChildren(XElement targetElement) => await Assert.That(targetElement.HasElements).IsFalse().Because("Not all children are removed");
 
     /// <summary>
     /// verify if <paramref name="originalElement"/> equals to <paramref name="resultElement"/>'s child at <paramref name="targetPosition"/>.
@@ -2130,11 +2105,6 @@ public class OpenXmlDomTestBase
     /// <param name="targetPosition">If null, compare these two elements. Otherwise, compare the originalElement with resultElement's targetPosition-th child</param>
     internal static async Task VerifyEqual(XElement resultElement, XElement originalElement, int? childPosition)
     {
-        if (resultElement is null || originalElement is null)
-        {
-            throw new ArgumentNullException("one of the arguments passed in is NULL");
-        }
-
         if (childPosition.HasValue && (childPosition.Value < 0 || childPosition.Value >= resultElement.Elements().Count()))
         {
             throw new IndexOutOfRangeException("the child position is out of range");
@@ -2159,11 +2129,6 @@ public class OpenXmlDomTestBase
     internal static void VerifyEqual<T>(IEnumerable<XElement> xElement, IEnumerable<T> oElement, OpenXmlPart part)
         where T : OpenXmlElement
     {
-        if (xElement is null || oElement is null)
-        {
-            throw new ArgumentNullException("one of the arguments passed in is NULL");
-        }
-
         var xElements = xElement.ToList();
         var oElements = oElement.ToList();
 
@@ -2189,11 +2154,6 @@ public class OpenXmlDomTestBase
     /// <param name="targetPosition">the original position of the removed child</param>
     internal static async Task VerifyRemove(XElement resultElement, XElement originalElement, int childPosition)
     {
-        if (resultElement is null || originalElement is null)
-        {
-            throw new ArgumentNullException("resultElement|originalElement");
-        }
-
         if (childPosition < 0 || childPosition >= originalElement.Elements().Count())
         {
             throw new IndexOutOfRangeException("the child position is out of range");
@@ -2223,13 +2183,6 @@ public class OpenXmlDomTestBase
     /// <param name="targetPosition">original position of removed children</param>
     internal static async Task VerifyRemove(XElement resultElement, XElement originalElement, ICollection<int> childrenPosition)
     {
-        if (resultElement is null || originalElement is null)
-        {
-            throw new ArgumentNullException("resultElement|originalElement");
-        }
-
-        ArgumentNullException.ThrowIfNull(childrenPosition);
-
         if (childrenPosition.Min() < 0 || childrenPosition.Max() >= originalElement.Elements().Count())
         {
             throw new IndexOutOfRangeException("Child position is out of range");

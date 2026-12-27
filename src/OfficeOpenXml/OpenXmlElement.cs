@@ -481,8 +481,6 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <exception cref="KeyNotFoundException">When the element does not have the specified attribute.</exception>
     public OpenXmlAttribute GetAttribute(string localName, string? namespaceUri)
     {
-        ArgumentNullException.ThrowIfNull(localName);
-
         // treat null string as empty.
         namespaceUri ??= string.Empty;
 
@@ -692,8 +690,6 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the localName is empty.</exception>
     public void RemoveAttribute(string localName, string? namespaceUri)
     {
-        ArgumentNullException.ThrowIfNull(localName);
-
         // treat null string as empty.
         namespaceUri ??= string.Empty;
 
@@ -751,8 +747,6 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <param name="openXmlAttributes">The attributes to be set on the element.</param>
     public void SetAttributes(IEnumerable<OpenXmlAttribute> openXmlAttributes)
     {
-        ArgumentNullException.ThrowIfNull(openXmlAttributes);
-
         foreach (var attribute in openXmlAttributes)
         {
             SetAttribute(attribute);
@@ -1123,8 +1117,6 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <param name="xmlWriter">The XmlWriter to which to save the current node. </param>
     public virtual void WriteTo(XmlWriter xmlWriter)
     {
-        ArgumentNullException.ThrowIfNull(xmlWriter);
-
         if (XmlParsed)
         {
             // check the namespace mapping defined in this node first. because till now xmlWriter don't know the mapping defined in the current node.
@@ -1160,8 +1152,6 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <param name="newChildren">The list that contains the OpenXmlElement elements to be appended.</param>
     public void Append(IEnumerable<OpenXmlElement> newChildren)
     {
-        ArgumentNullException.ThrowIfNull(newChildren);
-
         foreach (var child in newChildren)
         {
             AppendChild(child);
@@ -1231,13 +1221,10 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// </summary>
     /// <param name="newElement">The new element to insert.</param>
     /// <returns>The inserted element.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when the <paramref name="newElement"/> parameter is a null reference.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the parent is a null reference.</exception>
     public T InsertAfterSelf<T>(T newElement)
         where T : OpenXmlElement
     {
-        ArgumentNullException.ThrowIfNull(newElement);
-
         if (Parent is null)
         {
             throw new InvalidOperationException(ExceptionMessages.ParentIsNull);
@@ -1251,13 +1238,10 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// </summary>
     /// <param name="newElement">The new element to insert.</param>
     /// <returns>The inserted element.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when the <paramref name="newElement"/> parameter is a null reference.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the parent is a null reference.</exception>
     public T InsertBeforeSelf<T>(T newElement)
         where T : OpenXmlElement
     {
-        ArgumentNullException.ThrowIfNull(newElement);
-
         if (Parent is null)
         {
             throw new InvalidOperationException(ExceptionMessages.ParentIsNull);
@@ -1354,24 +1338,14 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// </summary>
     /// <param name="element">The element to compare for order.</param>
     /// <returns>Returns true if the current element appears after the specified element in document order; otherwise returns false.</returns>
-    public bool IsAfter(OpenXmlElement element)
-    {
-        ArgumentNullException.ThrowIfNull(element);
-
-        return GetOrder(this, element) == ElementOrder.After;
-    }
+    public bool IsAfter(OpenXmlElement element) => GetOrder(this, element) == ElementOrder.After;
 
     /// <summary>
     /// Determines if the current element appears before a specified element in document order.
     /// </summary>
     /// <param name="element">The element to compare for order.</param>
     /// <returns>Returns true if the current element appears before the specified element in document order; otherwise returns false.</returns>
-    public bool IsBefore(OpenXmlElement element)
-    {
-        ArgumentNullException.ThrowIfNull(element);
-
-        return GetOrder(this, element) == ElementOrder.Before;
-    }
+    public bool IsBefore(OpenXmlElement element) => GetOrder(this, element) == ElementOrder.Before;
 
     enum ElementOrder
     {
@@ -2543,8 +2517,6 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <returns>The resolved namespace. Returns null (Nothing in Visual Basic) if the prefix cannot be resolved.</returns>
     public string? LookupNamespace(string prefix)
     {
-        ArgumentNullException.ThrowIfNull(prefix);
-
         // first, lookup whether the prefix is defined on itself and any ancestor elements.
         var node = this;
 

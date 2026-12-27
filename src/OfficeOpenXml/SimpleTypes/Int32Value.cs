@@ -108,16 +108,7 @@ public class Int32Value : OpenXmlComparableSimpleValue<int>
     /// <returns>
     /// The converted <see cref="int"/> value.
     /// </returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is <c>null</c>.</exception>
-    public static implicit operator int(Int32Value value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToInt32(value);
-    }
+    public static implicit operator int(Int32Value value) => ToInt32(value);
 
     /// <summary>
     /// Implicitly converts an <see cref="int"/> value to a specified <see cref="Int32Value"/> instance.
@@ -140,15 +131,7 @@ public class Int32Value : OpenXmlComparableSimpleValue<int>
     /// An <see cref="Int32Value"/> object to use to retrieve an <see cref="int"/> representation.
     /// </param>
     /// <returns>An <see cref="int"/> value that represents an <see cref="Int32Value"/> object.</returns>
-    public static int ToInt32(Int32Value value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static int ToInt32(Int32Value value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new Int32Value(this);
 }

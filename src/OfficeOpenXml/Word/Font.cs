@@ -277,8 +277,6 @@ public partial class Font :
     /// </summary>
     public void CopyFrom(Font other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         NameAscii = other.NameAscii;
         NameHighAnsi = other.NameHighAnsi;
         NameComplexScript = other.NameComplexScript;

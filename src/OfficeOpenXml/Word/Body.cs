@@ -34,8 +34,6 @@ public class Body :
     /// </summary>
     public Body AddParagraph(Action<Paragraph> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(AddParagraph());
         return this;
     }
@@ -45,8 +43,6 @@ public class Body :
     /// </summary>
     public Body AddTable(Action<Table> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(AddTable());
         return this;
     }

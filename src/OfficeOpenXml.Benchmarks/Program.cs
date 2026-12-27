@@ -14,8 +14,6 @@ public static class Program
 {
     public static void Main(string[] input)
     {
-        ArgumentNullException.ThrowIfNull(input);
-
         // Not a benchmark: what a loaded worksheet keeps in memory
         if (input is ["retained", ..])
         {

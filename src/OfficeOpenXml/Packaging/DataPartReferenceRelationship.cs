@@ -18,12 +18,7 @@ public class DataPartReferenceRelationship : ReferenceRelationship
     internal protected DataPartReferenceRelationship(DataPart dataPart, string relationshipType, string id)
         : base(GetUri(dataPart), false, relationshipType, id) => DataPart = dataPart;
 
-    static Uri GetUri(DataPart dataPart)
-    {
-        ArgumentNullException.ThrowIfNull(dataPart);
-
-        return dataPart.Uri;
-    }
+    static Uri GetUri(DataPart dataPart) => dataPart.Uri;
 
     /// <summary>
     /// Gets the referenced target DataPart.

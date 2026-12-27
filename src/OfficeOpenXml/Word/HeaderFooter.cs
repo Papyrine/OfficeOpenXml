@@ -44,8 +44,6 @@ public class HeaderFooter :
     /// </summary>
     public HeaderFooter AddParagraph(Action<Paragraph> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(AddParagraph());
         return this;
     }
@@ -55,8 +53,6 @@ public class HeaderFooter :
     /// </summary>
     public HeaderFooter AddTable(Action<Table> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(AddTable());
         return this;
     }

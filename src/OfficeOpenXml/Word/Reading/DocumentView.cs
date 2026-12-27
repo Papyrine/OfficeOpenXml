@@ -55,8 +55,6 @@ public sealed class DocumentView :
     /// </remarks>
     public static DocumentView Of(Document document)
     {
-        ArgumentNullException.ThrowIfNull(document);
-
         document.Flush();
         return new(document.Package, false);
     }

@@ -160,15 +160,7 @@ public class HexBinaryValue : StringValue
     /// A <see cref="HexBinaryValue"/> object used to retrieve a <see cref="string"/> value representation.
     /// </param>
     /// <returns>A <see cref="string"/> value that represents a <see cref="HexBinaryValue"/> object.</returns>
-    public static string? ToString(HexBinaryValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static string? ToString(HexBinaryValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new HexBinaryValue(this);
 }

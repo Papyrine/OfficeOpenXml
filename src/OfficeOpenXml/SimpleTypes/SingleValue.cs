@@ -45,16 +45,7 @@ public class SingleValue : OpenXmlComparableSimpleValue<float>
     /// <returns>
     /// The converted <see cref="float"/> value.
     /// </returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="value"/> is <c>null</c>.</exception>
-    public static implicit operator float(SingleValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return ToSingle(value);
-    }
+    public static implicit operator float(SingleValue value) => ToSingle(value);
 
     /// <summary>
     /// Implicitly converts the specified <see cref="float"/> value to a <see cref="SingleValue"/> object.
@@ -77,15 +68,7 @@ public class SingleValue : OpenXmlComparableSimpleValue<float>
     /// A <see cref="SingleValue"/> object used to retrieve a <see cref="float"/> value representation.
     /// </param>
     /// <returns>A <see cref="float"/> value that represents a <see cref="SingleValue"/> object.</returns>
-    public static float ToSingle(SingleValue value)
-    {
-        if (value is null)
-        {
-            throw new InvalidOperationException(ExceptionMessages.ImplicitConversionExceptionOnNull);
-        }
-
-        return value.Value;
-    }
+    public static float ToSingle(SingleValue value) => value.Value;
 
     private protected override OpenXmlSimpleType CloneImpl() => new SingleValue(this);
 }

@@ -52,8 +52,6 @@ public partial class Paragraph
         ImageWrap wrap = ImageWrap.Inline,
         string? description = null)
     {
-        ArgumentNullException.ThrowIfNull(document);
-
         var format = ImageFormat.Png;
         var intrinsicWidth = Length.Zero;
         var intrinsicHeight = Length.Zero;
@@ -109,8 +107,6 @@ public partial class Paragraph
         ImageWrap wrap = ImageWrap.Inline,
         string? description = null)
     {
-        ArgumentNullException.ThrowIfNull(stream);
-
         using var buffer = new MemoryStream();
         stream.CopyTo(buffer);
         return AddImage(document, buffer.ToArray(), width, height, wrap, description);
@@ -154,8 +150,6 @@ public partial class Paragraph
     /// </remarks>
     public Paragraph AddLink(Document document, string url, string text, string? styleId = "Hyperlink")
     {
-        ArgumentNullException.ThrowIfNull(document);
-
         var relationship = PartRelationships.OwnerOf(element, document)
             .AddHyperlinkRelationship(new(url, UriKind.RelativeOrAbsolute), true);
         var link = new W.Hyperlink
@@ -170,8 +164,6 @@ public partial class Paragraph
     /// </summary>
     public Paragraph AddAnchorLink(Document document, string bookmarkName, string text, string? styleId = "Hyperlink")
     {
-        ArgumentNullException.ThrowIfNull(document);
-
         var link = new W.Hyperlink
         {
             Anchor = bookmarkName
@@ -208,8 +200,6 @@ public partial class Paragraph
     /// </remarks>
     public Paragraph AddBookmark(Document document, string name, Action<Paragraph>? content = null)
     {
-        ArgumentNullException.ThrowIfNull(document);
-
         var id = document.NextBookmarkId();
         AppendElement(
             new W.BookmarkStart
@@ -290,9 +280,6 @@ public partial class Paragraph
     /// </summary>
     public Paragraph AddFootnote(Document document, Action<BlockContainer> content)
     {
-        ArgumentNullException.ThrowIfNull(document);
-        ArgumentNullException.ThrowIfNull(content);
-
         var id = document.AddFootnote(content);
         var reference = new Run
         {

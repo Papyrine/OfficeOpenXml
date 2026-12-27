@@ -66,8 +66,6 @@ public partial class Paragraph
     /// </summary>
     public Paragraph AddRun(Action<Run> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(AddRun());
         return this;
     }
@@ -123,8 +121,6 @@ public partial class Paragraph
     /// </summary>
     public Paragraph Formatting(Action<ParagraphFormat> configure)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-
         configure(Format);
         return this;
     }
@@ -143,8 +139,6 @@ public partial class Paragraph
     /// </summary>
     public Paragraph AppendElement(OpenXmlElement child)
     {
-        ArgumentNullException.ThrowIfNull(child);
-
         element.AppendChild(child);
         PartRelationships.MoveInto(child);
         return this;

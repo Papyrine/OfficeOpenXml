@@ -105,8 +105,6 @@ public class TabStops :
     /// </summary>
     public void CopyFrom(TabStops other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         stops.Clear();
         stops.AddRange(other.stops);
     }

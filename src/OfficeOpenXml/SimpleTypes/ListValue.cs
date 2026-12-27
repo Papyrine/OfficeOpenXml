@@ -33,8 +33,6 @@ public class ListValue<T> : OpenXmlSimpleType,
     /// <param name="list">The list of the values.</param>
     public ListValue(IEnumerable<T> list)
     {
-        ArgumentNullException.ThrowIfNull(list);
-
         this.list = [];
         this.list.CollectionChanged += CollectionChanged;
 
@@ -53,12 +51,7 @@ public class ListValue<T> : OpenXmlSimpleType,
     {
     }
 
-    static ObservableCollection<T> GetItems(ListValue<T> list)
-    {
-        ArgumentNullException.ThrowIfNull(list);
-
-        return list.ParsedItems();
-    }
+    static ObservableCollection<T> GetItems(ListValue<T> list) => list.ParsedItems();
 
     internal override bool IsValid
     {

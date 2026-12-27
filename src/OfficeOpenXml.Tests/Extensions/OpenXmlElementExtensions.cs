@@ -26,8 +26,6 @@ public static class OpenXmlElementExtensions
     /// <returns>Part root element of current element, null if root element is not of OpenXmlPartRootElement.</returns>
     public static OpenXmlPartRootElement? PartRootElement(this OpenXmlElement element)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         if (element is OpenXmlPartRootElement root)
         {
             return root;
@@ -43,8 +41,6 @@ public static class OpenXmlElementExtensions
     /// <returns>index of pass-in element, 0 for root/orphan element</returns>
     public static int Index(this OpenXmlElement element)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         // root/orphan element itself
         if (element.Parent is null)
         {
@@ -61,8 +57,6 @@ public static class OpenXmlElementExtensions
     /// <returns>path to specified element</returns>
     public static string Path(this OpenXmlElement element)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         var path = $@"/{element.LocalName}@{element.Index()}";
 
         return element.Ancestors().Aggregate(path, (s, a) => $@"/{a.LocalName}@{a.Index()}" + s);
@@ -75,8 +69,6 @@ public static class OpenXmlElementExtensions
     /// <returns>name of element in <w:p> format</returns>
     public static string GetFullName(this OpenXmlElement element)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         if (string.IsNullOrEmpty(element.Prefix))
         {
             return element.LocalName;
@@ -108,8 +100,6 @@ public static class OpenXmlElementExtensions
     /// <returns>XName of pass-in OpenXmlElement</returns>
     public static XName GetXName(this OpenXmlElement element)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         XNamespace xns = element.NamespaceUri;
         return xns + element.LocalName;
     }
@@ -119,17 +109,10 @@ public static class OpenXmlElementExtensions
     /// </summary>
     /// <param name="element">OpenXml element to be converted</param>
     /// <returns>XElement for specified OpenXmlElement</returns>
-    public static XElement ToXElement(this OpenXmlElement element)
-    {
-        ArgumentNullException.ThrowIfNull(element);
-
-        return XElement.Parse(element.OuterXml);
-    }
+    public static XElement ToXElement(this OpenXmlElement element) => XElement.Parse(element.OuterXml);
 
     public static OpenXmlElement SetIgnorable(this OpenXmlElement element, string prefix)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         var mc = element.MCAttributes;
         mc ??= new();
 
@@ -148,8 +131,6 @@ public static class OpenXmlElementExtensions
 
     public static OpenXmlElement SetMustUnderstand(this OpenXmlElement element, string prefix)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         var mc = element.MCAttributes;
         mc ??= new();
 
@@ -168,8 +149,6 @@ public static class OpenXmlElementExtensions
 
     public static OpenXmlElement SetPreserveAttributes(this OpenXmlElement element, string qualified)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         var mc = element.MCAttributes;
         mc ??= new();
 
@@ -188,8 +167,6 @@ public static class OpenXmlElementExtensions
 
     public static OpenXmlElement SetPreserveElements(this OpenXmlElement element, string qualified)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         var mc = element.MCAttributes;
         mc ??= new();
 
@@ -208,8 +185,6 @@ public static class OpenXmlElementExtensions
 
     public static OpenXmlElement SetProcessContent(this OpenXmlElement element, string qualified)
     {
-        ArgumentNullException.ThrowIfNull(element);
-
         var mc = element.MCAttributes;
         mc ??= new();
 
@@ -228,8 +203,6 @@ public static class OpenXmlElementExtensions
 
     public static AlternateContentChoice SetRequires(this AlternateContentChoice choice, string prefix)
     {
-        ArgumentNullException.ThrowIfNull(choice);
-
         if (choice.Requires is null)
         {
             choice.Requires = prefix;
