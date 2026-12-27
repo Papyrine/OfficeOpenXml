@@ -93,7 +93,9 @@ public class TableTests
 
         // List to store table rows
         List<TableRow> rows = [tr, tr2];
-        table.TableRows.ToList().Append(new());
+
+        // Adding a row to a copy of the rows doesn't add it to the table
+        table.TableRows.ToList().Add(new());
 
         // Assert
         await Assert.That(table.TableRows).IsNotNull();
