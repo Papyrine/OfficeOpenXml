@@ -1,5 +1,4 @@
-﻿using OfficeOpenXml.Features;
-using OfficeOpenXml.Spreadsheet;
+﻿using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;
 using static OfficeOpenXml.Tests.TestAssets;
 using Bold = OfficeOpenXml.Wordprocessing.Bold;

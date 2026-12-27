@@ -1,4 +1,3 @@
-using System.IO.Packaging;
 using OfficeOpenXml.Streaming;
 
 /// <summary>

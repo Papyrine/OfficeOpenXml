@@ -1,4 +1,4 @@
-using BenchmarkDotNet.Attributes;
+
 
 // ─── File on disk ─────────────────────────────────────────────────────────
 // Both paths are legal against a seekable FileStream. This measures whether

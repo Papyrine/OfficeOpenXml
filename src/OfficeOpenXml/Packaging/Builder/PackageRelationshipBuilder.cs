@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO.Packaging;
-
 /// <summary>
 /// A mutable instance of a package relationship used while building the final relationship
 /// </summary>

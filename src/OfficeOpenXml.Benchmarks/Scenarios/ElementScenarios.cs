@@ -1,5 +1,3 @@
-using System.Xml;
-using BenchmarkDotNet.Attributes;
 #if UPSTREAM
 using DocumentFormat.OpenXml.Wordprocessing;
 using Cell = DocumentFormat.OpenXml.Spreadsheet.Cell;

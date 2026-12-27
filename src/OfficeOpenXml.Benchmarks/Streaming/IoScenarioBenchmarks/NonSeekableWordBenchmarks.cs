@@ -1,4 +1,4 @@
-using BenchmarkDotNet.Attributes;
+
 
 // ─── Non-seekable sink ────────────────────────────────────────────────────
 // The headline scenario: writing a large document to a non-seekable sink

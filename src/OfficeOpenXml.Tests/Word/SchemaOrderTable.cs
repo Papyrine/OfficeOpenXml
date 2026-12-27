@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 /// <summary>
 /// Generates the schema order table <see cref="SchemaOrder"/> ships.
 /// </summary>

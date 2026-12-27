@@ -365,7 +365,7 @@ public class OpenXmlCompositeElementTest
 
         for (var i = 0; i < labels.Length; i++)
         {
-            labels[i] = i.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            labels[i] = i.ToString(CultureInfo.InvariantCulture);
         }
 
         var body = new Body(Paragraphs(labels));

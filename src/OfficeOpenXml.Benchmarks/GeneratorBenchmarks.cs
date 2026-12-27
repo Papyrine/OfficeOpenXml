@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using BenchmarkDotNet.Attributes;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;

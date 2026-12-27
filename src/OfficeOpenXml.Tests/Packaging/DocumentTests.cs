@@ -1,4 +1,3 @@
-using System.IO.Compression;
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;

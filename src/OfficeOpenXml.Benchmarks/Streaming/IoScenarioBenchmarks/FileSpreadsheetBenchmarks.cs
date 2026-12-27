@@ -1,5 +1,3 @@
-using BenchmarkDotNet.Attributes;
-
 [MemoryDiagnoser]
 public class FileSpreadsheetBenchmarks
 {

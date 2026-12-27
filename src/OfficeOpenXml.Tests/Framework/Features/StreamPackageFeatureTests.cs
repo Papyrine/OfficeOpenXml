@@ -33,32 +33,33 @@ public class StreamPackageFeatureTests
         Assert.ThrowsExactly<OpenXmlPackageException>(() => new StreamPackageFeature(stream, mode));
     }
 
-    [Arguments((int)PackageOpenMode.Create, FileAccess.ReadWrite, true)]
-    [Arguments((int)PackageOpenMode.Read, FileAccess.Read, false)]
-    [Arguments((int)PackageOpenMode.ReadWrite, FileAccess.ReadWrite, true)]
+    [Arguments((int) PackageOpenMode.Create, FileAccess.ReadWrite, true)]
+    [Arguments((int) PackageOpenMode.Read, FileAccess.Read, false)]
+    [Arguments((int) PackageOpenMode.ReadWrite, FileAccess.ReadWrite, true)]
     [Test]
     public async Task ValidateCapabilities(int intMode, FileAccess access, bool canSave)
     {
         // Arrange
-        var mode = (PackageOpenMode)intMode;
+        var mode = (PackageOpenMode) intMode;
         using var stream = CreateSimplePackage();
         using var package = new StreamPackageFeature(stream, mode);
 
         IPackageFeature asFeature = package;
         var asPackage = asFeature.Package;
 
-        var canSaveExpected
+
 #if NETFRAMEWORK
-            = canSave;
+        // ReSharper disable once InlineTemporaryVariable
+        var canSaveExpected = canSave;
 #else
-            = false;
+        var canSaveExpected = false;
 #endif
 
-        var largeParts
+
 #if NETFRAMEWORK
-            = true;
+        var largeParts = true;
 #else
-            = false;
+        var largeParts = false;
 #endif
 
         // Act/Assert

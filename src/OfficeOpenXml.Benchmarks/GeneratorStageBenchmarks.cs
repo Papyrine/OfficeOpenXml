@@ -1,5 +1,4 @@
 using System.CodeDom.Compiler;
-using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Engines;
 using OfficeOpenXml.Generator;
 using OfficeOpenXml.Generator.Generators.Elements;

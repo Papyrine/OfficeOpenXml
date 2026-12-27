@@ -1,4 +1,3 @@
-using BenchmarkDotNet.Attributes;
 using OfficeOpenXml.Tests;
 #if UPSTREAM
 using DocumentFormat.OpenXml;

@@ -1,4 +1,3 @@
-using BenchmarkDotNet.Attributes;
 using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 

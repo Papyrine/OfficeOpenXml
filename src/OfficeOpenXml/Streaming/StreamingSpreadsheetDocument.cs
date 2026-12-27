@@ -1,6 +1,5 @@
 using System.Buffers;
 using System.IO.Compression;
-using System.IO.Packaging;
 
 namespace OfficeOpenXml.Streaming;
 

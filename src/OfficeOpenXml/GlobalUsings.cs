@@ -5,4 +5,6 @@ global using System.Runtime.Serialization;
 global using System.Collections.ObjectModel;
 global using System.Diagnostics.CodeAnalysis;
 global using System.Globalization;
+global using System.IO.Packaging;
+global using OfficeOpenXml.Features;
 global using OfficeOpenXml.Validation;

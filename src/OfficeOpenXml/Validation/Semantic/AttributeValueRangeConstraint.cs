@@ -61,8 +61,8 @@ class AttributeValueRangeConstraint : SemanticConstraint
         }
         else
         {
-            minValueString = minValue.ToString(System.Globalization.CultureInfo.CurrentCulture);
-            maxValueString = maxValue.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            minValueString = minValue.ToString(CultureInfo.CurrentCulture);
+            maxValueString = maxValue.ToString(CultureInfo.CurrentCulture);
         }
 
         var subMsg = default(string);

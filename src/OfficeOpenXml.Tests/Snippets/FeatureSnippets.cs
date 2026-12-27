@@ -1,4 +1,3 @@
-using OfficeOpenXml.Features;
 using OfficeOpenXml.Linq;
 using OfficeOpenXml.Wordprocessing;
 
