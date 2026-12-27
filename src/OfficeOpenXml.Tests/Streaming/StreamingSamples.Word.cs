@@ -1,4 +1,3 @@
-using System.IO.Compression;
 using OfficeOpenXml.Streaming;
 using OfficeOpenXml.Wordprocessing;
 

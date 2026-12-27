@@ -145,7 +145,7 @@ public class FeatureSnippets
 
         #endregion
 
-        await Assert.That(paragraph2.ParagraphId).IsNotEqualTo(paragraph1.ParagraphId);
+        await Assert.That(paragraph2.ParagraphId)!.IsNotEqualTo(paragraph1.ParagraphId);
         await Assert.That(shared.Count).IsEqualTo(2);
     }
 

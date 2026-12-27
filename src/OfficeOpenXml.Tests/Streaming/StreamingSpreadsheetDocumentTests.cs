@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.IO.Compression;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Streaming;
 

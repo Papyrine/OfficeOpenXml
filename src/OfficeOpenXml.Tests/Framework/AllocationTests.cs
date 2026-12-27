@@ -1,5 +1,4 @@
 ﻿#if NET
-using OfficeOpenXml.Features;
 using OfficeOpenXml.Wordprocessing;
 using Cell = OfficeOpenXml.Spreadsheet.Cell;
 using CellValue = OfficeOpenXml.Spreadsheet.CellValue;

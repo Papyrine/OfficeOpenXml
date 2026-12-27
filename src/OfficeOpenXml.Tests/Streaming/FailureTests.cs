@@ -1,4 +1,3 @@
-using System.Globalization;
 using OfficeOpenXml.Streaming;
 using W = OfficeOpenXml.Wordprocessing;
 

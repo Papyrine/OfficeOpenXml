@@ -25,7 +25,7 @@ static class OpenXmlPackageBuilderExtensions
     /// <summary>
     /// Opens the <paramref name="package"/>.
     /// </summary>
-    public static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, System.IO.Packaging.Package package)
+    public static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, Package package)
         where TPackage : OpenXmlPackage => builder.Create(new PackageFeature(package));
 
     internal static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, string file, bool isEditing)

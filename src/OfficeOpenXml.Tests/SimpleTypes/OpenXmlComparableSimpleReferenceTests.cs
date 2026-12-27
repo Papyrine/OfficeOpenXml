@@ -149,11 +149,11 @@ public abstract class OpenXmlComparableSimpleReferenceTests<T>
         await Assert.That(NullValue2).IsEqualTo(NullValue1);
         await Assert.That(NullReference2).IsEqualTo(NullReference1);
 
-        await Assert.That(LargeValue).IsNotEqualTo(SmallValue1);
-        await Assert.That(NullValue1).IsNotEqualTo(SmallValue1);
-        await Assert.That(SmallValue1).IsNotEqualTo(NullReference1);
-        await Assert.That(LargeValue).IsNotEqualTo(NullReference1);
-        await Assert.That(NullValue1).IsNotEqualTo(NullReference1);
+        await Assert.That(LargeValue)!.IsNotEqualTo(SmallValue1);
+        await Assert.That(NullValue1)!.IsNotEqualTo(SmallValue1);
+        await Assert.That(SmallValue1)!.IsNotEqualTo(NullReference1);
+        await Assert.That(LargeValue)!.IsNotEqualTo(NullReference1);
+        await Assert.That(NullValue1)!.IsNotEqualTo(NullReference1);
 
         await Assert.That(SmallValue1 <= SmallValue2).IsTrue();
         await Assert.That(SmallValue1 <= LargeValue).IsTrue();
