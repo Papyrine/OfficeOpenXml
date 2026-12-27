@@ -20,5 +20,6 @@ public static partial class P188
     /// </remarks>
     [Obsolete("Unused property, prefer OfficeOpenXml.Linq.P.ext", true)]
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-    public static readonly XName ext = p188 + "ext";
+    // Not from the p188 field: it is in a generated file, which is compiled after this one, so it would still be null here
+    public static readonly XName ext = XName.Get("ext", "http://schemas.microsoft.com/office/powerpoint/2018/8/main");
 }
