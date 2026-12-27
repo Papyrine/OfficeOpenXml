@@ -15,8 +15,11 @@ namespace OfficeOpenXml.Word;
 /// A colour: an explicit RGB value, a reference to a slot in the document theme, or
 /// <see cref="Auto"/> — which lets Word pick, and is what an unset colour means.
 /// </summary>
-public readonly struct Color :
-    IEquatable<Color>
+/// <remarks>
+/// Two colours are equal when they state the same thing the same way. A theme slot and the value it
+/// currently resolves to are not equal.
+/// </remarks>
+public readonly record struct Color
 {
     readonly int rgb;
     readonly ThemeColor theme;
@@ -362,37 +365,6 @@ public readonly struct Color :
     /// Dark grey.
     /// </summary>
     public static readonly Color DarkGray = FromRgb(0xA9A9A9);
-
-    /// <summary>
-    /// Whether the two colours state the same thing the same way. A theme slot and the
-    /// value it currently resolves to are not equal.
-    /// </summary>
-    public bool Equals(Color other) =>
-        isSet == other.isSet &&
-        rgb == other.rgb &&
-        theme == other.theme;
-
-    /// <summary>
-    /// Whether the other object is a value of this type and equal to this one.
-    /// </summary>
-    public override bool Equals(object? obj) =>
-        obj is Color other && Equals(other);
-
-    /// <summary>
-    /// A hash consistent with equality.
-    /// </summary>
-    public override int GetHashCode() =>
-        (isSet, rgb, theme).GetHashCode();
-
-    /// <summary>
-    /// Whether the two colours state the same thing the same way.
-    /// </summary>
-    public static bool operator ==(Color left, Color right) => left.Equals(right);
-
-    /// <summary>
-    /// Whether the two colours differ.
-    /// </summary>
-    public static bool operator !=(Color left, Color right) => !left.Equals(right);
 
     /// <summary>
     /// A readable form, for logs and debugging rather than for the file.

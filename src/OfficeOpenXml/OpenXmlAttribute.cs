@@ -8,7 +8,7 @@ namespace OfficeOpenXml;
 /// <summary>
 /// Represents an Open XML attribute.
 /// </summary>
-public readonly struct OpenXmlAttribute : IEquatable<OpenXmlAttribute>
+public readonly record struct OpenXmlAttribute
 {
     internal OpenXmlAttribute(in OpenXmlQualifiedName qname, string prefix, string? value)
     {
@@ -89,53 +89,15 @@ public readonly struct OpenXmlAttribute : IEquatable<OpenXmlAttribute>
     internal OpenXmlQualifiedName QName { get; }
 
     /// <summary>
-    /// Determines if this instance of an OpenXmlAttribute structure is equal to the specified instance of an OpenXmlAttribute structure.
+    /// Gets the attribute as <c>prefix:name="value"</c>, for logs and debugging. The value isn't escaped.
     /// </summary>
-    /// <param name="other">An instance of an OpenXmlAttribute structure.</param>
-    /// <returns>Returns true if instances are equal; otherwise, returns false.</returns>
-    public bool Equals(OpenXmlAttribute other)
-        => string.Equals(Value, other.Value, StringComparison.Ordinal)
-        && QName.Equals(other.QName)
-        && string.Equals(Prefix, other.Prefix, StringComparison.Ordinal);
-
-    /// <summary>
-    /// Determines if two instances of OpenXmlAttribute structures are equal.
-    /// </summary>
-    /// <param name="attribute1">The first instance of an OpenXmlAttribute structure.</param>
-    /// <param name="attribute2">The second instance of an OpenXmlAttribute structure.</param>
-    /// <returns>Returns true if all corresponding members are equal; otherwise, returns false.</returns>
-    public static bool operator ==(OpenXmlAttribute attribute1, OpenXmlAttribute attribute2)
-        => attribute1.Equals(attribute2);
-
-    /// <summary>
-    /// Determines if two instances of OpenXmlAttribute structures are not equal.
-    /// </summary>
-    /// <param name="attribute1">The first instance of an OpenXmlAttribute structure.</param>
-    /// <param name="attribute2">The second instance of an OpenXmlAttribute structure.</param>
-    /// <returns>Returns true if some corresponding members are different; otherwise, returns false.</returns>
-    public static bool operator !=(OpenXmlAttribute attribute1, OpenXmlAttribute attribute2)
-        => !(attribute1 == attribute2);
-
-    /// <summary>
-    /// Determines whether the specified Object is a OpenXmlAttribute structure and if so, indicates whether it is equal to this instance of an OpenXmlAttribute structure.
-    /// </summary>
-    /// <param name="obj">An Object.</param>
-    /// <returns>Returns true if obj is an OpenXmlAttribute structure and it is equal to this instance of an OpenXmlAttribute structure; otherwise, returns false.</returns>
-    public override bool Equals(object? obj)
-        => obj is OpenXmlAttribute attribute && Equals(attribute);
-
-    /// <summary>
-    /// Gets the hash code for this instance of an OpenXmlAttribute structure.
-    /// </summary>
-    /// <returns>The hash code for this instance of an OpenXmlAttribute structure.</returns>
-    public override int GetHashCode()
+    public override string ToString()
     {
-        var hashcode = default(HashCode);
+        if (string.IsNullOrEmpty(Prefix))
+        {
+            return $"{LocalName}=\"{Value}\"";
+        }
 
-        hashcode.Add(Value);
-        hashcode.Add(QName);
-        hashcode.Add(Prefix);
-
-        return hashcode.ToHashCode();
+        return $"{Prefix}:{LocalName}=\"{Value}\"";
     }
 }

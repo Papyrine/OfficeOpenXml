@@ -157,6 +157,8 @@ The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` tha
 
 `OpenXmlElement.Append(OpenXmlElement)` is from upstream's pull request [#2173](https://github.com/dotnet/Open-XML-SDK/pull/2173), which isn't merged there. Calls with one element use it without a change to the code, and no longer create an array. `Append(null)` no longer compiles, because `null` can now be an element or an array. It did nothing, so remove the call, or cast `null` to `OpenXmlElement?`.
 
+`OpenXmlAttribute`, `IdPartPair` and `FeatureEventArgs` are records. They compare the same as before, and `ToString` now shows what is in them, such as `w:val="1"` for an attribute. Upstream's gives the name of the type.
+
 The package also has an MSBuild file, `OfficeOpenXml.props`. It does nothing unless a project sets `OfficeOpenXmlAliases`, which adds [aliases for the types in `OfficeOpenXml.Word`](Word.md#name-collisions).
 
 ## Removed APIs
@@ -190,18 +192,18 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **8,181** | **8,232** |
+| **This fork: OfficeOpenXml** | **8,180** | **8,231** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 8,995 KB on net472 and 9,047 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 8,993 KB on net472 and 9,044 KB on net10.0. Apps published with native AOT don't include them.
 
 [Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 9,009 KB on net472 and 8,928 KB on net10.0.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 168 KB on net472 and 9 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 169 KB on net472 and 10 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ## Source and build
 

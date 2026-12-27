@@ -6,7 +6,7 @@
 /// </summary>
 [Experimental(ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
-readonly struct OpenXmlNamespace : IComparable<OpenXmlNamespace>, IEquatable<OpenXmlNamespace>
+readonly record struct OpenXmlNamespace : IComparable<OpenXmlNamespace>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="OpenXmlNamespace"/> struct.
@@ -23,9 +23,7 @@ readonly struct OpenXmlNamespace : IComparable<OpenXmlNamespace>, IEquatable<Ope
     /// </summary>
     public bool IsEmpty => string.IsNullOrEmpty(Uri);
 
-    /// <inheritdoc/>
-    public override bool Equals(object? obj) => obj is OpenXmlNamespace ns && Equals(ns);
-
+    // A record would compare the stored values, and then a default instance wouldn't equal one with an empty URI
     /// <inheritdoc/>
     public bool Equals(OpenXmlNamespace other)
         => string.Equals(Uri, other.Uri, StringComparison.Ordinal);
@@ -53,10 +51,6 @@ readonly struct OpenXmlNamespace : IComparable<OpenXmlNamespace>, IEquatable<Ope
     public static implicit operator OpenXmlNamespace(string nsUri) => new(nsUri);
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-    public static bool operator ==(OpenXmlNamespace left, OpenXmlNamespace right) => left.Equals(right);
-
-    public static bool operator !=(OpenXmlNamespace left, OpenXmlNamespace right) => !(left == right);
-
     public static bool operator <(OpenXmlNamespace left, OpenXmlNamespace right) => left.CompareTo(right) < 0;
 
     public static bool operator <=(OpenXmlNamespace left, OpenXmlNamespace right) => left.CompareTo(right) <= 0;

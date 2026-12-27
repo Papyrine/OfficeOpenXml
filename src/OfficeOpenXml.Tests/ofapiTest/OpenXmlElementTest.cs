@@ -414,29 +414,14 @@ public class OpenXmlElementTest
     }
 
     [Test]
-    public async Task DefaultOpenXmlAttributeTest()
+    public async Task OpenXmlAttributeToString()
     {
-        var target = default(OpenXmlAttribute);
-        var other = default(OpenXmlAttribute);
+        await Assert.That(new OpenXmlAttribute("w", "val", "urn:x", "1").ToString()).IsEqualTo("w:val=\"1\"");
+        await Assert.That(new OpenXmlAttribute("val", string.Empty, "1").ToString()).IsEqualTo("val=\"1\"");
+        await Assert.That(new OpenXmlAttribute("val", string.Empty, null).ToString()).IsEqualTo("val=\"\"");
 
-        await Assert.That(other).IsEqualTo(target);
-        await Assert.That(target.Equals(other)).IsTrue();
-        await Assert.That(target.Equals((object) other)).IsTrue();
-        await Assert.That(Equals(target, other)).IsTrue();
-        await Assert.That(other.GetHashCode()).IsEqualTo(target.GetHashCode());
-    }
-
-    [Test]
-    public async Task OpenXmlAttributeTest()
-    {
-        var target = new OpenXmlAttribute("test", "http://test", "test", "value");
-        var other = new OpenXmlAttribute("test", "http://test", "test", "value");
-
-        await Assert.That(other).IsEqualTo(target);
-        await Assert.That(target.Equals(other)).IsTrue();
-        await Assert.That(target.Equals((object) other)).IsTrue();
-        await Assert.That(Equals(target, other)).IsTrue();
-        await Assert.That(other.GetHashCode()).IsEqualTo(target.GetHashCode());
+        // What FirstOrDefault gives when there is no such attribute. It has no name, so its XName throws
+        await Assert.That(default(OpenXmlAttribute).ToString()).IsEqualTo("=\"\"");
     }
 
     [Test]

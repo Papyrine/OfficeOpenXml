@@ -11,8 +11,7 @@ namespace OfficeOpenXml.Word;
 /// them in one type is what stops <c>Width = "5000"</c> from being a coin toss, and is why the
 /// fiftieths-of-a-percent encoding never has to appear at a call site.
 /// </remarks>
-public readonly struct Width :
-    IEquatable<Width>
+public readonly record struct Width
 {
     Width(WidthUnit unit, double value)
     {
@@ -86,34 +85,6 @@ public readonly struct Width :
     // Word encodes a percentage as fiftieths of a percent, so 100% is 5000.
     internal int FiftiethsOfAPercent =>
         (int) System.Math.Round(Value * 50, MidpointRounding.AwayFromZero);
-
-    /// <summary>
-    /// Whether the two widths state the same thing in the same unit.
-    /// </summary>
-    public bool Equals(Width other) =>
-        Unit == other.Unit && Value.Equals(other.Value);
-
-    /// <summary>
-    /// Whether the other object is a value of this type and equal to this one.
-    /// </summary>
-    public override bool Equals(object? obj) =>
-        obj is Width other && Equals(other);
-
-    /// <summary>
-    /// A hash consistent with equality.
-    /// </summary>
-    public override int GetHashCode() =>
-        (Unit, Value).GetHashCode();
-
-    /// <summary>
-    /// Whether the two widths state the same thing in the same unit.
-    /// </summary>
-    public static bool operator ==(Width left, Width right) => left.Equals(right);
-
-    /// <summary>
-    /// Whether the two widths differ.
-    /// </summary>
-    public static bool operator !=(Width left, Width right) => !left.Equals(right);
 
     /// <summary>
     /// A readable form, for logs and debugging rather than for the file.

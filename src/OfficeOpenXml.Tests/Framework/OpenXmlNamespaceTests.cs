@@ -117,6 +117,24 @@ public class OpenXmlNamespaceTests
     }
 
     [Test]
+    public async Task DefaultNamespaceEqualsAnEmptyOne()
+    {
+        var empty = new OpenXmlNamespace(string.Empty);
+
+        await Assert.That(default(OpenXmlNamespace) == empty).IsTrue();
+        await Assert.That(empty.GetHashCode()).IsEqualTo(default(OpenXmlNamespace).GetHashCode());
+    }
+
+    [Test]
+    public async Task DefaultQualifiedNameEqualsAnEmptyOne()
+    {
+        var empty = new OpenXmlQualifiedName(string.Empty, string.Empty);
+
+        await Assert.That(default(OpenXmlQualifiedName) == empty).IsTrue();
+        await Assert.That(empty.GetHashCode()).IsEqualTo(default(OpenXmlQualifiedName).GetHashCode());
+    }
+
+    [Test]
     public async Task UnknownNamespaceIsNotSupported()
     {
         var resolver = new OpenXmlNamespaceResolver();

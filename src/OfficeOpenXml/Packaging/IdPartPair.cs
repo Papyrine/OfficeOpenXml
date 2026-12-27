@@ -6,33 +6,26 @@ namespace OfficeOpenXml.Packaging;
 /// <summary>
 /// Represents a (RelationshipId, OpenXmlPart) pair.
 /// </summary>
-/// <param name="id">The relationship ID.</param>
-/// <param name="part">The OpenXmlPart.</param>
-public readonly struct IdPartPair(string id, OpenXmlPart part) : IEquatable<IdPartPair>
+public readonly record struct IdPartPair
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="IdPartPair"/> struct.
+    /// </summary>
+    /// <param name="id">The relationship ID.</param>
+    /// <param name="part">The OpenXmlPart.</param>
+    public IdPartPair(string id, OpenXmlPart part)
+    {
+        RelationshipId = id;
+        OpenXmlPart = part;
+    }
+
     /// <summary>
     /// Gets the relationship ID in the pair.
     /// </summary>
-    public string RelationshipId { get; } = id;
+    public string RelationshipId { get; }
 
     /// <summary>
     /// Gets the OpenXmlPart in the pair.
     /// </summary>
-    public OpenXmlPart OpenXmlPart { get; } = part;
-
-    /// <inheritdoc/>
-    public override bool Equals(object? obj) => obj is IdPartPair other && Equals(other);
-
-    /// <inheritdoc/>
-    public override int GetHashCode() => HashCode.Combine(RelationshipId);
-
-    /// <inheritdoc/>
-    public bool Equals(IdPartPair other)
-        => string.Equals(RelationshipId, other.RelationshipId, StringComparison.Ordinal) && Equals(OpenXmlPart, other.OpenXmlPart);
-
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-    public static bool operator ==(IdPartPair left, IdPartPair right) => left.Equals(right);
-
-    public static bool operator !=(IdPartPair left, IdPartPair right) => !(left == right);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+    public OpenXmlPart OpenXmlPart { get; }
 }

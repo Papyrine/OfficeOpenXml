@@ -6,7 +6,7 @@
 /// </summary>
 [Experimental(ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
-readonly struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>, IEquatable<OpenXmlQualifiedName>
+readonly record struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>
 {
     internal OpenXmlQualifiedName(in OpenXmlNamespace ns, string name)
     {
@@ -25,9 +25,6 @@ readonly struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>, IEquat
     public string Name => field ?? string.Empty;
 
     /// <inheritdoc/>
-    public override bool Equals(object? obj) => obj is OpenXmlQualifiedName qname && Equals(qname);
-
-    /// <inheritdoc/>
     public int CompareTo(OpenXmlQualifiedName other)
     {
         var nsCompare = Namespace.CompareTo(other.Namespace);
@@ -43,6 +40,7 @@ readonly struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>, IEquat
     /// <inheritdoc/>
     public override string ToString() => Namespace.IsEmpty ? Name : string.Concat(Namespace.ToString(), ":", Name);
 
+    // A record would compare the stored values, and then a default instance wouldn't equal one with an empty name
     /// <inheritdoc/>
     public bool Equals(OpenXmlQualifiedName other)
         => Namespace.Equals(other.Namespace)
@@ -60,10 +58,6 @@ readonly struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>, IEquat
     }
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-    public static bool operator ==(OpenXmlQualifiedName left, OpenXmlQualifiedName right) => left.Equals(right);
-
-    public static bool operator !=(OpenXmlQualifiedName left, OpenXmlQualifiedName right) => !(left == right);
-
     public static bool operator <(OpenXmlQualifiedName left, OpenXmlQualifiedName right) => left.CompareTo(right) < 0;
 
     public static bool operator <=(OpenXmlQualifiedName left, OpenXmlQualifiedName right) => left.CompareTo(right) <= 0;

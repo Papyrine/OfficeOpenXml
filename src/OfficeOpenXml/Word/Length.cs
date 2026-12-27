@@ -19,8 +19,7 @@ namespace OfficeOpenXml.Word;
 /// the format uses.
 /// </para>
 /// </remarks>
-public readonly struct Length :
-    IEquatable<Length>,
+public readonly record struct Length :
     IComparable<Length>
 {
     readonly double points;
@@ -136,38 +135,10 @@ public readonly struct Length :
         new(points);
 
     /// <summary>
-    /// Whether the two lengths are the same.
-    /// </summary>
-    public bool Equals(Length other) =>
-        points.Equals(other.points);
-
-    /// <summary>
-    /// Whether the other object is a value of this type and equal to this one.
-    /// </summary>
-    public override bool Equals(object? obj) =>
-        obj is Length other && Equals(other);
-
-    /// <summary>
-    /// A hash consistent with equality.
-    /// </summary>
-    public override int GetHashCode() =>
-        points.GetHashCode();
-
-    /// <summary>
     /// Orders by length, so a set of them can be sorted.
     /// </summary>
     public int CompareTo(Length other) =>
         points.CompareTo(other.points);
-
-    /// <summary>
-    /// Whether the two lengths are the same.
-    /// </summary>
-    public static bool operator ==(Length left, Length right) => left.Equals(right);
-
-    /// <summary>
-    /// Whether the two lengths differ.
-    /// </summary>
-    public static bool operator !=(Length left, Length right) => !left.Equals(right);
 
     /// <summary>
     /// Whether the first length is the shorter.

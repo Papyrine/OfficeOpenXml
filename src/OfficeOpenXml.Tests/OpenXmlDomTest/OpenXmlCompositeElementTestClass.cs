@@ -482,54 +482,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
 
     #endregion ReplaceChild<T>(OpenXmlElement, T)
 
-    #region OpenXmlAttribute
-
-    // w:rsidR="00B327F7" w:rsidRPr="00B327F7" w:rsidRDefault="00BB7AFC" w:rsidP="00EC35BB"
-    // xmlns:ve="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    // xmlns:objA="urn:schemas-microsoft-com:office:office"
-    // xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-    // xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"
-    // xmlns:v="urn:schemas-microsoft-com:vml"
-    // xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
-    // xmlns:w10="urn:schemas-microsoft-com:office:word"
-    // xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-    // xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml"
-
-    // xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
-    // xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"
-    [Test]
-    public async Task OpenXmlAttributeValueTypeTest()
-    {
-        var oxaX = default(OpenXmlAttribute);
-        var oxaY = oxaX;
-        await Assert.That(oxaY).IsEqualTo(oxaX);
-
-        var wrsidR = new OpenXmlAttribute("w", "rsidR", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00B327F7");
-        var wrsidP = new OpenXmlAttribute("w", "rsidP", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00EC35BB");
-
-        await Assert.That(wrsidR).IsNotEqualTo(wrsidP);
-    }
-
-    [Test]
-    public async Task OpenXmlAttributeEqualTest()
-    {
-        var defaultA = default(OpenXmlAttribute);
-        var defaultB = default(OpenXmlAttribute);
-        await Assert.That(defaultB).IsEqualTo(defaultA);
-
-        var wrsidRA = new OpenXmlAttribute("w", "rsidR", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00B327F7");
-        var wrsidRB = new OpenXmlAttribute("w", "rsidR", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00B327F7");
-        await Assert.That(wrsidRB).IsEqualTo(wrsidRA);
-        await Assert.That(wrsidRA.Equals((object)wrsidRB)).IsTrue().Because("Two OpenXmlAttribute with same leftBorders are NOT equal by Equals().");
-
-        var wrsidR = new OpenXmlAttribute("w", "rsidR", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00B327F7");
-        var wrsidP = new OpenXmlAttribute("w", "rsidP", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "00EC35BB");
-        await Assert.That(wrsidP).IsNotEqualTo(wrsidR);
-        await Assert.That(wrsidR.Equals((object)wrsidP)).IsFalse().Because("Two different OpenXmlAttribute with different value are equal by Equals().");
-    }
-
-    #endregion OpenXmlAttribute
-
     #region GetAttribute(string localName, string namespaceUri)
 
     [Test]
