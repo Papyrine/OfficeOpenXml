@@ -19,4 +19,26 @@ public class FilePackageFeatureTests
         using var reopened = File.Open(path, FileMode.Open, FileAccess.Read);
         await Assert.That(reopened).IsNotNull();
     }
+
+    [Test]
+    public async Task DisposeAfterReopeningFailed()
+    {
+        // Arrange
+        var path = Path.GetTempFileName();
+        using (WordprocessingDocument.Create(path, WordprocessingDocumentType.Document))
+        {
+        }
+
+        var feature = new FilePackageFeature(path, PackageOpenMode.ReadWrite);
+
+        // CreateNew doesn't open a file that exists, so the old stream is closed and there is no new one
+        Assert.ThrowsExactly<IOException>(() => feature.Reload(FileMode.CreateNew, FileAccess.ReadWrite));
+
+        // Act
+        feature.Dispose();
+
+        // Assert
+        File.Delete(path);
+        await Assert.That(File.Exists(path)).IsFalse();
+    }
 }

@@ -10,7 +10,9 @@ class StreamPackageFeature : PackageFeatureBase,
     IPackageStreamFeature
 {
     Package package;
-    Stream stream;
+
+    // Null from when it is disposed until the next one is opened, and after that when opening it failed
+    Stream? stream;
     bool disposedValue;
     bool isOwned;
 
@@ -46,7 +48,7 @@ class StreamPackageFeature : PackageFeatureBase,
         try
         {
             // Not InitializePackage, because that can ask GetStream for another stream than the one passed in
-            OpenPackage(initialMode, Access);
+            OpenPackage(this.stream, initialMode, Access);
         }
         catch when (isOwned)
         {
@@ -72,7 +74,7 @@ class StreamPackageFeature : PackageFeatureBase,
 
     public Stream Stream
     {
-        get => stream;
+        get => stream!;
         set
         {
             if (SetStream(value))
@@ -89,7 +91,7 @@ class StreamPackageFeature : PackageFeatureBase,
     [MemberNotNull(nameof(stream))]
     bool SetStream(Stream stream)
     {
-        if (ReferenceEquals(this.stream, stream))
+        if (this.stream == stream)
         {
             return false;
         }
@@ -102,10 +104,10 @@ class StreamPackageFeature : PackageFeatureBase,
 
     protected void DisposeStreamIfOwned()
     {
-        if (isOwned && stream is not null)
+        if (isOwned)
         {
-            stream.Dispose();
-            stream = null!;
+            stream?.Dispose();
+            stream = null;
         }
     }
 
@@ -123,11 +125,11 @@ class StreamPackageFeature : PackageFeatureBase,
             SetStream(GetStream(mode.Value, access.Value));
         }
 
-        OpenPackage(mode.Value, access.Value);
+        OpenPackage(stream, mode.Value, access.Value);
     }
 
     [MemberNotNull(nameof(package))]
-    void OpenPackage(FileMode mode, FileAccess access)
+    void OpenPackage(Stream stream, FileMode mode, FileAccess access)
     {
         try
         {
@@ -203,7 +205,7 @@ class StreamPackageFeature : PackageFeatureBase,
 
                 if (isOwned)
                 {
-                    stream.Dispose();
+                    stream?.Dispose();
                 }
             }
 
