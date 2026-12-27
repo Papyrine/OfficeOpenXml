@@ -71,7 +71,7 @@ public abstract class OpenXmlComparableSimpleValueTests<T>(
     }
 
     [Test]
-    public void CompareTo_ArgumentIncompatible_ExceptionThrown() => Assert.ThrowsExactly<ArgumentException>(() => SmallValue1.CompareTo("Some string"));
+    public void CompareTo_ArgumentIncompatible_ExceptionThrown() => Assert.ThrowsExactly<ArgumentException>(() => _ = SmallValue1.CompareTo("Some string"));
 
     [Test]
     public async Task CompareTo_Values()

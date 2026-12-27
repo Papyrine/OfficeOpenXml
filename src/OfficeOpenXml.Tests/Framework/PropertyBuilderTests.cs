@@ -12,7 +12,7 @@ public class PropertyBuilderTests
     {
         var builder = new ElementMetadata.Builder(new OpenXmlNamespaceResolver());
         builder.AddElement<SomeElement>()
-            .AddAttribute("s", a => a.Str, a =>
+            .AddAttribute("s", _ => _.Str, _ =>
             {
             });
         var data = builder.Build();

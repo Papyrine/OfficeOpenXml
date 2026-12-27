@@ -69,7 +69,7 @@ public class Base64BinaryValue : StringValue
 
             try
             {
-                Convert.FromBase64String(InnerText);
+                _ = Convert.FromBase64String(InnerText);
                 return true;
             }
             catch (FormatException)

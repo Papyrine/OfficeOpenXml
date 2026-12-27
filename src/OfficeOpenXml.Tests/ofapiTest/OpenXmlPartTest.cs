@@ -21,7 +21,7 @@ public class OpenXmlPartTest
         using var stream = GetStream(TestFiles.Complex0docx);
         using var testDocument = WordprocessingDocument.Open(stream, false);
         OpenXmlPart? target = testDocument.MainDocumentPart!;
-        var actual = target!.RootElement;
+        var actual = target.RootElement;
         await Assert.That(actual).IsTypeOf<Document>();
         await Assert.That(actual).IsSameReferenceAs(testDocument.MainDocumentPart!.Document);
 

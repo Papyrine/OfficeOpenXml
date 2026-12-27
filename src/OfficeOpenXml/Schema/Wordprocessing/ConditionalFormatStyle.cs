@@ -63,7 +63,7 @@ public partial class ConditionalFormatStyle
         if (attribute.HasValue)
         {
             var current = StringToValue(attribute.InnerText);
-            var combined = isValueTrue ? (current | result) : (current & ~result);
+            var combined = isValueTrue ? current | result : current & ~result;
 
             value = ValueToString(combined);
         }

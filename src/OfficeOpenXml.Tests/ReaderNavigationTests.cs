@@ -166,7 +166,7 @@ public class ReaderNavigationTests
         else
         {
             var kind = reader.IsMiscNode ? "misc" : reader.IsStartElement ? "start" : "end";
-            builder.Append($": {new string(' ', reader.Depth * 2)}{kind} {reader.LocalName}");
+            builder.Append(": ").Append(' ', reader.Depth * 2).Append($"{kind} {reader.LocalName}");
             if (reader.IsStartElement)
             {
                 foreach (var attribute in reader.Attributes)

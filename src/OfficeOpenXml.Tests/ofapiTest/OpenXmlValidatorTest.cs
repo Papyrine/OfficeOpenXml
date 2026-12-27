@@ -28,10 +28,10 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_Boolean">
         //  <xsd:attribute name="val" type="xsd:boolean" use="optional" default="true">
         // </xsd:complexType>
-        var element = new Drawing.Charts.Overlay();
-
-        // ***** good case ******
-        element.Val = true;
+        var element = new Drawing.Charts.Overlay
+        {
+            Val = true
+        };
         log.Validate(O12Validator, element);
 
         element.Val = false;
@@ -83,10 +83,12 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_RotX">
         //  <xsd:attribute name="val" type="ST_RotX" default="0">
         // </xsd:complexType>
-        var element = new Drawing.Charts.RotateX();
 
         // ***** good case ******
-        element.Val = 0;
+        var element = new Drawing.Charts.RotateX
+        {
+            Val = 0
+        };
         log.Validate(O12Validator, element);
 
         element.Val = -10;
@@ -137,10 +139,12 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_HoleSize">
         //  <xsd:attribute name="val" type="ST_HoleSize" default="10">
         // </xsd:complexType>
-        var element = new Drawing.Charts.HoleSize();
 
         // ***** good case ******
-        element.Val = 2;
+        var element = new Drawing.Charts.HoleSize
+        {
+            Val = 2
+        };
         log.Validate(O12Validator, element);
 
         element.Val = 1;
@@ -186,10 +190,12 @@ public class OpenXmlValidatorTest
 
         // no such attribute in Ecma376
         // only one in element
-        var element = new VariantTypes.VTShort();
 
         // ***** good case ******
-        element.Text = "20";
+        var element = new VariantTypes.VTShort
+        {
+            Text = "20"
+        };
         log.Validate(O12Validator, element);
 
         element.Text = "+20";
@@ -236,10 +242,12 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_HPercent">
         //  <xsd:attribute name="val" type="ST_HPercent" default="100">
         // </xsd:complexType>
-        var element = new Drawing.Charts.HeightPercent();
 
         // ***** good case ******
-        element.Val = 20;
+        var element = new Drawing.Charts.HeightPercent
+        {
+            Val = 20
+        };
         log.Validate(O12Validator, element);
 
         element.Val = 5;
@@ -292,10 +300,12 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_PositiveFixedAngle">
         //  <xsd:attribute name="val" type="ST_PositiveFixedAngle" use="required">
         // </xsd:complexType>
-        var element = new Hue();
 
         // ***** good case ******
-        element.Val = 0;
+        var element = new Hue
+        {
+            Val = 0
+        };
         log.Validate(O12Validator, element);
 
         element.Val = 100;
@@ -320,8 +330,10 @@ public class OpenXmlValidatorTest
         log.Validate(O12Validator, element);
 
         // ***** error case ******
-        element.Val = new();
-        element.Val.InnerText = "abc";
+        element.Val = new()
+        {
+            InnerText = "abc"
+        };
         log.Validate(O12Validator, element);
 
         element.Val = -1;
@@ -355,14 +367,16 @@ public class OpenXmlValidatorTest
         //  <xsd:attribute name="algn" type="ST_RectAlignment" use="optional" default="b">
         //  <xsd:attribute name="rotWithShape" type="xsd:boolean" use="optional" default="true">
         // </xsd:complexType>
+
+        // ***** good case ******
         var outerShadow = new OuterShadow(
             new PresetColor
             {
                 Val = PresetColorValues.AliceBlue
-            });
-
-        // ***** good case ******
-        outerShadow.HorizontalSkew = 0;
+            })
+        {
+            HorizontalSkew = 0
+        };
         log.Validate(O12Validator, outerShadow);
 
         outerShadow.HorizontalSkew = -5400000 + 1;
@@ -372,8 +386,10 @@ public class OpenXmlValidatorTest
         log.Validate(O12Validator, outerShadow);
 
         // ***** error case ******
-        outerShadow.HorizontalSkew = new();
-        outerShadow.HorizontalSkew.InnerText = "abc";
+        outerShadow.HorizontalSkew = new()
+        {
+            InnerText = "abc"
+        };
         log.Validate(O12Validator, outerShadow);
 
         outerShadow.HorizontalSkew = -5400000;
@@ -395,15 +411,13 @@ public class OpenXmlValidatorTest
         //  <xsd:attribute name="type" type="ST_TextAutonumberScheme" use="required">
         //  <xsd:attribute name="startAt" type="ST_TextBulletStartAtNum" use="optional" default="1">
         // </xsd:complexType>
+
+        // ***** good case ******
         var autoNum = new AutoNumberedBullet
         {
-            Type = TextAutoNumberSchemeValues.AlphaLowerCharacterParenBoth
+            Type = TextAutoNumberSchemeValues.AlphaLowerCharacterParenBoth,
+            StartAt = 1
         };
-
-        // ***** good case ******
-
-        // ***** good case ******
-        autoNum.StartAt = 1;
         log.Validate(O12Validator, autoNum);
 
         autoNum.StartAt = 100;
@@ -413,8 +427,10 @@ public class OpenXmlValidatorTest
         log.Validate(O12Validator, autoNum);
 
         // ***** error case ******
-        autoNum.StartAt = new();
-        autoNum.StartAt.InnerText = "abc";
+        autoNum.StartAt = new()
+        {
+            InnerText = "abc"
+        };
         log.Validate(O12Validator, autoNum);
 
         autoNum.StartAt = -1;
@@ -459,10 +475,12 @@ public class OpenXmlValidatorTest
         //      <xsd:element name="rowOff" type="a:ST_Coordinate">
         //    </xsd:sequence>
         //  </xsd:complexType>
-        var element = new OfficeOpenXml.Drawing.Spreadsheet.ColumnId();
 
         // ***** good case ******
-        element.Text = "0";
+        var element = new OfficeOpenXml.Drawing.Spreadsheet.ColumnId
+        {
+            Text = "0"
+        };
         log.Validate(O12Validator, element);
 
         element.Text = "-00";
@@ -508,10 +526,12 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_BubbleScale">
         //  <xsd:attribute name="val" type="ST_BubbleScale" default="100">
         // </xsd:complexType>
-        var element = new Drawing.Charts.BubbleScale();
 
         // ***** good case ******
-        element.Val = 0;
+        var element = new Drawing.Charts.BubbleScale
+        {
+            Val = 0
+        };
         log.Validate(O12Validator, element);
 
         element.Val = 100;
@@ -521,8 +541,10 @@ public class OpenXmlValidatorTest
         log.Validate(O12Validator, element);
 
         // ***** error case ******
-        element.Val = new();
-        element.Val.InnerText = "abc";
+        element.Val = new()
+        {
+            InnerText = "abc"
+        };
         log.Validate(O12Validator, element);
 
         element.Val = 300 + 1;
@@ -564,11 +586,13 @@ public class OpenXmlValidatorTest
         //  <xsd:attribute name="cy" type="ST_SlideSizeCoordinate" use="required">
         //  <xsd:attribute name="type" type="ST_SlideSizeType" use="optional" default="custom">
         // </xsd:complexType>
-        var element = new Presentation.SlideSize();
-        element.Cy = 914400;
 
         // ***** good case ******
-        element.Cx = 914400 + 914400;
+        var element = new Presentation.SlideSize
+        {
+            Cy = 914400,
+            Cx = 914400 + 914400
+        };
         log.Validate(O12Validator, element);
 
         element.Cx = 914400;
@@ -641,11 +665,13 @@ public class OpenXmlValidatorTest
         //   <xs:attribute name="cx" type="ST_PositiveCoordinate" use="required">
         //   <xs:attribute name="cy" type="ST_PositiveCoordinate" use="required">
         // </xs:complexType>
-        var element = new ChildExtents();
-        element.Cy = 914400;
 
         // ***** good case ******
-        element.Cx = 914400 + 914400;
+        var element = new ChildExtents
+        {
+            Cy = 914400,
+            Cx = 914400 + 914400
+        };
         log.Validate(O12Validator, element);
 
         element.Cx = 914400;
@@ -693,10 +719,12 @@ public class OpenXmlValidatorTest
         var log = new ValidationLog();
 
         // only one in element
-        var element = new VariantTypes.VTUnsignedInt64();
 
         // ***** good case ******
-        element.Text = "20";
+        var element = new VariantTypes.VTUnsignedInt64
+        {
+            Text = "20"
+        };
         log.Validate(O12Validator, element);
 
         element.Text = ulong.MinValue.ToString();
@@ -738,10 +766,12 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_TLAnimVariantFloatVal">
         //  <xsd:attribute name="val" type="xsd:float" use="required">
         // </xsd:complexType>
-        var element = new Presentation.FloatVariantValue();
 
         // ***** good case ******
-        element.Val = float.MinValue;
+        var element = new Presentation.FloatVariantValue
+        {
+            Val = float.MinValue
+        };
         log.Validate(O12Validator, element);
 
         element.Val = 10000.001F;
@@ -800,10 +830,12 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_AxisUnit">
         //  <xsd:attribute name="val" type="ST_AxisUnit" use="required">
         // </xsd:complexType>
-        var element = new Drawing.Charts.MajorUnit();
 
         // ***** good case ******
-        element.Val = 10000.001;
+        var element = new Drawing.Charts.MajorUnit
+        {
+            Val = 10000.001
+        };
         log.Validate(O12Validator, element);
 
         element.Val = 10.23e4;
@@ -854,10 +886,12 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_LogBase">
         //  <xsd:attribute name="val" type="ST_LogBase" use="required">
         // </xsd:complexType>
-        var logBase = new Drawing.Charts.LogBase();
 
         // ***** good case ******
-        logBase.Val = 2.0;
+        var logBase = new Drawing.Charts.LogBase
+        {
+            Val = 2.0
+        };
         log.Validate(O12Validator, logBase);
 
         logBase.Val = 200;
@@ -900,10 +934,12 @@ public class OpenXmlValidatorTest
         //  <xsd:attribute name="startAngle" type="xsd:decimal" use="optional">
         //  <xsd:attribute name="endAngle" type="xsd:decimal" use="optional">
         // </xsd:complexType>
-        var element = new Vml.Arc();
 
         // ***** good case ******
-        element.StartAngle = decimal.MaxValue;
+        var element = new Vml.Arc
+        {
+            StartAngle = decimal.MaxValue
+        };
         log.Validate(O12Validator, element);
 
         element.StartAngle = 100000.002M;
@@ -959,10 +995,12 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_Integer2">
         //  <xsd:attribute name="val" type="ST_Integer2" use="required">
         // </xsd:complexType>
-        var element = new Math.ArgumentSize();
 
         // ***** good case ******
-        element.Val = -2;
+        var element = new Math.ArgumentSize
+        {
+            Val = -2
+        };
         log.Validate(O12Validator, element);
 
         element.Val = 2;
@@ -993,10 +1031,12 @@ public class OpenXmlValidatorTest
         var log = new ValidationLog();
 
         // <xsd:element name="ScriptLanguage" type="xsd:nonNegativeInteger">
-        var element = new OfficeOpenXml.Vml.Spreadsheet.ScriptLanguage();
 
         // ***** good case ******
-        element.Text = "20";
+        var element = new OfficeOpenXml.Vml.Spreadsheet.ScriptLanguage
+        {
+            Text = "20"
+        };
         log.Validate(O12Validator, element);
 
         element.Text = "+20";
@@ -1036,10 +1076,12 @@ public class OpenXmlValidatorTest
         //  <xsd:attribute name="width" type="xsd:positiveInteger" use="optional">
         //  <xsd:attribute name="shadow" type="ST_BorderShadow" use="optional">
         // </xsd:complexType>
-        var element = new OfficeOpenXml.Vml.Wordprocessing.TopBorder();
 
         // ***** good case ******
-        element.Width = 1;
+        var element = new OfficeOpenXml.Vml.Wordprocessing.TopBorder
+        {
+            Width = 1
+        };
         log.Validate(O12Validator, element);
 
         element.Width = 2;
@@ -1075,10 +1117,12 @@ public class OpenXmlValidatorTest
         //  </xsd:annotation>
         //  <xsd:restriction base="xsd:dateTime" />
         // </xsd:simpleType>
-        var element = new SdtContentDate();
 
         // ***** good case ******
-        element.FullDate = DateTime.MinValue;
+        var element = new SdtContentDate
+        {
+            FullDate = DateTime.MinValue
+        };
         log.Validate(O12Validator, element);
 
         element.FullDate = DateTime.MaxValue;
@@ -1133,10 +1177,12 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_FontFamily">
         //   <xsd:attribute name="val" type="ST_FontFamily" use="required">
         // </xsd:complexType>
-        var element = new FontFamily();
 
         // ***** good case ******
-        element.Val = FontFamilyValues.Auto;
+        var element = new FontFamily
+        {
+            Val = FontFamilyValues.Auto
+        };
         log.Validate(O12Validator, element);
 
         element.Val = FontFamilyValues.Decorative;
@@ -1197,10 +1243,12 @@ public class OpenXmlValidatorTest
         //    <xsd:enumeration value="Misc">
         //  </xsd:restriction>
         // </xsd:simpleType>
-        var element = new Bibliography.SourceType();
 
         // ***** good case ******
-        element.Text = "ArticleInAPeriodical";
+        var element = new Bibliography.SourceType
+        {
+            Text = "ArticleInAPeriodical"
+        };
         log.Validate(O12Validator, element);
 
         element.Text = "Art";
@@ -1239,34 +1287,36 @@ public class OpenXmlValidatorTest
         // <xsd:complexType name="CT_Cnf">
         //  <xsd:attribute name="val" type="ST_Cnf" use="required">
         // </xsd:complexType>
-        var element = new ConditionalFormatStyle();
-
-        // string length
 
         // ***** good case ******
-        element.Val = "010101010101";
-        var actual = log.Validate(O12Validator, element);
+        var element = new ConditionalFormatStyle
+        {
+            // string length
+
+            Val = "010101010101"
+        };
+        log.Validate(O12Validator, element);
 
         // ***** error case ******
         element.Val = null;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         element.Val = string.Empty;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         element.Val.InnerText = "0101";
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         element.Val = "0101010101010";
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         // pattern invalid
         element.Val = "010101010102";
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         // pattern invalid
         element.Val = "invalid";
-        actual = log.Validate(O12Validator, element);
+        var actual = log.Validate(O12Validator, element);
 
         var items = actual.OrderBy(e => e.Description, StringComparer.Ordinal).ToList();
         await Assert.That(items).Count().IsEqualTo(2);
@@ -1295,23 +1345,25 @@ public class OpenXmlValidatorTest
         // </xsd:complexType>
 
         // ***** good case ******
-        var sources = new Sources();
-        sources.StyleName = string.Empty;
-        actual = log.Validate(O12Validator, sources);
+        var sources = new Sources
+        {
+            StyleName = string.Empty
+        };
+        log.Validate(O12Validator, sources);
 
         sources.StyleName = "Style1";
-        actual = log.Validate(O12Validator, sources);
+        log.Validate(O12Validator, sources);
 
         sources.StyleName = "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890" +
                             "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890" +
                             "1234567890123456789012345678901234567890123456789012345";
-        actual = log.Validate(O12Validator, sources);
+        log.Validate(O12Validator, sources);
 
         // ***** error case ******
         sources.StyleName = "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890" +
                             "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890" +
                             "12345678901234567890123456789012345678901234567890123456";
-        actual = log.Validate(O12Validator, sources);
+        log.Validate(O12Validator, sources);
 
         await Verify(log.ToString());
     }
@@ -1332,10 +1384,12 @@ public class OpenXmlValidatorTest
         //    <xsd:pattern value="\s*[0-9]*\.[0-9]{4}\s*" />
         //  </xsd:restriction>
         // </xsd:simpleType>
-        var element = new VariantTypes.VTCurrency();
 
         // ***** good case ******
-        element.Text = ".1234";
+        var element = new VariantTypes.VTCurrency
+        {
+            Text = ".1234"
+        };
         log.Validate(O12Validator, element);
 
         element.Text = ".1234 ";
@@ -1397,8 +1451,10 @@ public class OpenXmlValidatorTest
         // </xsd:complexType>
 
         // ***** good case ******
-        var element = new CustomXmlRun();
-        element.Element = "a";
+        var element = new CustomXmlRun
+        {
+            Element = "a"
+        };
         log.Validate(O12Validator, element);
 
         element.Element = "_b";
@@ -1441,8 +1497,10 @@ public class OpenXmlValidatorTest
         // </xsd:complexType>
 
         // ***** good case ******
-        var element = new DocPartId();
-        element.Val = "{6A9B8B6F-5BD2-4BC8-9F70-7020E1357FB2}";
+        var element = new DocPartId
+        {
+            Val = "{6A9B8B6F-5BD2-4BC8-9F70-7020E1357FB2}"
+        };
         log.Validate(O12Validator, element);
 
         // ***** error case ******
@@ -1489,8 +1547,10 @@ public class OpenXmlValidatorTest
         // </xsd:complexType>
 
         // ***** good case ******
-        var element = new Panose1Number();
-        element.Val = "1234567890ABCDEFabcd";
+        var element = new Panose1Number
+        {
+            Val = "1234567890ABCDEFabcd"
+        };
         log.Validate(O12Validator, element);
 
         element.Val = "ABCDEFabcdef12345678";
@@ -1531,8 +1591,10 @@ public class OpenXmlValidatorTest
         var log = new ValidationLog();
 
         // ***** good case ******
-        var element = new DocumentProtection();
-        element.Hash = string.Empty;
+        var element = new DocumentProtection
+        {
+            Hash = string.Empty
+        };
         log.Validate(O12Validator, element);
 
         element.Hash = "fUmpYmCMpTxTA4pfvlhKSAgB848=";
@@ -1563,8 +1625,10 @@ public class OpenXmlValidatorTest
         var log = new ValidationLog();
 
         // ***** good case ******
-        var element = new UniqueTag();
-        element.Val = string.Empty;
+        var element = new UniqueTag
+        {
+            Val = string.Empty
+        };
         log.Validate(O12Validator, element);
 
         element.Val = "fUmpYmCMpTxTA4pfvlhKSAgB848=";
@@ -1600,10 +1664,11 @@ public class OpenXmlValidatorTest
         // </xsd:complexType>
 
         // ***** good case ******
-        var element = new OfficeOpenXml.Drawing.Diagrams.Category();
-        element.Priority = 1;
-
-        element.Type = string.Empty;
+        var element = new OfficeOpenXml.Drawing.Diagrams.Category
+        {
+            Priority = 1,
+            Type = string.Empty
+        };
         log.Validate(O12Validator, element);
 
         element.Type = "http://temp";
@@ -1664,9 +1729,10 @@ public class OpenXmlValidatorTest
         // </xsd:complexType>
 
         // ***** good case ******
-        var element = new Office.CustomUI.Item();
-
-        element.Id = "A";
+        var element = new Office.CustomUI.Item
+        {
+            Id = "A"
+        };
         log.Validate(O12Validator, element);
 
         element.Id = "\x4E00";
@@ -1801,11 +1867,15 @@ public class OpenXmlValidatorTest
         // <xsd:simpleType name="ST_CellSpans">
         //  <xsd:list itemType="ST_CellSpan" />
         // </xsd:simpleType>
-        var row = new Spreadsheet.Row();
 
         // ***** good case ******
-        row.Spans = new();
-        row.Spans.InnerText = "a";
+        var row = new Spreadsheet.Row
+        {
+            Spans = new()
+            {
+                InnerText = "a"
+            }
+        };
         log.Validate(O12Validator, row);
 
         row.Spans.InnerText = "a a";
@@ -1831,8 +1901,10 @@ public class OpenXmlValidatorTest
         //  <xsd:list itemType="xsd:int" />
         // </xsd:simpleType>
         // ***** good case ******
-        element.Start = new();
-        element.Start.InnerText = "1";
+        element.Start = new()
+        {
+            InnerText = "1"
+        };
         log.Validate(O12Validator, element);
 
         element.Start.InnerText = "1 -2";
@@ -1894,11 +1966,15 @@ public class OpenXmlValidatorTest
         //    <xsd:attribute name="themeTint" type="ST_UcharHexNumber" use="optional">
         //    <xsd:attribute name="themeShade" type="ST_UcharHexNumber" use="optional">
         //  </xsd:complexType>
-        var element = new Color();
-        element.Val = new();
 
         // ***** good case ******
-        element.Val.InnerText = "auto";
+        var element = new Color
+        {
+            Val = new()
+            {
+                InnerText = "auto"
+            }
+        };
         log.Validate(O12Validator, element);
 
         element.Val.InnerText = "123456";
@@ -1947,11 +2023,15 @@ public class OpenXmlValidatorTest
         //    <xsd:maxInclusive value="-1" />
         //  </xsd:restriction>
         // </xsd:simpleType>
-        var element = new DivId();
-        element.Val = new();
 
         // ***** good case ******
-        element.Val.InnerText = "1";
+        var element = new DivId
+        {
+            Val = new()
+            {
+                InnerText = "1"
+            }
+        };
         log.Validate(O12Validator, element);
 
         element.Val.InnerText = int.MaxValue.ToString();
@@ -2409,7 +2489,7 @@ public class OpenXmlValidatorTest
                 }
 
                 var validator = new OpenXmlValidator();
-                var errors = log.Validate(validator, commentsPart);
+                log.Validate(validator, commentsPart);
 
                 commentsPart.UnloadRootElement();
 
@@ -2418,7 +2498,7 @@ public class OpenXmlValidatorTest
                     sw.WriteLine("""<w:comments xmlns:w="{0}" ><w:commentX><invalid></w:comment></w:comments>""", comments.NamespaceUri);
                 }
 
-                errors = log.Validate(validator, commentsPart);
+                var errors = log.Validate(validator, commentsPart);
                 await Assert.That(errors.First().Path!.PartUri!.ToString()).IsEqualTo("/word/comments.xml");
             }
         }
@@ -2474,16 +2554,18 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task DspInDiagramTest()
     {
-        var element = new OfficeOpenXml.Office.Drawing.Drawing();
-        element.ShapeTree = new(
-                                            new OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties(
-                                                    new OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties
-                                                    {
-                                                        Id = 0,
-                                                        Name = string.Empty
-                                                    },
-                                                    new OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties()),
-                                            new OfficeOpenXml.Office.Drawing.GroupShapeProperties());
+        var element = new OfficeOpenXml.Office.Drawing.Drawing
+        {
+            ShapeTree = new(
+                                                new OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties(
+                                                        new OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties
+                                                        {
+                                                            Id = 0,
+                                                            Name = string.Empty
+                                                        },
+                                                        new OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties()),
+                                                new OfficeOpenXml.Office.Drawing.GroupShapeProperties())
+        };
 
         // ***** good case ******
         var actual = O14Validator.Validate(element);
@@ -2536,10 +2618,12 @@ public class OpenXmlValidatorTest
           </xs:complexType>
            *********************/
 
-        var borders = new TableBorders();
-        borders.TopBorder = new()
+        var borders = new TableBorders
         {
-            Val = BorderValues.Apples
+            TopBorder = new()
+            {
+                Val = BorderValues.Apples
+            }
         };
 
         log.Validate(O12Validator, borders);
@@ -2596,12 +2680,13 @@ public class OpenXmlValidatorTest
     public async Task EnumValidationO14SupportTest()
     {
         var log = new ValidationLog();
-        var element = new Wordprocessing.LeftBorder();
 
         // ***** good case ******
-
-        // the following values are valid in both Office2007 and Office2010.
-        element.Val = BorderValues.Apples;
+        var element = new Wordprocessing.LeftBorder
+        {
+            // the following values are valid in both Office2007 and Office2010.
+            Val = BorderValues.Apples
+        };
         log.Validate(O12Validator, element);
 
         log.Validate(O14Validator, element);
@@ -2675,12 +2760,13 @@ public class OpenXmlValidatorTest
     public async Task AttributeValidationO14SupportTest()
     {
         var log = new ValidationLog();
-        var element = new Indentation();
 
         // ***** good case ******
-
-        // the following attributes are valid in both Office2007 and Office2010.
-        element.Left = "10";
+        var element = new Indentation
+        {
+            // the following attributes are valid in both Office2007 and Office2010.
+            Left = "10"
+        };
         log.Validate(O12Validator, element);
 
         log.Validate(O14Validator, element);
@@ -2738,12 +2824,13 @@ public class OpenXmlValidatorTest
         //  </xs:annotation>
         //  <xs:restriction base="xsd:int" />
         // </xs:simpleType>
-        var element = new Zoom();
 
         // ***** good case ******
-
-        // the following attributes are valid in both Office2007 and Office2010.
-        element.Percent = "10";
+        var element = new Zoom
+        {
+            // the following attributes are valid in both Office2007 and Office2010.
+            Percent = "10"
+        };
         log.Validate(O12Validator, element);
 
         log.Validate(O14Validator, element);
@@ -2805,9 +2892,10 @@ public class OpenXmlValidatorTest
         log.Validate(O14Validator, element);
 
         // ***** good case ******
-        var compat = new Compatibility();
-
-        compat.AdjustLineHeightInTable = new();
+        var compat = new Compatibility
+        {
+            AdjustLineHeightInTable = new()
+        };
         log.Validate(O12Validator, compat);
 
         log.Validate(O14Validator, compat);

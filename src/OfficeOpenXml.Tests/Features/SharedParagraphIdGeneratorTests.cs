@@ -67,7 +67,7 @@ public class SharedParagraphIdGeneratorTests
         using var doc2 = WordprocessingDocument.Create(ms2, WordprocessingDocumentType.Document);
 
         var shared = doc2.AddSharedParagraphIdFeature();
-        var previousValue = default(HexBinaryValue);
+        HexBinaryValue? previousValue;
 
         using (var ms1 = new MemoryStream())
         using (var doc1 = WordprocessingDocument.Create(ms1, WordprocessingDocumentType.Document))

@@ -568,8 +568,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(errors).IsEmpty();
 
         // CT_Extension in PPT, <xsd:any > without minOccurs
-        var pext = new Extension();
-        pext.Uri = "http://www.live.com";
+        var pext = new Extension
+        {
+            Uri = "http://www.live.com"
+        };
         errors = validator.Validate(pext).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Description).EndsWith("any element in namespace '##any'.");
@@ -700,10 +702,14 @@ public class BugRegressionTest : OpenXmlDomTestBase
     [Test]
     public async Task Bug544244()
     {
-        var pageMargins = new Spreadsheet.PageMargins();
-        pageMargins.Header = new();
-        pageMargins.Header.InnerText = "0.51200000000000001";
-        pageMargins.Top = 1;
+        var pageMargins = new Spreadsheet.PageMargins
+        {
+            Header = new()
+            {
+                InnerText = "0.51200000000000001"
+            },
+            Top = 1
+        };
 
         await Assert.That(pageMargins.Top.ToString()).IsEqualTo("1");
         await Assert.That(pageMargins.Header.InnerText).IsEqualTo("0.51200000000000001");
@@ -714,9 +720,13 @@ public class BugRegressionTest : OpenXmlDomTestBase
     [Test]
     public async Task Bug665268()
     {
-        var comment = new Wordprocessing.Comment();
-        comment.Date = new();
-        comment.Date.InnerText = "2007-04-24T15:42:11.037";
+        var comment = new Wordprocessing.Comment
+        {
+            Date = new()
+            {
+                InnerText = "2007-04-24T15:42:11.037"
+            }
+        };
         await Assert.That(comment.Date.HasValue).IsTrue();
         await Assert.That(comment.Date.InnerText).IsEqualTo("2007-04-24T15:42:11.037");
     }

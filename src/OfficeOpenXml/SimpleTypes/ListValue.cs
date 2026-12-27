@@ -191,6 +191,8 @@ public class ListValue<T> : OpenXmlSimpleType,
 
         foreach (var value in list!)
         {
+            // Null isn't allowed by the annotations, but nothing stops it from being added
+            // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
             if (value is not null)
             {
                 textString.Append(separator);
@@ -219,6 +221,7 @@ public class ListValue<T> : OpenXmlSimpleType,
             var item = items[i];
 
             // WriteText leaves these out
+            // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
             if (item is null)
             {
                 continue;

@@ -5,7 +5,6 @@ global using OfficeOpenXml.Spreadsheet;
 global using OfficeOpenXml.Validation;
 global using OfficeOpenXml.Wordprocessing;
 global using OfficeOpenXml.Html;
-global using Polyfills;
 global using SpreadsheetCell = OfficeOpenXml.Spreadsheet.Cell;
 global using SpreadsheetBold = OfficeOpenXml.Spreadsheet.Bold;
 global using SpreadsheetInlineString = OfficeOpenXml.Spreadsheet.InlineString;

@@ -213,10 +213,8 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
 
                 ShadowElement?.InsertAt(textNode, textNodePosition);
             }
-            else
-            {
-                // textNodePosition == -1, no text loaded.
-            }
+
+            // otherwise textNodePosition is -1, no text loaded.
         }
 
         xmlReader.Skip(); // skip the end tag

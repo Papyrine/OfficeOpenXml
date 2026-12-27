@@ -95,8 +95,8 @@ public class OpenXmlReaderTest
         {
             await Assert.That(reader.EOF).IsFalse();
 
-            var moved = reader.Read();
-            moved = reader.ReadFirstChild();
+            reader.Read();
+            var moved = reader.ReadFirstChild();
             await Assert.That(moved).IsTrue();
             await Assert.That(reader.IsStartElement).IsTrue();
             await Assert.That(reader.IsEndElement).IsFalse();
@@ -159,13 +159,13 @@ public class OpenXmlReaderTest
         {
             await Assert.That(reader.EOF).IsFalse();
 
-            var moved = reader.Read();
-            moved = reader.ReadFirstChild();
+            reader.Read();
+            reader.ReadFirstChild();
 
             reader.Skip();
 
             // call Read on root end
-            moved = reader.Read();
+            var moved = reader.Read();
             await Assert.That(moved).IsFalse();
             await Assert.That(reader.EOF).IsTrue();
 
@@ -224,10 +224,10 @@ public class OpenXmlReaderTest
         {
             await Assert.That(reader.EOF).IsFalse();
 
-            var moved = reader.Read();
+            reader.Read();
             await Assert.That(reader.EOF).IsFalse();
 
-            moved = reader.ReadFirstChild();
+            var moved = reader.ReadFirstChild();
             await Assert.That(moved).IsTrue();
             await Assert.That(reader.EOF).IsFalse();
             await Assert.That(reader.Depth).IsEqualTo(1);
@@ -247,10 +247,10 @@ public class OpenXmlReaderTest
         {
             await Assert.That(reader.EOF).IsFalse();
 
-            var moved = reader.Read();
+            reader.Read();
             await Assert.That(reader.EOF).IsFalse();
 
-            moved = reader.ReadFirstChild();
+            var moved = reader.ReadFirstChild();
             reader.Skip();
 
             await Assert.That(moved).IsTrue();

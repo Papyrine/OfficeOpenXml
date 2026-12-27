@@ -73,12 +73,11 @@ public class ConnectionTestEntities
         using var package = SpreadsheetDocument.Open(stream, false);
         var connectionsPart = package.WorkbookPart!.ConnectionsPart;
         var connection = connectionsPart!.Connections!.Descendants<X15.Connection>().First(e => e.Descendants<X15.OleDbPrpoperties>().Any());
-        await Assert.That(connection is not null).IsTrue().Because("Unable to obtain the X15.Connection");
 
-        var oleDbPrpoperties = connection!.OleDbPrpoperties;
+        var oleDbPrpoperties = connection.OleDbPrpoperties;
         await Assert.That(oleDbPrpoperties is not null).IsTrue().Because("Unable to obtain the X15.OleDbPrpoperties");
 
-        string connectionString = oleDbPrpoperties!.Connection!;
+        string? connectionString = oleDbPrpoperties!.Connection;
         await Assert.That(connectionString is not null).IsTrue().Because("Unable to obtain the X15.OleDbPrpoperties on Connection");
 
         var dbCommand = oleDbPrpoperties.DbCommand;
@@ -148,15 +147,15 @@ public class ConnectionTestEntities
         var x15connection = new X15.Connection
         {
             Id = X15ConnectionId,
-            AutoDelete = X15ConnectionAutoDelete
-        };
-        x15connection.OleDbPrpoperties = new()
-        {
-            Connection = ConnectionString
-        };
-        x15connection.OleDbPrpoperties.DbCommand = new()
-        {
-            Text = DBCommandText
+            AutoDelete = X15ConnectionAutoDelete,
+            OleDbPrpoperties = new()
+            {
+                Connection = ConnectionString,
+                DbCommand = new()
+                {
+                    Text = DBCommandText
+                }
+            }
         };
 
         var connectionExtension = new ConnectionExtension

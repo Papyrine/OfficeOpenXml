@@ -195,7 +195,7 @@ public class OpenXmlDomTestBase
 
     /// <summary>Gets part root of current element.</summary>
     internal static GetTargetElement GetPartRoot =>
-        e => e.Parent is null ? (e is OpenXmlPartRootElement ? e : null) : e.Ancestors<OpenXmlPartRootElement>().FirstOrDefault();
+        _ => _.Parent is null ? _ as OpenXmlPartRootElement : _.Ancestors<OpenXmlPartRootElement>().FirstOrDefault();
 
     /// <summary>Gets parent of current element.</summary>
     internal static GetTargetElement GetAnyAncestor =>
@@ -215,7 +215,7 @@ public class OpenXmlDomTestBase
 
     /// <summary>Gets null as return vlaue. Useful for invalid cases.</summary>
     internal static GetTargetElement GetNull =>
-        e => null;
+        _ => null;
 
     /// <summary>Gets descendant of OpenXmlUnknownElement</summary>
     internal static GetTargetElement GetUnknownElement =>
@@ -408,7 +408,6 @@ public class OpenXmlDomTestBase
                 var originalElementCount = hostElement.ChildElements.Count;
                 var importElementsCount = importHost.ChildElements.Count;
                 var childPosition = originalElementCount;
-                string? importElementOuterXml = null;
 
                 switch (operationType)
                 {
@@ -430,7 +429,7 @@ public class OpenXmlDomTestBase
 
                 for (var i = 0; i < importElementsCount; i++)
                 {
-                    importElementOuterXml = importHost.ChildElements[i].OuterXml;
+                    var importElementOuterXml = importHost.ChildElements[i].OuterXml;
                     await VerifyEqual(xAfter, XElement.Parse(importElementOuterXml), childPosition++);
                 }
             }
@@ -493,7 +492,7 @@ public class OpenXmlDomTestBase
             {
                 var xBefore = ConvertToXElement(hostPart, hostElement);
 
-                int? childPosition = null;
+                int childPosition;
                 var importElementOuterXml = importElement.OuterXml;
 
                 switch (operationType)
@@ -597,19 +596,17 @@ public class OpenXmlDomTestBase
                 {
                     var xbefore = ConvertToXElement(hostPart, hostElement);
 
-                    int? expectPos = null;
+                    int expectPos;
                     var insertElement = importElement.OuterXml;
 
                     switch (type)
                     {
                         case InsertType.Before:
-                            expectPos =
-                                refElement is null ? hostElement.ChildElements.Count : refElement.Index();
+                            expectPos = refElement.Index();
                             await InsertOperation(hostElement.InsertBefore, (OpenXmlElement) importElement.Clone(), refElement);
                             break;
                         case InsertType.After:
-                            expectPos =
-                                refElement is null ? 0 : refElement.Index() + 1;
+                            expectPos = refElement.Index() + 1;
                             await InsertOperation(hostElement.InsertAfter, (OpenXmlElement) importElement.Clone(), refElement);
                             break;
                         default:
@@ -936,7 +933,7 @@ public class OpenXmlDomTestBase
             var deleteElement = getDelete(hostElement);
             if (deleteElement is not null)
             {
-                var childPosition = deleteElement is null ? -1 : deleteElement.Index();
+                var childPosition = deleteElement.Index();
                 var xBefore = ConvertToXElement(hostPart, hostElement);
 
                 hostElement.RemoveChild(deleteElement);
@@ -984,10 +981,10 @@ public class OpenXmlDomTestBase
             var parent = targetElement.Parent;
             if (parent is not null)
             {
-                var targetPosition = targetElement is null ? -1 : targetElement.Index();
+                var targetPosition = targetElement.Index();
                 var xBefore = ConvertToXElement(hostPart, parent);
 
-                targetElement!.Remove();
+                targetElement.Remove();
 
                 main.Save();
 
@@ -1484,7 +1481,7 @@ public class OpenXmlDomTestBase
                 var newNs = getNamespaceDeclaration(importElement);
                 if (newNs.Key is not null || newNs.Value is not null)
                 {
-                    if (!hostElement.NamespaceDeclarations.Any(e => (e.Key == newNs.Key && e.Value == newNs.Value)))
+                    if (!hostElement.NamespaceDeclarations.Any(_ => _.Key == newNs.Key && _.Value == newNs.Value))
                     {
                         hostElement.AddNamespaceDeclaration(newNs.Key!, newNs.Value);
 
@@ -1584,7 +1581,7 @@ public class OpenXmlDomTestBase
 
             foreach (var ns in namespaceDeclarations)
             {
-                var nsUri = xBefore.GetNamespaceOfPrefix(ns.Key)!.NamespaceName;
+                var nsUri = xBefore.GetNamespaceOfPrefix(ns.Key)?.NamespaceName;
                 if (nsUri is null)
                 {
                     Assert.Fail($"NamespaceDeclaration {ns.Key} does NOT exist.");
@@ -1922,10 +1919,9 @@ public class OpenXmlDomTestBase
     static void ExpectedElementInserting(object? sender, ElementEventArgs args)
     {
         SyncAssert.True(args.Element.Parent is null, "The element has a parent");
-        SyncAssert.True(args.ParentElement is not null, "The event has no parent element");
 
         SyncAssert.True(sender is OpenXmlElementContext, $"Sender is {sender!.GetType().Name}, NOT OpenXmlElementContext!");
-        SyncAssert.True(ReferenceEquals(sender, args.ParentElement!.OpenXmlElementContext), "The parent element has a different context");
+        SyncAssert.True(ReferenceEquals(sender, args.ParentElement.OpenXmlElementContext), "The parent element has a different context");
         SyncAssert.True(!ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has the same context");
     }
 
@@ -1948,11 +1944,10 @@ public class OpenXmlDomTestBase
     static void ExpectedElementRemoving(object? sender, ElementEventArgs args)
     {
         SyncAssert.True(args.Element.Parent is not null, "The element has no parent");
-        SyncAssert.True(args.ParentElement is not null, "The event has no parent element");
         SyncAssert.True(args.Element.Parent == args.ParentElement, "The element's parent is not the event's parent element");
 
         SyncAssert.True(sender is OpenXmlElementContext, $"Sender is {sender!.GetType().Name}, NOT OpenXmlElementContext!");
-        SyncAssert.True(ReferenceEquals(sender, args.ParentElement!.OpenXmlElementContext), "The parent element has a different context");
+        SyncAssert.True(ReferenceEquals(sender, args.ParentElement.OpenXmlElementContext), "The parent element has a different context");
         SyncAssert.True(ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has a different context");
     }
 
@@ -1962,10 +1957,9 @@ public class OpenXmlDomTestBase
     static void ExpectedElementRemoved(object? sender, ElementEventArgs args)
     {
         SyncAssert.True(args.Element.Parent is null, "The element has a parent");
-        SyncAssert.True(args.ParentElement is not null, "The event has no parent element");
 
         SyncAssert.True(sender is OpenXmlElementContext, $"Sender is {sender!.GetType().Name}, NOT OpenXmlElementContext!");
-        SyncAssert.True(ReferenceEquals(sender, args.ParentElement!.OpenXmlElementContext), "The parent element has a different context");
+        SyncAssert.True(ReferenceEquals(sender, args.ParentElement.OpenXmlElementContext), "The parent element has a different context");
         SyncAssert.True(!ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has the same context");
     }
 
@@ -2068,10 +2062,7 @@ public class OpenXmlDomTestBase
             Assert.Fail("Annotation of array retrieved is different from the one added.");
         }
 
-        var index = 0;
-        var expected = new OpenXmlElement?[2];
-        expected[index++] = hostElement.FirstChild;
-        expected[index++] = hostElement.LastChild;
+        OpenXmlElement?[] expected = [hostElement.FirstChild, hostElement.LastChild];
 
         var elementAnnotations = hostElement.Annotations(typeof(OpenXmlElement)).ToList();
         await Assert.That(elementAnnotations.Count).IsEqualTo(expected.Length);

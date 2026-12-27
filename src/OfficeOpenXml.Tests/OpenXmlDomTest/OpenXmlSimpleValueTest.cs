@@ -819,7 +819,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     {
         var maxValue = double.MaxValue;
         var minValue = double.MinValue;
-        var validValue = (double)123.456;
+        var validValue = 123.456;
         var specialEpsilon = double.Epsilon;
         var specialPositiveInfinity = double.PositiveInfinity;
         var specialNegativeInfinity = double.NegativeInfinity;
@@ -959,7 +959,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         // var ratio = (decimal)new Random ().Next(0, 100) / 100;
         var ratio = 0.5M;
-        var validValue = new DateTime((long)((ratio * maxValue.Ticks) + ((1 - ratio) * minValue.Ticks)));
+        var validValue = new DateTime((long)(ratio * maxValue.Ticks + (1 - ratio) * minValue.Ticks));
         var invalidValue = DateTime.Now.ToString();
 
         var datatimePattern = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'FFFFFFF";

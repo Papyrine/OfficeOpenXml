@@ -4,7 +4,7 @@
 using System.IO.Packaging;
 using OfficeOpenXml.Features;
 
-[System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
+[SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
 static class StorageBuilderExtensions
 {
     public static TPackage WithStorage<TPackage>(this TPackage package, Stream stream, PackageOpenMode mode)

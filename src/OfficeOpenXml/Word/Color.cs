@@ -6,6 +6,8 @@ using Characters = System.ReadOnlySpan<char>;
 // ReadOnlySpan is in System.Memory on .NET Framework, which this library doesn't depend on
 using Characters = string;
 #endif
+// On .NET Framework, that makes every string look like a use of the alias
+// ReSharper disable UseSymbolAlias
 
 namespace OfficeOpenXml.Word;
 

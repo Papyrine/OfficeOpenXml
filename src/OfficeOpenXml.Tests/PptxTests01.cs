@@ -782,7 +782,7 @@ public class PptxTests01
 
         var tnPart = doc.AddThumbnailPart(ThumbnailPartType.Jpeg);
         doc.DeletePart(tnPart);
-        tnPart = doc.AddThumbnailPart("image/jpg");
+        doc.AddThumbnailPart("image/jpg");
 
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 

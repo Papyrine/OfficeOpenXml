@@ -66,7 +66,7 @@ class XmlDOMTextWriter : XmlWriter
 
         ns ??= string.Empty;
 
-        if ((ns.Length == 0) && (prefix.Length != 0))
+        if (ns.Length == 0 && prefix.Length != 0)
         {
             prefix = string.Empty;
         }
@@ -89,7 +89,7 @@ class XmlDOMTextWriter : XmlWriter
 
         ns ??= string.Empty;
 
-        if ((ns.Length == 0) && (prefix.Length != 0))
+        if (ns.Length == 0 && prefix.Length != 0)
         {
             prefix = string.Empty;
         }

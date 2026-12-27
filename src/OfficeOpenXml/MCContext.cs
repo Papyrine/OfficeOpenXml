@@ -108,10 +108,8 @@ class MCContext
                 {
                     yield break;
                 }
-                else
-                {
-                    continue;
-                }
+
+                continue;
             }
 
             yield return ns;
@@ -132,10 +130,8 @@ class MCContext
                 {
                     yield break;
                 }
-                else
-                {
-                    continue;
-                }
+
+                continue;
             }
 
             var ns = LookupNamespaceDelegate?.Invoke(parsed.Prefix);
@@ -145,10 +141,8 @@ class MCContext
                 {
                     yield break;
                 }
-                else
-                {
-                    continue;
-                }
+
+                continue;
             }
 
             yield return new(parsed.Name, ns);

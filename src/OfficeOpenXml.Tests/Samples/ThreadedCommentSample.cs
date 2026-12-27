@@ -16,7 +16,7 @@ public static class ThreadedCommentSample
 
     public static void Create(string path)
     {
-        using var document = ExampleUtilities.CreateSpreadsheetWorkbook(path, sheetName)!;
+        using var document = ExampleUtilities.CreateSpreadsheetWorkbook(path, sheetName);
         ExampleUtilities.InsertText(document, sheetName, "Please comment on this cell.", "A", 1);
         AddProperties(document);
 

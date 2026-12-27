@@ -27,7 +27,7 @@ struct PackageValidator(OpenXmlPackage package)
     /// <param name="container">The Open XML container to validate</param>
     /// <param name="version">Version to validate against</param>
     /// <param name="processedParts">Parts already processed.</param>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1864:Prefer the 'IDictionary.TryAdd(TKey, TValue)' method", Justification = "This change causes a behavior change and is not what we want")]
+    [SuppressMessage("Performance", "CA1864:Prefer the 'IDictionary.TryAdd(TKey, TValue)' method", Justification = "This change causes a behavior change and is not what we want")]
     static IEnumerable<OpenXmlPackageValidationResult> ValidateInternal(OpenXmlPartContainer container, FileFormatVersions version, Dictionary<OpenXmlPart, bool> processedParts)
     {
         var containerConstraints = container.Features.GetRequired<IPartConstraintFeature>();
@@ -117,6 +117,7 @@ struct PackageValidator(OpenXmlPackage package)
                 {
                     if (containerConstraints.TryGetRule(part.RelationshipType, out var rule))
                     {
+                        // if the part is not defined in this version, then should not report error, just treat it as ExtendedPart.
                         if (version.AtLeast(rule.FileFormat))
                         {
                             // validate content type
@@ -132,10 +133,6 @@ struct PackageValidator(OpenXmlPackage package)
                                     Part = container.ThisOpenXmlPart,
                                 };
                             }
-                        }
-                        else
-                        {
-                            // if the part is not defined in this version, then should not report error, just treat it as ExtendedPart.
                         }
                     }
                 }

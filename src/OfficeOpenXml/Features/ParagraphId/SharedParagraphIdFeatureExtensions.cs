@@ -43,7 +43,7 @@ public static class SharedParagraphIdFeatureExtensions
     /// <param name="shared">Shared collection feature.</param>
     /// <param name="doc">Document to register with shared paragraph collection.</param>
     /// <returns></returns>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposal")]
+    [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposal")]
     public static ISharedFeature<IParagraphIdCollectionFeature> Add(this ISharedFeature<IParagraphIdCollectionFeature> shared, WordprocessingDocument doc)
     {
         ArgumentNullException.ThrowIfNull(shared);

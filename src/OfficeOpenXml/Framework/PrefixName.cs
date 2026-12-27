@@ -11,7 +11,7 @@ readonly struct PrefixName(string prefix, string name)
     {
         var idx = name.IndexOf(':', StringComparison.Ordinal);
 
-        if (((idx == -1) || (idx == 0)) || ((name.Length - 1) == idx))
+        if (idx is -1 or 0 || idx == name.Length - 1)
         {
             var start = idx + 1;
 

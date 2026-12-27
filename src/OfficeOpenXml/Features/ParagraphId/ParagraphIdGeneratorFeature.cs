@@ -10,7 +10,7 @@ sealed class ParagraphIdGeneratorFeature(IFeatureCollection features, IRandomNum
         // Lazily retrieve it as the collection may be updated in the feature collection and we want to react to that change.
         var collection = features.GetRequired<IParagraphIdCollectionFeature>();
 
-        var bytes = new byte[] { 0x00, 0x00, 0x00, 0x00 };
+        var bytes = new byte[4];
         string? str;
 
         do

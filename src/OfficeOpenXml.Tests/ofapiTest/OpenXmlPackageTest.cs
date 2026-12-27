@@ -50,13 +50,11 @@ public class OpenXmlPackageTest
     {
         // Open and close the file with SDK to normalize the file
         // since the SDK will change contents when closing the package.
-        static Stream NormalizeDocument(Stream input)
+        static void NormalizeDocument(Stream input)
         {
             using (WordprocessingDocument.Open(input, true))
             {
             }
-
-            return input;
         }
 
         using var stream = GetStream(TestFiles.Complex0docx, true);
@@ -519,11 +517,11 @@ public class OpenXmlPackageTest
         using var document = WordprocessingDocument.Open(stream, false);
         var parts = document.GetAllParts();
 
-        await Assert.That(parts.Count()).IsEqualTo(31);
-
         // Make sure it works well for multi calls
-        // ReSharper disable once PossibleMultipleEnumeration
+        // ReSharper disable PossibleMultipleEnumeration
         await Assert.That(parts.Count()).IsEqualTo(31);
+        await Assert.That(parts.Count()).IsEqualTo(31);
+        // ReSharper restore PossibleMultipleEnumeration
     }
 
     [Test]

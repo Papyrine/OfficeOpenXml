@@ -216,7 +216,7 @@ public class PartContainerTests
         using (var document = PresentationDocument.Open(stream, true))
         {
             var video = await Assert.That(document.DataParts).HasSingleItem();
-            await Assert.That(video!.ContentType).IsEqualTo("video/mp4");
+            await Assert.That(video.ContentType).IsEqualTo("video/mp4");
 
             var slide = document.PresentationPart!.GetPartById("slide");
             slide.DeleteReferenceRelationship(slide.DataPartReferenceRelationships.Single());

@@ -929,7 +929,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     public OpenXmlElement? NextSibling()
     {
         var parentNode = Parent;
-        if ((parentNode is not null) && (Next != parentNode.FirstChild))
+        if (parentNode is not null && Next != parentNode.FirstChild)
         {
             return Next;
         }
@@ -1664,10 +1664,6 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
                 return true;
             }
         }
-        else
-        {
-            // no need to process MC attributes, just return.
-        }
 
         return false;
     }
@@ -1677,10 +1673,6 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
         if (context is { MCSettings.ProcessMode: not MarkupCompatibilityProcessMode.NoProcess })
         {
             context.MCContext.PopMCAttributes();
-        }
-        else
-        {
-            // no need to process MC attributes, just return.
         }
     }
 

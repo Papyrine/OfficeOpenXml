@@ -13,10 +13,10 @@ public class TimeLineTest
         using var ms = GetStream(Generated.Timeline, true);
 
         var testEntities = new TestEntities(ms);
-        testEntities.EditAttributes(ms);
-        await testEntities.VerifyEditedAttribute(ms);
+        TestEntities.EditAttributes(ms);
+        await TestEntities.VerifyEditedAttribute(ms);
 
-        testEntities.DeleteTimelineStyle(ms);
+        TestEntities.DeleteTimelineStyle(ms);
         await testEntities.VerifyDeletedTimelineStyle(ms);
 
         testEntities.AddTimelineStyle(ms);

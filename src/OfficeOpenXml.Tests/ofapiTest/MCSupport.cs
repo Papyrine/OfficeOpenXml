@@ -98,7 +98,7 @@ public class MCSupport
         {
             OpenXmlPart target = testDocument.MainDocumentPart!;
             OpenXmlPartRootElement? actual;
-            actual = target!.RootElement;
+            actual = target.RootElement;
 
             await Assert.That(actual!.MCAttributes!.Ignorable).IsNotNull();
 
@@ -127,7 +127,7 @@ public class MCSupport
         {
             OpenXmlPart target = testDocument.MainDocumentPart!;
             OpenXmlPartRootElement? actual;
-            actual = target!.RootElement;
+            actual = target.RootElement;
 
             await Assert.That(actual!.MCAttributes).IsNull();
 
@@ -183,7 +183,7 @@ public class MCSupport
         using var stream = GetStream(TestFiles.Mcdoc);
         using var testDocument = WordprocessingDocument.Open(stream, false, settings);
         OpenXmlPart target = testDocument.MainDocumentPart!;
-        var root = target!.RootElement;
+        var root = target.RootElement;
         var ppr = root!.FirstChild!.FirstChild!.FirstChild;
 
         var attr = ppr!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
@@ -220,7 +220,7 @@ public class MCSupport
         using var stream = GetStream(TestFiles.MCExecl);
         using var doc = SpreadsheetDocument.Open(stream, false, settings);
         OpenXmlPart target = doc.WorkbookPart!.SharedStringTablePart!;
-        var root = target!.RootElement;
+        var root = target.RootElement;
         var si = root!.FirstChild;
         await Assert.That(si!.ExtendedAttributes).IsEmpty();
 
@@ -249,7 +249,7 @@ public class MCSupport
         using var stream = GetStream(TestFiles.Mcdoc, true);
         using var testDocument = WordprocessingDocument.Open(stream, true, settings);
         OpenXmlPart target = testDocument.MainDocumentPart!;
-        var root = target!.RootElement;
+        var root = target.RootElement;
 
         var run = root!.FirstChild!.FirstChild!.FirstChild!.NextSibling();
         var secondele = run!.FirstChild!.NextSibling();
@@ -273,7 +273,7 @@ public class MCSupport
         using var stream = GetStream(TestFiles.Mcppt);
         using var doc = PresentationDocument.Open(stream, false, settings);
         OpenXmlPart target = doc.PresentationPart!.TableStylesPart!;
-        var root = target!.RootElement;
+        var root = target.RootElement;
 
         var ele = root!.FirstChild;
         await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
@@ -316,7 +316,7 @@ public class MCSupport
         using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
         {
             OpenXmlPart target = testDocument.MainDocumentPart!;
-            _ = target!.RootElement;
+            _ = target.RootElement;
         }
 
         stream.Position = 0;
@@ -325,9 +325,8 @@ public class MCSupport
         using (var testDocument = WordprocessingDocument.Open(stream, true))
         {
             OpenXmlPart? target = testDocument.MainDocumentPart!;
-            var root = target!.RootElement;
-            OpenXmlElement? p1 = null;
-            p1 = root!.FirstChild!.FirstChild;
+            var root = target.RootElement;
+            var p1 = root!.FirstChild!.FirstChild;
 
             // should throw exception
             var attrs = p1!.GetAttributes();
@@ -346,7 +345,7 @@ public class MCSupport
         using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
         {
             OpenXmlPart target = testDocument.MainDocumentPart!;
-            _ = target!.RootElement;
+            _ = target.RootElement;
         }
 
         stream.Position = 0;
@@ -355,10 +354,9 @@ public class MCSupport
         using (var testDocument = WordprocessingDocument.Open(stream, true))
         {
             OpenXmlPart? target = testDocument.MainDocumentPart!;
-            var root = target!.RootElement;
+            var root = target.RootElement;
 
-            OpenXmlElement? p1 = null;
-            p1 = root!.FirstChild!.FirstChild;
+            var p1 = root!.FirstChild!.FirstChild;
             await Assert.That(p1!.GetAttributes().Count).IsEqualTo(3);
 
             target = testDocument.MainDocumentPart!.StyleDefinitionsPart;
@@ -404,7 +402,7 @@ public class MCSupport
             // should throw exception here
             Assert.ThrowsExactly<NamespaceNotUnderstandException>(() =>
             {
-                _ = target!.RootElement;
+                _ = target.RootElement;
             });
         }
     }
@@ -424,7 +422,7 @@ public class MCSupport
         using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
         {
             OpenXmlPart target = testDocument.MainDocumentPart!;
-            var root = target!.RootElement;
+            var root = target.RootElement;
             var sdt = root!.FirstChild!.FirstChild as SdtBlock;
 
             var alias = sdt!.SdtProperties!.FirstChild as SdtAlias;
@@ -438,7 +436,7 @@ public class MCSupport
         using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
         {
             OpenXmlPart target = testDocument.MainDocumentPart!;
-            var root = target!.RootElement;
+            var root = target.RootElement;
             var sdt = root!.FirstChild!.FirstChild as SdtBlock;
 
             var alias = sdt!.SdtProperties!.FirstChild as SdtAlias;
@@ -469,7 +467,7 @@ public class MCSupport
         {
             OpenXmlPart target = testDocument.MainDocumentPart!.FontTablePart!;
 
-            using (var stream = target!.GetStream())
+            using (var stream = target.GetStream())
             using (var reader = XmlReader.Create(stream))
             {
                 reader.Read();
@@ -491,8 +489,10 @@ public class MCSupport
         using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
             var mpart = doc.AddMainDocumentPart();
-            mpart.Document = new();
-            mpart.Document.Body = new();
+            mpart.Document = new()
+            {
+                Body = new()
+            };
             mpart.Document.Body.Append(new AlternateContent());
         }
 
@@ -517,8 +517,10 @@ public class MCSupport
         using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
             var mpart = doc.AddMainDocumentPart();
-            mpart.Document = new();
-            mpart.Document.Body = new();
+            mpart.Document = new()
+            {
+                Body = new()
+            };
             var ac = new AlternateContent();
             mpart.Document.Body.Append(ac);
             var c = new AlternateContentChoice();

@@ -30,7 +30,7 @@ public class PartExtensionProviderTests
         const string ContentType = "contentType";
         const string PartExtension = "partExtensions";
 
-        var provider = (IPartExtensionFeature)new PartExtensionProvider();
+        IPartExtensionFeature provider = new PartExtensionProvider();
 
         await Assert.That(provider.TryGetExtension(ContentType, out _)).IsFalse();
         provider.Register(ContentType, PartExtension);
@@ -49,7 +49,7 @@ public class PartExtensionProviderTests
         const string PartExtension1 = "partExtensions1";
         const string PartExtension2 = "partExtensions2";
 
-        var provider = (IPartExtensionFeature)new PartExtensionProvider();
+        IPartExtensionFeature provider = new PartExtensionProvider();
 
         await Assert.That(provider.TryGetExtension(ContentType, out _)).IsFalse();
         provider.Register(ContentType, PartExtension1);

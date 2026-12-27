@@ -64,7 +64,8 @@ public class OpenXmlSimpleValueTest2
     public async Task EnumValueOutOfRangeTest()
     {
         var value = new M.BooleanValues("somevalue");
-        await Assert.That(((IEnumValue)value).IsValid).IsFalse();
+        IEnumValue enumValue = value;
+        await Assert.That(enumValue.IsValid).IsFalse();
 
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new EnumValue<M.BooleanValues>(value));
 
@@ -203,8 +204,10 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(target.HasValue).IsTrue();
         await Assert.That(target.InnerText).IsEqualTo(utcTime);
 
-        target = new();
-        target.InnerText = utcTime;
+        target = new()
+        {
+            InnerText = utcTime
+        };
 
         await Assert.That(target.HasValue).IsTrue();
         await Assert.That(target.Value).IsEqualTo(dateTime);
@@ -216,8 +219,10 @@ public class OpenXmlSimpleValueTest2
     [Test]
     public async Task DoubleValueTest()
     {
-        var target = new DoubleValue();
-        target.InnerText = "NaN";
+        var target = new DoubleValue
+        {
+            InnerText = "NaN"
+        };
 
         await Assert.That(target.HasValue).IsTrue();
         await Assert.That(target.Value).IsEqualTo(double.NaN);
@@ -311,8 +316,10 @@ public class OpenXmlSimpleValueTest2
     [Test]
     public async Task SingleValueTest()
     {
-        var target = new SingleValue();
-        target.InnerText = "NaN";
+        var target = new SingleValue
+        {
+            InnerText = "NaN"
+        };
 
         await Assert.That(target.HasValue).IsTrue();
         await Assert.That(target.Value).IsEqualTo(float.NaN);
@@ -593,27 +600,35 @@ public class OpenXmlSimpleValueTest2
     [Test]
     public async Task OnOffValueApplicationTest()
     {
-        var b = new Bold();
-        b.Val = true;
+        var b = new Bold
+        {
+            Val = true
+        };
         await Assert.That((bool)b.Val).IsTrue();
         b.Val.InnerText = "off";
         await Assert.That((bool)b.Val).IsFalse();
 
         var sd =
-            new OfficeOpenXml.Vml.Office.ShapeDefaults();
-        sd.BeFilled = true;
+            new OfficeOpenXml.Vml.Office.ShapeDefaults
+            {
+                BeFilled = true
+            };
         await Assert.That((bool)sd.BeFilled).IsTrue();
         sd.BeFilled.InnerText = "f";
         await Assert.That((bool)sd.BeFilled).IsFalse();
 
-        var h = new Vml.ShapeHandle();
-        h.Switch = true;
+        var h = new Vml.ShapeHandle
+        {
+            Switch = true
+        };
         await Assert.That((bool)h.Switch).IsTrue();
         h.Switch.InnerText = string.Empty;
         await Assert.That((bool)h.Switch).IsFalse();
 
-        var p = new OfficeOpenXml.Vml.Office.Proxy();
-        p.Start = true;
+        var p = new OfficeOpenXml.Vml.Office.Proxy
+        {
+            Start = true
+        };
         await Assert.That((bool)p.Start).IsTrue();
         p.Start.InnerText = "false";
         await Assert.That((bool)p.Start).IsFalse();
@@ -804,43 +819,59 @@ public class OpenXmlSimpleValueTest2
     public async Task Bug520719()
     {
         // the following test should pass without Assert() in debug version.
-        var int8 = new SByteValue();
-        int8.InnerText = "+10";
+        var int8 = new SByteValue
+        {
+            InnerText = "+10"
+        };
         await Assert.That((int) int8.Value).IsEqualTo(10);
         await Assert.That(int8.InnerText).IsEqualTo("+10");
 
-        var int16 = new Int16Value();
-        int16.InnerText = "+10";
+        var int16 = new Int16Value
+        {
+            InnerText = "+10"
+        };
         await Assert.That((int) int16.Value).IsEqualTo(10);
         await Assert.That(int16.InnerText).IsEqualTo("+10");
 
-        var int32 = new Int32Value();
-        int32.InnerText = "+10";
+        var int32 = new Int32Value
+        {
+            InnerText = "+10"
+        };
         await Assert.That(int32.Value).IsEqualTo(10);
         await Assert.That(int32.InnerText).IsEqualTo("+10");
 
-        var int64 = new Int64Value();
-        int64.InnerText = "+10";
+        var int64 = new Int64Value
+        {
+            InnerText = "+10"
+        };
         await Assert.That(int64.Value).IsEqualTo(10);
         await Assert.That(int64.InnerText).IsEqualTo("+10");
 
-        var integer = new IntegerValue();
-        integer.InnerText = "+10";
+        var integer = new IntegerValue
+        {
+            InnerText = "+10"
+        };
         await Assert.That(integer.Value).IsEqualTo(10);
         await Assert.That(integer.InnerText).IsEqualTo("+10");
 
-        var dec = new DecimalValue();
-        dec.InnerText = "+10";
+        var dec = new DecimalValue
+        {
+            InnerText = "+10"
+        };
         await Assert.That(dec.Value).IsEqualTo(10);
         await Assert.That(dec.InnerText).IsEqualTo("+10");
 
-        var single = new SingleValue();
-        single.InnerText = "+10";
+        var single = new SingleValue
+        {
+            InnerText = "+10"
+        };
         await Assert.That(single.Value).IsEqualTo(10);
         await Assert.That(single.InnerText).IsEqualTo("+10");
 
-        var dble = new DoubleValue();
-        dble.InnerText = "+10";
+        var dble = new DoubleValue
+        {
+            InnerText = "+10"
+        };
         await Assert.That(dble.Value).IsEqualTo(10);
         await Assert.That(dble.InnerText).IsEqualTo("+10");
     }

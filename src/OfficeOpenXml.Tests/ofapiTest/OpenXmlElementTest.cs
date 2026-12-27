@@ -244,22 +244,28 @@ public class OpenXmlElementTest
         var run1Text = "Run Text.";
         var run2Text = "Run 2.";
 
-        var p = new Paragraph(new Run(new Text(run1Text), new Text(run2Text)));
-        p.RsidParagraphProperties = "001";
+        var p = new Paragraph(new Run(new Text(run1Text), new Text(run2Text)))
+        {
+            RsidParagraphProperties = "001"
+        };
 
         await Assert.That(p.OuterXml).IsEqualTo(paragraphOuterXml);
         await Assert.That(p.InnerXml).IsEqualTo(paragraphInnerXml);
         await Assert.That(p.InnerText).IsEqualTo(run1Text + run2Text);
 
-        var fontSize = new FontSize();
-        fontSize.Val = "12"; // change from UInt64 to UInt32 according to deviation bug $14199
+        var fontSize = new FontSize
+        {
+            Val = "12" // change from UInt64 to UInt32 according to deviation bug $14199
+        };
 
         await Assert.That(fontSize.InnerXml).IsEqualTo(string.Empty);
         await Assert.That(fontSize.InnerText).IsEqualTo(string.Empty);
 
-        p = new();
-        p.InnerXml = paragraphInnerXml;
-        p.RsidParagraphProperties = "001";
+        p = new()
+        {
+            InnerXml = paragraphInnerXml,
+            RsidParagraphProperties = "001"
+        };
 
         // make sure elements are fully populated.
         var r1 = p.FirstChild!.FirstChild;
@@ -563,9 +569,9 @@ public class OpenXmlElementTest
             }
 
             await Assert.That(elem.MCAttributes is null).IsEqualTo(curElem.MCAttributes is null);
-            if (curElem is OpenXmlLeafTextElement)
+            if (curElem is OpenXmlLeafTextElement currentText)
             {
-                await Assert.That(((OpenXmlLeafTextElement) elem).Text).IsEqualTo(((OpenXmlLeafTextElement) curElem).Text);
+                await Assert.That(((OpenXmlLeafTextElement) elem).Text).IsEqualTo(currentText.Text);
             }
         }
 

@@ -74,10 +74,6 @@ abstract class CompositeParticleValidator(CompositeParticle particleConstraint) 
 
                         // TODO: how can we tell the user what is the required child? Use reflection in OpenXmlElement.
                     }
-                    else
-                    {
-                        // Debug.Assert(result.Valid == true);
-                    }
                 }
 
                 break;

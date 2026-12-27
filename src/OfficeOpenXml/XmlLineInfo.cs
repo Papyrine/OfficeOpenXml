@@ -9,7 +9,7 @@ class XmlLineInfo : IXmlLineInfo
     {
     }
 
-    public static IXmlLineInfo Get(object obj) => (obj as IXmlLineInfo) ?? Empty;
+    public static IXmlLineInfo Get(object obj) => obj as IXmlLineInfo ?? Empty;
 
     public int LineNumber => 0;
 

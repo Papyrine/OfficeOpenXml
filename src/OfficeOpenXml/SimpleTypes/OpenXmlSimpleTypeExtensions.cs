@@ -41,7 +41,7 @@ static class OpenXmlSimpleTypeExtensions
     {
         foreach (var validator in validators)
         {
-            if (validator is INameProvider nameProvider && nameProvider.QName is XmlQualifiedName qname)
+            if (validator is INameProvider { QName: { } qname })
             {
                 return qname;
             }

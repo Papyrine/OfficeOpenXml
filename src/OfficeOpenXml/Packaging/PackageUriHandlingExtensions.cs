@@ -17,7 +17,7 @@ static class PackageUriHandlingExtensions
     public static void EnableUriHandling(this OpenXmlPackage package)
         => package.Features.EnableUriHandling();
 
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
+    [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
     internal static IFeatureCollection EnableUriHandling(this IFeatureCollection features)
     {
         var packageFeature = features.GetRequired<IPackageFeature>();

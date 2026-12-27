@@ -257,29 +257,26 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
 
     static void WriteStartE(OpenXmlWriter writer, object writeSource, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations)
     {
-        if (writeSource is OpenXmlReader && attributes is null)
+        switch (writeSource)
         {
-            writer.WriteStartElement((OpenXmlReader) writeSource);
-        }
-        else if (writeSource is OpenXmlReader && attributes is not null && namespaceDeclarations is null)
-        {
-            writer.WriteStartElement((OpenXmlReader) writeSource, attributes);
-        }
-        else if (writeSource is OpenXmlReader && attributes is not null && namespaceDeclarations is not null)
-        {
-            writer.WriteStartElement((OpenXmlReader) writeSource, attributes, namespaceDeclarations);
-        }
-        else if (writeSource is OpenXmlElement && attributes is null)
-        {
-            writer.WriteStartElement((OpenXmlElement) writeSource);
-        }
-        else if (writeSource is OpenXmlElement && attributes is not null && namespaceDeclarations is null)
-        {
-            writer.WriteStartElement((OpenXmlElement) writeSource, attributes);
-        }
-        else if (writeSource is OpenXmlElement && attributes is not null && namespaceDeclarations is not null)
-        {
-            writer.WriteStartElement((OpenXmlElement) writeSource, attributes);
+            case OpenXmlReader reader when attributes is null:
+                writer.WriteStartElement(reader);
+                break;
+            case OpenXmlReader reader when namespaceDeclarations is null:
+                writer.WriteStartElement(reader, attributes);
+                break;
+            case OpenXmlReader reader:
+                writer.WriteStartElement(reader, attributes, namespaceDeclarations);
+                break;
+            case OpenXmlElement element when attributes is null:
+                writer.WriteStartElement(element);
+                break;
+            case OpenXmlElement element when namespaceDeclarations is null:
+                writer.WriteStartElement(element, attributes);
+                break;
+            case OpenXmlElement element:
+                writer.WriteStartElement(element, attributes, namespaceDeclarations);
+                break;
         }
     }
 
@@ -315,10 +312,9 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
 
         await Assert.That(xmlReader.IsStartElement()).IsTrue().Because("Expected: True <> Actual: False");
 
-        if (writeSource is OpenXmlReader)
+        if (writeSource is OpenXmlReader oReader)
         {
-            var oReader = writeSource as OpenXmlReader;
-            await Assert.That(xmlReader.LocalName).IsEqualTo(oReader!.LocalName);
+            await Assert.That(xmlReader.LocalName).IsEqualTo(oReader.LocalName);
 
             if (attributes is not null)
             {
@@ -352,7 +348,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         }
         else if (writeSource is OpenXmlElement element)
         {
-            await Assert.That(xmlReader.LocalName).IsEqualTo(element!.LocalName);
+            await Assert.That(xmlReader.LocalName).IsEqualTo(element.LocalName);
 
             if (attributes is not null)
             {

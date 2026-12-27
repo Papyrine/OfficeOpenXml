@@ -1860,7 +1860,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             var fonts = fontTablePart.Fonts;
 
             // check if mc:Ignorable="w14" and if there is an attribute named xmlns:w14
-            var ignorable = fonts!.GetAttributes().FirstOrDefault(a => a.LocalName == "Ignorable" && a.Value == "w14");
+            var ignorable = fonts!.GetAttributes().FirstOrDefault(_ => _ is { LocalName: "Ignorable", Value: "w14" });
             if (ignorable == default(OpenXmlAttribute))
             {
                 Assert.Fail("No mc:Ignorable attribute with value w14 exists");
@@ -1882,7 +1882,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             var fonts = fontTablePart.Fonts;
 
             // check if mc:Ignorable="w14" and if there is an attribute named xmlns:w14
-            var ignorable = fonts!.GetAttributes().FirstOrDefault(a => a.LocalName == "Ignorable" && a.Value == "w14");
+            var ignorable = fonts!.GetAttributes().FirstOrDefault(_ => _ is { LocalName: "Ignorable", Value: "w14" });
             if (ignorable == default(OpenXmlAttribute))
             {
                 Assert.Fail("No mc:Ignorable attribute with value w14 exists");

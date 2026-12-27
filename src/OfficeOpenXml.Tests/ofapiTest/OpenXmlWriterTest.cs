@@ -27,9 +27,13 @@ public class OpenXmlWriterTest
         target.WriteString(text);
         target.WriteEndElement();
 
-        var textElement = new Text();
-        textElement.Space = new();
-        textElement.Space.Value = SpaceProcessingModeValues.Preserve;
+        var textElement = new Text
+        {
+            Space = new()
+            {
+                Value = SpaceProcessingModeValues.Preserve
+            }
+        };
         target.WriteStartElement(new Text(), textElement.GetAttributes());
         target.WriteString(text);
         target.WriteString(text);
@@ -89,8 +93,10 @@ public class OpenXmlWriterTest
         target.WriteStartDocument();
         target.WriteStartElement(new Run());
 
-        var textElement = new Text();
-        textElement.Space = SpaceProcessingModeValues.Preserve;
+        var textElement = new Text
+        {
+            Space = SpaceProcessingModeValues.Preserve
+        };
         target.WriteStartElement(new RunProperties(), textElement.GetAttributes());
         Assert.ThrowsExactly<InvalidOperationException>(() =>
         {
@@ -109,9 +115,6 @@ public class OpenXmlWriterTest
         var text = "abc";
         target.WriteStartDocument();
         target.WriteStartElement(new Run());
-
-        var textElement = new Text();
-        textElement.Space = SpaceProcessingModeValues.Preserve;
         target.WriteStartElement(new Text());
         target.WriteString(text);
         target.WriteEndElement();
@@ -186,8 +189,10 @@ public class OpenXmlWriterTest
         target.WriteStartDocument();
         target.WriteStartElement(new Run());
 
-        var textElement = new Text();
-        textElement.Space = SpaceProcessingModeValues.Preserve;
+        var textElement = new Text
+        {
+            Space = SpaceProcessingModeValues.Preserve
+        };
         target.WriteStartElement(new RunProperties(), textElement.GetAttributes());
         target.WriteEndElement();
         target.Close();

@@ -17,11 +17,11 @@ class AnyUriRestriction
     public static bool Validate(string? uriString)
     {
         // code copied from XmlConvert.TryToUri()
-        if ((uriString is not null) && (uriString.Length > 0))
+        if (uriString is { Length: > 0 })
         {
             uriString = uriString.Trim(whitespaceChars);
 
-            if ((uriString.Length == 0) || uriString.Contains("##", StringComparison.Ordinal))
+            if (uriString.Length == 0 || uriString.Contains("##", StringComparison.Ordinal))
             {
                 return false;
             }

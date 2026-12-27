@@ -155,12 +155,11 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
                 newElement.OuterXml = w.ToString();
 
                 var child = newElement.FirstChild;
-                var next = default(OpenXmlElement);
 
                 // then move all children to this element.
                 while (child is not null)
                 {
-                    next = child.NextSibling();
+                    var next = child.NextSibling();
 
                     child = newElement.RemoveChild(child);
 

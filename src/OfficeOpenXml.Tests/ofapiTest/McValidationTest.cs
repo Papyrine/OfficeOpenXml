@@ -244,10 +244,12 @@ public class McValidationTest
 
         p.AddNamespaceDeclaration("w14test", "http://w14.com");
 
-        var ignorableElement = new OpenXmlUnknownElement("w14test", "span", "http://w14.com");
-        ignorableElement.MCAttributes = new()
+        var ignorableElement = new OpenXmlUnknownElement("w14test", "span", "http://w14.com")
         {
-            Ignorable = "w14test"
+            MCAttributes = new()
+            {
+                Ignorable = "w14test"
+            }
         };
         p.InsertAfter(ignorableElement, pPr);
 

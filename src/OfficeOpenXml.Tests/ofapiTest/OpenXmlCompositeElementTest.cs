@@ -233,15 +233,17 @@ public class OpenXmlCompositeElementTest
                         "</op:Properties>";
 
         var customProperties = new CustomProperties.Properties();
-        var foo = new CustomProperties.CustomDocumentProperty();
-        foo.Name = "crap";
+        var foo = new CustomProperties.CustomDocumentProperty
+        {
+            Name = "crap",
 
-        // format id is required, i copied this from a Word document.
-        foo.FormatId = "{D5CDD505-2E9C-101B-9397-08002B2CF9AE}";
+            // format id is required, i copied this from a Word document.
+            FormatId = "{D5CDD505-2E9C-101B-9397-08002B2CF9AE}",
 
-        // property id is required.
-        foo.PropertyId = 2;
-        foo.VTBool = new("true");
+            // property id is required.
+            PropertyId = 2,
+            VTBool = new("true")
+        };
         customProperties.AppendChild(foo);
 
         await Assert.That(customProperties.OuterXml).IsEqualTo(propertiesXml);

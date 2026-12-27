@@ -13,7 +13,7 @@ public static class RandomNumberGeneratorFeatureExtensions
     /// <summary>
     /// Add a random number generator to the package.
     /// </summary>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposable on package")]
+    [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposable on package")]
     public static void AddRandomNumberGeneratorFeature(this OpenXmlPackage package)
     {
         ArgumentNullException.ThrowIfNull(package);

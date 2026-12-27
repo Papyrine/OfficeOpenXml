@@ -128,8 +128,8 @@ public abstract class OpenXmlComparableSimpleReferenceTests<T>
         await Assert.That(SmallValue1!.Equals((object?)SmallValue1)).IsTrue();
         await Assert.That(SmallValue1!.Equals((object?)SmallValue2)).IsTrue();
         await Assert.That(SmallValue1!.Equals((object?)LargeValue)).IsFalse();
-        await Assert.That(SmallValue1!.Equals((object?)SmallValue2!.Value)).IsTrue();
-        await Assert.That(SmallValue1!.Equals((object?)LargeValue!.Value)).IsFalse();
+        await Assert.That(SmallValue1!.Equals(SmallValue2!.Value)).IsTrue();
+        await Assert.That(SmallValue1!.Equals(LargeValue!.Value)).IsFalse();
         await Assert.That(SmallValue1!.Equals((object?)null)).IsFalse();
         await Assert.That(SmallValue1!.Equals(new object())).IsFalse();
     }

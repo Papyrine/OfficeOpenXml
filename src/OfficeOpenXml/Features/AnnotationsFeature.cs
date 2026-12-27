@@ -17,18 +17,18 @@ class AnnotationsFeature
 
         if (annotations is null)
         {
-            annotations = (annotation is object[]) ? new object[] { annotation } : annotation;
+            annotations = annotation is object[] ? new[] { annotation } : annotation;
         }
         else
         {
             if (this.annotations is not object?[] annotations)
             {
-                this.annotations = new object[] { this.annotations, annotation };
+                this.annotations = new[] { this.annotations, annotation };
             }
             else
             {
                 var index = 0;
-                while ((index < annotations.Length) && (annotations[index] is not null))
+                while (index < annotations.Length && annotations[index] is not null)
                 {
                     index++;
                 }

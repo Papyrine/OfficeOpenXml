@@ -54,7 +54,7 @@ public class TestEntities
     /// <summary>
     /// Edit TimeLine attributes
     /// </summary>
-    public void EditAttributes(Stream stream)
+    public static void EditAttributes(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, true);
         // ShowTimeLevel
@@ -103,7 +103,7 @@ public class TestEntities
     /// <summary>
     /// Verify the TileLine attributes value.
     /// </summary>
-    public async Task VerifyEditedAttribute(Stream stream)
+    public static async Task VerifyEditedAttribute(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, false);
         // verify ShowTimeLevel
@@ -152,7 +152,7 @@ public class TestEntities
     /// <summary>
     /// Delete TimelineStyles element
     /// </summary>
-    public void DeleteTimelineStyle(Stream stream)
+    public static void DeleteTimelineStyle(Stream stream)
     {
         // Delete TimelineStyle
         using var package = SpreadsheetDocument.Open(stream, true);

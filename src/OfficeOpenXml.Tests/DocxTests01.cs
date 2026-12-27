@@ -139,7 +139,7 @@ public class DocxTests01
         doc.AddExtendedPart("relType", "contentType/xml", ".xml");
         var tnPart = doc.AddThumbnailPart(ThumbnailPartType.Jpeg);
         doc.DeletePart(tnPart);
-        tnPart = doc.AddThumbnailPart("image/jpg");
+        doc.AddThumbnailPart("image/jpg");
 
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
         var errs = v.Validate(doc);

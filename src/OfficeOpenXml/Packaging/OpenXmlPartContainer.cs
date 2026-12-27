@@ -592,7 +592,7 @@ public abstract class OpenXmlPartContainer
             throw new InvalidOperationException(ExceptionMessages.PartNotInSamePackage);
         }
 #if DEBUG
-        var addedPart = AddPart<OpenXmlPart>(targetPart, id);
+        var addedPart = AddPart(targetPart, id);
         Debug.Assert(GetIdOfPart(addedPart) == id);
 #else
         AddPart(targetPart, id);

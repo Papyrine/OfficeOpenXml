@@ -27,7 +27,7 @@ class ParticleCompiler
                     break;
                 }
 
-            case CompositeParticle any when any.ParticleType == ParticleType.Any:
+            case CompositeParticle { ParticleType: ParticleType.Any }:
                 {
                     throw new NotSupportedException(ExceptionMessages.AnyParticleTypeNotSupported);
                 }

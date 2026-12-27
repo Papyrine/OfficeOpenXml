@@ -175,8 +175,11 @@ public sealed class StreamingSpreadsheetDocument : IAsyncDisposable
                 continue;
             }
 
+            // Both are in memory. Only Push writes to the target.
+            // ReSharper disable MethodHasAsyncOverloadWithCancellation
             using var fromStream = from.Open();
             using var toStream = archive.CreateEntry(from.FullName, compressionLevel).Open();
+            // ReSharper restore MethodHasAsyncOverloadWithCancellation
             await Copy(fromStream, toStream, cancel).ConfigureAwait(false);
         }
     }

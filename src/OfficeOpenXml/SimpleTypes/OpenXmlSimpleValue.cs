@@ -139,7 +139,7 @@ public abstract class OpenXmlSimpleValue<T> : OpenXmlSimpleType
     /// <summary>
     /// Convert the text to meaningful value with no exceptions
     /// </summary>
-    private protected virtual bool TryParse(string? input, [MaybeNullWhen(false)] out T value)
+    private protected virtual bool TryParse(string? input, out T value)
     {
         if (input is null || !ShouldParse(input))
         {

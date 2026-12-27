@@ -27,7 +27,7 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
         => CompareTo(other, true);
 
     public override string ToString()
-        => string.Join(", ", (IEnumerable<ParticlePathItem>)values);
+        => string.Join<ParticlePathItem>(", ", values);
 
     int CompareTo(ParticlePath? other, bool isCompare)
     {

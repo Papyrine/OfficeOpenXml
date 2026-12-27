@@ -7,7 +7,7 @@ sealed class ParagraphIdCollectionFeature(IEnumerable<string> set) : IParagraphI
 {
     internal static readonly StringComparer Comparer = StringComparer.OrdinalIgnoreCase;
 
-    readonly HashSet<string> set = new(set, Comparer);
+    readonly HashSet<string> set = [with(Comparer), .. set];
 
     public int Count => set.Count;
 
