@@ -599,13 +599,13 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(errors.First().Description.LastIndexOf(" List of possible elements expected:")).IsEqualTo("The element has incomplete content.".Length);
 
         element.AppendChild(new OfficeOpenXml.Drawing.Spreadsheet.TextBody());
-        var errors2 = validator.Validate(element);
-        await Assert.That(errors2.Count()).IsEqualTo(2);
+        var errors2 = validator.Validate(element).ToList();
+        await Assert.That(errors2.Count).IsEqualTo(2);
 
         var message1 = errors.First().Description;
         var list1 = message1.Substring(message1.IndexOf("List of possible elements expected:"));
 
-        var message2 = errors.First().Description;
+        var message2 = errors2.First().Description;
         var list2 = message2.Substring(message2.IndexOf("List of possible elements expected:"));
 
         await Assert.That(list2).IsEqualTo(list1);
