@@ -12,6 +12,9 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 {
     #region Private Fields
 
+    // Many tests put copies of the whole body in the document and load it again, so a large document makes them slow
+    const string testDocument = TestDataStorage.V2FxTestFiles.Wordprocessing.SdtBlock.SdtContent;
+
     static string xmlNs = "http://www.w3.org/XML/1998/namespace";
 
     static string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
@@ -41,7 +44,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string a1Unknown1 = "a1uk1";
         var unknownAttribute11 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string) Setup()
         {
@@ -83,7 +86,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string a1Unknown1 = "a1uk1";
         var unknownAttribute11 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string) Setup()
         {
@@ -120,7 +123,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_NonIgnored_UnknownAttribute()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         string Setup()
         {
@@ -155,7 +158,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string e1Unknown1 = "e1uk1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string) Setup()
         {
@@ -197,7 +200,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string e1Unknown1 = "e1uk1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string) Setup()
         {
@@ -234,7 +237,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_NonIgnored_UnknownElement()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var host = part
@@ -249,7 +252,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
         target!.AppendChild(unknownElement);
 
-        await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, host.Path(), 2);
+        await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, host.Path(), 1);
     }
 
     [Test]
@@ -260,7 +263,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string a1Unknown1 = "a1uk1";
         var unknownAttribute11 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string) Setup()
         {
@@ -306,7 +309,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string a1Unknown1 = "a1uk1";
         var unknownAttribute11 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string) Setup()
         {
@@ -346,7 +349,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Ignored_UnknownAttribute()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var dom = part.RootElement();
@@ -369,7 +372,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Ignored_KnownAttribute_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (OpenXmlAttribute, Uri, string) Setup()
         {
@@ -405,7 +408,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Ignored_KnownAttribute_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlAttribute) Setup()
         {
@@ -440,7 +443,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Ignored_KnownAttribute()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var dom = part.RootElement();
@@ -462,7 +465,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string) Setup()
         {
@@ -508,7 +511,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string) Setup()
         {
@@ -548,7 +551,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Ignored_UnknownElement()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var dom = part.RootElement();
@@ -571,7 +574,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Ignored_KnownElement_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, OpenXmlElement) Setup()
         {
@@ -610,7 +613,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Ignored_KnownElement_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, OpenXmlElement) Setup()
         {
@@ -648,7 +651,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Ignored_KnownElement()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var dom = part.RootElement();
@@ -667,7 +670,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Ignore_Whitespaces_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string) Setup()
         {
@@ -699,7 +702,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Ignore_Whitespaces()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var dom = part.RootElement();
@@ -733,7 +736,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -783,7 +786,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -826,7 +829,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_ProcessContent_Ignored_UnknownElement()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var dom = part.RootElement();
@@ -857,7 +860,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -907,7 +910,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -956,7 +959,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -1000,7 +1003,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_ProcessContent_NonIgnored_UnknownElement()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -1030,7 +1033,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task ProcessContent_Ignored_KnownElement_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, OpenXmlElement) Setup()
         {
@@ -1070,7 +1073,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task ProcessContent_Ignored_KnownElement_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, OpenXmlElement) Setup()
         {
@@ -1109,7 +1112,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_ProcessContent_Ignored_KnownElement()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var dom = part.RootElement();
@@ -1135,7 +1138,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
         var xmlSpace = new OpenXmlAttribute("xml", "space", xmlNs, "default");
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -1188,7 +1191,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
         var xmlLang = new OpenXmlAttribute("xml", "lang", xmlNs, "en-US");
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -1235,7 +1238,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_ProcessContent_xmlLang()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -1278,7 +1281,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -1339,7 +1342,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var unknownAttribute2 = new OpenXmlAttribute(prefixUnknown1, a2Unknown1, nsUnknown1, "attribute2 from unknown namespace1.");
         var unprefixedAttribute = new OpenXmlAttribute(string.Empty, "name", null!, "unprefixed attributes");
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri Part, string Host, string Target, List<OpenXmlElement> Children, OpenXmlElement Expected) Setup()
         {
@@ -1397,7 +1400,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Preserve_Ignored_UnknownElement()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -1434,7 +1437,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_Ignored_UnknownElement_InnerIgnorable_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -1499,7 +1502,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_Ignored_UnknownElement_InnerIgnorable_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>, OpenXmlElement) Setup()
         {
@@ -1567,7 +1570,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Preserve_Ignored_UnknownElement_InnerIgnorable()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -1607,7 +1610,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_Ignored_UnknownElement_Wildcard_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -1668,7 +1671,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_Ignored_UnknownElement_Wildcard_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>, OpenXmlElement) Setup()
         {
@@ -1728,7 +1731,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_Ignored_UnknownElement_UnprefixedWildcard_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             AppendIgnoredElementWithPreserve(package, "*");
@@ -1753,7 +1756,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Preserve_Ignored_UnknownElement_Wildcard()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             AppendIgnoredElementWithPreserve(package, prefixUnknown1 + ":*");
@@ -1772,7 +1775,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Preserve_Ignored_UnknownElement_UnprefixedWildcard()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             AppendIgnoredElementWithPreserve(package, "*");
@@ -1822,7 +1825,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_NonIgnored_UnknownElement_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -1877,7 +1880,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_NonIgnored_UnknownElement_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri Part, string Host, string Target) Setup()
         {
@@ -1926,7 +1929,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Preserve_NonIgnored_UnknownElement()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var host = part
@@ -1960,7 +1963,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
         var unknownAttribute = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var host = part
@@ -1991,7 +1994,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_NonIgnored_UnknownAttribute_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -2045,7 +2048,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Preserve_NonIgnored_UnknownAttribute()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -2080,7 +2083,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_NoElement_UnknownAttribute_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -2135,7 +2138,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_NoElement_UnknownAttribute_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, List<OpenXmlElement>) Setup()
         {
@@ -2187,7 +2190,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_Preserve_NoElement_UnknownAttribute()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var host = part
@@ -2213,7 +2216,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
         host.SetPreserveAttributes(unknownAttribute1.GetFullName());
 
-        await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, host.Path(), 1);
+        await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, host.Path(), 0);
     }
 
     #endregion Preserve Elements & Attributes
@@ -2223,7 +2226,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MustUnderstand_Ignored_UnknownElement_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, string) Setup()
         {
@@ -2271,7 +2274,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MustUnderstand_Ignored_UnknownElement_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, string) Setup()
         {
@@ -2319,7 +2322,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_MustUnderstand_Ignored_UnknownElement()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         string Setup()
         {
@@ -2349,14 +2352,14 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
         using (var package = WordprocessingDocument.Open(stream, false))
         {
-            await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, hostPath, 1);
+            await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, hostPath, 0);
         }
     }
 
     [Test]
     public async Task MustUnderstand_NonIgnored_UnknownElement_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, string, string) Setup()
         {
@@ -2402,7 +2405,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MustUnderstand_NonIgnored_UnknownElement_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         Uri Setup()
         {
@@ -2448,10 +2451,10 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_MustUnderstand_NonIgnored_UnknownElement()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument, true);
         string hostPath;
 
-        using (var package = WordprocessingDocument.Open(stream, false))
+        using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
             var dom = part.RootElement();
@@ -2486,7 +2489,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task NoChoice_NoFallback_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, AlternateContent, List<OpenXmlElement>) Setup()
         {
@@ -2522,7 +2525,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task NoChoice_NoFallback_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, AlternateContent, List<OpenXmlElement>) Setup()
         {
@@ -2557,7 +2560,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_NoChoice_NoFallback()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -2579,7 +2582,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task OneChoice_NoFallback_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement, List<OpenXmlElement>) Setup()
         {
@@ -2615,7 +2618,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task OneChoice_NoFallback_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, List<OpenXmlElement>) Setup()
         {
@@ -2650,7 +2653,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_OneChoice_NoFallback()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -2672,7 +2675,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MultipleChoice_NoMatches_NoFallback_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -2707,7 +2710,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MultipleChoice_NoMatches_NoFallback_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -2742,7 +2745,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_MultipleChoice_NoMatches_NoFallback()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -2764,7 +2767,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MultipleChoice_NoMatches_OneFallback_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -2799,7 +2802,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MultipleChoice_NoMatches_OneFallback_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, List<OpenXmlElement>) Setup()
         {
@@ -2834,7 +2837,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_MultipleChoice_NoMatches_OneFallback()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -2856,7 +2859,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MultipleChoice_OneFallback_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -2891,7 +2894,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MultipleChoice_OneFallback_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri Part, string Host, OpenXmlElement Expected) Setup()
         {
@@ -2926,7 +2929,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_MultipleChoice_OneFallback()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -2948,7 +2951,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MultipleChoice_LeadingFallback_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -2983,7 +2986,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task MultipleChoice_LeadingFallback_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement, List<OpenXmlElement>) Setup()
         {
@@ -3019,7 +3022,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_MultipleChoice_LeadingFallback()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var dom = part.RootElement();
@@ -3037,7 +3040,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task OneChoice_MultipleFallback_FullMode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -3066,7 +3069,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task OneChoice_MultipleFallback_O12Mode()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -3101,16 +3104,18 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_OneChoice_MultipleFallback()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var host = package
             .MainPart()
             .RootElement()!
             .Descendants().PickFirst(_ => _ is OpenXmlCompositeElement && _.HasChildren && _.ChildElements.Any());
 
-        WrapEachChildWithFallback_OneChoice(host!);
+        // Only one fallback is allowed, so each of the others is an error
+        var fallbacks = host!.ChildElements.Count;
+        WrapEachChildWithFallback_OneChoice(host);
 
-        await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, 1000);
+        await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, fallbacks - 1);
     }
 
     [Test]
@@ -3121,7 +3126,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string e1Unknown1 = "e1uk1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -3166,7 +3171,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string e1Unknown1 = "e1uk1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -3212,7 +3217,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string prefixUnknown1 = "uns1";
         const string e1Unknown1 = "e1uk1";
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         string hostPath;
 
         using (var package = WordprocessingDocument.Open(stream, true))
@@ -3251,7 +3256,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string e1Unknown1 = "e1uk1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -3296,7 +3301,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string e1Unknown1 = "e1uk1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -3336,7 +3341,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_MultipleChoice_OneFallback_Ignorable()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.MainPart();
@@ -3370,7 +3375,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string e1Unknown1 = "e1uk1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -3417,7 +3422,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string e1Unknown1 = "e1uk1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
 
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using var stream = GetStream(testDocument, true);
 
         (Uri, string, OpenXmlElement) Setup()
         {
@@ -3463,7 +3468,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Validate_MultipleChoice_OneFallback_UnPrefixedMCAttributes()
     {
-        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm);
+        using var stream = GetStream(testDocument);
         using var package = WordprocessingDocument.Open(stream, false);
         var part = package.MainPart();
         var dom = part.RootElement();

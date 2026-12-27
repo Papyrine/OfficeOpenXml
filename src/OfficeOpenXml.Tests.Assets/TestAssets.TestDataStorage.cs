@@ -334,6 +334,11 @@ public static partial class TestAssets
                     public const string SectionBreak = "TestDataStorage.v2FxTestFiles.wordprocessing.paragraph.sectionBreak.docx";
                     public const string Temp = "TestDataStorage.v2FxTestFiles.wordprocessing.paragraph.temp.docx";
                 }
+
+                public static class SdtBlock
+                {
+                    public const string SdtContent = "TestDataStorage.v2FxTestFiles.wordprocessing.SDT.SdtBlock.sdtContent.docx";
+                }
             }
         }
     }
