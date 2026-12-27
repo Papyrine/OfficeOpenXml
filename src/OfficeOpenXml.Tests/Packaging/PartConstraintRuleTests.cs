@@ -45,7 +45,6 @@ public class PartConstraintRuleTests
     }
 
     static IEnumerable<Type> GetParts() => typeof(SpreadsheetDocument)
-        .GetTypeInfo()
         .Assembly
         .GetTypes()
         .Where(_ => !_.IsAbstract)

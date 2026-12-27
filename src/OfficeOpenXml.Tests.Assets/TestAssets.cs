@@ -12,7 +12,8 @@ public static partial class TestAssets
     /// </summary>
     public static IReadOnlyList<string> GetNames() =>
     [
-        .. typeof(TestFiles).GetTypeInfo().Assembly
+        .. typeof(TestFiles)
+            .Assembly
             .GetManifestResourceNames()
             .Where(_ => _.StartsWith(prefix, StringComparison.Ordinal))
             .Select(_ => _.Substring(prefix.Length))
@@ -50,7 +51,7 @@ public static partial class TestAssets
     /// <returns></returns>
     public static Stream GetStream(string name)
     {
-        var assembly = typeof(TestFiles).GetTypeInfo().Assembly;
+        var assembly = typeof(TestFiles).Assembly;
         var stream = assembly.GetManifestResourceStream($"{prefix}{name}");
 
         if (stream is null)

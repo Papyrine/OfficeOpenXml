@@ -145,8 +145,10 @@ public class ParticleTests
             typeof(OpenXmlMiscNode),
         };
 
-        var elements = typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
-            .Where(_ => !_.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).IsAssignableFrom(_))
+        var elements = typeof(SpreadsheetDocument)
+            .Assembly
+            .GetTypes()
+            .Where(_ => !_.IsAbstract && typeof(OpenXmlElement).IsAssignableFrom(_))
             .Where(_ => !exclude.Contains(_))
             .ToList();
 

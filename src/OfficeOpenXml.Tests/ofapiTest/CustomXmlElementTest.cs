@@ -18,7 +18,7 @@ public class CustomXmlElementTest
     public async Task CustomXmlElementTests()
     {
         var baseType = typeof(CustomXmlElement);
-        await Assert.That(baseType.GetTypeInfo().IsAbstract).IsTrue();
+        await Assert.That(baseType.IsAbstract).IsTrue();
 
         // CustomXmlRuby
         var cxRuby = new CustomXmlRuby();
@@ -72,7 +72,7 @@ public class CustomXmlElementTest
     public async Task SdtBaseClassTest()
     {
         var baseType = typeof(SdtElement);
-        await Assert.That(baseType.GetTypeInfo().IsAbstract).IsTrue();
+        await Assert.That(baseType.IsAbstract).IsTrue();
 
         // Test loading and modification
 

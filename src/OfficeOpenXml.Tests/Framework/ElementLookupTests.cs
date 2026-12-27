@@ -138,8 +138,8 @@ public class ElementLookupTests
     static IEnumerable<LookupData> GetBuiltIn() =>
         GetBuiltInTypes().Select(_ => new LookupData(_));
 
-    static IEnumerable<Type> GetBuiltInTypes() => typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
-        .Where(_ => !_.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).GetTypeInfo().IsAssignableFrom(_))
+    static IEnumerable<Type> GetBuiltInTypes() => typeof(SpreadsheetDocument).Assembly.GetTypes()
+        .Where(_ => !_.IsAbstract && typeof(OpenXmlElement).IsAssignableFrom(_))
         .Concat(typesFromFramework)
         .Distinct()
         .OrderBy(_ => _.FullName, StringComparer.Ordinal);

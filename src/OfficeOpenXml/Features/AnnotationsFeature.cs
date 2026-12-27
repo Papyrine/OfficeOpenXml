@@ -80,7 +80,7 @@ class AnnotationsFeature
         {
             if (this.annotations is not object?[] annotations)
             {
-                if (type.GetTypeInfo().IsAssignableFrom(this.annotations.GetType().GetTypeInfo()))
+                if (type.IsAssignableFrom(this.annotations.GetType()))
                 {
                     return this.annotations;
                 }
@@ -94,7 +94,7 @@ class AnnotationsFeature
                         break;
                     }
 
-                    if (type.GetTypeInfo().IsAssignableFrom(annotation.GetType().GetTypeInfo()))
+                    if (type.IsInstanceOfType(annotation))
                     {
                         return annotation;
                     }
@@ -141,7 +141,7 @@ class AnnotationsFeature
         {
             if (this.annotations is not object?[] annotations)
             {
-                if (type.GetTypeInfo().IsAssignableFrom(this.annotations.GetType().GetTypeInfo()))
+                if (type.IsAssignableFrom(this.annotations.GetType()))
                 {
                     yield return this.annotations;
                 }
@@ -155,7 +155,7 @@ class AnnotationsFeature
                         break;
                     }
 
-                    if (type.GetTypeInfo().IsAssignableFrom(annotation.GetType().GetTypeInfo()))
+                    if (type.IsInstanceOfType(annotation))
                     {
                         yield return annotation;
                     }
@@ -217,7 +217,7 @@ class AnnotationsFeature
         {
             if (this.annotations is not object?[] annotations)
             {
-                if (type.GetTypeInfo().IsAssignableFrom(this.annotations.GetType().GetTypeInfo()))
+                if (type.IsAssignableFrom(this.annotations.GetType()))
                 {
                     this.annotations = null;
                 }
@@ -234,7 +234,7 @@ class AnnotationsFeature
                         break;
                     }
 
-                    if (!type.GetTypeInfo().IsAssignableFrom(o.GetType().GetTypeInfo()))
+                    if (!type.IsInstanceOfType(o))
                     {
                         annotations[num++] = o;
                     }

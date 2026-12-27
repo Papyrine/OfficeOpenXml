@@ -257,7 +257,8 @@ public partial class SpreadsheetDocument
     /// <remarks>Mainly used for adding not-fixed content type part - ImagePart, etc.</remarks>
     public override T AddNewPart<T>(string contentType, string? id)
     {
-        if (typeof(WorkbookPart).GetTypeInfo().IsAssignableFrom(typeof(T).GetTypeInfo()) && contentType != Features.GetRequired<IMainPartFeature>().ContentType)
+        if (typeof(WorkbookPart).IsAssignableFrom(typeof(T)) &&
+            contentType != Features.GetRequired<IMainPartFeature>().ContentType)
         {
             throw new OpenXmlPackageException(ExceptionMessages.ErrorContentType);
         }
