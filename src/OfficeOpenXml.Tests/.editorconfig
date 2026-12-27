@@ -29,6 +29,10 @@ dotnet_diagnostic.CA1869.severity = none
 # IDE0017: Object initialization can be simplified
 dotnet_diagnostic.IDE0017.severity = none
 
+# MethodHasAsyncOverload: Most of the tests read and write in memory, and XmlReader.ReadAsync throws unless the reader was created with Async = true
+resharper_method_has_async_overload_highlighting = none
+resharper_method_has_async_overload_with_cancellation_highlighting = none
+
 # Test documents written by the Open XML SDK Productivity Tool
 [{GeneratedDocument,ConnectionGeneratedDocument,GeneratedClass001,GeneratedClass002,GeneratedClass003,WebExtensionData}.cs]
 generated_code = true

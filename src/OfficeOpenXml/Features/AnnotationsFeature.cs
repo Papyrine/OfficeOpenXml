@@ -54,16 +54,14 @@ class AnnotationsFeature
                 return this.annotations as T;
             }
 
-            for (var i = 0; i < annotations.Length; i++)
+            foreach (var annotation in annotations)
             {
-                var obj = annotations[i];
-
-                if (obj is null)
+                if (annotation is null)
                 {
                     break;
                 }
 
-                if (obj is T t)
+                if (annotation is T t)
                 {
                     return t;
                 }
@@ -126,15 +124,14 @@ class AnnotationsFeature
             }
             else
             {
-                for (var i = 0; i < annotations.Length; i++)
+                foreach (var annotation in annotations)
                 {
-                    var obj = annotations[i];
-                    if (obj is null)
+                    if (annotation is null)
                     {
                         break;
                     }
 
-                    if (obj is T t)
+                    if (annotation is T t)
                     {
                         yield return t;
                     }

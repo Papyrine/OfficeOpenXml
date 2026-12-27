@@ -216,6 +216,8 @@ public class ListValue<T> : OpenXmlSimpleType,
     {
         var position = 0;
 
+        // Not a foreach, because that allocates an enumerator for an ObservableCollection
+        // ReSharper disable once ForCanBeConvertedToForeach
         for (var i = 0; i < items.Count; i++)
         {
             var item = items[i];

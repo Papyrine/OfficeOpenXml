@@ -31,11 +31,11 @@ class ElementFactoryCollection
     {
         if (data.Length <= 4)
         {
-            for (var i = 0; i < data.Length; i++)
+            foreach (var item in data)
             {
-                if (data[i].Type.Name.Equals(qname))
+                if (item.Type.Name.Equals(qname))
                 {
-                    return data[i].Create();
+                    return item.Create();
                 }
             }
 

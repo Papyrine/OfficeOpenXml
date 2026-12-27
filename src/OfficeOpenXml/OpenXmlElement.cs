@@ -2524,11 +2524,11 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     {
         if (NamespaceDeclField is not null)
         {
-            for (var i = 0; i < NamespaceDeclField.Count; i++)
+            foreach (var item in NamespaceDeclField)
             {
-                if (NamespaceDeclField[i].Value == uri)
+                if (item.Value == uri)
                 {
-                    return NamespaceDeclField[i].Key;
+                    return item.Key;
                 }
             }
         }
