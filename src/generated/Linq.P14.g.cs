@@ -8,579 +8,67 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" namespace.</summary>
 public static partial class P14
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the p14 prefix.
-    /// </summary>
     public static readonly XNamespace p14 = "http://schemas.microsoft.com/office/powerpoint/2010/main";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="bmkLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.time" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.MediaBookmark" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bmk = p14 + "bmk";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="media" />.</item>
-    /// <item>child XML elements: <see cref="bmk" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.MediaBookmarkList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bmkLst = p14 + "bmkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.tgtEl" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bmkName" />, <see cref="NoNamespace.spid" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.BookmarkTarget" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bmkTgt = p14 + "bmkTgt";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="P.anim" />, <see cref="P.animMotion" />, <see cref="P.animRot" />, <see cref="P.animScale" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Presentation.Animate.BounceEnd" />, <see cref="OfficeOpenXml.Presentation.AnimateMotion.BounceEnd" />, <see cref="OfficeOpenXml.Presentation.AnimateRotation.BounceEnd" />, <see cref="OfficeOpenXml.Presentation.AnimateScale.BounceEnd" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bounceEnd = p14 + "bounceEnd";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.showStatus" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.BrowseMode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName browseMode = p14 + "browseMode";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="P.contentPart" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Presentation.ContentPart.BwMode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bwMode = p14 + "bwMode";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="A14.cpLocks" />, <see cref="A14.extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.isComment" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.NonVisualInkContentPartProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvContentPartPr = p14 + "cNvContentPartPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkHover" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.descr" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.NonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPr = p14 + "cNvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.ConveyorTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName conveyor = p14 + "conveyor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.CreationId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName creationId = p14 + "creationId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.DefaultImageDpi" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName defaultImageDpi = p14 + "defaultImageDpi";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.DiscardImageEditData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName discardImageEditData = p14 + "discardImageEditData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.DoorsTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName doors = p14 + "doors";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Presentation.Transition.Duration" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dur = p14 + "dur";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.contentPart" />, <see cref="media" />, <see cref="section" />.</item>
-    /// <item>child XML elements: <see cref="P.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.mod" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.ExtensionList" />, <see cref="OfficeOpenXml.Office2010.PowerPoint.ExtensionListModify" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = p14 + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="media" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.@in" />, <see cref="NoNamespace.@out" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.MediaFade" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fade = p14 + "fade";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.FerrisTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ferris = p14 + "ferris";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.FlashTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName flash = p14 + "flash";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.FlipTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName flip = p14 + "flip";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dir" />, <see cref="NoNamespace.hasBounce" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.FlythroughTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName flythrough = p14 + "flythrough";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.GalleryTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName gallery = p14 + "gallery";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dir" />, <see cref="NoNamespace.pattern" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.GlitterTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName glitter = p14 + "glitter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.HoneycombTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName honeycomb = p14 + "honeycomb";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.LaserColor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName laserClr = p14 + "laserClr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>child XML elements: <see cref="tracePtLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.LaserTraceList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName laserTraceLst = p14 + "laserTraceLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>child XML elements: <see cref="bmkLst" />, <see cref="extLst" />, <see cref="fade" />, <see cref="trim" />.</item>
-    /// <item>XML attributes: <see cref="R.embed" />, <see cref="R.link" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.Media" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName media = p14 + "media";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.ModificationId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName modId = p14 + "modId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="showEvtLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.objId" />, <see cref="NoNamespace.time" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.NullEventRecord" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nullEvt = p14 + "nullEvt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.contentPart" />.</item>
-    /// <item>child XML elements: <see cref="cNvContentPartPr" />, <see cref="cNvPr" />, <see cref="nvPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.NonVisualContentPartProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvContentPartPr = p14 + "nvContentPartPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="A.audioCd" />, <see cref="A.audioFile" />, <see cref="A.quickTimeFile" />, <see cref="A.videoFile" />, <see cref="A.wavAudioFile" />, <see cref="P.custDataLst" />, <see cref="P.extLst" />, <see cref="P.ph" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.isPhoto" />, <see cref="NoNamespace.userDrawn" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.ApplicationNonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvPr = p14 + "nvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.PanTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pan = p14 + "pan";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="showEvtLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.PauseEventRecord" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pauseEvt = p14 + "pauseEvt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="showEvtLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.PlayEventRecord" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName playEvt = p14 + "playEvt";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="P.cTn" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Presentation.CommonTimeNode.PresetBounceEnd" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName presetBounceEnd = p14 + "presetBounceEnd";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dir" />, <see cref="NoNamespace.isContent" />, <see cref="NoNamespace.isInverted" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.PrismTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName prism = p14 + "prism";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="showEvtLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.ResumeEventRecord" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName resumeEvt = p14 + "resumeEvt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dir" />, <see cref="NoNamespace.thruBlk" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.RevealTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName reveal = p14 + "reveal";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dir" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.RippleTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ripple = p14 + "ripple";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sectionLst" />, <see cref="sectionPr" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="sldIdLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.slideIdLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.Section" />, <see cref="OfficeOpenXml.Office2010.PowerPoint.SectionOld" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName section = p14 + "section";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>child XML elements: <see cref="section" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.SectionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sectionLst = p14 + "sectionLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>child XML elements: <see cref="section" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.SectionProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sectionPr = p14 + "sectionPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="showEvtLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.objId" />, <see cref="NoNamespace.seek" />, <see cref="NoNamespace.time" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.SeekEventRecord" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName seekEvt = p14 + "seekEvt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>child XML elements: <see cref="nullEvt" />, <see cref="pauseEvt" />, <see cref="playEvt" />, <see cref="resumeEvt" />, <see cref="seekEvt" />, <see cref="stopEvt" />, <see cref="triggerEvt" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.ShowEventRecordList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName showEvtLst = p14 + "showEvtLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.ShowMediaControls" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName showMediaCtrls = p14 + "showMediaCtrls";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dir" />, <see cref="NoNamespace.pattern" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.ShredTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName shred = p14 + "shred";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sldIdLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.SectionSlideIdListEntry" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sldId = p14 + "sldId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="section" />.</item>
-    /// <item>child XML elements: <see cref="sldId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.SectionSlideIdList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sldIdLst = p14 + "sldIdLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="showEvtLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.StopEventRecord" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName stopEvt = p14 + "stopEvt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.SwitchTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName @switch = p14 + "switch";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="tracePtLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.t" />, <see cref="NoNamespace.x" />, <see cref="NoNamespace.y" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.TracePoint" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tracePt = p14 + "tracePt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="laserTraceLst" />.</item>
-    /// <item>child XML elements: <see cref="tracePt" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.TracePointList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tracePtLst = p14 + "tracePtLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="showEvtLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.objId" />, <see cref="NoNamespace.time" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.TriggerEventRecord" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName triggerEvt = p14 + "triggerEvt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="media" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.end" />, <see cref="NoNamespace.st" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.MediaTrim" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName trim = p14 + "trim";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.VortexTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName vortex = p14 + "vortex";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dir" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.WarpTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName warp = p14 + "warp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.spokes" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.WheelReverseTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wheelReverse = p14 + "wheelReverse";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.transition" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.WindowTransition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName window = p14 + "window";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.contentPart" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />, <see cref="A.off" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.flipH" />, <see cref="NoNamespace.flipV" />, <see cref="NoNamespace.rot" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.PowerPoint.Transform2D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName xfrm = p14 + "xfrm";
 }

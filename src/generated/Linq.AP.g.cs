@@ -8,269 +8,37 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:ap="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:ap="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" namespace.</summary>
 public static partial class AP
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the ap prefix.
-    /// </summary>
     public static readonly XNamespace ap = "http://schemas.openxmlformats.org/officeDocument/2006/extended-properties";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Application" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Application = ap + "Application";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.ApplicationVersion" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName AppVersion = ap + "AppVersion";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Characters" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Characters = ap + "Characters";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.CharactersWithSpaces" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName CharactersWithSpaces = ap + "CharactersWithSpaces";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Company" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Company = ap + "Company";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>child XML elements: <see cref="VT.blob" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.DigitalSignature" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName DigSig = ap + "DigSig";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.DocumentSecurity" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName DocSecurity = ap + "DocSecurity";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>child XML elements: <see cref="VT.vector" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.HeadingPairs" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName HeadingPairs = ap + "HeadingPairs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.HiddenSlides" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName HiddenSlides = ap + "HiddenSlides";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>child XML elements: <see cref="VT.vector" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.HyperlinkList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName HLinks = ap + "HLinks";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.HyperlinkBase" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName HyperlinkBase = ap + "HyperlinkBase";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.HyperlinksChanged" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName HyperlinksChanged = ap + "HyperlinksChanged";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Lines" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Lines = ap + "Lines";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.LinksUpToDate" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName LinksUpToDate = ap + "LinksUpToDate";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Manager" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Manager = ap + "Manager";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.MultimediaClips" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName MMClips = ap + "MMClips";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Notes" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Notes = ap + "Notes";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Pages" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Pages = ap + "Pages";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Paragraphs" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Paragraphs = ap + "Paragraphs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.PresentationFormat" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName PresentationFormat = ap + "PresentationFormat";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="AppVersion" />, <see cref="Application" />, <see cref="Characters" />, <see cref="CharactersWithSpaces" />, <see cref="Company" />, <see cref="DigSig" />, <see cref="DocSecurity" />, <see cref="HLinks" />, <see cref="HeadingPairs" />, <see cref="HiddenSlides" />, <see cref="HyperlinkBase" />, <see cref="HyperlinksChanged" />, <see cref="Lines" />, <see cref="LinksUpToDate" />, <see cref="MMClips" />, <see cref="Manager" />, <see cref="Notes" />, <see cref="Pages" />, <see cref="Paragraphs" />, <see cref="PresentationFormat" />, <see cref="ScaleCrop" />, <see cref="SharedDoc" />, <see cref="Slides" />, <see cref="Template" />, <see cref="TitlesOfParts" />, <see cref="TotalTime" />, <see cref="Words" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Properties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Properties = ap + "Properties";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.ScaleCrop" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ScaleCrop = ap + "ScaleCrop";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.SharedDocument" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName SharedDoc = ap + "SharedDoc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Slides" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Slides = ap + "Slides";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Template" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Template = ap + "Template";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>child XML elements: <see cref="VT.vector" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.TitlesOfParts" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName TitlesOfParts = ap + "TitlesOfParts";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.TotalTime" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName TotalTime = ap + "TotalTime";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Properties" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.ExtendedProperties.Words" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Words = ap + "Words";
 }

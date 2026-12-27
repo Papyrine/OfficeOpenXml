@@ -8,92 +8,17 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xltc="http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xltc="http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments" namespace.</summary>
 public static partial class XLTC
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xltc prefix.
-    /// </summary>
     public static readonly XNamespace xltc = "http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ThreadedComments" />, <see cref="person" />, <see cref="personList" />, <see cref="threadedComment" />.</item>
-    /// <item>child XML elements: <see cref="X.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = xltc + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mentions" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.length" />, <see cref="NoNamespace.mentionId" />, <see cref="NoNamespace.mentionpersonId" />, <see cref="NoNamespace.startIndex" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.Mention" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mention = xltc + "mention";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="threadedComment" />.</item>
-    /// <item>child XML elements: <see cref="mention" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.ThreadedCommentMentions" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mentions = xltc + "mentions";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="personList" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.displayName" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.providerId" />, <see cref="NoNamespace.userId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.Person" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName person = xltc + "person";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="person" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.PersonList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName personList = xltc + "personList";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="threadedComment" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.ThreadedCommentText" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName text = xltc + "text";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ThreadedComments" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="mentions" />, <see cref="text" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dT_" />, <see cref="NoNamespace.done" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.parentId" />, <see cref="NoNamespace.personId" />, <see cref="NoNamespace.@ref" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.ThreadedComment" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName threadedComment = xltc + "threadedComment";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="threadedComment" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.ThreadedComments" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ThreadedComments = xltc + "ThreadedComments";
 }

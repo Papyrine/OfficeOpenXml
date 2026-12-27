@@ -8,32 +8,11 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:w16cur="http://schemas.microsoft.com/office/word/2018/wordml" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:w16cur="http://schemas.microsoft.com/office/word/2018/wordml" namespace.</summary>
 public static partial class W16CUR
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the w16cur prefix.
-    /// </summary>
     public static readonly XNamespace w16cur = "http://schemas.microsoft.com/office/word/2018/wordml";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W16CEX.extLst" />.</item>
-    /// <item>XML attributes: <see cref="uri" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Word.ExtensionList.Extension" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ext = w16cur + "ext";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="ext" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2021.Word.ExtensionList.Extension.Uri" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName uri = w16cur + "uri";
 }

@@ -8,94 +8,17 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xlrd="http://schemas.microsoft.com/office/spreadsheetml/2017/richdata" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xlrd="http://schemas.microsoft.com/office/spreadsheetml/2017/richdata" namespace.</summary>
 public static partial class XLRD
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xlrd prefix.
-    /// </summary>
     public static readonly XNamespace xlrd = "http://schemas.microsoft.com/office/spreadsheetml/2017/richdata";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rvData" />, <see cref="rvStructures" />.</item>
-    /// <item>child XML elements: <see cref="X.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = xlrd + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rv" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData.RichValueFallback" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fb = xlrd + "fb";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="s" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.n" />, <see cref="NoNamespace.t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData.Key" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName k = xlrd + "k";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rvData" />.</item>
-    /// <item>child XML elements: <see cref="fb" />, <see cref="v" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.s" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData.RichValue" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rv = xlrd + "rv";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="rv" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData.RichValueData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rvData = xlrd + "rvData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="s" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData.RichValueStructures" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rvStructures = xlrd + "rvStructures";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rvStructures" />.</item>
-    /// <item>child XML elements: <see cref="k" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData.RichValueStructure" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName s = xlrd + "s";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rv" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData.Value" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName v = xlrd + "v";
 }

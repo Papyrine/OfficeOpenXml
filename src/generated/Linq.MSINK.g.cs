@@ -8,52 +8,13 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:msink="http://schemas.microsoft.com/ink/2010/main" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:msink="http://schemas.microsoft.com/ink/2010/main" namespace.</summary>
 public static partial class MSINK
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the msink prefix.
-    /// </summary>
     public static readonly XNamespace msink = "http://schemas.microsoft.com/ink/2010/main";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="EMMA.interpretation" />.</item>
-    /// <item>child XML elements: <see cref="destinationLink" />, <see cref="property" />, <see cref="sourceLink" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.alignmentLevel" />, <see cref="NoNamespace.ascender" />, <see cref="NoNamespace.baseline" />, <see cref="NoNamespace.beginModifierType" />, <see cref="NoNamespace.centroid" />, <see cref="NoNamespace.contentType" />, <see cref="NoNamespace.customRecognizerId" />, <see cref="NoNamespace.descender" />, <see cref="NoNamespace.endModifierType" />, <see cref="NoNamespace.hotPoints" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.mathML" />, <see cref="NoNamespace.mathStruct" />, <see cref="NoNamespace.mathSymbol" />, <see cref="NoNamespace.midline" />, <see cref="NoNamespace.rotatedBoundingBox" />, <see cref="NoNamespace.rotationAngle_" />, <see cref="NoNamespace.semanticType" />, <see cref="NoNamespace.shapeGeometry" />, <see cref="NoNamespace.shapeName" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Ink.ContextNode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName context = msink + "context";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="context" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Ink.DestinationLink" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName destinationLink = msink + "destinationLink";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="context" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Ink.ContextNodeProperty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName property = msink + "property";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="context" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Ink.SourceLink" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sourceLink = msink + "sourceLink";
 }

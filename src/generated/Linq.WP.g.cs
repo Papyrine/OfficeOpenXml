@@ -8,207 +8,28 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" namespace.</summary>
 public static partial class WP
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the wp prefix.
-    /// </summary>
     public static readonly XNamespace wp = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="positionH" />, <see cref="positionV" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.HorizontalAlignment" />, <see cref="OfficeOpenXml.Drawing.Wordprocessing.VerticalAlignment" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName align = wp + "align";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.drawing" />.</item>
-    /// <item>child XML elements: <see cref="A.graphic" />, <see cref="cNvGraphicFramePr" />, <see cref="docPr" />, <see cref="effectExtent" />, <see cref="extent" />, <see cref="positionH" />, <see cref="positionV" />, <see cref="simplePos" />, <see cref="wrapNone" />, <see cref="wrapSquare" />, <see cref="wrapThrough" />, <see cref="wrapTight" />, <see cref="wrapTopAndBottom" />, <see cref="WP14.sizeRelH" />, <see cref="WP14.sizeRelV" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.allowOverlap" />, <see cref="NoNamespace.behindDoc" />, <see cref="NoNamespace.distB" />, <see cref="NoNamespace.distL" />, <see cref="NoNamespace.distR" />, <see cref="NoNamespace.distT" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.layoutInCell" />, <see cref="NoNamespace.locked" />, <see cref="NoNamespace.relativeHeight" />, <see cref="NoNamespace.simplePos" />, <see cref="WP14.anchorId" />, <see cref="WP14.editId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.Anchor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName anchor = wp + "anchor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />, <see cref="inline" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.graphicFrameLocks" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.NonVisualGraphicFrameDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvGraphicFramePr = wp + "cNvGraphicFramePr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />, <see cref="inline" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkHover" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.descr" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.DocProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName docPr = wp + "docPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />, <see cref="inline" />, <see cref="wrapSquare" />, <see cref="wrapTopAndBottom" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.b" />, <see cref="NoNamespace.l" />, <see cref="NoNamespace.r" />, <see cref="NoNamespace.t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.EffectExtent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName effectExtent = wp + "effectExtent";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />, <see cref="inline" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.cx" />, <see cref="NoNamespace.cy" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.Extent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extent = wp + "extent";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.drawing" />.</item>
-    /// <item>child XML elements: <see cref="A.graphic" />, <see cref="cNvGraphicFramePr" />, <see cref="docPr" />, <see cref="effectExtent" />, <see cref="extent" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.distB" />, <see cref="NoNamespace.distL" />, <see cref="NoNamespace.distR" />, <see cref="NoNamespace.distT" />, <see cref="WP14.anchorId" />, <see cref="WP14.editId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.Inline" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName inline = wp + "inline";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wrapPolygon" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.LineTo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lineTo = wp + "lineTo";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />.</item>
-    /// <item>child XML elements: <see cref="align" />, <see cref="posOffset" />, <see cref="WP14.pctPosHOffset" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.relativeFrom" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.HorizontalPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName positionH = wp + "positionH";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />.</item>
-    /// <item>child XML elements: <see cref="align" />, <see cref="posOffset" />, <see cref="WP14.pctPosVOffset" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.relativeFrom" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.VerticalPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName positionV = wp + "positionV";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="positionH" />, <see cref="positionV" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.PositionOffset" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName posOffset = wp + "posOffset";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.SimplePosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName simplePos = wp + "simplePos";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wrapPolygon" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.StartPoint" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName start = wp + "start";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.WrapNone" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wrapNone = wp + "wrapNone";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wrapThrough" />, <see cref="wrapTight" />.</item>
-    /// <item>child XML elements: <see cref="lineTo" />, <see cref="start" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.edited" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.WrapPolygon" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wrapPolygon = wp + "wrapPolygon";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />.</item>
-    /// <item>child XML elements: <see cref="effectExtent" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.distB" />, <see cref="NoNamespace.distL" />, <see cref="NoNamespace.distR" />, <see cref="NoNamespace.distT" />, <see cref="NoNamespace.wrapText" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.WrapSquare" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wrapSquare = wp + "wrapSquare";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />.</item>
-    /// <item>child XML elements: <see cref="wrapPolygon" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.distL" />, <see cref="NoNamespace.distR" />, <see cref="NoNamespace.wrapText" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.WrapThrough" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wrapThrough = wp + "wrapThrough";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />.</item>
-    /// <item>child XML elements: <see cref="wrapPolygon" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.distL" />, <see cref="NoNamespace.distR" />, <see cref="NoNamespace.wrapText" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.WrapTight" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wrapTight = wp + "wrapTight";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchor" />.</item>
-    /// <item>child XML elements: <see cref="effectExtent" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.distB" />, <see cref="NoNamespace.distT" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Wordprocessing.WrapTopBottom" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wrapTopAndBottom = wp + "wrapTopAndBottom";
 }

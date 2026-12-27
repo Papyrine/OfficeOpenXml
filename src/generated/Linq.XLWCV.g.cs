@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xlwcv="http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xlwcv="http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion" namespace.</summary>
 public static partial class XLWCV
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xlwcv prefix.
-    /// </summary>
     public static readonly XNamespace xlwcv = "http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.setVersion" />, <see cref="NoNamespace.warnBelowVersion" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion.Version" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName version = xlwcv + "version";
 }

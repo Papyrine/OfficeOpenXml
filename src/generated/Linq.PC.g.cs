@@ -8,231 +8,33 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:pc="http://schemas.microsoft.com/office/powerpoint/2013/main/command" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:pc="http://schemas.microsoft.com/office/powerpoint/2013/main/command" namespace.</summary>
 public static partial class PC
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the pc prefix.
-    /// </summary>
     public static readonly XNamespace pc = "http://schemas.microsoft.com/office/powerpoint/2013/main/command";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.AnimEffectMkLstAnimationEffectMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName animEffectMkLst = pc + "animEffectMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.AnimEffectParentMkLstAnimationEffectMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName animEffectParentMkLst = pc + "animEffectParentMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.CommentAuthorMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cmAuthorMkLst = pc + "cmAuthorMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.CommentMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cmMkLst = pc + "cmMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.CustomShowMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName custShowMkLst = pc + "custShowMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.CustomXmlPartMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cXmlMkLst = pc + "cXmlMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.DesignerTagMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName designTagMkLst = pc + "designTagMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sldMkLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName docMk = pc + "docMk";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.DocumentMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName docMkLst = pc + "docMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.HandoutMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName handoutMkLst = pc + "handoutMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.NotesMasterMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName notesMasterMkLst = pc + "notesMasterMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.NotesMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName notesMkLst = pc + "notesMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.NotesTextMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName notesTxtMkLst = pc + "notesTxtMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.SectionLinkObjMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sectionLnkObjMkLst = pc + "sectionLnkObjMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.SectionMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sectionMkLst = pc + "sectionMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.SlideBaseMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sldBaseMkLst = pc + "sldBaseMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P188.cm" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.SlideLayoutMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sldLayoutMkLst = pc + "sldLayoutMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P188.cm" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.MainMasterMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sldMasterMkLst = pc + "sldMasterMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sldMkLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.cId" />, <see cref="NoNamespace.sldId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sldMk = pc + "sldMk";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P188.cm" />.</item>
-    /// <item>child XML elements: <see cref="docMk" />, <see cref="sldMk" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sldMkLst = pc + "sldMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.SlidePosMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sldPosMkLst = pc + "sldPosMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.StringTagMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tagMkLst = pc + "tagMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.OsfTaskPaneAppMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tkAppMkLst = pc + "tkAppMkLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Presentation.Command.SummaryZoomMonikerList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tocMkLst = pc + "tocMkLst";
 }

@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:comp="http://schemas.openxmlformats.org/drawingml/2006/compatibility" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:comp="http://schemas.openxmlformats.org/drawingml/2006/compatibility" namespace.</summary>
 public static partial class COMP
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the comp prefix.
-    /// </summary>
     public static readonly XNamespace comp = "http://schemas.openxmlformats.org/drawingml/2006/compatibility";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.spid" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.LegacyCompatibility.LegacyDrawing" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName legacyDrawing = comp + "legacyDrawing";
 }

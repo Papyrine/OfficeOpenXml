@@ -8,70 +8,15 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" namespace.</summary>
 public static partial class W16CEX
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the w16cex prefix.
-    /// </summary>
     public static readonly XNamespace w16cex = "http://schemas.microsoft.com/office/word/2018/wordml/cex";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="commentsExtensible" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="dateUtc" />, <see cref="durableId" />, <see cref="intelligentPlaceholder" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Word.CommentsExt.CommentExtensible" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName commentExtensible = w16cex + "commentExtensible";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="commentExtensible" />, <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Word.CommentsExt.CommentsExtensible" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName commentsExtensible = w16cex + "commentsExtensible";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="commentExtensible" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2021.Word.CommentsExt.CommentExtensible.DateUtc" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dateUtc = w16cex + "dateUtc";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="commentExtensible" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2021.Word.CommentsExt.CommentExtensible.DurableId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName durableId = w16cex + "durableId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="commentExtensible" />, <see cref="commentsExtensible" />.</item>
-    /// <item>child XML elements: <see cref="W16CUR.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Word.CommentsExt.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = w16cex + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="commentExtensible" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2021.Word.CommentsExt.CommentExtensible.IntelligentPlaceholder" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName intelligentPlaceholder = w16cex + "intelligentPlaceholder";
 }

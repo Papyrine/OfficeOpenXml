@@ -8,45 +8,12 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:dgm1611="http://schemas.microsoft.com/office/drawing/2016/11/diagram" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:dgm1611="http://schemas.microsoft.com/office/drawing/2016/11/diagram" namespace.</summary>
 public static partial class DGM1611
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the dgm1611 prefix.
-    /// </summary>
     public static readonly XNamespace dgm1611 = "http://schemas.microsoft.com/office/drawing/2016/11/diagram";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="autoBuNodeInfoLst" />.</item>
-    /// <item>child XML elements: <see cref="buPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.lvl" />, <see cref="NoNamespace.ptType" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Drawing.Diagram11.NumberDiagramInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName autoBuNodeInfo = dgm1611 + "autoBuNodeInfo";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="DGM.ext" />.</item>
-    /// <item>child XML elements: <see cref="autoBuNodeInfo" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Drawing.Diagram11.NumberDiagramInfoList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName autoBuNodeInfoLst = dgm1611 + "autoBuNodeInfoLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="autoBuNodeInfo" />.</item>
-    /// <item>child XML elements: <see cref="A.buAutoNum" />, <see cref="A.buBlip" />, <see cref="A.buChar" />, <see cref="A.buNone" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.leadZeros" />, <see cref="NoNamespace.prefix" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Drawing.Diagram11.DiagramAutoBullet" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName buPr = dgm1611 + "buPr";
 }

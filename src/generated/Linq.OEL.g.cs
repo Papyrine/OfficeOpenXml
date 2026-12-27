@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" namespace.</summary>
 public static partial class OEL
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the oel prefix.
-    /// </summary>
     public static readonly XNamespace oel = "http://schemas.microsoft.com/office/2019/extlst";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="T.extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.uri" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.OfficeExtLst.Extension" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ext = oel + "ext";
 }

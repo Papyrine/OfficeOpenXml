@@ -8,459 +8,53 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:cs="http://schemas.microsoft.com/office/drawing/2012/chartStyle" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:cs="http://schemas.microsoft.com/office/drawing/2012/chartStyle" namespace.</summary>
 public static partial class CS
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the cs prefix.
-    /// </summary>
     public static readonly XNamespace cs = "http://schemas.microsoft.com/office/drawing/2012/chartStyle";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.AxisTitle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName axisTitle = cs + "axisTitle";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axisTitle" />, <see cref="categoryAxis" />, <see cref="chartArea" />, <see cref="dataLabel" />, <see cref="dataLabelCallout" />, <see cref="dataPoint" />, <see cref="dataPoint3D" />, <see cref="dataPointLine" />, <see cref="dataPointMarker" />, <see cref="dataPointWireframe" />, <see cref="dataTable" />, <see cref="downBar" />, <see cref="dropLine" />, <see cref="errorBar" />, <see cref="floor" />, <see cref="gridlineMajor" />, <see cref="gridlineMinor" />, <see cref="hiLoLine" />, <see cref="leaderLine" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="plotArea3D" />, <see cref="seriesAxis" />, <see cref="seriesLine" />, <see cref="title" />, <see cref="trendline" />, <see cref="trendlineLabel" />, <see cref="upBar" />, <see cref="valueAxis" />, <see cref="wall" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.flatTx" />, <see cref="A.noAutofit" />, <see cref="A.normAutofit" />, <see cref="A.prstTxWarp" />, <see cref="A.scene3d" />, <see cref="A.sp3d" />, <see cref="A.spAutoFit" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.anchor" />, <see cref="NoNamespace.anchorCtr" />, <see cref="NoNamespace.bIns" />, <see cref="NoNamespace.compatLnSpc" />, <see cref="NoNamespace.forceAA" />, <see cref="NoNamespace.fromWordArt" />, <see cref="NoNamespace.horzOverflow" />, <see cref="NoNamespace.lIns" />, <see cref="NoNamespace.numCol" />, <see cref="NoNamespace.rIns" />, <see cref="NoNamespace.rot" />, <see cref="NoNamespace.rtlCol" />, <see cref="NoNamespace.spcCol" />, <see cref="NoNamespace.spcFirstLastPara" />, <see cref="NoNamespace.tIns" />, <see cref="NoNamespace.upright" />, <see cref="NoNamespace.vert" />, <see cref="NoNamespace.vertOverflow" />, <see cref="NoNamespace.wrap" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bodyPr = cs + "bodyPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.CategoryAxis" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName categoryAxis = cs + "categoryAxis";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartArea" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chartArea = cs + "chartArea";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="axisTitle" />, <see cref="categoryAxis" />, <see cref="chartArea" />, <see cref="dataLabel" />, <see cref="dataLabelCallout" />, <see cref="dataPoint" />, <see cref="dataPoint3D" />, <see cref="dataPointLine" />, <see cref="dataPointMarker" />, <see cref="dataPointMarkerLayout" />, <see cref="dataPointWireframe" />, <see cref="dataTable" />, <see cref="downBar" />, <see cref="dropLine" />, <see cref="errorBar" />, <see cref="extLst" />, <see cref="floor" />, <see cref="gridlineMajor" />, <see cref="gridlineMinor" />, <see cref="hiLoLine" />, <see cref="leaderLine" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="plotArea3D" />, <see cref="seriesAxis" />, <see cref="seriesLine" />, <see cref="title" />, <see cref="trendline" />, <see cref="trendlineLabel" />, <see cref="upBar" />, <see cref="valueAxis" />, <see cref="wall" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chartStyle = cs + "chartStyle";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />, <see cref="extLst" />, <see cref="variation" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.meth" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ColorStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName colorStyle = cs + "colorStyle";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataLabel" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataLabel = cs + "dataLabel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataLabelCallout" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataLabelCallout = cs + "dataLabelCallout";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataPoint" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataPoint = cs + "dataPoint";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataPoint3D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataPoint3D = cs + "dataPoint3D";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataPointLine" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataPointLine = cs + "dataPointLine";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataPointMarker" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataPointMarker = cs + "dataPointMarker";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.size" />, <see cref="NoNamespace.symbol" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.MarkerLayoutProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataPointMarkerLayout = cs + "dataPointMarkerLayout";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataPointWireframe" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataPointWireframe = cs + "dataPointWireframe";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataTableStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataTable = cs + "dataTable";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.defPPr" />, <see cref="axisTitle" />, <see cref="categoryAxis" />, <see cref="chartArea" />, <see cref="dataLabel" />, <see cref="dataLabelCallout" />, <see cref="dataPoint" />, <see cref="dataPoint3D" />, <see cref="dataPointLine" />, <see cref="dataPointMarker" />, <see cref="dataPointWireframe" />, <see cref="dataTable" />, <see cref="downBar" />, <see cref="dropLine" />, <see cref="errorBar" />, <see cref="floor" />, <see cref="gridlineMajor" />, <see cref="gridlineMinor" />, <see cref="hiLoLine" />, <see cref="leaderLine" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="plotArea3D" />, <see cref="seriesAxis" />, <see cref="seriesLine" />, <see cref="title" />, <see cref="trendline" />, <see cref="trendlineLabel" />, <see cref="upBar" />, <see cref="valueAxis" />, <see cref="wall" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.cs" />, <see cref="A.ea" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.highlight" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkMouseOver" />, <see cref="A.latin" />, <see cref="A.ln" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.rtl" />, <see cref="A.solidFill" />, <see cref="A.sym" />, <see cref="A.uFill" />, <see cref="A.uFillTx" />, <see cref="A.uLn" />, <see cref="A.uLnTx" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.altLang" />, <see cref="NoNamespace.b" />, <see cref="NoNamespace.baseline" />, <see cref="NoNamespace.bmk" />, <see cref="NoNamespace.cap" />, <see cref="NoNamespace.dirty" />, <see cref="NoNamespace.err" />, <see cref="NoNamespace.i" />, <see cref="NoNamespace.kern" />, <see cref="NoNamespace.kumimoji" />, <see cref="NoNamespace.lang" />, <see cref="NoNamespace.noProof" />, <see cref="NoNamespace.normalizeH" />, <see cref="NoNamespace.smtClean" />, <see cref="NoNamespace.smtId" />, <see cref="NoNamespace.spc" />, <see cref="NoNamespace.strike" />, <see cref="NoNamespace.sz" />, <see cref="NoNamespace.u" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName defRPr = cs + "defRPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DownBar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName downBar = cs + "downBar";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DropLine" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dropLine = cs + "dropLine";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axisTitle" />, <see cref="categoryAxis" />, <see cref="chartArea" />, <see cref="dataLabel" />, <see cref="dataLabelCallout" />, <see cref="dataPoint" />, <see cref="dataPoint3D" />, <see cref="dataPointLine" />, <see cref="dataPointMarker" />, <see cref="dataPointWireframe" />, <see cref="dataTable" />, <see cref="downBar" />, <see cref="dropLine" />, <see cref="errorBar" />, <see cref="floor" />, <see cref="gridlineMajor" />, <see cref="gridlineMinor" />, <see cref="hiLoLine" />, <see cref="leaderLine" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="plotArea3D" />, <see cref="seriesAxis" />, <see cref="seriesLine" />, <see cref="title" />, <see cref="trendline" />, <see cref="trendlineLabel" />, <see cref="upBar" />, <see cref="valueAxis" />, <see cref="wall" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />, <see cref="styleClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName effectRef = cs + "effectRef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ErrorBar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName errorBar = cs + "errorBar";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axisTitle" />, <see cref="categoryAxis" />, <see cref="chartArea" />, <see cref="chartStyle" />, <see cref="colorStyle" />, <see cref="dataLabel" />, <see cref="dataLabelCallout" />, <see cref="dataPoint" />, <see cref="dataPoint3D" />, <see cref="dataPointLine" />, <see cref="dataPointMarker" />, <see cref="dataPointWireframe" />, <see cref="dataTable" />, <see cref="downBar" />, <see cref="dropLine" />, <see cref="errorBar" />, <see cref="floor" />, <see cref="gridlineMajor" />, <see cref="gridlineMinor" />, <see cref="hiLoLine" />, <see cref="leaderLine" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="plotArea3D" />, <see cref="seriesAxis" />, <see cref="seriesLine" />, <see cref="title" />, <see cref="trendline" />, <see cref="trendlineLabel" />, <see cref="upBar" />, <see cref="valueAxis" />, <see cref="wall" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = cs + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axisTitle" />, <see cref="categoryAxis" />, <see cref="chartArea" />, <see cref="dataLabel" />, <see cref="dataLabelCallout" />, <see cref="dataPoint" />, <see cref="dataPoint3D" />, <see cref="dataPointLine" />, <see cref="dataPointMarker" />, <see cref="dataPointWireframe" />, <see cref="dataTable" />, <see cref="downBar" />, <see cref="dropLine" />, <see cref="errorBar" />, <see cref="floor" />, <see cref="gridlineMajor" />, <see cref="gridlineMinor" />, <see cref="hiLoLine" />, <see cref="leaderLine" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="plotArea3D" />, <see cref="seriesAxis" />, <see cref="seriesLine" />, <see cref="title" />, <see cref="trendline" />, <see cref="trendlineLabel" />, <see cref="upBar" />, <see cref="valueAxis" />, <see cref="wall" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />, <see cref="styleClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fillRef = cs + "fillRef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.Floor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName floor = cs + "floor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axisTitle" />, <see cref="categoryAxis" />, <see cref="chartArea" />, <see cref="dataLabel" />, <see cref="dataLabelCallout" />, <see cref="dataPoint" />, <see cref="dataPoint3D" />, <see cref="dataPointLine" />, <see cref="dataPointMarker" />, <see cref="dataPointWireframe" />, <see cref="dataTable" />, <see cref="downBar" />, <see cref="dropLine" />, <see cref="errorBar" />, <see cref="floor" />, <see cref="gridlineMajor" />, <see cref="gridlineMinor" />, <see cref="hiLoLine" />, <see cref="leaderLine" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="plotArea3D" />, <see cref="seriesAxis" />, <see cref="seriesLine" />, <see cref="title" />, <see cref="trendline" />, <see cref="trendlineLabel" />, <see cref="upBar" />, <see cref="valueAxis" />, <see cref="wall" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />, <see cref="styleClr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.idx" />, <see cref="NoNamespace.mods" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fontRef = cs + "fontRef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.GridlineMajor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName gridlineMajor = cs + "gridlineMajor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.GridlineMinor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName gridlineMinor = cs + "gridlineMinor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.HiLoLine" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hiLoLine = cs + "hiLoLine";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LeaderLine" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName leaderLine = cs + "leaderLine";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LegendStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName legend = cs + "legend";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axisTitle" />, <see cref="categoryAxis" />, <see cref="chartArea" />, <see cref="dataLabel" />, <see cref="dataLabelCallout" />, <see cref="dataPoint" />, <see cref="dataPoint3D" />, <see cref="dataPointLine" />, <see cref="dataPointMarker" />, <see cref="dataPointWireframe" />, <see cref="dataTable" />, <see cref="downBar" />, <see cref="dropLine" />, <see cref="errorBar" />, <see cref="floor" />, <see cref="gridlineMajor" />, <see cref="gridlineMinor" />, <see cref="hiLoLine" />, <see cref="leaderLine" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="plotArea3D" />, <see cref="seriesAxis" />, <see cref="seriesLine" />, <see cref="title" />, <see cref="trendline" />, <see cref="trendlineLabel" />, <see cref="upBar" />, <see cref="valueAxis" />, <see cref="wall" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lineWidthScale = cs + "lineWidthScale";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axisTitle" />, <see cref="categoryAxis" />, <see cref="chartArea" />, <see cref="dataLabel" />, <see cref="dataLabelCallout" />, <see cref="dataPoint" />, <see cref="dataPoint3D" />, <see cref="dataPointLine" />, <see cref="dataPointMarker" />, <see cref="dataPointWireframe" />, <see cref="dataTable" />, <see cref="downBar" />, <see cref="dropLine" />, <see cref="errorBar" />, <see cref="floor" />, <see cref="gridlineMajor" />, <see cref="gridlineMinor" />, <see cref="hiLoLine" />, <see cref="leaderLine" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="plotArea3D" />, <see cref="seriesAxis" />, <see cref="seriesLine" />, <see cref="title" />, <see cref="trendline" />, <see cref="trendlineLabel" />, <see cref="upBar" />, <see cref="valueAxis" />, <see cref="wall" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />, <see cref="styleClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lnRef = cs + "lnRef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.PlotArea" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName plotArea = cs + "plotArea";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.PlotArea3D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName plotArea3D = cs + "plotArea3D";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.SeriesAxis" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName seriesAxis = cs + "seriesAxis";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.SeriesLine" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName seriesLine = cs + "seriesLine";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axisTitle" />, <see cref="categoryAxis" />, <see cref="chartArea" />, <see cref="dataLabel" />, <see cref="dataLabelCallout" />, <see cref="dataPoint" />, <see cref="dataPoint3D" />, <see cref="dataPointLine" />, <see cref="dataPointMarker" />, <see cref="dataPointWireframe" />, <see cref="dataTable" />, <see cref="downBar" />, <see cref="dropLine" />, <see cref="errorBar" />, <see cref="floor" />, <see cref="gridlineMajor" />, <see cref="gridlineMinor" />, <see cref="hiLoLine" />, <see cref="leaderLine" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="plotArea3D" />, <see cref="seriesAxis" />, <see cref="seriesLine" />, <see cref="title" />, <see cref="trendline" />, <see cref="trendlineLabel" />, <see cref="upBar" />, <see cref="valueAxis" />, <see cref="wall" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.custGeom" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.ln" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.prstGeom" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.sp3d" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spPr = cs + "spPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="effectRef" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lnRef" />.</item>
-    /// <item>child XML elements: <see cref="A.alpha" />, <see cref="A.alphaMod" />, <see cref="A.alphaOff" />, <see cref="A.blue" />, <see cref="A.blueMod" />, <see cref="A.blueOff" />, <see cref="A.comp" />, <see cref="A.gamma" />, <see cref="A.gray" />, <see cref="A.green" />, <see cref="A.greenMod" />, <see cref="A.greenOff" />, <see cref="A.hue" />, <see cref="A.hueMod" />, <see cref="A.hueOff" />, <see cref="A.inv" />, <see cref="A.invGamma" />, <see cref="A.lum" />, <see cref="A.lumMod" />, <see cref="A.lumOff" />, <see cref="A.red" />, <see cref="A.redMod" />, <see cref="A.redOff" />, <see cref="A.sat" />, <see cref="A.satMod" />, <see cref="A.satOff" />, <see cref="A.shade" />, <see cref="A.tint" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.StyleColor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName styleClr = cs + "styleClr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TitleStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName title = cs + "title";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TrendlineStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName trendline = cs + "trendline";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TrendlineLabel" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName trendlineLabel = cs + "trendlineLabel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.UpBar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName upBar = cs + "upBar";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ValueAxis" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName valueAxis = cs + "valueAxis";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="colorStyle" />.</item>
-    /// <item>child XML elements: <see cref="A.alpha" />, <see cref="A.alphaMod" />, <see cref="A.alphaOff" />, <see cref="A.blue" />, <see cref="A.blueMod" />, <see cref="A.blueOff" />, <see cref="A.comp" />, <see cref="A.gamma" />, <see cref="A.gray" />, <see cref="A.green" />, <see cref="A.greenMod" />, <see cref="A.greenOff" />, <see cref="A.hue" />, <see cref="A.hueMod" />, <see cref="A.hueOff" />, <see cref="A.inv" />, <see cref="A.invGamma" />, <see cref="A.lum" />, <see cref="A.lumMod" />, <see cref="A.lumOff" />, <see cref="A.red" />, <see cref="A.redMod" />, <see cref="A.redOff" />, <see cref="A.sat" />, <see cref="A.satMod" />, <see cref="A.satOff" />, <see cref="A.shade" />, <see cref="A.tint" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ColorStyleVariation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName variation = cs + "variation";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartStyle" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="defRPr" />, <see cref="effectRef" />, <see cref="extLst" />, <see cref="fillRef" />, <see cref="fontRef" />, <see cref="lineWidthScale" />, <see cref="lnRef" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.Wall" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wall = cs + "wall";
 }

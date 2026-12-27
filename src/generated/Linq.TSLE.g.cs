@@ -8,34 +8,11 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:tsle="http://schemas.microsoft.com/office/drawing/2012/timeslicer" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:tsle="http://schemas.microsoft.com/office/drawing/2012/timeslicer" namespace.</summary>
 public static partial class TSLE
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the tsle prefix.
-    /// </summary>
     public static readonly XNamespace tsle = "http://schemas.microsoft.com/office/drawing/2012/timeslicer";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="timeslicer" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.TimeSlicer.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = tsle + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.TimeSlicer.TimeSlicer" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timeslicer = tsle + "timeslicer";
 }

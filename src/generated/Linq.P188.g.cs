@@ -8,125 +8,20 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:p188="http://schemas.microsoft.com/office/powerpoint/2018/8/main" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:p188="http://schemas.microsoft.com/office/powerpoint/2018/8/main" namespace.</summary>
 public static partial class P188
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the p188 prefix.
-    /// </summary>
     public static readonly XNamespace p188 = "http://schemas.microsoft.com/office/powerpoint/2018/8/main";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="authorLst" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.initials" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.providerId" />, <see cref="NoNamespace.userId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.Author" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName author = p188 + "author";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="author" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.AuthorList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName authorLst = p188 + "authorLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cmLst" />.</item>
-    /// <item>child XML elements: <see cref="OAC.deMkLst" />, <see cref="OAC.gridColMkLst" />, <see cref="OAC.tcMkLst" />, <see cref="OAC.trMkLst" />, <see cref="OAC.txBodyMkLst" />, <see cref="OAC.txMkLst" />, <see cref="extLst" />, <see cref="pos" />, <see cref="replyLst" />, <see cref="txBody" />, <see cref="unknownAnchor" />, <see cref="PC.sldLayoutMkLst" />, <see cref="PC.sldMasterMkLst" />, <see cref="PC.sldMkLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.assignedTo" />, <see cref="NoNamespace.authorId" />, <see cref="NoNamespace.complete" />, <see cref="NoNamespace.created" />, <see cref="NoNamespace.dueDate" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.likes" />, <see cref="NoNamespace.priority" />, <see cref="NoNamespace.startDate" />, <see cref="NoNamespace.status" />, <see cref="NoNamespace.tags" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.Comment" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cm = p188 + "cm";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="cm" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.CommentList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cmLst = p188 + "cmLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>XML attributes: <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.CommentRelationship" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName commentRel = p188 + "commentRel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="author" />, <see cref="cm" />, <see cref="reply" />.</item>
-    /// <item>child XML elements: <see cref="P.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.CommentPropertiesExtensionList" />, <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = p188 + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.x" />, <see cref="NoNamespace.y" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.Point2DType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pos = p188 + "pos";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="replyLst" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="txBody" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.authorId" />, <see cref="NoNamespace.created" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.likes" />, <see cref="NoNamespace.status" />, <see cref="NoNamespace.tags" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.CommentReply" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName reply = p188 + "reply";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cm" />.</item>
-    /// <item>child XML elements: <see cref="reply" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.CommentReplyList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName replyLst = p188 + "replyLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="CX.tx" />, <see cref="cm" />, <see cref="reply" />.</item>
-    /// <item>child XML elements: <see cref="A.bodyPr" />, <see cref="A.lstStyle" />, <see cref="A.p" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.TextBodyType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txBody = p188 + "txBody";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cm" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.CommentUnknownAnchor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName unknownAnchor = p188 + "unknownAnchor";
 }

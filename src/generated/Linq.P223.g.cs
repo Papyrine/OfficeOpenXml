@@ -8,55 +8,13 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:p223="http://schemas.microsoft.com/office/powerpoint/2022/03/main" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:p223="http://schemas.microsoft.com/office/powerpoint/2022/03/main" namespace.</summary>
 public static partial class P223
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the p223 prefix.
-    /// </summary>
     public static readonly XNamespace p223 = "http://schemas.microsoft.com/office/powerpoint/2022/03/main";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="instance" />.</item>
-    /// <item>child XML elements: <see cref="P.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = p223 + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rxn" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.authorId" />, <see cref="NoNamespace.time" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main.ReactionInstance" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName instance = p223 + "instance";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>child XML elements: <see cref="rxn" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main.Reactions" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName reactions = p223 + "reactions";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="reactions" />.</item>
-    /// <item>child XML elements: <see cref="instance" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main.Reaction" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rxn = p223 + "rxn";
 }

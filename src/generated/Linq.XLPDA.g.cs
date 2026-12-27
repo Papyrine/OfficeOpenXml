@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xlpda="http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xlpda="http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays" namespace.</summary>
 public static partial class XLPDA
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xlpda prefix.
-    /// </summary>
     public static readonly XNamespace xlpda = "http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.@ref" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotDynamicArrays.PivotCacheDynamicArray" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotCacheDynamicArray = xlpda + "pivotCacheDynamicArray";
 }

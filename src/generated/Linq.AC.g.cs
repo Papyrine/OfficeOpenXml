@@ -8,32 +8,11 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:ac="http://schemas.openxmlformats.org/officeDocument/2006/characteristics" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:ac="http://schemas.openxmlformats.org/officeDocument/2006/characteristics" namespace.</summary>
 public static partial class AC
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the ac prefix.
-    /// </summary>
     public static readonly XNamespace ac = "http://schemas.openxmlformats.org/officeDocument/2006/characteristics";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="characteristic" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.AdditionalCharacteristics.AdditionalCharacteristicsInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName additionalCharacteristics = ac + "additionalCharacteristics";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="additionalCharacteristics" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.relation" />, <see cref="NoNamespace.val" />, <see cref="NoNamespace.vocabulary" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.AdditionalCharacteristics.Characteristic" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName characteristic = ac + "characteristic";
 }

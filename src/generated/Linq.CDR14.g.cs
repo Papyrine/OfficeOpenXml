@@ -8,87 +8,16 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:cdr14="http://schemas.microsoft.com/office/drawing/2010/chartDrawing" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:cdr14="http://schemas.microsoft.com/office/drawing/2010/chartDrawing" namespace.</summary>
 public static partial class CDR14
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the cdr14 prefix.
-    /// </summary>
     public static readonly XNamespace cdr14 = "http://schemas.microsoft.com/office/drawing/2010/chartDrawing";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="A14.cpLocks" />, <see cref="A14.extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.isComment" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ChartDrawing.NonVisualInkContentPartProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvContentPartPr = cdr14 + "cNvContentPartPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkHover" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.descr" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ChartDrawing.NonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPr = cdr14 + "cNvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="CDR.absSizeAnchor" />, <see cref="CDR.grpSp" />, <see cref="CDR.relSizeAnchor" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="nvContentPartPr" />, <see cref="nvPr" />, <see cref="xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />, <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ChartDrawing.ContentPart" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName contentPart = cdr14 + "contentPart";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contentPart" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ChartDrawing.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = cdr14 + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contentPart" />.</item>
-    /// <item>child XML elements: <see cref="cNvContentPartPr" />, <see cref="cNvPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ChartDrawing.NonVisualContentPartProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvContentPartPr = cdr14 + "nvContentPartPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contentPart" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.fPublished" />, <see cref="NoNamespace.macro" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ChartDrawing.ApplicationNonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvPr = cdr14 + "nvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contentPart" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />, <see cref="A.off" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.flipH" />, <see cref="NoNamespace.flipV" />, <see cref="NoNamespace.rot" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ChartDrawing.Transform2D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName xfrm = cdr14 + "xfrm";
 }

@@ -9,54 +9,12 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XName fields for the empty namespace.
-/// </summary>
+/// <summary>Declares XName fields for the empty namespace.</summary>
 public static partial class NoNamespace
 {
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="S.document" />.</item>
-    /// <item>corresponds to the following properties: <see cref="Sample.Main.Document.Align" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName align = "align";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="S.slide" />.</item>
-    /// <item>corresponds to the following properties: <see cref="Sample.Main.Slide.Id" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName id = "id";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="S.slide" />.</item>
-    /// <item>corresponds to the following properties: <see cref="Sample.Main.Slide.Rotation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rot = "rot";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="S.document" />.</item>
-    /// <item>corresponds to the following properties: <see cref="Sample.Main.Document.Settings" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName settings = "settings";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="S.slide" />.</item>
-    /// <item>corresponds to the following properties: <see cref="Sample.Main.Slide.SourceLinked" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sourceLinked = "sourceLinked";
 }

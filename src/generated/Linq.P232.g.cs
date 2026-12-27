@@ -8,51 +8,13 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:p232="http://schemas.microsoft.com/office/powerpoint/2023/02/main" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:p232="http://schemas.microsoft.com/office/powerpoint/2023/02/main" namespace.</summary>
 public static partial class P232
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the p232 prefix.
-    /// </summary>
     public static readonly XNamespace p232 = "http://schemas.microsoft.com/office/powerpoint/2023/02/main";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.CameoEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cameo = p232 + "cameo";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName phTypeExt = p232 + "phTypeExt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="phTypeExt" />.</item>
-    /// <item>child XML elements: <see cref="cameo" />, <see cref="unknown" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeACB" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName type = p232 + "type";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.UnknownEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName unknown = p232 + "unknown";
 }

@@ -8,531 +8,60 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" namespace.</summary>
 public static partial class A14
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the a14 prefix.
-    /// </summary>
     public static readonly XNamespace a14 = "http://schemas.microsoft.com/office/drawing/2010/main";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.radius" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticBlur" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticBlur = a14 + "artisticBlur";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.crackSpacing" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticCement" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticCement = a14 + "artisticCement";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.pressure" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticChalkSketch" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticChalkSketch = a14 + "artisticChalkSketch";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.pressure" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticCrisscrossEtching" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticCrisscrossEtching = a14 + "artisticCrisscrossEtching";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.numberOfShades" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticCutout" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticCutout = a14 + "artisticCutout";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.grainSize" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticFilmGrain" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticFilmGrain = a14 + "artisticFilmGrain";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.scaling" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticGlass" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticGlass = a14 + "artisticGlass";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.intensity" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticGlowDiffused" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticGlowDiffused = a14 + "artisticGlowDiffused";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.smoothness" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticGlowEdges" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticGlowEdges = a14 + "artisticGlowEdges";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.gridSize" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticLightScreen" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticLightScreen = a14 + "artisticLightScreen";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.pencilSize" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticLineDrawing" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticLineDrawing = a14 + "artisticLineDrawing";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.size" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticMarker" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticMarker = a14 + "artisticMarker";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.pressure" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticMosaicBubbles" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticMosiaicBubbles = a14 + "artisticMosiaicBubbles";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.brushSize" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPaintBrush" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticPaintBrush = a14 + "artisticPaintBrush";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.intensity" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPaintStrokes" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticPaintStrokes = a14 + "artisticPaintStrokes";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.scaling" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPastelsSmooth" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticPastelsSmooth = a14 + "artisticPastelsSmooth";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.pencilSize" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPencilGrayscale" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticPencilGrayscale = a14 + "artisticPencilGrayscale";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.pressure" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPencilSketch" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticPencilSketch = a14 + "artisticPencilSketch";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.detail" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPhotocopy" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticPhotocopy = a14 + "artisticPhotocopy";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.smoothness" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPlasticWrap" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticPlasticWrap = a14 + "artisticPlasticWrap";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.scaling" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticTexturizer" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticTexturizer = a14 + "artisticTexturizer";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.brushSize" />, <see cref="NoNamespace.trans" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ArtisticWatercolorSponge" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName artisticWatercolorSponge = a14 + "artisticWatercolorSponge";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="backgroundRemoval" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.x1" />, <see cref="NoNamespace.x2" />, <see cref="NoNamespace.y1" />, <see cref="NoNamespace.y2" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.BackgroundMark" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName backgroundMark = a14 + "backgroundMark";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>child XML elements: <see cref="backgroundMark" />, <see cref="foregroundMark" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.b" />, <see cref="NoNamespace.l" />, <see cref="NoNamespace.r" />, <see cref="NoNamespace.t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.BackgroundRemoval" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName backgroundRemoval = a14 + "backgroundRemoval";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bright" />, <see cref="NoNamespace.contrast" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.BrightnessContrast" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName brightnessContrast = a14 + "brightnessContrast";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.cellRange" />, <see cref="NoNamespace.spid" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.CameraTool" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cameraTool = a14 + "cameraTool";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="cpLocks" />, <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.isComment" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.NonVisualInkContentPartProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvContentPartPr = a14 + "cNvContentPartPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkHover" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.descr" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.NonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPr = a14 + "cNvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.colorTemp" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ColorTemperature" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName colorTemperature = a14 + "colorTemperature";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.spid" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.CompatExtension" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName compatExt = a14 + "compatExt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="A.grpSp" />, <see cref="LC.lockedCanvas" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="nvContentPartPr" />, <see cref="xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />, <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.GvmlContentPart" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName contentPart = a14 + "contentPart";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cNvContentPartPr" />, <see cref="CDR14.cNvContentPartPr" />, <see cref="P14.cNvContentPartPr" />, <see cref="W14.cNvContentPartPr" />, <see cref="XDR14.cNvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.noAdjustHandles" />, <see cref="NoNamespace.noChangeArrowheads" />, <see cref="NoNamespace.noChangeAspect" />, <see cref="NoNamespace.noChangeShapeType" />, <see cref="NoNamespace.noEditPoints" />, <see cref="NoNamespace.noGrp" />, <see cref="NoNamespace.noMove" />, <see cref="NoNamespace.noResize" />, <see cref="NoNamespace.noRot" />, <see cref="NoNamespace.noSelect" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ContentPartLocks" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cpLocks = a14 + "cpLocks";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cNvContentPartPr" />, <see cref="contentPart" />, <see cref="cpLocks" />, <see cref="CDR14.cNvContentPartPr" />, <see cref="P14.cNvContentPartPr" />, <see cref="W14.cNvContentPartPr" />, <see cref="XDR14.cNvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = a14 + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="backgroundRemoval" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.x1" />, <see cref="NoNamespace.x2" />, <see cref="NoNamespace.y1" />, <see cref="NoNamespace.y2" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ForegroundMark" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName foregroundMark = a14 + "foregroundMark";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="A.effectDag" />, <see cref="A.effectLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.HiddenEffectsProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hiddenEffects = a14 + "hiddenEffects";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.solidFill" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.HiddenFillProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hiddenFill = a14 + "hiddenFill";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="A.bevel" />, <see cref="A.custDash" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.headEnd" />, <see cref="A.miter" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.prstDash" />, <see cref="A.round" />, <see cref="A.solidFill" />, <see cref="A.tailEnd" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.algn" />, <see cref="NoNamespace.cap" />, <see cref="NoNamespace.cmpd" />, <see cref="NoNamespace.w" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.HiddenLineProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hiddenLine = a14 + "hiddenLine";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="A.backdrop" />, <see cref="A.camera" />, <see cref="A.extLst" />, <see cref="A.lightRig" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.HiddenScene3D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hiddenScene3d = a14 + "hiddenScene3d";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="A.bevelB" />, <see cref="A.bevelT" />, <see cref="A.contourClr" />, <see cref="A.extLst" />, <see cref="A.extrusionClr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.contourW" />, <see cref="NoNamespace.extrusionH" />, <see cref="NoNamespace.prstMaterial" />, <see cref="NoNamespace.z" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.HiddenShape3D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hiddenSp3d = a14 + "hiddenSp3d";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgLayer" />.</item>
-    /// <item>child XML elements: <see cref="artisticBlur" />, <see cref="artisticCement" />, <see cref="artisticChalkSketch" />, <see cref="artisticCrisscrossEtching" />, <see cref="artisticCutout" />, <see cref="artisticFilmGrain" />, <see cref="artisticGlass" />, <see cref="artisticGlowDiffused" />, <see cref="artisticGlowEdges" />, <see cref="artisticLightScreen" />, <see cref="artisticLineDrawing" />, <see cref="artisticMarker" />, <see cref="artisticMosiaicBubbles" />, <see cref="artisticPaintBrush" />, <see cref="artisticPaintStrokes" />, <see cref="artisticPastelsSmooth" />, <see cref="artisticPencilGrayscale" />, <see cref="artisticPencilSketch" />, <see cref="artisticPhotocopy" />, <see cref="artisticPlasticWrap" />, <see cref="artisticTexturizer" />, <see cref="artisticWatercolorSponge" />, <see cref="backgroundRemoval" />, <see cref="brightnessContrast" />, <see cref="colorTemperature" />, <see cref="saturation" />, <see cref="sharpenSoften" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ImageEffect" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName imgEffect = a14 + "imgEffect";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgProps" />.</item>
-    /// <item>child XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="R.embed" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ImageLayer" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName imgLayer = a14 + "imgLayer";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="imgLayer" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ImageProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName imgProps = a14 + "imgProps";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.IsCanvas" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName isCanvas = a14 + "isCanvas";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="A.srgbClr" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Drawing.RgbColorModelHex.LegacySpreadsheetColorIndex" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName legacySpreadsheetColorIndex = a14 + "legacySpreadsheetColorIndex";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="A.p" />, <see cref="P.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.TextMath" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName m = a14 + "m";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contentPart" />.</item>
-    /// <item>child XML elements: <see cref="cNvContentPartPr" />, <see cref="cNvPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.NonVisualContentPartProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvContentPartPr = a14 + "nvContentPartPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.sat" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Saturation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName saturation = a14 + "saturation";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.ShadowObscured" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName shadowObscured = a14 + "shadowObscured";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="imgEffect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.amount" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.SharpenSoften" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sharpenSoften = a14 + "sharpenSoften";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.UseLocalDpi" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName useLocalDpi = a14 + "useLocalDpi";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contentPart" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />, <see cref="A.off" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.flipH" />, <see cref="NoNamespace.flipV" />, <see cref="NoNamespace.rot" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Transform2D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName xfrm = a14 + "xfrm";
 }

@@ -8,120 +8,19 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" namespace.</summary>
 public static partial class WPS
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the wps prefix.
-    /// </summary>
     public static readonly XNamespace wps = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wsp" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.flatTx" />, <see cref="A.noAutofit" />, <see cref="A.normAutofit" />, <see cref="A.prstTxWarp" />, <see cref="A.scene3d" />, <see cref="A.sp3d" />, <see cref="A.spAutoFit" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.anchor" />, <see cref="NoNamespace.anchorCtr" />, <see cref="NoNamespace.bIns" />, <see cref="NoNamespace.compatLnSpc" />, <see cref="NoNamespace.forceAA" />, <see cref="NoNamespace.fromWordArt" />, <see cref="NoNamespace.horzOverflow" />, <see cref="NoNamespace.lIns" />, <see cref="NoNamespace.numCol" />, <see cref="NoNamespace.rIns" />, <see cref="NoNamespace.rot" />, <see cref="NoNamespace.rtlCol" />, <see cref="NoNamespace.spcCol" />, <see cref="NoNamespace.spcFirstLastPara" />, <see cref="NoNamespace.tIns" />, <see cref="NoNamespace.upright" />, <see cref="NoNamespace.vert" />, <see cref="NoNamespace.vertOverflow" />, <see cref="NoNamespace.wrap" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingShape.TextBodyProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bodyPr = wps + "bodyPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wsp" />.</item>
-    /// <item>child XML elements: <see cref="A.cxnSpLocks" />, <see cref="A.endCxn" />, <see cref="A.extLst" />, <see cref="A.stCxn" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingShape.NonVisualConnectorProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvCnPr = wps + "cNvCnPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wsp" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkHover" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.descr" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingShape.NonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPr = wps + "cNvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wsp" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.spLocks" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.txBox" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingShape.NonVisualDrawingShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvSpPr = wps + "cNvSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="linkedTxbx" />, <see cref="txbx" />, <see cref="wsp" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingShape.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = wps + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wsp" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.seq" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingShape.LinkedTextBox" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName linkedTxbx = wps + "linkedTxbx";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wsp" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.custGeom" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.ln" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.prstGeom" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.sp3d" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingShape.ShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spPr = wps + "spPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wsp" />.</item>
-    /// <item>child XML elements: <see cref="A.effectRef" />, <see cref="A.fillRef" />, <see cref="A.fontRef" />, <see cref="A.lnRef" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingShape.ShapeStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName style = wps + "style";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="wsp" />.</item>
-    /// <item>child XML elements: <see cref="W.txbxContent" />, <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingShape.TextBoxInfo2" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txbx = wps + "txbx";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="WPC.wpc_" />, <see cref="WPG.grpSp" />, <see cref="WPG.wgp" />.</item>
-    /// <item>child XML elements: <see cref="bodyPr" />, <see cref="cNvCnPr" />, <see cref="cNvPr" />, <see cref="cNvSpPr" />, <see cref="extLst" />, <see cref="linkedTxbx" />, <see cref="spPr" />, <see cref="style" />, <see cref="txbx" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.normalEastAsianFlow" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingShape.WordprocessingShape" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wsp = wps + "wsp";
 }

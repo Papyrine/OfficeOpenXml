@@ -8,312 +8,38 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:cdr="http://schemas.openxmlformats.org/drawingml/2006/chartDrawing" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:cdr="http://schemas.openxmlformats.org/drawingml/2006/chartDrawing" namespace.</summary>
 public static partial class CDR
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the cdr prefix.
-    /// </summary>
     public static readonly XNamespace cdr = "http://schemas.openxmlformats.org/drawingml/2006/chartDrawing";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="C.userShapes" />.</item>
-    /// <item>child XML elements: <see cref="cxnSp" />, <see cref="ext" />, <see cref="from" />, <see cref="graphicFrame" />, <see cref="grpSp" />, <see cref="pic" />, <see cref="sp" />, <see cref="CDR14.contentPart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.AbsoluteAnchorSize" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName absSizeAnchor = cdr + "absSizeAnchor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pic" />.</item>
-    /// <item>child XML elements: <see cref="A.blip" />, <see cref="A.srcRect" />, <see cref="A.stretch" />, <see cref="A.tile" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dpi" />, <see cref="NoNamespace.rotWithShape" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.BlipFill" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName blipFill = cdr + "blipFill";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvCxnSpPr" />.</item>
-    /// <item>child XML elements: <see cref="A.cxnSpLocks" />, <see cref="A.endCxn" />, <see cref="A.extLst" />, <see cref="A.stCxn" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualConnectionShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvCxnSpPr = cdr + "cNvCxnSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvGraphicFramePr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.graphicFrameLocks" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualGraphicFrameDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvGraphicFramePr = cdr + "cNvGraphicFramePr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvGrpSpPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.grpSpLocks" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualGroupShapeDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvGrpSpPr = cdr + "cNvGrpSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvPicPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.picLocks" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.preferRelativeResize" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualPictureDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPicPr = cdr + "cNvPicPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvCxnSpPr" />, <see cref="nvGraphicFramePr" />, <see cref="nvGrpSpPr" />, <see cref="nvPicPr" />, <see cref="nvSpPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkHover" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.descr" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPr = cdr + "cNvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvSpPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.spLocks" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.txBox" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualShapeDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvSpPr = cdr + "cNvSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="absSizeAnchor" />, <see cref="grpSp" />, <see cref="relSizeAnchor" />.</item>
-    /// <item>child XML elements: <see cref="nvCxnSpPr" />, <see cref="spPr" />, <see cref="style" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.fPublished" />, <see cref="NoNamespace.macro" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.ConnectionShape" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cxnSp = cdr + "cxnSp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="absSizeAnchor" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.cx" />, <see cref="NoNamespace.cy" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.Extent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ext = cdr + "ext";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="absSizeAnchor" />, <see cref="relSizeAnchor" />.</item>
-    /// <item>child XML elements: <see cref="x" />, <see cref="y" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.FromAnchor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName from = cdr + "from";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="absSizeAnchor" />, <see cref="grpSp" />, <see cref="relSizeAnchor" />.</item>
-    /// <item>child XML elements: <see cref="A.graphic" />, <see cref="nvGraphicFramePr" />, <see cref="xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.fPublished" />, <see cref="NoNamespace.macro" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.GraphicFrame" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName graphicFrame = cdr + "graphicFrame";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="absSizeAnchor" />, <see cref="grpSp" />, <see cref="relSizeAnchor" />.</item>
-    /// <item>child XML elements: <see cref="cxnSp" />, <see cref="graphicFrame" />, <see cref="grpSp" />, <see cref="grpSpPr" />, <see cref="nvGrpSpPr" />, <see cref="pic" />, <see cref="sp" />, <see cref="CDR14.contentPart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.GroupShape" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName grpSp = cdr + "grpSp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.GroupShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName grpSpPr = cdr + "grpSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cxnSp" />.</item>
-    /// <item>child XML elements: <see cref="cNvCxnSpPr" />, <see cref="cNvPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualConnectorShapeDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvCxnSpPr = cdr + "nvCxnSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="graphicFrame" />.</item>
-    /// <item>child XML elements: <see cref="cNvGraphicFramePr" />, <see cref="cNvPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualGraphicFrameProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvGraphicFramePr = cdr + "nvGraphicFramePr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />.</item>
-    /// <item>child XML elements: <see cref="cNvGrpSpPr" />, <see cref="cNvPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualGroupShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvGrpSpPr = cdr + "nvGrpSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pic" />.</item>
-    /// <item>child XML elements: <see cref="cNvPicPr" />, <see cref="cNvPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualPictureProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvPicPr = cdr + "nvPicPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sp" />.</item>
-    /// <item>child XML elements: <see cref="cNvPr" />, <see cref="cNvSpPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.NonVisualShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvSpPr = cdr + "nvSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="absSizeAnchor" />, <see cref="grpSp" />, <see cref="relSizeAnchor" />.</item>
-    /// <item>child XML elements: <see cref="blipFill" />, <see cref="nvPicPr" />, <see cref="spPr" />, <see cref="style" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.fPublished" />, <see cref="NoNamespace.macro" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.Picture" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pic = cdr + "pic";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="C.userShapes" />.</item>
-    /// <item>child XML elements: <see cref="cxnSp" />, <see cref="from" />, <see cref="graphicFrame" />, <see cref="grpSp" />, <see cref="pic" />, <see cref="sp" />, <see cref="to" />, <see cref="CDR14.contentPart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.RelativeAnchorSize" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName relSizeAnchor = cdr + "relSizeAnchor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="absSizeAnchor" />, <see cref="grpSp" />, <see cref="relSizeAnchor" />.</item>
-    /// <item>child XML elements: <see cref="nvSpPr" />, <see cref="spPr" />, <see cref="style" />, <see cref="txBody" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.fLocksText" />, <see cref="NoNamespace.fPublished" />, <see cref="NoNamespace.macro" />, <see cref="NoNamespace.textlink" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.Shape" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sp = cdr + "sp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cxnSp" />, <see cref="pic" />, <see cref="sp" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.custGeom" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.ln" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.prstGeom" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.sp3d" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.ShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spPr = cdr + "spPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cxnSp" />, <see cref="pic" />, <see cref="sp" />.</item>
-    /// <item>child XML elements: <see cref="A.effectRef" />, <see cref="A.fillRef" />, <see cref="A.fontRef" />, <see cref="A.lnRef" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.Style" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName style = cdr + "style";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="relSizeAnchor" />.</item>
-    /// <item>child XML elements: <see cref="x" />, <see cref="y" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.ToAnchor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName to = cdr + "to";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sp" />.</item>
-    /// <item>child XML elements: <see cref="A.bodyPr" />, <see cref="A.lstStyle" />, <see cref="A.p" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.TextBody" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txBody = cdr + "txBody";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="from" />, <see cref="to" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.XPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName x = cdr + "x";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="graphicFrame" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />, <see cref="A.off" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.flipH" />, <see cref="NoNamespace.flipV" />, <see cref="NoNamespace.rot" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.Transform" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName xfrm = cdr + "xfrm";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="from" />, <see cref="to" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.ChartDrawing.YPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName y = cdr + "y";
 }

@@ -201,11 +201,26 @@ Release build sizes in KB, built with the same settings and without debugging sy
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 8,816 KB on net472 and 8,868 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 8,815 KB on net472 and 8,867 KB on net10.0. Apps published with native AOT don't include them.
 
 [Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,838 KB on net472 and 8,759 KB on net10.0.
 
 It is also smaller than upstream's main package with Framework, which that package brings in: by 331 KB on net472 and 173 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+
+### Documentation files
+
+Each assembly comes with an XML file of its documentation comments, which editors show while typing. Sizes in KB. Upstream's are the files in its 3.5.1 packages, and the net11.0 file is the same size as the net10.0 one.
+
+| Documentation file | net472 | net10.0 |
+|---|--:|--:|
+| **This fork: OfficeOpenXml.xml** | **7,041** | **7,088** |
+| Upstream: all four | 20,013 | 19,990 |
+| DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
+| DocumentFormat.OpenXml.Framework.xml | 536 | 534 |
+| DocumentFormat.OpenXml.Features.xml | 20 | 9 |
+| DocumentFormat.OpenXml.Linq.xml | 5,481 | 5,470 |
+
+The file is smaller because the comments of the generated classes that only repeated the name of what they are on were removed or shortened, and the names in `OfficeOpenXml.Linq` have no comments. Upstream's list the parents, children and attributes of each name.
 
 ## Source and build
 

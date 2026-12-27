@@ -8,22 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xlpar="http://schemas.microsoft.com/office/spreadsheetml/2024/pivotAutoRefresh" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xlpar="http://schemas.microsoft.com/office/spreadsheetml/2024/pivotAutoRefresh" namespace.</summary>
 public static partial class XLPAR
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xlpar prefix.
-    /// </summary>
     public static readonly XNamespace xlpar = "http://schemas.microsoft.com/office/spreadsheetml/2024/pivotAutoRefresh";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotAutoRefresh.Xsdboolean" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName autoRefresh = xlpar + "autoRefresh";
 }

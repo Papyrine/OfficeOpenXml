@@ -8,22 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:x12ac="http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:x12ac="http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac" namespace.</summary>
 public static partial class X12AC
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the x12ac prefix.
-    /// </summary>
     public static readonly XNamespace x12ac = "http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.dataValidation" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.ExcelAc.List" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName list = x12ac + "list";
 }

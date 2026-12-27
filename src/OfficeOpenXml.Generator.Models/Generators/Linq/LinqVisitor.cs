@@ -26,43 +26,34 @@ class LinqVisitor(OpenXmlGeneratorServices services)
         {
             if (type.IsRootElement)
             {
-                VisitType(null, type);
+                VisitType(type);
             }
         }
     }
 
-    FieldInfo GetInfo(QName qname)
+    // The order in which the names are added decides the order of two fields that only differ by case
+    void AddField(QName qname)
     {
-        if (!fields.TryGetValue(qname, out var fieldInfo))
+        if (!fields.ContainsKey(qname))
         {
-            fieldInfo = new(qname, services);
-            fields.Add(qname, fieldInfo);
+            fields.Add(qname, new(qname, services));
         }
-
-        return fieldInfo;
     }
 
-    public void VisitType(SchemaType? parent, SchemaType type)
+    public void VisitType(SchemaType type)
     {
-        var typeField = GetInfo(type.Name.QName);
-        typeField.AddElementMetadata(type);
-        typeField.AddParentElementMetadata(parent);
+        AddField(type.Name.QName);
 
         if (visitedTypes.Add(type))
         {
             foreach (var attribute in type.Attributes)
             {
-                var field = VisitAttribute(attribute);
-
-                field.AddAttributeMetadata(type, attribute);
+                AddField(attribute.QName);
             }
 
             foreach (var child in type.Children)
             {
-                var childType = services.FindType(child.Name);
-                VisitType(type, childType);
-
-                typeField.AddChildElementMetadata(childType);
+                VisitType(services.FindType(child.Name));
             }
 
             var @base = type.BaseClass;
@@ -73,7 +64,7 @@ class LinqVisitor(OpenXmlGeneratorServices services)
                 {
                     foreach (var found in FindBaseClass(@base))
                     {
-                        VisitType(parent, found);
+                        VisitType(found);
                         @base = found.BaseClass;
                     }
 
@@ -110,9 +101,8 @@ class LinqVisitor(OpenXmlGeneratorServices services)
     // This is for custom base classes the SDK adds that are not fully in the dataset so that the LINQ generation can pick them up and include them in the output
     static readonly Dictionary<string, IEnumerable<TypedQName>> knownBaseClasses = new()
     {
-        { "SdtElement", ["w:CT_SdtPr/w:sdtPr", "w:CT_SdtPr/w:sdtEndPr"] },
+        {
+            "SdtElement", ["w:CT_SdtPr/w:sdtPr", "w:CT_SdtPr/w:sdtEndPr"]
+        },
     };
-
-    public FieldInfo VisitAttribute(SchemaAttribute attribute) =>
-        GetInfo(attribute.QName);
 }

@@ -8,128 +8,20 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xnsv="http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xnsv="http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews" namespace.</summary>
 public static partial class XNSV
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xnsv prefix.
-    /// </summary>
     public static readonly XNamespace xnsv = "http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nsvFilter" />.</item>
-    /// <item>child XML elements: <see cref="dxf" />, <see cref="extLst" />, <see cref="filter" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.colId" />, <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ColumnFilter" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName columnFilter = xnsv + "columnFilter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="columnFilter" />, <see cref="sortRule" />.</item>
-    /// <item>child XML elements: <see cref="X.alignment" />, <see cref="X.border" />, <see cref="X.extLst" />, <see cref="X.fill" />, <see cref="X.font" />, <see cref="X.numFmt" />, <see cref="X.protection" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dxf = xnsv + "dxf";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="columnFilter" />, <see cref="namedSheetView" />, <see cref="namedSheetViews" />, <see cref="nsvFilter" />, <see cref="sortRules" />.</item>
-    /// <item>child XML elements: <see cref="X.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = xnsv + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="columnFilter" />.</item>
-    /// <item>child XML elements: <see cref="X.colorFilter" />, <see cref="X.customFilters" />, <see cref="X.dynamicFilter" />, <see cref="X.extLst" />, <see cref="X.filters" />, <see cref="X.iconFilter" />, <see cref="X.top10" />, <see cref="X14.customFilters" />, <see cref="X14.iconFilter" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.colId" />, <see cref="NoNamespace.hiddenButton" />, <see cref="NoNamespace.showButton" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.FilterColumn" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName filter = xnsv + "filter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="namedSheetViews" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="nsvFilter" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetView" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName namedSheetView = xnsv + "namedSheetView";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="namedSheetView" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetViews" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName namedSheetViews = xnsv + "namedSheetViews";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="namedSheetView" />.</item>
-    /// <item>child XML elements: <see cref="columnFilter" />, <see cref="extLst" />, <see cref="sortRules" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.filterId" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.tableId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.NsvFilter" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nsvFilter = xnsv + "nsvFilter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sortRule" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.customList" />, <see cref="NoNamespace.descending" />, <see cref="NoNamespace.dxfId_" />, <see cref="NoNamespace.iconId" />, <see cref="NoNamespace.iconSet" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.richSortKey" />, <see cref="NoNamespace.sortBy" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.RichSortCondition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName richSortCondition = xnsv + "richSortCondition";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sortRule" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.customList" />, <see cref="NoNamespace.descending" />, <see cref="NoNamespace.dxfId_" />, <see cref="NoNamespace.iconId" />, <see cref="NoNamespace.iconSet" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.sortBy" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortCondition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sortCondition = xnsv + "sortCondition";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sortRules" />.</item>
-    /// <item>child XML elements: <see cref="dxf" />, <see cref="richSortCondition" />, <see cref="sortCondition" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.colId" />, <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRule" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sortRule = xnsv + "sortRule";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nsvFilter" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="sortRule" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.caseSensitive" />, <see cref="NoNamespace.sortMethod" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRules" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sortRules = xnsv + "sortRules";
 }

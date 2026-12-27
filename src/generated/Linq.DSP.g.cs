@@ -8,179 +8,25 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:dsp="http://schemas.microsoft.com/office/drawing/2008/diagram" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:dsp="http://schemas.microsoft.com/office/drawing/2008/diagram" namespace.</summary>
 public static partial class DSP
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the dsp prefix.
-    /// </summary>
     public static readonly XNamespace dsp = "http://schemas.microsoft.com/office/drawing/2008/diagram";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvGrpSpPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.grpSpLocks" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvGrpSpPr = dsp + "cNvGrpSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvGrpSpPr" />, <see cref="nvSpPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkHover" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.descr" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPr = dsp + "cNvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvSpPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.spLocks" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.txBox" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvSpPr = dsp + "cNvSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.minVer" />, <see cref="NoNamespace.relId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.DataModelExtensionBlock" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataModelExt = dsp + "dataModelExt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="spTree" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.Drawing" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName drawing = dsp + "drawing";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />, <see cref="sp" />, <see cref="spTree" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = dsp + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />, <see cref="spTree" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="grpSp" />, <see cref="grpSpPr" />, <see cref="nvGrpSpPr" />, <see cref="sp" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.GroupShape" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName grpSp = dsp + "grpSp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />, <see cref="spTree" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.GroupShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName grpSpPr = dsp + "grpSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />, <see cref="spTree" />.</item>
-    /// <item>child XML elements: <see cref="cNvGrpSpPr" />, <see cref="cNvPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvGrpSpPr = dsp + "nvGrpSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sp" />.</item>
-    /// <item>child XML elements: <see cref="cNvPr" />, <see cref="cNvSpPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvSpPr = dsp + "nvSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />, <see cref="spTree" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="nvSpPr" />, <see cref="spPr" />, <see cref="style" />, <see cref="txBody" />, <see cref="txXfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.modelId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.Shape" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sp = dsp + "sp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sp" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.custGeom" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.ln" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.prstGeom" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.sp3d" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.ShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spPr = dsp + "spPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="drawing" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="grpSp" />, <see cref="grpSpPr" />, <see cref="nvGrpSpPr" />, <see cref="sp" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.ShapeTree" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spTree = dsp + "spTree";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sp" />.</item>
-    /// <item>child XML elements: <see cref="A.effectRef" />, <see cref="A.fillRef" />, <see cref="A.fontRef" />, <see cref="A.lnRef" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.ShapeStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName style = dsp + "style";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sp" />.</item>
-    /// <item>child XML elements: <see cref="A.bodyPr" />, <see cref="A.lstStyle" />, <see cref="A.p" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.TextBody" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txBody = dsp + "txBody";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sp" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />, <see cref="A.off" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.flipH" />, <see cref="NoNamespace.flipV" />, <see cref="NoNamespace.rot" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.Transform2D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txXfrm = dsp + "txXfrm";
 }

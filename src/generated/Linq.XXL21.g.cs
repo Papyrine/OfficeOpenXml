@@ -8,42 +8,12 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xxl21="http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xxl21="http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021" namespace.</summary>
 public static partial class XXL21
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xxl21 prefix.
-    /// </summary>
     public static readonly XNamespace xxl21 = "http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="alternateUrls" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2021.ExtLinks2021.AbsoluteUrlAlternateUrl" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName absoluteUrl = xxl21 + "absoluteUrl";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.externalBook" />.</item>
-    /// <item>child XML elements: <see cref="absoluteUrl" />, <see cref="relativeUrl" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.driveId" />, <see cref="NoNamespace.itemId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2021.ExtLinks2021.ExternalBookAlternateUrls" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName alternateUrls = xxl21 + "alternateUrls";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="alternateUrls" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2021.ExtLinks2021.RelativeUrlAlternateUrl" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName relativeUrl = xxl21 + "relativeUrl";
 }

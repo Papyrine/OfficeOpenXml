@@ -9,22 +9,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:s14="urn:sample-org:extra" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:s14="urn:sample-org:extra" namespace.</summary>
 public static partial class S14
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the s14 prefix.
-    /// </summary>
     public static readonly XNamespace s14 = "urn:sample-org:extra";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="S.document" />.</item>
-    /// <item>corresponds to the following classes: <see cref="Sample.Extra.Effect" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName effect = s14 + "effect";
 }

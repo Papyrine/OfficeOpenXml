@@ -8,117 +8,19 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:we="http://schemas.microsoft.com/office/webextensions/webextension/2010/11" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:we="http://schemas.microsoft.com/office/webextensions/webextension/2010/11" namespace.</summary>
 public static partial class WE
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the we prefix.
-    /// </summary>
     public static readonly XNamespace we = "http://schemas.microsoft.com/office/webextensions/webextension/2010/11";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="webextension" />.</item>
-    /// <item>child XML elements: <see cref="reference" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtension.WebExtensionReferenceList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName alternateReferences = we + "alternateReferences";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="bindings" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.appref" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtension.WebExtensionBinding" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName binding = we + "binding";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="webextension" />.</item>
-    /// <item>child XML elements: <see cref="binding" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtension.WebExtensionBindingList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bindings = we + "bindings";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="binding" />, <see cref="reference" />, <see cref="webextension" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtension.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = we + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="webextension" />.</item>
-    /// <item>child XML elements: <see cref="property" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtension.WebExtensionPropertyBag" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName properties = we + "properties";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="properties" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.value" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtension.WebExtensionProperty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName property = we + "property";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="alternateReferences" />, <see cref="webextension" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.store" />, <see cref="NoNamespace.storeType" />, <see cref="NoNamespace.version" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtension.WebExtensionStoreReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName reference = we + "reference";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="webextension" />.</item>
-    /// <item>child XML elements: <see cref="A.alphaBiLevel" />, <see cref="A.alphaCeiling" />, <see cref="A.alphaFloor" />, <see cref="A.alphaInv" />, <see cref="A.alphaMod" />, <see cref="A.alphaModFix" />, <see cref="A.alphaRepl" />, <see cref="A.biLevel" />, <see cref="A.blur" />, <see cref="A.clrChange" />, <see cref="A.clrRepl" />, <see cref="A.duotone" />, <see cref="A.extLst" />, <see cref="A.fillOverlay" />, <see cref="A.grayscl" />, <see cref="A.hsl" />, <see cref="A.lum" />, <see cref="A.tint" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.cstate" />, <see cref="R.embed" />, <see cref="R.link" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtension.Snapshot" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName snapshot = we + "snapshot";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="alternateReferences" />, <see cref="bindings" />, <see cref="extLst" />, <see cref="properties" />, <see cref="reference" />, <see cref="snapshot" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.frozen" />, <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtension.WebExtension" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName webextension = we + "webextension";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtension.WebExtensionReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName webextensionref = we + "webextensionref";
 }

@@ -8,50 +8,13 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" namespace.</summary>
 public static partial class W16CID
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the w16cid prefix.
-    /// </summary>
     public static readonly XNamespace w16cid = "http://schemas.microsoft.com/office/word/2016/wordml/cid";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="commentsIds" />.</item>
-    /// <item>XML attributes: <see cref="durableId" />, <see cref="paraId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Word.Cid.CommentId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName commentId = w16cid + "commentId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="commentId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Word.Cid.CommentsIds" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName commentsIds = w16cid + "commentsIds";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="commentId" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2019.Word.Cid.CommentId.DurableId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName durableId = w16cid + "durableId";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="commentId" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2019.Word.Cid.CommentId.ParaId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName paraId = w16cid + "paraId";
 }

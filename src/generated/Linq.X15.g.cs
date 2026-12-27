@@ -8,646 +8,71 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main" namespace.</summary>
 public static partial class X15
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the x15 prefix.
-    /// </summary>
     public static readonly XNamespace x15 = "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotTableUISettings" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.FieldListActiveTabTopLevelEntity" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName activeTabTopLevelEntity = x15 + "activeTabTopLevelEntity";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="state" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.BoundsTimelineRange" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bounds = x15 + "bounds";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotRow" />.</item>
-    /// <item>child XML elements: <see cref="v" />, <see cref="x" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.i" />, <see cref="NoNamespace.t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotValueCell" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName c = x15 + "c";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cachedUniqueNames" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.index" />, <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.CachedUniqueName" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cachedUniqueName = x15 + "cachedUniqueName";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="cachedUniqueName" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.CachedUniqueNames" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cachedUniqueNames = x15 + "cachedUniqueNames";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.aggregatedColumn" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.CacheHierarchy" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cacheHierarchy = x15 + "cacheHierarchy";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.measure" />, <see cref="NoNamespace.measureGroup" />, <see cref="NoNamespace.numberFormat" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.CalculatedMember" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName calculatedMember = x15 + "calculatedMember";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="dataFeedPr" />, <see cref="modelTextPr" />, <see cref="oledbPr" />, <see cref="rangePr" />, <see cref="textPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.autoDelete" />, <see cref="NoNamespace.excludeFromRefreshAll" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.model" />, <see cref="NoNamespace.usedByAddin" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.Connection" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName connection = x15 + "connection";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="connection" />.</item>
-    /// <item>child XML elements: <see cref="dbTables" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.connection" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.DataFeedProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataFeedPr = x15 + "dataFeedPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.isCountDistinct" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.DataField" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataField = x15 + "dataField";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="modelRelationships" />, <see cref="modelTables" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.minVersionLoad" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.DataModel" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataModel = x15 + "dataModel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="oledbPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.text" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.DbCommand" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dbCommand = x15 + "dbCommand";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dbTables" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.DbTable" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dbTable = x15 + "dbTable";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataFeedPr" />, <see cref="oledbPr" />.</item>
-    /// <item>child XML elements: <see cref="dbTable" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.DbTables" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dbTables = x15 + "dbTables";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="X.dxf" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.DifferentialFormats" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dxfs = x15 + "dxfs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataModel" />, <see cref="pivotTableUISettings" />, <see cref="state" />, <see cref="tableSlicerCache" />, <see cref="timeline" />, <see cref="timelineCacheDefinition" />.</item>
-    /// <item>child XML elements: <see cref="X.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = x15 + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="modelRelationships" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.fromColumn" />, <see cref="NoNamespace.fromTable" />, <see cref="NoNamespace.toColumn" />, <see cref="NoNamespace.toTable" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.ModelRelationship" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName modelRelationship = x15 + "modelRelationship";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataModel" />.</item>
-    /// <item>child XML elements: <see cref="modelRelationship" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.ModelRelationships" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName modelRelationships = x15 + "modelRelationships";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="modelTables" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.connection" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.ModelTable" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName modelTable = x15 + "modelTable";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataModel" />.</item>
-    /// <item>child XML elements: <see cref="modelTable" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.ModelTables" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName modelTables = x15 + "modelTables";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="connection" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.headers" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.ModelTextProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName modelTextPr = x15 + "modelTextPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />, <see cref="state" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.movingMultiple" />, <see cref="NoNamespace.movingPeriod" />, <see cref="NoNamespace.referenceDateBegin" />, <see cref="NoNamespace.referenceMultiple" />, <see cref="NoNamespace.referencePeriod" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.MovingPeriodState" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName movingPeriodState = x15 + "movingPeriodState";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="connection" />.</item>
-    /// <item>child XML elements: <see cref="dbCommand" />, <see cref="dbTables" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.connection" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.OleDbPrpoperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName oledbPr = x15 + "oledbPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.decoupled" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotCacheDecoupled" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotCacheDecoupled = x15 + "pivotCacheDecoupled";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.cacheIdCreatedVersion" />, <see cref="NoNamespace.cacheIdSupportedVersion" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotCacheIdVersion" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotCacheIdVersion = x15 + "pivotCacheIdVersion";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="X.pivotCache" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotCaches" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotCaches = x15 + "pivotCaches";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.useWholeDay" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotFilter" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotFilter = x15 + "pivotFilter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotTableData" />.</item>
-    /// <item>child XML elements: <see cref="c" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />, <see cref="NoNamespace.r" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotRow" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotRow = x15 + "pivotRow";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotTables" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.tabId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineCachePivotTable" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotTable = x15 + "pivotTable";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="pivotRow" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.cacheId" />, <see cref="NoNamespace.columnCount" />, <see cref="NoNamespace.rowCount" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotTableData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotTableData = x15 + "pivotTableData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotTableReferences" />.</item>
-    /// <item>XML attributes: <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotTableReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotTableReference = x15 + "pivotTableReference";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="pivotTableReference" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotTableReferences" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotTableReferences = x15 + "pivotTableReferences";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="timelineCacheDefinition" />.</item>
-    /// <item>child XML elements: <see cref="pivotTable" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineCachePivotTables" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotTables = x15 + "pivotTables";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="activeTabTopLevelEntity" />, <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.relNeededHidden" />, <see cref="NoNamespace.sourceDataName" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotTableUISettings" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotTableUISettings = x15 + "pivotTableUISettings";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.clipped" />, <see cref="NoNamespace.drillThrough" />, <see cref="NoNamespace.sourceDataName" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.QueryTable" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName queryTable = x15 + "queryTable";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="connection" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.sourceName" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.RangeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rangePr = x15 + "rangePr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="state" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.SelectionTimelineRange" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName selection = x15 + "selection";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="slicerCacheOlapLevelName" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.SlicerCacheHideItemsWithNoData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName slicerCacheHideItemsWithNoData = x15 + "slicerCacheHideItemsWithNoData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="slicerCacheHideItemsWithNoData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />, <see cref="NoNamespace.uniqueName" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.SlicerCacheOlapLevelName" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName slicerCacheOlapLevelName = x15 + "slicerCacheOlapLevelName";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="X14.pivotTable" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.SlicerCachePivotTables" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName slicerCachePivotTables = x15 + "slicerCachePivotTables";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="X14.slicerCache" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.SlicerCaches" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName slicerCaches = x15 + "slicerCaches";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="timelineCacheDefinition" />.</item>
-    /// <item>child XML elements: <see cref="bounds" />, <see cref="extLst" />, <see cref="movingPeriodState" />, <see cref="selection" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.filterId" />, <see cref="NoNamespace.filterPivotName" />, <see cref="NoNamespace.filterTabId" />, <see cref="NoNamespace.filterType" />, <see cref="NoNamespace.lastRefreshVersion" />, <see cref="NoNamespace.minimalRefreshVersion" />, <see cref="NoNamespace.pivotCacheId" />, <see cref="NoNamespace.singleRangeFilterState" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineState" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName state = x15 + "state";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.column" />, <see cref="NoNamespace.crossFilter" />, <see cref="NoNamespace.customListSort" />, <see cref="NoNamespace.sortOrder" />, <see cref="NoNamespace.tableId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TableSlicerCache" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tableSlicerCache = x15 + "tableSlicerCache";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="connection" />.</item>
-    /// <item>child XML elements: <see cref="X.textFields" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.characterSet" />, <see cref="NoNamespace.codePage" />, <see cref="NoNamespace.comma" />, <see cref="NoNamespace.consecutive" />, <see cref="NoNamespace.@decimal" />, <see cref="NoNamespace.delimited" />, <see cref="NoNamespace.delimiter" />, <see cref="NoNamespace.fileType" />, <see cref="NoNamespace.firstRow" />, <see cref="NoNamespace.prompt" />, <see cref="NoNamespace.qualifier" />, <see cref="NoNamespace.semicolon" />, <see cref="NoNamespace.sourceFile" />, <see cref="NoNamespace.space" />, <see cref="NoNamespace.tab" />, <see cref="NoNamespace.thousands" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TextProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName textPr = x15 + "textPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="timelines" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.cache" />, <see cref="NoNamespace.caption" />, <see cref="NoNamespace.level" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.scrollPosition" />, <see cref="NoNamespace.selectionLevel" />, <see cref="NoNamespace.showHeader" />, <see cref="NoNamespace.showHorizontalScrollbar" />, <see cref="NoNamespace.showSelectionLabel" />, <see cref="NoNamespace.showTimeLevel" />, <see cref="NoNamespace.style" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.Timeline" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timeline = x15 + "timeline";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="pivotTables" />, <see cref="state" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.sourceName" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineCacheDefinition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelineCacheDefinition = x15 + "timelineCacheDefinition";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="X.pivotCache" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineCachePivotCaches" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelineCachePivotCaches = x15 + "timelineCachePivotCaches";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="timelineCacheRefs" />.</item>
-    /// <item>XML attributes: <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineCacheReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelineCacheRef = x15 + "timelineCacheRef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="timelineCacheRef" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineCacheReferences" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelineCacheRefs = x15 + "timelineCacheRefs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.timelineData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelinePivotCacheDefinition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelinePivotCacheDefinition = x15 + "timelinePivotCacheDefinition";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="timelineRefs" />.</item>
-    /// <item>XML attributes: <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelineRef = x15 + "timelineRef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="timelineRef" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineReferences" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelineRefs = x15 + "timelineRefs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="timeline" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.Timelines" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelines = x15 + "timelines";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="timelineStyles" />.</item>
-    /// <item>child XML elements: <see cref="timelineStyleElements" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelineStyle = x15 + "timelineStyle";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="timelineStyleElements" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dxfId_" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineStyleElement" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelineStyleElement = x15 + "timelineStyleElement";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="timelineStyle" />.</item>
-    /// <item>child XML elements: <see cref="timelineStyleElement" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineStyleElements" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelineStyleElements = x15 + "timelineStyleElements";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="timelineStyle" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.defaultTimelineStyle" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.TimelineStyles" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName timelineStyles = x15 + "timelineStyles";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="c" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.Xstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName v = x15 + "v";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="webExtensions" />.</item>
-    /// <item>child XML elements: <see cref="XNE.f" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.appRef_" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.WebExtension" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName webExtension = x15 + "webExtension";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="webExtension" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.WebExtensions" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName webExtensions = x15 + "webExtensions";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.chartTrackingRefBase" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.WorkbookProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName workbookPr = x15 + "workbookPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="c" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.b" />, <see cref="NoNamespace.bc" />, <see cref="NoNamespace.fc" />, <see cref="NoNamespace.i" />, <see cref="NoNamespace.@in" />, <see cref="NoNamespace.st" />, <see cref="NoNamespace.un" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Excel.PivotValueCellExtra" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName x = x15 + "x";
 }

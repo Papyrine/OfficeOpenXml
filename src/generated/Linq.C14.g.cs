@@ -8,128 +8,21 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:c14="http://schemas.microsoft.com/office/drawing/2007/8/2/chart" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:c14="http://schemas.microsoft.com/office/drawing/2007/8/2/chart" namespace.</summary>
 public static partial class C14
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the c14 prefix.
-    /// </summary>
     public static readonly XNamespace c14 = "http://schemas.microsoft.com/office/drawing/2007/8/2/chart";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotOptions" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.DropZoneCategories" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dropZoneCategories = c14 + "dropZoneCategories";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotOptions" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.DropZoneData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dropZoneData = c14 + "dropZoneData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotOptions" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.DropZoneFilter" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dropZoneFilter = c14 + "dropZoneFilter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotOptions" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.DropZoneSeries" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dropZoneSeries = c14 + "dropZoneSeries";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotOptions" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.DropZonesVisible" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dropZonesVisible = c14 + "dropZonesVisible";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sketchOptions" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.InSketchMode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName inSketchMode = c14 + "inSketchMode";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="C.ext" />.</item>
-    /// <item>child XML elements: <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.InvertSolidFillFormat" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName invertSolidFillFmt = c14 + "invertSolidFillFmt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="C.ext" />.</item>
-    /// <item>child XML elements: <see cref="dropZoneCategories" />, <see cref="dropZoneData" />, <see cref="dropZoneFilter" />, <see cref="dropZoneSeries" />, <see cref="dropZonesVisible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.PivotOptions" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotOptions = c14 + "pivotOptions";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sketchOptions" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.ShowSketchButton" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName showSketchBtn = c14 + "showSketchBtn";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="C.ext" />.</item>
-    /// <item>child XML elements: <see cref="inSketchMode" />, <see cref="showSketchBtn" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.SketchOptions" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sketchOptions = c14 + "sketchOptions";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="invertSolidFillFmt" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.custGeom" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.ln" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.prstGeom" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.sp3d" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.ShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spPr = c14 + "spPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="C.chartSpace" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Charts.Style" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName style = c14 + "style";
 }

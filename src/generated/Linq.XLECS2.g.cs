@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xlecs2="http://schemas.microsoft.com/office/spreadsheetml/2025/externalCodeService2" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xlecs2="http://schemas.microsoft.com/office/spreadsheetml/2025/externalCodeService2" namespace.</summary>
 public static partial class XLECS2
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xlecs2 prefix.
-    /// </summary>
     public static readonly XNamespace xlecs2 = "http://schemas.microsoft.com/office/spreadsheetml/2025/externalCodeService2";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.maxHeight" />, <see cref="NoNamespace.maxWidth" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2025.ExternalCodeService2.ExternalCodeServiceImageAsInput" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName externalCodeServiceImageAsInput = xlecs2 + "externalCodeServiceImageAsInput";
 }

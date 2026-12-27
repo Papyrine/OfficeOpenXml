@@ -8,1218 +8,135 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" namespace.</summary>
 public static partial class M
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the m prefix.
-    /// </summary>
     public static readonly XNamespace m = "http://schemas.openxmlformats.org/officeDocument/2006/math";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="accPr" />, <see cref="e" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Accent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName acc = m + "acc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="acc" />.</item>
-    /// <item>child XML elements: <see cref="chr" />, <see cref="ctrlPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.AccentProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName accPr = m + "accPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="boxPr" />, <see cref="rPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Alignment" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName aln = m + "aln";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="brk" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Math.Break.AlignAt" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName alnAt = m + "alnAt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sSubSupPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.AlignScripts" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName alnScr = m + "alnScr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="sub" />, <see cref="sup" />.</item>
-    /// <item>child XML elements: <see cref="argSz" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ArgumentProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName argPr = m + "argPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="argPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ArgumentSize" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName argSz = m + "argSz";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="barPr" />, <see cref="e" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Bar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bar = m + "bar";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="bar" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />, <see cref="pos" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.BarProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName barPr = m + "barPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="eqArrPr" />, <see cref="mPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.BaseJustification" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName baseJc = m + "baseJc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.BeginChar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName begChr = m + "begChr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="borderBoxPr" />, <see cref="e" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.BorderBox" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName borderBox = m + "borderBox";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="borderBox" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />, <see cref="hideBot" />, <see cref="hideLeft" />, <see cref="hideRight" />, <see cref="hideTop" />, <see cref="strikeBLTR" />, <see cref="strikeH" />, <see cref="strikeTLBR" />, <see cref="strikeV" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.BorderBoxProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName borderBoxPr = m + "borderBoxPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="boxPr" />, <see cref="e" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Box" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName box = m + "box";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />.</item>
-    /// <item>child XML elements: <see cref="aln" />, <see cref="brk" />, <see cref="ctrlPr" />, <see cref="diff" />, <see cref="noBreak" />, <see cref="opEmu" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.BoxProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName boxPr = m + "boxPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="boxPr" />, <see cref="rPr" />.</item>
-    /// <item>XML attributes: <see cref="alnAt" />, <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Break" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName brk = m + "brk";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.BreakBinary" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName brkBin = m + "brkBin";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.BreakBinarySubtraction" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName brkBinSub = m + "brkBinSub";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ColumnGap" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cGp = m + "cGp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ColumnGapRule" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cGpRule = m + "cGpRule";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="accPr" />, <see cref="groupChrPr" />, <see cref="naryPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.AccentChar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chr = m + "chr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mcPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MatrixColumnCount" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName count = m + "count";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ColumnSpacing" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cSp = m + "cSp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="accPr" />, <see cref="barPr" />, <see cref="borderBoxPr" />, <see cref="boxPr" />, <see cref="dPr" />, <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="eqArrPr" />, <see cref="fName" />, <see cref="fPr" />, <see cref="funcPr" />, <see cref="groupChrPr" />, <see cref="lim" />, <see cref="limLowPr" />, <see cref="limUppPr" />, <see cref="mPr" />, <see cref="naryPr" />, <see cref="num" />, <see cref="phantPr" />, <see cref="radPr" />, <see cref="sPrePr" />, <see cref="sSubPr" />, <see cref="sSubSupPr" />, <see cref="sSupPr" />, <see cref="sub" />, <see cref="sup" />.</item>
-    /// <item>child XML elements: <see cref="W.del" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.rPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ControlProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ctrlPr = m + "ctrlPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="dPr" />, <see cref="e" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Delimiter" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName d = m + "d";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.DefaultJustification" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName defJc = m + "defJc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rad" />.</item>
-    /// <item>child XML elements: <see cref="acc" />, <see cref="argPr" />, <see cref="bar" />, <see cref="borderBox" />, <see cref="box" />, <see cref="ctrlPr" />, <see cref="d" />, <see cref="eqArr" />, <see cref="f" />, <see cref="func" />, <see cref="groupChr" />, <see cref="limLow" />, <see cref="limUpp" />, <see cref="m_" />, <see cref="nary" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="phant" />, <see cref="r" />, <see cref="rad" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />, <see cref="sSup" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXml" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.sdt" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />, <see cref="W14.customXmlConflictDelRangeEnd" />, <see cref="W14.customXmlConflictDelRangeStart" />, <see cref="W14.customXmlConflictInsRangeEnd" />, <see cref="W14.customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Degree" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName deg = m + "deg";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="radPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.HideDegree" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName degHide = m + "degHide";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="f" />.</item>
-    /// <item>child XML elements: <see cref="acc" />, <see cref="argPr" />, <see cref="bar" />, <see cref="borderBox" />, <see cref="box" />, <see cref="ctrlPr" />, <see cref="d" />, <see cref="eqArr" />, <see cref="f" />, <see cref="func" />, <see cref="groupChr" />, <see cref="limLow" />, <see cref="limUpp" />, <see cref="m_" />, <see cref="nary" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="phant" />, <see cref="r" />, <see cref="rad" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />, <see cref="sSup" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXml" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.sdt" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />, <see cref="W14.customXmlConflictDelRangeEnd" />, <see cref="W14.customXmlConflictDelRangeStart" />, <see cref="W14.customXmlConflictInsRangeEnd" />, <see cref="W14.customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Denominator" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName den = m + "den";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="boxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Differential" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName diff = m + "diff";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.DisplayDefaults" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dispDef = m + "dispDef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="d" />.</item>
-    /// <item>child XML elements: <see cref="begChr" />, <see cref="ctrlPr" />, <see cref="endChr" />, <see cref="grow" />, <see cref="sepChr" />, <see cref="shp" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.DelimiterProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dPr = m + "dPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="acc" />, <see cref="bar" />, <see cref="borderBox" />, <see cref="box" />, <see cref="d" />, <see cref="eqArr" />, <see cref="func" />, <see cref="groupChr" />, <see cref="limLow" />, <see cref="limUpp" />, <see cref="mr" />, <see cref="nary" />, <see cref="phant" />, <see cref="rad" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />, <see cref="sSup" />.</item>
-    /// <item>child XML elements: <see cref="acc" />, <see cref="argPr" />, <see cref="bar" />, <see cref="borderBox" />, <see cref="box" />, <see cref="ctrlPr" />, <see cref="d" />, <see cref="eqArr" />, <see cref="f" />, <see cref="func" />, <see cref="groupChr" />, <see cref="limLow" />, <see cref="limUpp" />, <see cref="m_" />, <see cref="nary" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="phant" />, <see cref="r" />, <see cref="rad" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />, <see cref="sSup" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXml" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.sdt" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />, <see cref="W14.customXmlConflictDelRangeEnd" />, <see cref="W14.customXmlConflictDelRangeStart" />, <see cref="W14.customXmlConflictInsRangeEnd" />, <see cref="W14.customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Base" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName e = m + "e";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.EndChar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName endChr = m + "endChr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="eqArrPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.EquationArray" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eqArr = m + "eqArr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="eqArr" />.</item>
-    /// <item>child XML elements: <see cref="baseJc" />, <see cref="ctrlPr" />, <see cref="maxDist" />, <see cref="objDist" />, <see cref="rSp" />, <see cref="rSpRule" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.EquationArrayProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eqArrPr = m + "eqArrPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="den" />, <see cref="fPr" />, <see cref="num" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Fraction" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName f = m + "f";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="func" />.</item>
-    /// <item>child XML elements: <see cref="acc" />, <see cref="argPr" />, <see cref="bar" />, <see cref="borderBox" />, <see cref="box" />, <see cref="ctrlPr" />, <see cref="d" />, <see cref="eqArr" />, <see cref="f" />, <see cref="func" />, <see cref="groupChr" />, <see cref="limLow" />, <see cref="limUpp" />, <see cref="m_" />, <see cref="nary" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="phant" />, <see cref="r" />, <see cref="rad" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />, <see cref="sSup" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXml" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.sdt" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />, <see cref="W14.customXmlConflictDelRangeEnd" />, <see cref="W14.customXmlConflictDelRangeStart" />, <see cref="W14.customXmlConflictInsRangeEnd" />, <see cref="W14.customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.FunctionName" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fName = m + "fName";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="f" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />, <see cref="type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.FractionProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fPr = m + "fPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="fName" />, <see cref="funcPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MathFunction" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName func = m + "func";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="func" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.FunctionProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName funcPr = m + "funcPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="groupChrPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.GroupChar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName groupChr = m + "groupChr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="groupChr" />.</item>
-    /// <item>child XML elements: <see cref="chr" />, <see cref="ctrlPr" />, <see cref="pos" />, <see cref="vertJc" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.GroupCharProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName groupChrPr = m + "groupChrPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dPr" />, <see cref="naryPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.GrowOperators" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName grow = m + "grow";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="borderBoxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.HideBottom" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hideBot = m + "hideBot";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="borderBoxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.HideLeft" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hideLeft = m + "hideLeft";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="borderBoxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.HideRight" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hideRight = m + "hideRight";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="borderBoxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.HideTop" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hideTop = m + "hideTop";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.InterSpacing" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName interSp = m + "interSp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.IntegralLimitLocation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName intLim = m + "intLim";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.IntraSpacing" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName intraSp = m + "intraSp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="oMathParaPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Justification" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName jc = m + "jc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="limLow" />, <see cref="limUpp" />.</item>
-    /// <item>child XML elements: <see cref="acc" />, <see cref="argPr" />, <see cref="bar" />, <see cref="borderBox" />, <see cref="box" />, <see cref="ctrlPr" />, <see cref="d" />, <see cref="eqArr" />, <see cref="f" />, <see cref="func" />, <see cref="groupChr" />, <see cref="limLow" />, <see cref="limUpp" />, <see cref="m_" />, <see cref="nary" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="phant" />, <see cref="r" />, <see cref="rad" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />, <see cref="sSup" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXml" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.sdt" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />, <see cref="W14.customXmlConflictDelRangeEnd" />, <see cref="W14.customXmlConflictDelRangeStart" />, <see cref="W14.customXmlConflictInsRangeEnd" />, <see cref="W14.customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Limit" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lim = m + "lim";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="naryPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.LimitLocation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName limLoc = m + "limLoc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="lim" />, <see cref="limLowPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.LimitLower" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName limLow = m + "limLow";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="limLow" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.LimitLowerProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName limLowPr = m + "limLowPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="lim" />, <see cref="limUppPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.LimitUpper" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName limUpp = m + "limUpp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="limUpp" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.LimitUpperProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName limUppPr = m + "limUppPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Literal" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lit = m + "lit";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.LeftMargin" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lMargin = m + "lMargin";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="mPr" />, <see cref="mr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Matrix" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName m_ = m + "m";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MathFont" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mathFont = m + "mathFont";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.settings" />.</item>
-    /// <item>child XML elements: <see cref="brkBin" />, <see cref="brkBinSub" />, <see cref="defJc" />, <see cref="dispDef" />, <see cref="intLim" />, <see cref="interSp" />, <see cref="intraSp" />, <see cref="lMargin" />, <see cref="mathFont" />, <see cref="naryLim" />, <see cref="postSp" />, <see cref="preSp" />, <see cref="rMargin" />, <see cref="smallFrac" />, <see cref="wrapIndent" />, <see cref="wrapRight" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MathProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mathPr = m + "mathPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="eqArrPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MaxDistribution" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName maxDist = m + "maxDist";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mcs" />.</item>
-    /// <item>child XML elements: <see cref="mcPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MatrixColumn" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mc = m + "mc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mcPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MatrixColumnJustification" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mcJc = m + "mcJc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mc" />.</item>
-    /// <item>child XML elements: <see cref="count" />, <see cref="mcJc" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MatrixColumnProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mcPr = m + "mcPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mPr" />.</item>
-    /// <item>child XML elements: <see cref="mc" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MatrixColumns" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mcs = m + "mcs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="m_" />.</item>
-    /// <item>child XML elements: <see cref="baseJc" />, <see cref="cGp" />, <see cref="cGpRule" />, <see cref="cSp" />, <see cref="ctrlPr" />, <see cref="mcs" />, <see cref="plcHide" />, <see cref="rSp" />, <see cref="rSpRule" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MatrixProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mPr = m + "mPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="m_" />.</item>
-    /// <item>child XML elements: <see cref="e" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.MatrixRow" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mr = m + "mr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="naryPr" />, <see cref="sub" />, <see cref="sup" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Nary" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nary = m + "nary";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.NaryLimitLocation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName naryLim = m + "naryLim";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nary" />.</item>
-    /// <item>child XML elements: <see cref="chr" />, <see cref="ctrlPr" />, <see cref="grow" />, <see cref="limLoc" />, <see cref="subHide" />, <see cref="supHide" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.NaryProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName naryPr = m + "naryPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="boxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.NoBreak" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName noBreak = m + "noBreak";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.NormalText" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nor = m + "nor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="f" />.</item>
-    /// <item>child XML elements: <see cref="acc" />, <see cref="argPr" />, <see cref="bar" />, <see cref="borderBox" />, <see cref="box" />, <see cref="ctrlPr" />, <see cref="d" />, <see cref="eqArr" />, <see cref="f" />, <see cref="func" />, <see cref="groupChr" />, <see cref="limLow" />, <see cref="limUpp" />, <see cref="m_" />, <see cref="nary" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="phant" />, <see cref="r" />, <see cref="rad" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />, <see cref="sSup" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXml" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.sdt" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />, <see cref="W14.customXmlConflictDelRangeEnd" />, <see cref="W14.customXmlConflictDelRangeStart" />, <see cref="W14.customXmlConflictInsRangeEnd" />, <see cref="W14.customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Numerator" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName num = m + "num";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="eqArrPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ObjectDistribution" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName objDist = m + "objDist";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="acc" />, <see cref="bar" />, <see cref="borderBox" />, <see cref="box" />, <see cref="d" />, <see cref="eqArr" />, <see cref="f" />, <see cref="func" />, <see cref="groupChr" />, <see cref="limLow" />, <see cref="limUpp" />, <see cref="m_" />, <see cref="nary" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="phant" />, <see cref="r" />, <see cref="rad" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />, <see cref="sSup" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXml" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.sdt" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />, <see cref="W14.customXmlConflictDelRangeEnd" />, <see cref="W14.customXmlConflictDelRangeStart" />, <see cref="W14.customXmlConflictInsRangeEnd" />, <see cref="W14.customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.OfficeMath" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName oMath = m + "oMath";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="oMath" />, <see cref="oMathParaPr" />, <see cref="r" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.r" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />, <see cref="W14.customXmlConflictDelRangeEnd" />, <see cref="W14.customXmlConflictDelRangeStart" />, <see cref="W14.customXmlConflictInsRangeEnd" />, <see cref="W14.customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Paragraph" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName oMathPara = m + "oMathPara";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="oMathPara" />.</item>
-    /// <item>child XML elements: <see cref="jc" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ParagraphProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName oMathParaPr = m + "oMathParaPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="boxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.OperatorEmulator" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName opEmu = m + "opEmu";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="phantPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Phantom" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName phant = m + "phant";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="phant" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />, <see cref="show" />, <see cref="transp" />, <see cref="zeroAsc" />, <see cref="zeroDesc" />, <see cref="zeroWid" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.PhantomProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName phantPr = m + "phantPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.HidePlaceholder" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName plcHide = m + "plcHide";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="barPr" />, <see cref="groupChrPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Position" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pos = m + "pos";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.PostSpacing" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName postSp = m + "postSp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.PreSpacing" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName preSp = m + "preSp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="rPr" />, <see cref="t" />, <see cref="W.annotationRef" />, <see cref="W.br" />, <see cref="W.commentReference" />, <see cref="W.continuationSeparator" />, <see cref="W.cr" />, <see cref="W.dayLong" />, <see cref="W.dayShort" />, <see cref="W.delInstrText" />, <see cref="W.delText" />, <see cref="W.drawing" />, <see cref="W.endnoteRef" />, <see cref="W.endnoteReference" />, <see cref="W.fldChar" />, <see cref="W.footnoteRef" />, <see cref="W.footnoteReference" />, <see cref="W.instrText" />, <see cref="W.lastRenderedPageBreak" />, <see cref="W.monthLong" />, <see cref="W.monthShort" />, <see cref="W.noBreakHyphen" />, <see cref="W.@object" />, <see cref="W.pgNum" />, <see cref="W.pict" />, <see cref="W.ptab" />, <see cref="W.rPr" />, <see cref="W.ruby" />, <see cref="W.separator" />, <see cref="W.softHyphen" />, <see cref="W.sym" />, <see cref="W.t" />, <see cref="W.tab" />, <see cref="W.yearLong" />, <see cref="W.yearShort" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Run" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName r = m + "r";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="deg" />, <see cref="e" />, <see cref="radPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Radical" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rad = m + "rad";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rad" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />, <see cref="degHide" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.RadicalProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName radPr = m + "radPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.RightMargin" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rMargin = m + "rMargin";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="r" />.</item>
-    /// <item>child XML elements: <see cref="aln" />, <see cref="brk" />, <see cref="lit" />, <see cref="nor" />, <see cref="scr" />, <see cref="sty" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.RunProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rPr = m + "rPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="eqArrPr" />, <see cref="mPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.RowSpacing" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rSp = m + "rSp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="eqArrPr" />, <see cref="mPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.RowSpacingRule" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rSpRule = m + "rSpRule";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Script" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName scr = m + "scr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.SeparatorChar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sepChr = m + "sepChr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="phantPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ShowPhantom" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName show = m + "show";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Shape" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName shp = m + "shp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.SmallFraction" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName smallFrac = m + "smallFrac";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="sPrePr" />, <see cref="sub" />, <see cref="sup" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.PreSubSuper" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sPre = m + "sPre";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sPre" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.PreSubSuperProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sPrePr = m + "sPrePr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="sSubPr" />, <see cref="sub" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Subscript" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sSub = m + "sSub";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sSub" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.SubscriptProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sSubPr = m + "sSubPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="sSubSupPr" />, <see cref="sub" />, <see cref="sup" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.SubSuperscript" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sSubSup = m + "sSubSup";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sSubSup" />.</item>
-    /// <item>child XML elements: <see cref="alnScr" />, <see cref="ctrlPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.SubSuperscriptProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sSubSupPr = m + "sSubSupPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="fName" />, <see cref="lim" />, <see cref="num" />, <see cref="oMath" />, <see cref="sub" />, <see cref="sup" />, <see cref="W.bdo" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="e" />, <see cref="sSupPr" />, <see cref="sup" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Superscript" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sSup = m + "sSup";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sSup" />.</item>
-    /// <item>child XML elements: <see cref="ctrlPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.SuperscriptProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sSupPr = m + "sSupPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="borderBoxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.StrikeBottomLeftToTopRight" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName strikeBLTR = m + "strikeBLTR";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="borderBoxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.StrikeHorizontal" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName strikeH = m + "strikeH";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="borderBoxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.StrikeTopLeftToBottomRight" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName strikeTLBR = m + "strikeTLBR";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="borderBoxPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.StrikeVertical" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName strikeV = m + "strikeV";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Style" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sty = m + "sty";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nary" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />.</item>
-    /// <item>child XML elements: <see cref="acc" />, <see cref="argPr" />, <see cref="bar" />, <see cref="borderBox" />, <see cref="box" />, <see cref="ctrlPr" />, <see cref="d" />, <see cref="eqArr" />, <see cref="f" />, <see cref="func" />, <see cref="groupChr" />, <see cref="limLow" />, <see cref="limUpp" />, <see cref="m_" />, <see cref="nary" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="phant" />, <see cref="r" />, <see cref="rad" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />, <see cref="sSup" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXml" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.sdt" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />, <see cref="W14.customXmlConflictDelRangeEnd" />, <see cref="W14.customXmlConflictDelRangeStart" />, <see cref="W14.customXmlConflictInsRangeEnd" />, <see cref="W14.customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.SubArgument" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sub = m + "sub";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="naryPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.HideSubArgument" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName subHide = m + "subHide";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nary" />, <see cref="sPre" />, <see cref="sSubSup" />, <see cref="sSup" />.</item>
-    /// <item>child XML elements: <see cref="acc" />, <see cref="argPr" />, <see cref="bar" />, <see cref="borderBox" />, <see cref="box" />, <see cref="ctrlPr" />, <see cref="d" />, <see cref="eqArr" />, <see cref="f" />, <see cref="func" />, <see cref="groupChr" />, <see cref="limLow" />, <see cref="limUpp" />, <see cref="m_" />, <see cref="nary" />, <see cref="oMath" />, <see cref="oMathPara" />, <see cref="phant" />, <see cref="r" />, <see cref="rad" />, <see cref="sPre" />, <see cref="sSub" />, <see cref="sSubSup" />, <see cref="sSup" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXml" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.fldSimple" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.sdt" />, <see cref="W14.conflictDel" />, <see cref="W14.conflictIns" />, <see cref="W14.customXmlConflictDelRangeEnd" />, <see cref="W14.customXmlConflictDelRangeStart" />, <see cref="W14.customXmlConflictInsRangeEnd" />, <see cref="W14.customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.SuperArgument" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sup = m + "sup";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="naryPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.HideSuperArgument" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName supHide = m + "supHide";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="r" />.</item>
-    /// <item>XML attributes: <see cref="XML.space" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Text" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName t = m + "t";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="phantPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.Transparent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName transp = m + "transp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="fPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.FractionType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName type = m + "type";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="argSz" />, <see cref="baseJc" />, <see cref="brk" />, <see cref="brkBin" />, <see cref="brkBinSub" />, <see cref="count" />, <see cref="mathFont" />, <see cref="mcJc" />, <see cref="scr" />, <see cref="shp" />, <see cref="sty" />, <see cref="type" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Math.ArgumentSize.Val" />, <see cref="OfficeOpenXml.Math.BaseJustification.Val" />, <see cref="OfficeOpenXml.Math.Break.Val" />, <see cref="OfficeOpenXml.Math.BreakBinary.Val" />, <see cref="OfficeOpenXml.Math.BreakBinarySubtraction.Val" />, <see cref="OfficeOpenXml.Math.FractionType.Val" />, <see cref="OfficeOpenXml.Math.MathFont.Val" />, <see cref="OfficeOpenXml.Math.MatrixColumnCount.Val" />, <see cref="OfficeOpenXml.Math.MatrixColumnJustification.Val" />, <see cref="OfficeOpenXml.Math.Script.Val" />, <see cref="OfficeOpenXml.Math.Shape.Val" />, <see cref="OfficeOpenXml.Math.Style.Val" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName val = m + "val";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="groupChrPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.VerticalJustification" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName vertJc = m + "vertJc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.WrapIndent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wrapIndent = m + "wrapIndent";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mathPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.WrapRight" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wrapRight = m + "wrapRight";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="phantPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ZeroAscent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName zeroAsc = m + "zeroAsc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="phantPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ZeroDescent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName zeroDesc = m + "zeroDesc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="phantPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Math.ZeroWidth" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName zeroWid = m + "zeroWid";
 }

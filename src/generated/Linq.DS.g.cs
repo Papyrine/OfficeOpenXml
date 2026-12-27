@@ -8,61 +8,14 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:ds="http://schemas.openxmlformats.org/officeDocument/2006/customXml" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:ds="http://schemas.openxmlformats.org/officeDocument/2006/customXml" namespace.</summary>
 public static partial class DS
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the ds prefix.
-    /// </summary>
     public static readonly XNamespace ds = "http://schemas.openxmlformats.org/officeDocument/2006/customXml";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="schemaRefs" />.</item>
-    /// <item>XML attributes: <see cref="itemID" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.CustomXmlDataProperties.DataStoreItem" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName datastoreItem = ds + "datastoreItem";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="datastoreItem" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.CustomXmlDataProperties.DataStoreItem.ItemId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName itemID = ds + "itemID";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemaRefs" />.</item>
-    /// <item>XML attributes: <see cref="uri" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.CustomXmlDataProperties.SchemaReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName schemaRef = ds + "schemaRef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="datastoreItem" />.</item>
-    /// <item>child XML elements: <see cref="schemaRef" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.CustomXmlDataProperties.SchemaReferences" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName schemaRefs = ds + "schemaRefs";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="schemaRef" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.CustomXmlDataProperties.SchemaReference.Uri" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName uri = ds + "uri";
 }

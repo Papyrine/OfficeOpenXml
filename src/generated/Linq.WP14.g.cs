@@ -8,89 +8,17 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" namespace.</summary>
 public static partial class WP14
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the wp14 prefix.
-    /// </summary>
     public static readonly XNamespace wp14 = "http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing";
 
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="WP.anchor" />, <see cref="WP.inline" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Drawing.Wordprocessing.Anchor.AnchorId" />, <see cref="OfficeOpenXml.Drawing.Wordprocessing.Inline.AnchorId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName anchorId = wp14 + "anchorId";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="WP.anchor" />, <see cref="WP.inline" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Drawing.Wordprocessing.Anchor.EditId" />, <see cref="OfficeOpenXml.Drawing.Wordprocessing.Inline.EditId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName editId = wp14 + "editId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sizeRelV" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Drawing.PercentageHeight" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pctHeight = wp14 + "pctHeight";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="WP.positionH" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pctPosHOffset = wp14 + "pctPosHOffset";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="WP.positionV" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pctPosVOffset = wp14 + "pctPosVOffset";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="sizeRelH" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Drawing.PercentageWidth" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pctWidth = wp14 + "pctWidth";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="WP.anchor" />.</item>
-    /// <item>child XML elements: <see cref="pctWidth" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.relativeFrom" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Drawing.RelativeWidth" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sizeRelH = wp14 + "sizeRelH";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="WP.anchor" />.</item>
-    /// <item>child XML elements: <see cref="pctHeight" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.relativeFrom" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Drawing.RelativeHeight" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sizeRelV = wp14 + "sizeRelV";
 }

@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:lc="http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:lc="http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas" namespace.</summary>
 public static partial class LC
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the lc prefix.
-    /// </summary>
     public static readonly XNamespace lc = "http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="A.cxnSp" />, <see cref="A.extLst" />, <see cref="A.graphicFrame" />, <see cref="A.grpSp" />, <see cref="A.grpSpPr" />, <see cref="A.nvGrpSpPr" />, <see cref="A.pic" />, <see cref="A.sp" />, <see cref="A.txSp" />, <see cref="A14.contentPart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.LockedCanvas.LockedCanvas" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lockedCanvas = lc + "lockedCanvas";
 }

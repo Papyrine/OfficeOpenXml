@@ -8,31 +8,11 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" namespace.</summary>
 public static partial class X14AC
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the x14ac prefix.
-    /// </summary>
     public static readonly XNamespace x14ac = "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac";
 
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="X.row" />, <see cref="X.sheetFormatPr" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Spreadsheet.Row.DyDescent" />, <see cref="OfficeOpenXml.Spreadsheet.SheetFormatProperties.DyDescent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dyDescent = x14ac + "dyDescent";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="X.fonts" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Spreadsheet.Fonts.KnownFonts" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName knownFonts = x14ac + "knownFonts";
 }

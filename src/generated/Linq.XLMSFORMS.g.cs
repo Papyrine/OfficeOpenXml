@@ -8,43 +8,12 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xlmsforms="http://schemas.microsoft.com/office/spreadsheetml/2023/msForms" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xlmsforms="http://schemas.microsoft.com/office/spreadsheetml/2023/msForms" namespace.</summary>
 public static partial class XLMSFORMS
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xlmsforms prefix.
-    /// </summary>
     public static readonly XNamespace xlmsforms = "http://schemas.microsoft.com/office/spreadsheetml/2023/msForms";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="msForm" />.</item>
-    /// <item>child XML elements: <see cref="X.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = xlmsforms + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="syncedQuestionId" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.isFormConnected" />, <see cref="NoNamespace.latestEventMarker" />, <see cref="NoNamespace.maxResponseId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms.MsForm" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName msForm = xlmsforms + "msForm";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="msForm" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms.SyncedQuestionId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName syncedQuestionId = xlmsforms + "syncedQuestionId";
 }

@@ -9,67 +9,15 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:s="http://sample.org/main" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:s="http://sample.org/main" namespace.</summary>
 public static partial class S
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the s prefix.
-    /// </summary>
     public static readonly XNamespace s = "http://sample.org/main";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="text" />, <see cref="S14.effect" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.align" />, <see cref="NoNamespace.settings" />, <see cref="version" />.</item>
-    /// <item>corresponds to the following classes: <see cref="Sample.Main.Document" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName document = s + "document";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="slide" />.</item>
-    /// <item>corresponds to the following properties: <see cref="Sample.Main.Slide.Name" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName name = s + "name";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>corresponds to the following classes: <see cref="Sample.Main.Settings" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName settings = s + "settings";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.rot" />, <see cref="NoNamespace.sourceLinked" />, <see cref="name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="Sample.Main.Slide" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName slide = s + "slide";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="document" />.</item>
-    /// <item>corresponds to the following classes: <see cref="Sample.Main.Text" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName text = s + "text";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="document" />.</item>
-    /// <item>corresponds to the following properties: <see cref="Sample.Main.Document.Version" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName version = s + "version";
 }

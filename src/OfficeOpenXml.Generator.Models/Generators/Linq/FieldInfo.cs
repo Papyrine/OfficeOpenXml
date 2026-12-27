@@ -11,17 +11,6 @@ class FieldInfo(QName qName, OpenXmlGeneratorServices services) :
     IComparable<FieldInfo>,
     IEquatable<FieldInfo>
 {
-    const string emptyNamespace = "NoNamespace";
-
-    readonly HashSet<SchemaType> elementMetadata = [];
-    readonly HashSet<SchemaType> parentMetadata = [];
-    readonly HashSet<SchemaType> childMetadata = [];
-
-    readonly HashSet<SchemaType> attributeContainerMetadata = [];
-    readonly HashSet<SchemaAttribute> attributeMetadata = [];
-
-    readonly SortedSet<string> attributePropertyNames = new(StringComparer.Ordinal);
-
     /// <summary>
     /// Gets the <see cref="QName" />.
     /// </summary>
@@ -31,14 +20,6 @@ class FieldInfo(QName qName, OpenXmlGeneratorServices services) :
     /// Gets or sets the field name, e.g., "document".
     /// </summary>
     public string FieldName { get; set; } = qName.Name;
-
-    /// <summary>
-    /// Gets the qualified field name, e.g., "W.document".
-    /// </summary>
-    public string QualifiedFieldName =>
-        Prefix != string.Empty
-            ? Prefix.ToUpperInvariant() + "." + FieldName
-            : emptyNamespace + "." + FieldName;
 
     /// <summary>
     /// Gets the XML prefix, e.g., "w".
@@ -54,69 +35,6 @@ class FieldInfo(QName qName, OpenXmlGeneratorServices services) :
     ///  Gets the XML local name, e.g., "document".
     /// </summary>
     public string LocalName => QName.Name;
-
-    /// <summary>
-    /// Gets the XML qualified name, e.g., "w:document".
-    /// </summary>
-    public string QualifiedName => string.IsNullOrEmpty(Prefix) ? LocalName : Prefix + ":" + LocalName;
-
-    // These sort by prefix and then by name, which is the order of QName. Sorting the text "prefix:name" by
-    // ordinal would put "s14:effect" before "s:text", because a digit comes before a colon.
-    public IEnumerable<QName> ParentQualifiedNames =>
-        parentMetadata
-            .Select(_ => _.Name.QName)
-            .Distinct()
-            .Order();
-
-    public IEnumerable<QName> ChildQualifiedNames =>
-        childMetadata
-            .Select(_ => _.Name.QName)
-            .Distinct()
-            .Order();
-
-    public IEnumerable<QName> AttributeContainerQualifiedNames =>
-        attributeContainerMetadata
-            .Select(_ => _.Name.QName)
-            .Distinct()
-            .Order();
-
-    public IEnumerable<QName> ElementAttributeQualifiedNames =>
-        elementMetadata
-            .SelectMany(_ => _.Attributes)
-            .Select(_ => _.QName)
-            .Distinct()
-            .Order();
-
-    public IEnumerable<string> ElementClassNames =>
-        elementMetadata
-            .Select(_ => services.FindClassName(_.Name))
-            .Distinct()
-            .Order(StringComparer.Ordinal);
-
-    public IEnumerable<string> AttributePropertyNames => attributePropertyNames;
-
-    public void AddElementMetadata(SchemaType element) =>
-        elementMetadata.Add(element);
-
-    public void AddParentElementMetadata(SchemaType? parent)
-    {
-        if (parent is not null)
-        {
-            parentMetadata.Add(parent);
-        }
-    }
-
-    public void AddChildElementMetadata(SchemaType child) =>
-        childMetadata.Add(child);
-
-    public void AddAttributeMetadata(SchemaType element, SchemaAttribute attribute)
-    {
-        attributeContainerMetadata.Add(element);
-        attributeMetadata.Add(attribute);
-
-        var className = services.FindClassName(element.Name);
-        attributePropertyNames.Add(className + "." + attribute.PropertyName);
-    }
 
     /// <inheritdoc />
     public int CompareTo(FieldInfo? other)

@@ -8,53 +8,13 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:wetp="http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:wetp="http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11" namespace.</summary>
 public static partial class WETP
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the wetp prefix.
-    /// </summary>
     public static readonly XNamespace wetp = "http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="taskpane" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtentionPane.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = wetp + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="taskpanes" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="webextensionref" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dockstate" />, <see cref="NoNamespace.locked" />, <see cref="NoNamespace.row" />, <see cref="NoNamespace.visibility" />, <see cref="NoNamespace.width" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionTaskpane" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName taskpane = wetp + "taskpane";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="taskpane" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtentionPane.Taskpanes" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName taskpanes = wetp + "taskpanes";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="taskpane" />.</item>
-    /// <item>XML attributes: <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.WebExtentionPane.WebExtensionPartReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName webextensionref = wetp + "webextensionref";
 }

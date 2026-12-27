@@ -8,89 +8,17 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:ask="http://schemas.microsoft.com/office/drawing/2018/sketchyshapes" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:ask="http://schemas.microsoft.com/office/drawing/2018/sketchyshapes" namespace.</summary>
 public static partial class ASK
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the ask prefix.
-    /// </summary>
     public static readonly XNamespace ask = "http://schemas.microsoft.com/office/drawing/2018/sketchyshapes";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="lineSketchStyleProps" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = ask + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchCurvedEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lineSketchCurved = ask + "lineSketchCurved";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchFreehandEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lineSketchFreehand = ask + "lineSketchFreehand";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchNoneEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lineSketchNone = ask + "lineSketchNone";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchScribbleEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lineSketchScribble = ask + "lineSketchScribble";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="A.custGeom" />, <see cref="A.prstGeom" />, <see cref="extLst" />, <see cref="seed" />, <see cref="type" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.sd" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchStyleProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lineSketchStyleProps = ask + "lineSketchStyleProps";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="lineSketchStyleProps" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchSeed" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName seed = ask + "seed";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="lineSketchStyleProps" />.</item>
-    /// <item>child XML elements: <see cref="lineSketchCurved" />, <see cref="lineSketchFreehand" />, <see cref="lineSketchNone" />, <see cref="lineSketchScribble" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchTypeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName type = ask + "type";
 }

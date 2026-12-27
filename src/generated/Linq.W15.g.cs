@@ -8,251 +8,34 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" namespace.</summary>
 public static partial class W15
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the w15 prefix.
-    /// </summary>
     public static readonly XNamespace w15 = "http://schemas.microsoft.com/office/word/2012/wordml";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.sdtPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.Appearance" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName appearance = w15 + "appearance";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="person" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2013.Word.Person.Author" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName author = w15 + "author";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.settings" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.ChartTrackingRefBased" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chartTrackingRefBased = w15 + "chartTrackingRefBased";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.DefaultCollapsed" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName collapsed = w15 + "collapsed";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.sdtPr" />.</item>
-    /// <item>XML attributes: <see cref="W.themeColor" />, <see cref="W.themeShade" />, <see cref="W.themeTint" />, <see cref="W.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.Color" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName color = w15 + "color";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="commentsEx" />.</item>
-    /// <item>XML attributes: <see cref="done" />, <see cref="paraId" />, <see cref="paraIdParent" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.CommentEx" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName commentEx = w15 + "commentEx";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="commentEx" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.CommentsEx" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName commentsEx = w15 + "commentsEx";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.sdtPr" />.</item>
-    /// <item>XML attributes: <see cref="W.prefixMappings" />, <see cref="W.storeItemID" />, <see cref="W.xpath" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.DataBinding" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataBinding = w15 + "dataBinding";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.settings" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.PersistentDocumentId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName docId = w15 + "docId";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="commentEx" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2013.Word.CommentEx.Done" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName done = w15 + "done";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="repeatingSection" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.DoNotAllowInsertDeleteSection" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName doNotAllowInsertDeleteSection = w15 + "doNotAllowInsertDeleteSection";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.sectPr" />.</item>
-    /// <item>XML attributes: <see cref="W.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.FootnoteColumns" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName footnoteColumns = w15 + "footnoteColumns";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="commentEx" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2013.Word.CommentEx.ParaId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName paraId = w15 + "paraId";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="commentEx" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2013.Word.CommentEx.ParaIdParent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName paraIdParent = w15 + "paraIdParent";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="person" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.People" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName people = w15 + "people";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="people" />.</item>
-    /// <item>child XML elements: <see cref="presenceInfo" />.</item>
-    /// <item>XML attributes: <see cref="author" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.Person" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName person = w15 + "person";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="person" />.</item>
-    /// <item>XML attributes: <see cref="providerId" />, <see cref="userId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.PresenceInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName presenceInfo = w15 + "presenceInfo";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="presenceInfo" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2013.Word.PresenceInfo.ProviderId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName providerId = w15 + "providerId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.sdtPr" />.</item>
-    /// <item>child XML elements: <see cref="doNotAllowInsertDeleteSection" />, <see cref="sectionTitle" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.SdtRepeatedSection" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName repeatingSection = w15 + "repeatingSection";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.sdtPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.SdtRepeatedSectionItem" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName repeatingSectionItem = w15 + "repeatingSectionItem";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="repeatingSection" />.</item>
-    /// <item>XML attributes: <see cref="W.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.SectionTitle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sectionTitle = w15 + "sectionTitle";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="presenceInfo" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2013.Word.PresenceInfo.UserId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName userId = w15 + "userId";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="appearance" />, <see cref="docId" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2013.Word.Appearance.Val" />, <see cref="OfficeOpenXml.Office2013.Word.PersistentDocumentId.Val" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName val = w15 + "val";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.sdtPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.WebExtensionCreated" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName webExtensionCreated = w15 + "webExtensionCreated";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.sdtPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Word.WebExtensionLinked" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName webExtensionLinked = w15 + "webExtensionLinked";
 }

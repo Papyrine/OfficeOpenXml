@@ -8,83 +8,16 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:alf="http://schemas.microsoft.com/office/drawing/2021/livefeed" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:alf="http://schemas.microsoft.com/office/drawing/2021/livefeed" namespace.</summary>
 public static partial class ALF
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the alf prefix.
-    /// </summary>
     public static readonly XNamespace alf = "http://schemas.microsoft.com/office/drawing/2021/livefeed";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="liveFeedProps" />.</item>
-    /// <item>child XML elements: <see cref="Blur" />, <see cref="Custom" />, <see cref="Normal" />, <see cref="Removed" />, <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.LiveFeedBackgroundProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName backgroundProps = alf + "backgroundProps";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="backgroundProps" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.BackgroundBlurProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Blur = alf + "Blur";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="backgroundProps" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.BackgroundCustomProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Custom = alf + "Custom";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Blur" />, <see cref="Custom" />, <see cref="Normal" />, <see cref="Removed" />, <see cref="backgroundProps" />, <see cref="liveFeedProps" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = alf + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="backgroundProps" />, <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.LiveFeedProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName liveFeedProps = alf + "liveFeedProps";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="backgroundProps" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.BackgroundNormalProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Normal = alf + "Normal";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="backgroundProps" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.BackgroundRemovedProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Removed = alf + "Removed";
 }

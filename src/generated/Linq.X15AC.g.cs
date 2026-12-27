@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:x15ac="http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:x15ac="http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac" namespace.</summary>
 public static partial class X15AC
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the x15ac prefix.
-    /// </summary>
     public static readonly XNamespace x15ac = "http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.workbook" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.url" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.ExcelAc.AbsolutePath" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName absPath = x15ac + "absPath";
 }

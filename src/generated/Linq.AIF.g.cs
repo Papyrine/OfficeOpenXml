@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:aif="http://schemas.microsoft.com/office/drawing/2022/imageformula" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:aif="http://schemas.microsoft.com/office/drawing/2022/imageformula" namespace.</summary>
 public static partial class AIF
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the aif prefix.
-    /// </summary>
     public static readonly XNamespace aif = "http://schemas.microsoft.com/office/drawing/2022/imageformula";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.formula" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Drawing.Y2022.ImageFormula.ImageFormula" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName imageFormula = aif + "imageFormula";
 }

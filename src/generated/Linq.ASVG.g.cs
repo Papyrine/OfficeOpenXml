@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" namespace.</summary>
 public static partial class ASVG
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the asvg prefix.
-    /// </summary>
     public static readonly XNamespace asvg = "http://schemas.microsoft.com/office/drawing/2016/SVG/main";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="R.embed" />, <see cref="R.link" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Drawing.SVG.SVGBlip" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName svgBlip = asvg + "svgBlip";
 }

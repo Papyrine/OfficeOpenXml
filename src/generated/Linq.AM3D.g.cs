@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" namespace.</summary>
 public static partial class AM3D
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the am3d prefix.
-    /// </summary>
     public static readonly XNamespace am3d = "http://schemas.microsoft.com/office/drawing/2017/model3d";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.clrChange" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Drawing.Model3D.ColorType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName clr = am3d + "clr";
 }

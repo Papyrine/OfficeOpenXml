@@ -8,809 +8,94 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:o="urn:schemas-microsoft-com:office:office" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:o="urn:schemas-microsoft-com:office:office" namespace.</summary>
 public static partial class O
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the o prefix.
-    /// </summary>
     public static readonly XNamespace o = "urn:schemas-microsoft-com:office:office";
 
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="shapedefaults" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.AllowInCell" />, <see cref="OfficeOpenXml.Vml.Curve.AllowInCell" />, <see cref="OfficeOpenXml.Vml.Group.AllowInCell" />, <see cref="OfficeOpenXml.Vml.ImageFile.AllowInCell" />, <see cref="OfficeOpenXml.Vml.Line.AllowInCell" />, <see cref="OfficeOpenXml.Vml.Office.ShapeDefaults.AllowInCell" />, <see cref="OfficeOpenXml.Vml.Oval.AllowInCell" />, <see cref="OfficeOpenXml.Vml.PolyLine.AllowInCell" />, <see cref="OfficeOpenXml.Vml.Rectangle.AllowInCell" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.AllowInCell" />, <see cref="OfficeOpenXml.Vml.Shape.AllowInCell" />, <see cref="OfficeOpenXml.Vml.Shapetype.AllowInCell" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName allowincell = o + "allowincell";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="shapedefaults" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.Curve.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.Group.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.ImageFile.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.Line.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.Office.ShapeDefaults.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.Oval.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.PolyLine.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.Rectangle.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.Shape.AllowOverlap" />, <see cref="OfficeOpenXml.Vml.Shapetype.AllowOverlap" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName allowoverlap = o + "allowoverlap";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.fill" />, <see cref="V.stroke" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Fill.AlternateImageReference" />, <see cref="OfficeOpenXml.Vml.Stroke.AlternateImageReference" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName althref = o + "althref";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.BorderBottomColor" />, <see cref="OfficeOpenXml.Vml.Curve.BorderBottomColor" />, <see cref="OfficeOpenXml.Vml.ImageFile.BorderBottomColor" />, <see cref="OfficeOpenXml.Vml.Line.BorderBottomColor" />, <see cref="OfficeOpenXml.Vml.Oval.BorderBottomColor" />, <see cref="OfficeOpenXml.Vml.PolyLine.BorderBottomColor" />, <see cref="OfficeOpenXml.Vml.Rectangle.BorderBottomColor" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.BorderBottomColor" />, <see cref="OfficeOpenXml.Vml.Shape.BorderBottomColor" />, <see cref="OfficeOpenXml.Vml.Shapetype.BorderBottomColor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName borderbottomcolor = o + "borderbottomcolor";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.BorderLeftColor" />, <see cref="OfficeOpenXml.Vml.Curve.BorderLeftColor" />, <see cref="OfficeOpenXml.Vml.ImageFile.BorderLeftColor" />, <see cref="OfficeOpenXml.Vml.Line.BorderLeftColor" />, <see cref="OfficeOpenXml.Vml.Oval.BorderLeftColor" />, <see cref="OfficeOpenXml.Vml.PolyLine.BorderLeftColor" />, <see cref="OfficeOpenXml.Vml.Rectangle.BorderLeftColor" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.BorderLeftColor" />, <see cref="OfficeOpenXml.Vml.Shape.BorderLeftColor" />, <see cref="OfficeOpenXml.Vml.Shapetype.BorderLeftColor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName borderleftcolor = o + "borderleftcolor";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.BorderRightColor" />, <see cref="OfficeOpenXml.Vml.Curve.BorderRightColor" />, <see cref="OfficeOpenXml.Vml.ImageFile.BorderRightColor" />, <see cref="OfficeOpenXml.Vml.Line.BorderRightColor" />, <see cref="OfficeOpenXml.Vml.Oval.BorderRightColor" />, <see cref="OfficeOpenXml.Vml.PolyLine.BorderRightColor" />, <see cref="OfficeOpenXml.Vml.Rectangle.BorderRightColor" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.BorderRightColor" />, <see cref="OfficeOpenXml.Vml.Shape.BorderRightColor" />, <see cref="OfficeOpenXml.Vml.Shapetype.BorderRightColor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName borderrightcolor = o + "borderrightcolor";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.BorderTopColor" />, <see cref="OfficeOpenXml.Vml.Curve.BorderTopColor" />, <see cref="OfficeOpenXml.Vml.ImageFile.BorderTopColor" />, <see cref="OfficeOpenXml.Vml.Line.BorderTopColor" />, <see cref="OfficeOpenXml.Vml.Oval.BorderTopColor" />, <see cref="OfficeOpenXml.Vml.PolyLine.BorderTopColor" />, <see cref="OfficeOpenXml.Vml.Rectangle.BorderTopColor" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.BorderTopColor" />, <see cref="OfficeOpenXml.Vml.Shape.BorderTopColor" />, <see cref="OfficeOpenXml.Vml.Shapetype.BorderTopColor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bordertopcolor = o + "bordertopcolor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.stroke" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.BottomStroke" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bottom = o + "bottom";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.Bullet" />, <see cref="OfficeOpenXml.Vml.Curve.Bullet" />, <see cref="OfficeOpenXml.Vml.Group.Bullet" />, <see cref="OfficeOpenXml.Vml.ImageFile.Bullet" />, <see cref="OfficeOpenXml.Vml.Line.Bullet" />, <see cref="OfficeOpenXml.Vml.Oval.Bullet" />, <see cref="OfficeOpenXml.Vml.PolyLine.Bullet" />, <see cref="OfficeOpenXml.Vml.Rectangle.Bullet" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.Bullet" />, <see cref="OfficeOpenXml.Vml.Shape.Bullet" />, <see cref="OfficeOpenXml.Vml.Shapetype.Bullet" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bullet = o + "bullet";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.Button" />, <see cref="OfficeOpenXml.Vml.Curve.Button" />, <see cref="OfficeOpenXml.Vml.Group.Button" />, <see cref="OfficeOpenXml.Vml.ImageFile.Button" />, <see cref="OfficeOpenXml.Vml.Line.Button" />, <see cref="OfficeOpenXml.Vml.Oval.Button" />, <see cref="OfficeOpenXml.Vml.PolyLine.Button" />, <see cref="OfficeOpenXml.Vml.Rectangle.Button" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.Button" />, <see cref="OfficeOpenXml.Vml.Shape.Button" />, <see cref="OfficeOpenXml.Vml.Shapetype.Button" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName button = o + "button";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.background" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.BlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Background.BlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Curve.BlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.ImageFile.BlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Line.BlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Oval.BlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.PolyLine.BlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Rectangle.BlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.BlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Shape.BlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Shapetype.BlackWhiteMode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bwmode = o + "bwmode";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.background" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.NormalBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Background.NormalBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Curve.NormalBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.ImageFile.NormalBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Line.NormalBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Oval.NormalBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.PolyLine.NormalBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Rectangle.NormalBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.NormalBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Shape.NormalBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Shapetype.NormalBlackWhiteMode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bwnormal = o + "bwnormal";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.background" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.PureBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Background.PureBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Curve.PureBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.ImageFile.PureBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Line.PureBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Oval.PureBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.PolyLine.PureBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Rectangle.PureBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.PureBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Shape.PureBlackWhiteMode" />, <see cref="OfficeOpenXml.Vml.Shapetype.PureBlackWhiteMode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bwpure = o + "bwpure";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="shapedefaults" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.accentbar" />, <see cref="NoNamespace.angle" />, <see cref="NoNamespace.distance" />, <see cref="NoNamespace.drop" />, <see cref="NoNamespace.dropauto" />, <see cref="NoNamespace.gap" />, <see cref="NoNamespace.length" />, <see cref="NoNamespace.lengthspecified" />, <see cref="NoNamespace.minusx" />, <see cref="NoNamespace.minusy" />, <see cref="NoNamespace.on" />, <see cref="NoNamespace.textborder" />, <see cref="NoNamespace.type" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Callout" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName callout = o + "callout";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.Clip" />, <see cref="OfficeOpenXml.Vml.Curve.Clip" />, <see cref="OfficeOpenXml.Vml.ImageFile.Clip" />, <see cref="OfficeOpenXml.Vml.Line.Clip" />, <see cref="OfficeOpenXml.Vml.Oval.Clip" />, <see cref="OfficeOpenXml.Vml.PolyLine.Clip" />, <see cref="OfficeOpenXml.Vml.Rectangle.Clip" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.Clip" />, <see cref="OfficeOpenXml.Vml.Shape.Clip" />, <see cref="OfficeOpenXml.Vml.Shapetype.Clip" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName clip = o + "clip";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>XML attributes: <see cref="v" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.ClipPath" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName clippath = o + "clippath";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.ClipToWrap" />, <see cref="OfficeOpenXml.Vml.Curve.ClipToWrap" />, <see cref="OfficeOpenXml.Vml.ImageFile.ClipToWrap" />, <see cref="OfficeOpenXml.Vml.Line.ClipToWrap" />, <see cref="OfficeOpenXml.Vml.Oval.ClipToWrap" />, <see cref="OfficeOpenXml.Vml.PolyLine.ClipToWrap" />, <see cref="OfficeOpenXml.Vml.Rectangle.ClipToWrap" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.ClipToWrap" />, <see cref="OfficeOpenXml.Vml.Shape.ClipToWrap" />, <see cref="OfficeOpenXml.Vml.Shapetype.ClipToWrap" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cliptowrap = o + "cliptowrap";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="shapedefaults" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.extrusioncolor" />, <see cref="NoNamespace.fillcolor" />, <see cref="NoNamespace.shadowcolor" />, <see cref="NoNamespace.strokecolor" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.ColorMenu" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName colormenu = o + "colormenu";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="shapedefaults" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.colors" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.ColorMostRecentlyUsed" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName colormru = o + "colormru";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.stroke" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.ColumnStroke" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName column = o + "column";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.shapetype" />.</item>
-    /// <item>XML attributes: <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Complex" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName complex = o + "complex";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.path" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Path.ConnectAngles" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName connectangles = o + "connectangles";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.path" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Path.ConnectionPoints" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName connectlocs = o + "connectlocs";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.ConnectorType" />, <see cref="OfficeOpenXml.Vml.Curve.ConnectorType" />, <see cref="OfficeOpenXml.Vml.ImageFile.ConnectorType" />, <see cref="OfficeOpenXml.Vml.Line.ConnectorType" />, <see cref="OfficeOpenXml.Vml.Oval.ConnectorType" />, <see cref="OfficeOpenXml.Vml.PolyLine.ConnectorType" />, <see cref="OfficeOpenXml.Vml.Rectangle.ConnectorType" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.ConnectorType" />, <see cref="OfficeOpenXml.Vml.Shape.ConnectorType" />, <see cref="OfficeOpenXml.Vml.Shapetype.ConnectorType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName connectortype = o + "connectortype";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.path" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Path.ConnectionPointType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName connecttype = o + "connecttype";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.fill" />, <see cref="V.imagedata" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Fill.DetectMouseClick" />, <see cref="OfficeOpenXml.Vml.ImageData.DetectMouseClick" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName detectmouseclick = o + "detectmouseclick";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.DiagramLayout" />, <see cref="OfficeOpenXml.Vml.Curve.DiagramLayout" />, <see cref="OfficeOpenXml.Vml.Group.DiagramLayout" />, <see cref="OfficeOpenXml.Vml.ImageFile.DiagramLayout" />, <see cref="OfficeOpenXml.Vml.Line.DiagramLayout" />, <see cref="OfficeOpenXml.Vml.Oval.DiagramLayout" />, <see cref="OfficeOpenXml.Vml.PolyLine.DiagramLayout" />, <see cref="OfficeOpenXml.Vml.Rectangle.DiagramLayout" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.DiagramLayout" />, <see cref="OfficeOpenXml.Vml.Shape.DiagramLayout" />, <see cref="OfficeOpenXml.Vml.Shapetype.DiagramLayout" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dgmlayout = o + "dgmlayout";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.DiagramLayoutMostRecentUsed" />, <see cref="OfficeOpenXml.Vml.Curve.DiagramLayoutMostRecentUsed" />, <see cref="OfficeOpenXml.Vml.Group.DiagramLayoutMostRecentUsed" />, <see cref="OfficeOpenXml.Vml.ImageFile.DiagramLayoutMostRecentUsed" />, <see cref="OfficeOpenXml.Vml.Line.DiagramLayoutMostRecentUsed" />, <see cref="OfficeOpenXml.Vml.Oval.DiagramLayoutMostRecentUsed" />, <see cref="OfficeOpenXml.Vml.PolyLine.DiagramLayoutMostRecentUsed" />, <see cref="OfficeOpenXml.Vml.Rectangle.DiagramLayoutMostRecentUsed" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.DiagramLayoutMostRecentUsed" />, <see cref="OfficeOpenXml.Vml.Shape.DiagramLayoutMostRecentUsed" />, <see cref="OfficeOpenXml.Vml.Shapetype.DiagramLayoutMostRecentUsed" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dgmlayoutmru = o + "dgmlayoutmru";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.DiagramNodeKind" />, <see cref="OfficeOpenXml.Vml.Curve.DiagramNodeKind" />, <see cref="OfficeOpenXml.Vml.Group.DiagramNodeKind" />, <see cref="OfficeOpenXml.Vml.ImageFile.DiagramNodeKind" />, <see cref="OfficeOpenXml.Vml.Line.DiagramNodeKind" />, <see cref="OfficeOpenXml.Vml.Oval.DiagramNodeKind" />, <see cref="OfficeOpenXml.Vml.PolyLine.DiagramNodeKind" />, <see cref="OfficeOpenXml.Vml.Rectangle.DiagramNodeKind" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.DiagramNodeKind" />, <see cref="OfficeOpenXml.Vml.Shape.DiagramNodeKind" />, <see cref="OfficeOpenXml.Vml.Shapetype.DiagramNodeKind" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dgmnodekind = o + "dgmnodekind";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.group" />.</item>
-    /// <item>child XML elements: <see cref="relationtable" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.autoformat" />, <see cref="NoNamespace.autolayout" />, <see cref="NoNamespace.constrainbounds" />, <see cref="NoNamespace.dgmbasetextscale" />, <see cref="NoNamespace.dgmfontsize" />, <see cref="NoNamespace.dgmscalex" />, <see cref="NoNamespace.dgmscaley" />, <see cref="NoNamespace.dgmstyle" />, <see cref="NoNamespace.reverse" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Diagram" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName diagram = o + "diagram";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.DoubleClickNotify" />, <see cref="OfficeOpenXml.Vml.Curve.DoubleClickNotify" />, <see cref="OfficeOpenXml.Vml.Group.DoubleClickNotify" />, <see cref="OfficeOpenXml.Vml.ImageFile.DoubleClickNotify" />, <see cref="OfficeOpenXml.Vml.Line.DoubleClickNotify" />, <see cref="OfficeOpenXml.Vml.Oval.DoubleClickNotify" />, <see cref="OfficeOpenXml.Vml.PolyLine.DoubleClickNotify" />, <see cref="OfficeOpenXml.Vml.Rectangle.DoubleClickNotify" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.DoubleClickNotify" />, <see cref="OfficeOpenXml.Vml.Shape.DoubleClickNotify" />, <see cref="OfficeOpenXml.Vml.Shapetype.DoubleClickNotify" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName doubleclicknotify = o + "doubleclicknotify";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="regrouptable" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.@new" />, <see cref="NoNamespace.old" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Entry" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName entry = o + "entry";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="shapedefaults" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.autorotationcenter" />, <see cref="NoNamespace.backdepth" />, <see cref="NoNamespace.brightness" />, <see cref="NoNamespace.color" />, <see cref="NoNamespace.diffusity" />, <see cref="NoNamespace.edge" />, <see cref="NoNamespace.facet" />, <see cref="NoNamespace.foredepth" />, <see cref="NoNamespace.lightface" />, <see cref="NoNamespace.lightharsh" />, <see cref="NoNamespace.lightharsh2" />, <see cref="NoNamespace.lightlevel" />, <see cref="NoNamespace.lightlevel2" />, <see cref="NoNamespace.lightposition" />, <see cref="NoNamespace.lightposition2" />, <see cref="NoNamespace.lockrotationcenter" />, <see cref="NoNamespace.metal" />, <see cref="NoNamespace.on" />, <see cref="NoNamespace.orientation" />, <see cref="NoNamespace.orientationangle" />, <see cref="NoNamespace.render" />, <see cref="NoNamespace.rotationangle" />, <see cref="NoNamespace.rotationcenter" />, <see cref="NoNamespace.shininess" />, <see cref="NoNamespace.skewamt" />, <see cref="NoNamespace.skewangle" />, <see cref="NoNamespace.specularity" />, <see cref="NoNamespace.type" />, <see cref="NoNamespace.viewpoint" />, <see cref="NoNamespace.viewpointorigin" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Extrusion" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extrusion = o + "extrusion";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.path" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Path.AllowExtrusion" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extrusionok = o + "extrusionok";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="OLEObject" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.FieldCodes" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName FieldCodes = o + "FieldCodes";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.fill" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.type" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.FillExtendedProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fill = o + "fill";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />, <see cref="V.stroke" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.ForceDash" />, <see cref="OfficeOpenXml.Vml.Curve.ForceDash" />, <see cref="OfficeOpenXml.Vml.ImageFile.ForceDash" />, <see cref="OfficeOpenXml.Vml.Line.ForceDash" />, <see cref="OfficeOpenXml.Vml.Oval.ForceDash" />, <see cref="OfficeOpenXml.Vml.PolyLine.ForceDash" />, <see cref="OfficeOpenXml.Vml.Rectangle.ForceDash" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.ForceDash" />, <see cref="OfficeOpenXml.Vml.Shape.ForceDash" />, <see cref="OfficeOpenXml.Vml.Shapetype.ForceDash" />, <see cref="OfficeOpenXml.Vml.Stroke.ForceDash" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName forcedash = o + "forcedash";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.Gfxdata" />, <see cref="OfficeOpenXml.Vml.Curve.Gfxdata" />, <see cref="OfficeOpenXml.Vml.Group.Gfxdata" />, <see cref="OfficeOpenXml.Vml.ImageFile.Gfxdata" />, <see cref="OfficeOpenXml.Vml.Line.Gfxdata" />, <see cref="OfficeOpenXml.Vml.Oval.Gfxdata" />, <see cref="OfficeOpenXml.Vml.PolyLine.Gfxdata" />, <see cref="OfficeOpenXml.Vml.Rectangle.Gfxdata" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.Gfxdata" />, <see cref="OfficeOpenXml.Vml.Shape.EncodedPackage" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName gfxdata = o + "gfxdata";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.Horizontal" />, <see cref="OfficeOpenXml.Vml.Curve.Horizontal" />, <see cref="OfficeOpenXml.Vml.Group.Horizontal" />, <see cref="OfficeOpenXml.Vml.ImageFile.Horizontal" />, <see cref="OfficeOpenXml.Vml.Line.Horizontal" />, <see cref="OfficeOpenXml.Vml.Oval.Horizontal" />, <see cref="OfficeOpenXml.Vml.PolyLine.Horizontal" />, <see cref="OfficeOpenXml.Vml.Rectangle.Horizontal" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.Horizontal" />, <see cref="OfficeOpenXml.Vml.Shape.Horizontal" />, <see cref="OfficeOpenXml.Vml.Shapetype.Horizontal" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hr = o + "hr";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.HorizontalAlignment" />, <see cref="OfficeOpenXml.Vml.Curve.HorizontalAlignment" />, <see cref="OfficeOpenXml.Vml.Group.HorizontalAlignment" />, <see cref="OfficeOpenXml.Vml.ImageFile.HorizontalAlignment" />, <see cref="OfficeOpenXml.Vml.Line.HorizontalAlignment" />, <see cref="OfficeOpenXml.Vml.Oval.HorizontalAlignment" />, <see cref="OfficeOpenXml.Vml.PolyLine.HorizontalAlignment" />, <see cref="OfficeOpenXml.Vml.Rectangle.HorizontalAlignment" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.HorizontalAlignment" />, <see cref="OfficeOpenXml.Vml.Shape.HorizontalAlignment" />, <see cref="OfficeOpenXml.Vml.Shapetype.HorizontalAlignment" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hralign = o + "hralign";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.fill" />, <see cref="V.stroke" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Fill.Href" />, <see cref="OfficeOpenXml.Vml.Stroke.Href" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName href = o + "href";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.HorizontalNoShade" />, <see cref="OfficeOpenXml.Vml.Curve.HorizontalNoShade" />, <see cref="OfficeOpenXml.Vml.Group.HorizontalNoShade" />, <see cref="OfficeOpenXml.Vml.ImageFile.HorizontalNoShade" />, <see cref="OfficeOpenXml.Vml.Line.HorizontalNoShade" />, <see cref="OfficeOpenXml.Vml.Oval.HorizontalNoShade" />, <see cref="OfficeOpenXml.Vml.PolyLine.HorizontalNoShade" />, <see cref="OfficeOpenXml.Vml.Rectangle.HorizontalNoShade" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.HorizontalNoShade" />, <see cref="OfficeOpenXml.Vml.Shape.HorizontalNoShade" />, <see cref="OfficeOpenXml.Vml.Shapetype.HorizontalNoShade" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hrnoshade = o + "hrnoshade";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.HorizontalPercentage" />, <see cref="OfficeOpenXml.Vml.Curve.HorizontalPercentage" />, <see cref="OfficeOpenXml.Vml.Group.HorizontalPercentage" />, <see cref="OfficeOpenXml.Vml.ImageFile.HorizontalPercentage" />, <see cref="OfficeOpenXml.Vml.Line.HorizontalPercentage" />, <see cref="OfficeOpenXml.Vml.Oval.HorizontalPercentage" />, <see cref="OfficeOpenXml.Vml.PolyLine.HorizontalPercentage" />, <see cref="OfficeOpenXml.Vml.Rectangle.HorizontalPercentage" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.HorizontalPercentage" />, <see cref="OfficeOpenXml.Vml.Shape.HorizontalPercentage" />, <see cref="OfficeOpenXml.Vml.Shapetype.HorizontalPercentage" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hrpct = o + "hrpct";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.HorizontalStandard" />, <see cref="OfficeOpenXml.Vml.Curve.HorizontalStandard" />, <see cref="OfficeOpenXml.Vml.Group.HorizontalStandard" />, <see cref="OfficeOpenXml.Vml.ImageFile.HorizontalStandard" />, <see cref="OfficeOpenXml.Vml.Line.HorizontalStandard" />, <see cref="OfficeOpenXml.Vml.Oval.HorizontalStandard" />, <see cref="OfficeOpenXml.Vml.PolyLine.HorizontalStandard" />, <see cref="OfficeOpenXml.Vml.Rectangle.HorizontalStandard" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.HorizontalStandard" />, <see cref="OfficeOpenXml.Vml.Shape.HorizontalStandard" />, <see cref="OfficeOpenXml.Vml.Shapetype.HorizontalStandard" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hrstd = o + "hrstd";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="shapelayout" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.data" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.ShapeIdMap" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName idmap = o + "idmap";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.polyline" />, <see cref="V.shape" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.annotation" />, <see cref="NoNamespace.i" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Ink" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ink = o + "ink";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="shapedefaults" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.InsetMode" />, <see cref="OfficeOpenXml.Vml.Curve.InsetMode" />, <see cref="OfficeOpenXml.Vml.Group.InsetMode" />, <see cref="OfficeOpenXml.Vml.ImageFile.InsetMode" />, <see cref="OfficeOpenXml.Vml.Line.InsetMode" />, <see cref="OfficeOpenXml.Vml.Office.ShapeDefaults.InsetMode" />, <see cref="OfficeOpenXml.Vml.Oval.InsetMode" />, <see cref="OfficeOpenXml.Vml.PolyLine.InsetMode" />, <see cref="OfficeOpenXml.Vml.Rectangle.InsetMode" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.InsetMode" />, <see cref="OfficeOpenXml.Vml.Shape.InsetMode" />, <see cref="OfficeOpenXml.Vml.Shapetype.InsetMode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName insetmode = o + "insetmode";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.stroke" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.LeftStroke" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName left = o + "left";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="OLEObject" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.LinkType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName LinkType = o + "LinkType";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="shapedefaults" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.adjusthandles" />, <see cref="NoNamespace.aspectratio" />, <see cref="NoNamespace.cropping" />, <see cref="NoNamespace.grouping" />, <see cref="NoNamespace.position" />, <see cref="NoNamespace.rotation" />, <see cref="NoNamespace.selection" />, <see cref="NoNamespace.shapetype" />, <see cref="NoNamespace.text" />, <see cref="NoNamespace.ungrouping" />, <see cref="NoNamespace.verticies" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Lock" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName @lock = o + "lock";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="OLEObject" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.LockedField" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName LockedField = o + "LockedField";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Shapetype.Master" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName master = o + "master";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.Ole" />, <see cref="OfficeOpenXml.Vml.Curve.Ole" />, <see cref="OfficeOpenXml.Vml.ImageFile.Ole" />, <see cref="OfficeOpenXml.Vml.Line.Ole" />, <see cref="OfficeOpenXml.Vml.Oval.Ole" />, <see cref="OfficeOpenXml.Vml.PolyLine.Ole" />, <see cref="OfficeOpenXml.Vml.Rectangle.Ole" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.Ole" />, <see cref="OfficeOpenXml.Vml.Shape.Ole" />, <see cref="OfficeOpenXml.Vml.Shapetype.Ole" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ole = o + "ole";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.OleIcon" />, <see cref="OfficeOpenXml.Vml.Curve.OleIcon" />, <see cref="OfficeOpenXml.Vml.ImageFile.OleIcon" />, <see cref="OfficeOpenXml.Vml.Line.OleIcon" />, <see cref="OfficeOpenXml.Vml.Oval.OleIcon" />, <see cref="OfficeOpenXml.Vml.PolyLine.OleIcon" />, <see cref="OfficeOpenXml.Vml.Rectangle.OleIcon" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.OleIcon" />, <see cref="OfficeOpenXml.Vml.Shape.OleIcon" />, <see cref="OfficeOpenXml.Vml.Shapetype.OleIcon" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName oleicon = o + "oleicon";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.@object" />, <see cref="W.pict" />.</item>
-    /// <item>child XML elements: <see cref="FieldCodes" />, <see cref="LinkType" />, <see cref="LockedField" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.DrawAspect" />, <see cref="NoNamespace.ObjectID_" />, <see cref="NoNamespace.ProgID_" />, <see cref="NoNamespace.ShapeID_" />, <see cref="NoNamespace.Type_" />, <see cref="NoNamespace.UpdateMode" />, <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.OleObject" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName OLEObject = o + "OLEObject";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.Oned" />, <see cref="OfficeOpenXml.Vml.Curve.Oned" />, <see cref="OfficeOpenXml.Vml.Group.Oned" />, <see cref="OfficeOpenXml.Vml.ImageFile.Oned" />, <see cref="OfficeOpenXml.Vml.Line.Oned" />, <see cref="OfficeOpenXml.Vml.Oval.Oned" />, <see cref="OfficeOpenXml.Vml.PolyLine.Oned" />, <see cref="OfficeOpenXml.Vml.Rectangle.Oned" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.Oned" />, <see cref="OfficeOpenXml.Vml.Shape.Oned" />, <see cref="OfficeOpenXml.Vml.Shapetype.Oned" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName oned = o + "oned";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.fill" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Fill.Opacity2" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName opacity2 = o + "opacity2";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.PreferRelative" />, <see cref="OfficeOpenXml.Vml.Curve.PreferRelative" />, <see cref="OfficeOpenXml.Vml.ImageFile.PreferRelative" />, <see cref="OfficeOpenXml.Vml.Line.PreferRelative" />, <see cref="OfficeOpenXml.Vml.Oval.PreferRelative" />, <see cref="OfficeOpenXml.Vml.PolyLine.PreferRelative" />, <see cref="OfficeOpenXml.Vml.Rectangle.PreferRelative" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.PreferRelative" />, <see cref="OfficeOpenXml.Vml.Shape.PreferRelative" />, <see cref="OfficeOpenXml.Vml.Shapetype.PreferRelative" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName preferrelative = o + "preferrelative";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="r" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.connectloc" />, <see cref="NoNamespace.end" />, <see cref="NoNamespace.idref" />, <see cref="NoNamespace.start" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Proxy" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName proxy = o + "proxy";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rules" />.</item>
-    /// <item>child XML elements: <see cref="proxy" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.how" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idref" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Rule" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName r = o + "r";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.RegroupId" />, <see cref="OfficeOpenXml.Vml.Curve.RegroupId" />, <see cref="OfficeOpenXml.Vml.Group.RegroupId" />, <see cref="OfficeOpenXml.Vml.ImageFile.RegroupId" />, <see cref="OfficeOpenXml.Vml.Line.RegroupId" />, <see cref="OfficeOpenXml.Vml.Oval.RegroupId" />, <see cref="OfficeOpenXml.Vml.PolyLine.RegroupId" />, <see cref="OfficeOpenXml.Vml.Rectangle.RegroupId" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.RegroupId" />, <see cref="OfficeOpenXml.Vml.Shape.RegroupId" />, <see cref="OfficeOpenXml.Vml.Shapetype.RegroupId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName regroupid = o + "regroupid";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="shapelayout" />.</item>
-    /// <item>child XML elements: <see cref="entry" />.</item>
-    /// <item>XML attributes: <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.RegroupTable" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName regrouptable = o + "regrouptable";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="relationtable" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.idcntr" />, <see cref="NoNamespace.iddest" />, <see cref="NoNamespace.idsrc" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Relation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rel = o + "rel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="diagram" />.</item>
-    /// <item>child XML elements: <see cref="rel" />.</item>
-    /// <item>XML attributes: <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.RelationTable" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName relationtable = o + "relationtable";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.imagedata" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.ImageData.RelId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName relid = o + "relid";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.stroke" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.RightStroke" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName right = o + "right";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="shapelayout" />.</item>
-    /// <item>child XML elements: <see cref="r" />.</item>
-    /// <item>XML attributes: <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Rules" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rules = o + "rules";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.hdrShapeDefaults" />, <see cref="W.shapeDefaults" />.</item>
-    /// <item>child XML elements: <see cref="callout" />, <see cref="colormenu" />, <see cref="colormru" />, <see cref="extrusion" />, <see cref="@lock" />, <see cref="skew" />, <see cref="V.fill" />, <see cref="V.imagedata" />, <see cref="V.shadow" />, <see cref="V.stroke" />, <see cref="V.textbox" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.fill" />, <see cref="NoNamespace.fillcolor" />, <see cref="NoNamespace.spidmax" />, <see cref="NoNamespace.stroke" />, <see cref="NoNamespace.strokecolor" />, <see cref="NoNamespace.style" />, <see cref="allowincell" />, <see cref="allowoverlap" />, <see cref="insetmode" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.ShapeDefaults" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName shapedefaults = o + "shapedefaults";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.hdrShapeDefaults" />, <see cref="W.shapeDefaults" />.</item>
-    /// <item>child XML elements: <see cref="idmap" />, <see cref="regrouptable" />, <see cref="rules" />.</item>
-    /// <item>XML attributes: <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.ShapeLayout" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName shapelayout = o + "shapelayout";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.addlxml" />, <see cref="NoNamespace.allowcomments" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.issignatureline" />, <see cref="NoNamespace.provid" />, <see cref="NoNamespace.showsigndate" />, <see cref="NoNamespace.signinginstructions" />, <see cref="NoNamespace.signinginstructionsset" />, <see cref="NoNamespace.sigprovurl" />, <see cref="suggestedsigner" />, <see cref="suggestedsigner2" />, <see cref="suggestedsigneremail" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.SignatureLine" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName signatureline = o + "signatureline";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.textbox" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.TextBox.SingleClick" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName singleclick = o + "singleclick";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="shapedefaults" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.matrix" />, <see cref="NoNamespace.offset" />, <see cref="NoNamespace.on" />, <see cref="NoNamespace.origin" />, <see cref="V.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.Skew" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName skew = o + "skew";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.OptionalString" />, <see cref="OfficeOpenXml.Vml.Curve.OptionalString" />, <see cref="OfficeOpenXml.Vml.Group.OptionalString" />, <see cref="OfficeOpenXml.Vml.ImageFile.OptionalString" />, <see cref="OfficeOpenXml.Vml.Line.OptionalString" />, <see cref="OfficeOpenXml.Vml.Oval.OptionalString" />, <see cref="OfficeOpenXml.Vml.PolyLine.OptionalString" />, <see cref="OfficeOpenXml.Vml.Rectangle.OptionalString" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.OptionalString" />, <see cref="OfficeOpenXml.Vml.Shape.OptionalString" />, <see cref="OfficeOpenXml.Vml.Shapetype.OptionalString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spid = o + "spid";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.OptionalNumber" />, <see cref="OfficeOpenXml.Vml.Curve.OptionalNumber" />, <see cref="OfficeOpenXml.Vml.ImageFile.OptionalNumber" />, <see cref="OfficeOpenXml.Vml.Line.OptionalNumber" />, <see cref="OfficeOpenXml.Vml.Oval.OptionalNumber" />, <see cref="OfficeOpenXml.Vml.PolyLine.OptionalNumber" />, <see cref="OfficeOpenXml.Vml.Rectangle.OptionalNumber" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.OptionalNumber" />, <see cref="OfficeOpenXml.Vml.Shape.OptionalNumber" />, <see cref="OfficeOpenXml.Vml.Shapetype.OptionalNumber" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spt = o + "spt";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="signatureline" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Office.SignatureLine.SuggestedSigner" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName suggestedsigner = o + "suggestedsigner";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="signatureline" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Office.SignatureLine.SuggestedSigner2" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName suggestedsigner2 = o + "suggestedsigner2";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="signatureline" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Office.SignatureLine.SuggestedSignerEmail" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName suggestedsigneremail = o + "suggestedsigneremail";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.group" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Group.TableLimits" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tablelimits = o + "tablelimits";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.group" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Group.TableProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tableproperties = o + "tableproperties";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.background" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Background.TargetScreenSize" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName targetscreensize = o + "targetscreensize";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.fill" />, <see cref="V.imagedata" />, <see cref="V.stroke" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Fill.Title" />, <see cref="OfficeOpenXml.Vml.ImageData.Title" />, <see cref="OfficeOpenXml.Vml.Stroke.Title" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName title = o + "title";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.stroke" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Office.TopStroke" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName top = o + "top";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.UserDrawn" />, <see cref="OfficeOpenXml.Vml.Curve.UserDrawn" />, <see cref="OfficeOpenXml.Vml.Group.UserDrawn" />, <see cref="OfficeOpenXml.Vml.ImageFile.UserDrawn" />, <see cref="OfficeOpenXml.Vml.Line.UserDrawn" />, <see cref="OfficeOpenXml.Vml.Oval.UserDrawn" />, <see cref="OfficeOpenXml.Vml.PolyLine.UserDrawn" />, <see cref="OfficeOpenXml.Vml.Rectangle.UserDrawn" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.UserDrawn" />, <see cref="OfficeOpenXml.Vml.Shape.UserDrawn" />, <see cref="OfficeOpenXml.Vml.Shapetype.UserDrawn" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName userdrawn = o + "userdrawn";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Arc.UserHidden" />, <see cref="OfficeOpenXml.Vml.Curve.UserHidden" />, <see cref="OfficeOpenXml.Vml.Group.UserHidden" />, <see cref="OfficeOpenXml.Vml.ImageFile.UserHidden" />, <see cref="OfficeOpenXml.Vml.Line.UserHidden" />, <see cref="OfficeOpenXml.Vml.Oval.UserHidden" />, <see cref="OfficeOpenXml.Vml.PolyLine.UserHidden" />, <see cref="OfficeOpenXml.Vml.Rectangle.UserHidden" />, <see cref="OfficeOpenXml.Vml.RoundRectangle.UserHidden" />, <see cref="OfficeOpenXml.Vml.Shape.UserHidden" />, <see cref="OfficeOpenXml.Vml.Shapetype.UserHidden" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName userhidden = o + "userhidden";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="clippath" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Vml.Office.ClipPath.Value" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName v = o + "v";
 }

@@ -8,60 +8,14 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xxpvi="http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xxpvi="http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo" namespace.</summary>
 public static partial class XXPVI
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xxpvi prefix.
-    /// </summary>
     public static readonly XNamespace xxpvi = "http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="lastRefreshFeature" />, <see cref="requiredFeature" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.CacheVersionInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cacheVersionInfo = xxpvi + "cacheVersionInfo";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cacheVersionInfo" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.LastRefreshFeatureXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lastRefreshFeature = xxpvi + "lastRefreshFeature";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pivotVersionInfo" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.LastUpdateFeatureXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lastUpdateFeature = xxpvi + "lastUpdateFeature";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>child XML elements: <see cref="lastUpdateFeature" />, <see cref="requiredFeature" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.PivotVersionInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pivotVersionInfo = xxpvi + "pivotVersionInfo";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cacheVersionInfo" />, <see cref="pivotVersionInfo" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.RequiredFeatureXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName requiredFeature = xxpvi + "requiredFeature";
 }

@@ -8,334 +8,40 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:mso="http://schemas.microsoft.com/office/2006/01/customui" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:mso="http://schemas.microsoft.com/office/2006/01/customui" namespace.</summary>
 public static partial class MSO
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the mso prefix.
-    /// </summary>
     public static readonly XNamespace mso = "http://schemas.microsoft.com/office/2006/01/customui";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="group" />.</item>
-    /// <item>child XML elements: <see cref="box" />, <see cref="button" />, <see cref="buttonGroup" />, <see cref="checkBox" />, <see cref="comboBox" />, <see cref="control" />, <see cref="dropDown" />, <see cref="dynamicMenu" />, <see cref="editBox" />, <see cref="gallery" />, <see cref="labelControl" />, <see cref="menu" />, <see cref="splitButton" />, <see cref="toggleButton" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.boxStyle" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.Box" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName box = mso + "box";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="buttonGroup" />, <see cref="dialogBoxLauncher" />, <see cref="documentControls" />, <see cref="dropDown" />, <see cref="gallery" />, <see cref="group" />, <see cref="menu" />, <see cref="officeMenu" />, <see cref="sharedControls" />, <see cref="splitButton" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.description" />, <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getDescription" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getImage" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getShowImage" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSize" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.onAction" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.showImage" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.size" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.Button" />, <see cref="OfficeOpenXml.Office.CustomUI.UnsizedButton" />, <see cref="OfficeOpenXml.Office.CustomUI.VisibleButton" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName button = mso + "button";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="group" />.</item>
-    /// <item>child XML elements: <see cref="button" />, <see cref="control" />, <see cref="dynamicMenu" />, <see cref="gallery" />, <see cref="menu" />, <see cref="splitButton" />, <see cref="toggleButton" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.ButtonGroup" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName buttonGroup = mso + "buttonGroup";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="group" />, <see cref="menu" />, <see cref="officeMenu" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.description" />, <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getDescription" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getPressed" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.onAction" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.CheckBox" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName checkBox = mso + "checkBox";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="group" />.</item>
-    /// <item>child XML elements: <see cref="item" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getImage" />, <see cref="NoNamespace.getItemCount" />, <see cref="NoNamespace.getItemID" />, <see cref="NoNamespace.getItemImage" />, <see cref="NoNamespace.getItemLabel" />, <see cref="NoNamespace.getItemScreentip" />, <see cref="NoNamespace.getItemSupertip" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getShowImage" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getText" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.invalidateContentOnDrop" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.maxLength" />, <see cref="NoNamespace.onChange" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.showImage" />, <see cref="NoNamespace.showItemImage" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.sizeString" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.ComboBox" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName comboBox = mso + "comboBox";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="commands" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.onAction" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.RepurposedCommand" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName command = mso + "command";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="customUI" />.</item>
-    /// <item>child XML elements: <see cref="command" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.RepurposedCommands" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName commands = mso + "commands";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ribbon" />.</item>
-    /// <item>child XML elements: <see cref="tabSet" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.ContextualTabSets" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName contextualTabs = mso + "contextualTabs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="buttonGroup" />, <see cref="documentControls" />, <see cref="group" />, <see cref="menu" />, <see cref="officeMenu" />, <see cref="sharedControls" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.description" />, <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getDescription" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getImage" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getShowImage" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSize" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.showImage" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.size" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.ControlClone" />, <see cref="OfficeOpenXml.Office.CustomUI.QuickAccessToolbarControlClone" />, <see cref="OfficeOpenXml.Office.CustomUI.UnsizedControlClone" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName control = mso + "control";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="commands" />, <see cref="ribbon" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.loadImage" />, <see cref="NoNamespace.onLoad" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.CustomUI" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName customUI = mso + "customUI";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="group" />.</item>
-    /// <item>child XML elements: <see cref="button" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.DialogBoxLauncher" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dialogBoxLauncher = mso + "dialogBoxLauncher";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="qat" />.</item>
-    /// <item>child XML elements: <see cref="button" />, <see cref="control" />, <see cref="separator" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.DocumentSpecificQuickAccessToolbarControls" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName documentControls = mso + "documentControls";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="group" />.</item>
-    /// <item>child XML elements: <see cref="button" />, <see cref="item" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getImage" />, <see cref="NoNamespace.getItemCount" />, <see cref="NoNamespace.getItemID" />, <see cref="NoNamespace.getItemImage" />, <see cref="NoNamespace.getItemLabel" />, <see cref="NoNamespace.getItemScreentip" />, <see cref="NoNamespace.getItemSupertip" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getSelectedItemID" />, <see cref="NoNamespace.getSelectedItemIndex" />, <see cref="NoNamespace.getShowImage" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.onAction" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.showImage" />, <see cref="NoNamespace.showItemImage" />, <see cref="NoNamespace.showItemLabel" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.sizeString" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.DropDown" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dropDown = mso + "dropDown";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="buttonGroup" />, <see cref="group" />, <see cref="menu" />, <see cref="officeMenu" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.description" />, <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getContent" />, <see cref="NoNamespace.getDescription" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getImage" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getShowImage" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSize" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.invalidateContentOnDrop" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.showImage" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.size" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.DynamicMenu" />, <see cref="OfficeOpenXml.Office.CustomUI.UnsizedDynamicMenu" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dynamicMenu = mso + "dynamicMenu";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="group" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getImage" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getShowImage" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getText" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.maxLength" />, <see cref="NoNamespace.onChange" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.showImage" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.sizeString" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.EditBox" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName editBox = mso + "editBox";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="buttonGroup" />, <see cref="group" />, <see cref="menu" />, <see cref="officeMenu" />.</item>
-    /// <item>child XML elements: <see cref="button" />, <see cref="item" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.columns" />, <see cref="NoNamespace.description" />, <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getDescription" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getImage" />, <see cref="NoNamespace.getItemCount" />, <see cref="NoNamespace.getItemHeight" />, <see cref="NoNamespace.getItemID" />, <see cref="NoNamespace.getItemImage" />, <see cref="NoNamespace.getItemLabel" />, <see cref="NoNamespace.getItemScreentip" />, <see cref="NoNamespace.getItemSupertip" />, <see cref="NoNamespace.getItemWidth" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getSelectedItemID" />, <see cref="NoNamespace.getSelectedItemIndex" />, <see cref="NoNamespace.getShowImage" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSize" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.invalidateContentOnDrop" />, <see cref="NoNamespace.itemHeight" />, <see cref="NoNamespace.itemWidth" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.onAction" />, <see cref="NoNamespace.rows" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.showImage" />, <see cref="NoNamespace.showItemImage" />, <see cref="NoNamespace.showItemLabel" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.size" />, <see cref="NoNamespace.sizeString" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.Gallery" />, <see cref="OfficeOpenXml.Office.CustomUI.UnsizedGallery" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName gallery = mso + "gallery";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="tab" />.</item>
-    /// <item>child XML elements: <see cref="box" />, <see cref="button" />, <see cref="buttonGroup" />, <see cref="checkBox" />, <see cref="comboBox" />, <see cref="control" />, <see cref="dialogBoxLauncher" />, <see cref="dropDown" />, <see cref="dynamicMenu" />, <see cref="editBox" />, <see cref="gallery" />, <see cref="labelControl" />, <see cref="menu" />, <see cref="separator" />, <see cref="splitButton" />, <see cref="toggleButton" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.getImage" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.Group" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName group = mso + "group";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="comboBox" />, <see cref="dropDown" />, <see cref="gallery" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.supertip" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.Item" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName item = mso + "item";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="group" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.TextLabel" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName labelControl = mso + "labelControl";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="buttonGroup" />, <see cref="group" />, <see cref="menu" />, <see cref="officeMenu" />, <see cref="splitButton" />.</item>
-    /// <item>child XML elements: <see cref="button" />, <see cref="checkBox" />, <see cref="control" />, <see cref="dynamicMenu" />, <see cref="gallery" />, <see cref="menu" />, <see cref="menuSeparator" />, <see cref="splitButton" />, <see cref="toggleButton" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.description" />, <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getDescription" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getImage" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getShowImage" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSize" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getTitle" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.itemSize" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.showImage" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.size" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.title" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.Menu" />, <see cref="OfficeOpenXml.Office.CustomUI.MenuWithTitle" />, <see cref="OfficeOpenXml.Office.CustomUI.UnsizedMenu" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName menu = mso + "menu";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="menu" />, <see cref="officeMenu" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.getTitle" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.MenuSeparator" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName menuSeparator = mso + "menuSeparator";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ribbon" />.</item>
-    /// <item>child XML elements: <see cref="button" />, <see cref="checkBox" />, <see cref="control" />, <see cref="dynamicMenu" />, <see cref="gallery" />, <see cref="menu" />, <see cref="menuSeparator" />, <see cref="splitButton" />, <see cref="toggleButton" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.OfficeMenu" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName officeMenu = mso + "officeMenu";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ribbon" />.</item>
-    /// <item>child XML elements: <see cref="documentControls" />, <see cref="sharedControls" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.QuickAccessToolbar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName qat = mso + "qat";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="customUI" />.</item>
-    /// <item>child XML elements: <see cref="contextualTabs" />, <see cref="officeMenu" />, <see cref="qat" />, <see cref="tabs" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.startFromScratch" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.Ribbon" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ribbon = mso + "ribbon";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="documentControls" />, <see cref="group" />, <see cref="sharedControls" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.VerticalSeparator" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName separator = mso + "separator";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="qat" />.</item>
-    /// <item>child XML elements: <see cref="button" />, <see cref="control" />, <see cref="separator" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.SharedQatControls" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sharedControls = mso + "sharedControls";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="buttonGroup" />, <see cref="group" />, <see cref="menu" />, <see cref="officeMenu" />.</item>
-    /// <item>child XML elements: <see cref="button" />, <see cref="menu" />, <see cref="toggleButton" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSize" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.size" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.SplitButton" />, <see cref="OfficeOpenXml.Office.CustomUI.SplitButtonWithTitle" />, <see cref="OfficeOpenXml.Office.CustomUI.UnsizedSplitButton" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName splitButton = mso + "splitButton";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="tabSet" />, <see cref="tabs" />.</item>
-    /// <item>child XML elements: <see cref="group" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.Tab" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tab = mso + "tab";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ribbon" />.</item>
-    /// <item>child XML elements: <see cref="tab" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.Tabs" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tabs = mso + "tabs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contextualTabs" />.</item>
-    /// <item>child XML elements: <see cref="tab" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.ContextualTabSet" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tabSet = mso + "tabSet";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="box" />, <see cref="buttonGroup" />, <see cref="group" />, <see cref="menu" />, <see cref="officeMenu" />, <see cref="splitButton" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.description" />, <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.getDescription" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getImage" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getPressed" />, <see cref="NoNamespace.getScreentip" />, <see cref="NoNamespace.getShowImage" />, <see cref="NoNamespace.getShowLabel" />, <see cref="NoNamespace.getSize" />, <see cref="NoNamespace.getSupertip" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.image" />, <see cref="NoNamespace.imageMso" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.onAction" />, <see cref="NoNamespace.screentip" />, <see cref="NoNamespace.showImage" />, <see cref="NoNamespace.showLabel" />, <see cref="NoNamespace.size" />, <see cref="NoNamespace.supertip" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.visible" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.CustomUI.ToggleButton" />, <see cref="OfficeOpenXml.Office.CustomUI.UnsizedToggleButton" />, <see cref="OfficeOpenXml.Office.CustomUI.VisibleToggleButton" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName toggleButton = mso + "toggleButton";
 }

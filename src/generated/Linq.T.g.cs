@@ -8,197 +8,28 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:t="http://schemas.microsoft.com/office/tasks/2019/documenttasks" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:t="http://schemas.microsoft.com/office/tasks/2019/documenttasks" namespace.</summary>
 public static partial class T
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the t prefix.
-    /// </summary>
     public static readonly XNamespace t = "http://schemas.microsoft.com/office/tasks/2019/documenttasks";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />, <see cref="Task" />.</item>
-    /// <item>child XML elements: <see cref="Comment" />, <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskAnchor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Anchor = t + "Anchor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.AssignTaskUser" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Assign = t + "Assign";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.AttributionTaskUser" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Attribution = t + "Attribution";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Anchor" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.CommentAnchor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Comment = t + "Comment";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskCreateEventInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Create = t + "Create";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskDeleteEventInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Delete = t + "Delete";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="History" />.</item>
-    /// <item>child XML elements: <see cref="Anchor" />, <see cref="Assign" />, <see cref="Attribution" />, <see cref="Create" />, <see cref="Delete" />, <see cref="Priority" />, <see cref="Progress" />, <see cref="Schedule" />, <see cref="SetTitle" />, <see cref="Unassign" />, <see cref="UnassignAll" />, <see cref="Undelete" />, <see cref="Undo" />, <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.time" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskHistoryEvent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Event = t + "Event";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Anchor" />, <see cref="Event" />, <see cref="Task" />, <see cref="Tasks" />.</item>
-    /// <item>child XML elements: <see cref="OEL.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = t + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Task" />.</item>
-    /// <item>child XML elements: <see cref="Event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskHistory" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName History = t + "History";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.value" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskPriorityEventInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Priority = t + "Priority";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.percentComplete" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskProgressEventInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Progress = t + "Progress";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dueDate" />, <see cref="NoNamespace.startDate" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskScheduleEventInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Schedule = t + "Schedule";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskTitleEventInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName SetTitle = t + "SetTitle";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Tasks" />.</item>
-    /// <item>child XML elements: <see cref="Anchor" />, <see cref="History" />, <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.Task" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Task = t + "Task";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="Task" />, <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.Tasks" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Tasks = t + "Tasks";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.UnassignTaskUser" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Unassign = t + "Unassign";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskUnassignAll" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName UnassignAll = t + "UnassignAll";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskUndeleteEventInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Undelete = t + "Undelete";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="Event" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.DocumentTasks.TaskUndo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Undo = t + "Undo";
 }

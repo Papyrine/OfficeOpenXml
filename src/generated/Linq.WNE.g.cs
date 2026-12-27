@@ -8,507 +8,62 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" namespace.</summary>
 public static partial class WNE
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the wne prefix.
-    /// </summary>
     public static readonly XNamespace wne = "http://schemas.microsoft.com/office/word/2006/wordml";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="acds" />, <see cref="keymap" />.</item>
-    /// <item>XML attributes: <see cref="acdName" />, <see cref="argValue" />, <see cref="fciBasedOn" />, <see cref="fciIndexBasedOn" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.AllocatedCommand" />, <see cref="OfficeOpenXml.Office.Word.AllocatedCommandKeyboardCustomization" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName acd = wne + "acd";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="acdManifest" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.AllocatedCommandManifestEntry" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName acdEntry = wne + "acdEntry";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="toolbars" />.</item>
-    /// <item>child XML elements: <see cref="acdEntry" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.AllocatedCommandManifest" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName acdManifest = wne + "acdManifest";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="acd" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.AllocatedCommand.AcceleratorName" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName acdName = wne + "acdName";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="tcg" />.</item>
-    /// <item>child XML elements: <see cref="acd" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.AllocatedCommands" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName acds = wne + "acds";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="recipientData" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.RecordIncluded" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName active = wne + "active";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="acd" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.AllocatedCommand.ArgumentValue" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName argValue = wne + "argValue";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="mcd" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.Mcd.BEncrypt" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bEncrypt = wne + "bEncrypt";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="keymap" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.KeyMapEntry.CharacterMapPrimary" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chmPrimary = wne + "chmPrimary";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="keymap" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.KeyMapEntry.CharacterMapSecondary" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chmSecondary = wne + "chmSecondary";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="mcd" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.Mcd.Cmg" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cmg = wne + "cmg";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="vbaSuppData" />.</item>
-    /// <item>child XML elements: <see cref="eventDocBuildingBlockAfterInsert" />, <see cref="eventDocClose" />, <see cref="eventDocContentControlAfterInsert" />, <see cref="eventDocContentControlBeforeDelete" />, <see cref="eventDocContentControlContentUpdate" />, <see cref="eventDocContentControlOnEnter" />, <see cref="eventDocContentControlOnExit" />, <see cref="eventDocNew" />, <see cref="eventDocOpen" />, <see cref="eventDocStoreUpdate" />, <see cref="eventDocSync" />, <see cref="eventDocXmlAfterInsert" />, <see cref="eventDocXmlBeforeDelete" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.DocEvents" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName docEvents = wne + "docEvents";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocBuildingBlockAfterInsertXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocBuildingBlockAfterInsert = wne + "eventDocBuildingBlockAfterInsert";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocCloseXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocClose = wne + "eventDocClose";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocContentControlAfterInsertXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocContentControlAfterInsert = wne + "eventDocContentControlAfterInsert";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocContentControlBeforeDeleteXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocContentControlBeforeDelete = wne + "eventDocContentControlBeforeDelete";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocContentControlUpdateXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocContentControlContentUpdate = wne + "eventDocContentControlContentUpdate";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocContentControlOnEnterXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocContentControlOnEnter = wne + "eventDocContentControlOnEnter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocContentControlOnExistXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocContentControlOnExit = wne + "eventDocContentControlOnExit";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocNewXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocNew = wne + "eventDocNew";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocOpenXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocOpen = wne + "eventDocOpen";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocStoreUpdateXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocStoreUpdate = wne + "eventDocStoreUpdate";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocSyncXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocSync = wne + "eventDocSync";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocXmlAfterInsertXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocXmlAfterInsert = wne + "eventDocXmlAfterInsert";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="docEvents" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.EventDocXmlBeforeDeleteXsdString" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName eventDocXmlBeforeDelete = wne + "eventDocXmlBeforeDelete";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="keymap" />.</item>
-    /// <item>XML attributes: <see cref="fciIndex" />, <see cref="fciName" />, <see cref="swArg" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.FixedCommandKeyboardCustomization" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fci = wne + "fci";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="acd" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.AllocatedCommand.CommandBasedOn" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fciBasedOn = wne + "fciBasedOn";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="fci" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.FixedCommandKeyboardCustomization.CommandIndex" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fciIndex = wne + "fciIndex";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="acd" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.AllocatedCommand.CommandIndexBasedOn" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fciIndexBasedOn = wne + "fciIndexBasedOn";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="fci" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.FixedCommandKeyboardCustomization.CommandName" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fciName = wne + "fciName";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="recipientData" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.RecordHashCode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hash = wne + "hash";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="keymap" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.KeyMapEntry.KeyCodePrimary" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName kcmPrimary = wne + "kcmPrimary";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="keymap" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.KeyMapEntry.KeyCodeSecondary" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName kcmSecondary = wne + "kcmSecondary";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="keymaps" />, <see cref="keymapsBad" />.</item>
-    /// <item>child XML elements: <see cref="acd" />, <see cref="fci" />, <see cref="macro" />, <see cref="wch" />, <see cref="wll" />.</item>
-    /// <item>XML attributes: <see cref="chmPrimary" />, <see cref="chmSecondary" />, <see cref="kcmPrimary" />, <see cref="kcmSecondary" />, <see cref="mask" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.KeyMapEntry" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName keymap = wne + "keymap";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="tcg" />.</item>
-    /// <item>child XML elements: <see cref="keymap" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.KeyMapCustomizations" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName keymaps = wne + "keymaps";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="tcg" />.</item>
-    /// <item>child XML elements: <see cref="keymap" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.MismatchedKeyMapCustomization" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName keymapsBad = wne + "keymapsBad";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="keymap" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.MacroKeyboardCustomization" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName macro = wne + "macro";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="mcd" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.Mcd.MacroName" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName macroName = wne + "macroName";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="keymap" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.KeyMapEntry.Mask" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mask = wne + "mask";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="mcds" />.</item>
-    /// <item>XML attributes: <see cref="bEncrypt" />, <see cref="cmg" />, <see cref="macroName" />, <see cref="menuHelp" />, <see cref="name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.Mcd" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mcd = wne + "mcd";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="vbaSuppData" />.</item>
-    /// <item>child XML elements: <see cref="mcd" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.Mcds" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mcds = wne + "mcds";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="mcd" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.Mcd.MenuHelp" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName menuHelp = wne + "menuHelp";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="mcd" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.Mcd.Name" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName name = wne + "name";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="recipients" />.</item>
-    /// <item>child XML elements: <see cref="active" />, <see cref="hash" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.SingleDataSourceRecord" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName recipientData = wne + "recipientData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="recipientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.MailMergeRecipients" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName recipients = wne + "recipients";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="fci" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.FixedCommandKeyboardCustomization.Argument" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName swArg = wne + "swArg";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="acds" />, <see cref="keymaps" />, <see cref="keymapsBad" />, <see cref="toolbars" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.TemplateCommandGroup" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tcg = wne + "tcg";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="toolbars" />.</item>
-    /// <item>XML attributes: <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.ToolbarData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName toolbarData = wne + "toolbarData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="tcg" />.</item>
-    /// <item>child XML elements: <see cref="acdManifest" />, <see cref="toolbarData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.Toolbars" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName toolbars = wne + "toolbars";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="active" />, <see cref="hash" />, <see cref="wch" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office.Word.CharacterInsertion.Val" />, <see cref="OfficeOpenXml.Office.Word.RecordHashCode.Val" />, <see cref="OfficeOpenXml.Office.Word.RecordIncluded.Val" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName val = wne + "val";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="docEvents" />, <see cref="mcds" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.VbaSuppData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName vbaSuppData = wne + "vbaSuppData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="keymap" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.CharacterInsertion" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wch = wne + "wch";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="keymap" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Word.WllMacroKeyboardCustomization" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wll = wne + "wll";
 }

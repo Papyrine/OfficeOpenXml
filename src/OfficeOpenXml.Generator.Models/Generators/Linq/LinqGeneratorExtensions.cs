@@ -74,7 +74,7 @@ public static class LinqGeneratorExtensions
             };
 
             GenerateClassFilePreamble(output);
-            GenerateClass(output, prefix, namespaceName, classFieldInfos, fieldInfos);
+            GenerateClass(output, prefix, namespaceName, classFieldInfos);
 
             yield return (className, output.ToString());
         }
@@ -100,8 +100,7 @@ public static class LinqGeneratorExtensions
         TextWriter output,
         string prefix,
         string namespaceName,
-        IEnumerable<FieldInfo> classFieldInfos,
-        IReadOnlyDictionary<QName, FieldInfo> fieldInfos)
+        IEnumerable<FieldInfo> classFieldInfos)
     {
         // Determine the namespace identifier for the class comment:
         // - 'empty',
@@ -120,168 +119,32 @@ public static class LinqGeneratorExtensions
         // "NoNamespace" for compatibility with the Open XML PowerTools.
         var className = GetClassName(prefix);
 
-        // Emit the class comment.
-        output.WriteLine("/// <summary>");
-        output.WriteLine($"/// Declares {theSubjectMatter} for the {xmlnsAttribute} namespace.");
-        output.WriteLine("/// </summary>");
+        output.WriteSummaryLine($"Declares {theSubjectMatter} for the {xmlnsAttribute} namespace.");
 
         // Begin the class declaration.
         output.WriteLine($"public static partial class {className}");
         output.WriteLine('{');
 
         // Emit the XNamespace field and determine the RHS prefix of the field declaration.
-        string fieldRhsPrefix;
+        var fieldRhsPrefix = string.Empty;
 
         if (!string.IsNullOrEmpty(namespaceName))
         {
-            output.WriteLine("    /// <summary>");
-            output.WriteLine($"    /// Defines the XML namespace associated with the {prefix} prefix.");
-            output.WriteLine("    /// </summary>");
+            var namespaceField = "Namespace";
 
             if (!string.IsNullOrEmpty(prefix))
             {
-                output.WriteLine($"""    public static readonly XNamespace {prefix} = "{namespaceName}";""");
-                fieldRhsPrefix = $"{prefix} + ";
+                namespaceField = prefix;
             }
-            else
-            {
-                output.WriteLine($"""    public static readonly XNamespace Namespace = "{namespaceName}";""");
-                fieldRhsPrefix = "Namespace + ";
-            }
-        }
-        else
-        {
-            fieldRhsPrefix = string.Empty;
+
+            output.WriteLine($"""    public static readonly XNamespace {namespaceField} = "{namespaceName}";""");
+            output.WriteLine();
+            fieldRhsPrefix = $"{namespaceField} + ";
         }
 
+        // The fields have no comments: each has the name of its element or attribute, and the class has the namespace.
         foreach (var info in classFieldInfos)
         {
-            var qualifiedName = string.IsNullOrEmpty(info.Prefix) ? info.LocalName : info.Prefix + ":" + info.LocalName;
-
-            var parentQualifiedNames = info.ParentQualifiedNames.ToList();
-            var childQualifiedNames = info.ChildQualifiedNames.ToList();
-            var elementAttributeQualifiedNames = info.ElementAttributeQualifiedNames.ToList();
-
-            var attributeContainerQualifiedNames = info.AttributeContainerQualifiedNames.ToList();
-
-            var elementClassNames = info.ElementClassNames.ToList();
-            var elements = elementClassNames.Count switch
-            {
-                0 => string.Empty,
-                1 => "element",
-                _ => "elements",
-            };
-
-            var attributePropertyNames = info.AttributePropertyNames.ToList();
-            var attributes = attributePropertyNames.Count switch
-            {
-                0 => string.Empty,
-                1 => "attribute",
-                _ => "attributes",
-            };
-
-            var elementsAndOrAttributes = elements != string.Empty && attributes != string.Empty
-                ? elements + " and " + attributes
-                : elements + attributes;
-
-            output.WriteLine(string.Empty);
-
-            // The remarks say whether it is an element or an attribute, and the field has its name.
-            // So only a field without remarks gets a summary
-            var hasRemarks = elements != string.Empty || attributes != string.Empty;
-            if (!hasRemarks)
-            {
-                output.WriteLine("    /// <summary>");
-                output.WriteLine($"    /// Represents the {qualifiedName} XML {elementsAndOrAttributes}.");
-                output.WriteLine("    /// </summary>");
-            }
-
-            string See(QName qName)
-            {
-                if (fieldInfos.TryGetValue(qName, out var fieldInfo))
-                {
-                    var reference = fieldInfo.Prefix == prefix
-                        ? fieldInfo.FieldName
-                        : fieldInfo.QualifiedFieldName;
-
-                    return $"""<see cref="{reference}" />""";
-                }
-
-                if (string.IsNullOrEmpty(qName.Prefix))
-                {
-                    return $"""<see cref="{emptyNamespace}.{qName.Name.Trim('_')}" />""";
-                }
-
-                return $"""<see cref="{qName}" />""";
-            }
-
-            // These have their namespace, because the file has no using for it and names repeat between namespaces.
-            static string SeeMember(string name) =>
-                $"""<see cref="{name}" />""";
-
-            if (hasRemarks)
-            {
-                output.WriteLine("    /// <remarks>");
-            }
-
-            if (elements != string.Empty)
-            {
-                output.WriteLine("    /// <para>As an XML element:</para>");
-                output.WriteLine("""    /// <list type="bullet">""");
-
-                if (parentQualifiedNames.Any())
-                {
-                    var csv = string.Join(", ", parentQualifiedNames.Select(See));
-                    output.WriteLine($"    /// <item>parent XML elements: {csv}.</item>");
-                }
-
-                if (childQualifiedNames.Any())
-                {
-                    var csv = string.Join(", ", childQualifiedNames.Select(See));
-                    output.WriteLine($"    /// <item>child XML elements: {csv}.</item>");
-                }
-
-                if (elementAttributeQualifiedNames.Any())
-                {
-                    var csv = string.Join(", ", elementAttributeQualifiedNames.Select(See));
-                    output.WriteLine($"    /// <item>XML attributes: {csv}.</item>");
-                }
-
-                if (elementClassNames.Any())
-                {
-                    var csv = string.Join(", ", elementClassNames.Select(SeeMember));
-                    output.WriteLine($"    /// <item>corresponds to the following classes: {csv}.</item>");
-                }
-
-                output.WriteLine("    /// </list>");
-            }
-
-            if (attributes != string.Empty)
-            {
-                output.WriteLine("    /// <para>As an XML attribute, it:</para>");
-                output.WriteLine("""    /// <list type="bullet">""");
-
-                if (attributeContainerQualifiedNames.Any())
-                {
-                    var csv = string.Join(", ", attributeContainerQualifiedNames.Select(See));
-                    output.WriteLine($"    /// <item>is contained in the following XML elements: {csv}.</item>");
-                }
-
-                if (attributePropertyNames.Any())
-                {
-                    var csv = string.Join(", ", attributePropertyNames.Select(SeeMember));
-                    output.WriteLine($"    /// <item>corresponds to the following properties: {csv}.</item>");
-                }
-
-                output.WriteLine("    /// </list>");
-            }
-
-            if (hasRemarks)
-            {
-                output.WriteLine("    /// </remarks>");
-            }
-
-            // Emit field declaration.
             output.WriteLine($"""    public static readonly XName {info.FieldName} = {fieldRhsPrefix}"{info.LocalName}";""");
         }
 

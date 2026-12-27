@@ -17,7 +17,7 @@ A second package and assembly, `OfficeOpenXml.Html`, converts HTML to Word and E
 
 ## Differences from upstream
 
-[docs/Differences.md](docs/Differences.md) tracks how this fork differs from Open-XML-SDK: bug fixes, performance, namespaces, added and removed APIs, supported frameworks and assembly sizes.
+[docs/Differences.md](docs/Differences.md) tracks how this fork differs from Open-XML-SDK: bug fixes, performance, namespaces, added and removed APIs, supported frameworks, and the sizes of the assembly and its documentation file.
 
 Update it in the same change whenever any of those change, and after merging from upstream. Performance and size entries need measured numbers for both sides, built with the same settings.
 

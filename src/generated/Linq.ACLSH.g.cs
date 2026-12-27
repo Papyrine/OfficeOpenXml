@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:aclsh="http://schemas.microsoft.com/office/drawing/2020/classificationShape" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:aclsh="http://schemas.microsoft.com/office/drawing/2020/classificationShape" namespace.</summary>
 public static partial class ACLSH
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the aclsh prefix.
-    /// </summary>
     public static readonly XNamespace aclsh = "http://schemas.microsoft.com/office/drawing/2020/classificationShape";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.classificationOutcomeType" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.DocumentClassification.ClassificationOutcome" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName classification = aclsh + "classification";
 }

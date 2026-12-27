@@ -8,68 +8,15 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:w10="urn:schemas-microsoft-com:office:word" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:w10="urn:schemas-microsoft-com:office:word" namespace.</summary>
 public static partial class W10
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the w10 prefix.
-    /// </summary>
     public static readonly XNamespace w10 = "urn:schemas-microsoft-com:office:word";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName anchorlock = w10 + "anchorlock";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName borderbottom = w10 + "borderbottom";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName borderleft = w10 + "borderleft";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName borderright = w10 + "borderright";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bordertop = w10 + "bordertop";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.anchorx" />, <see cref="NoNamespace.anchory" />, <see cref="NoNamespace.side" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wrap = w10 + "wrap";
 }

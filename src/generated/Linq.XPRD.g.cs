@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xprd="http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xprd="http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData" namespace.</summary>
 public static partial class XPRD
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xprd prefix.
-    /// </summary>
     public static readonly XNamespace xprd = "http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.pivotCacheGuid" />, <see cref="NoNamespace.pivotIgnoreInvalidCache" />, <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotRichData.PivotCacheRichInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName richInfo = xprd + "richInfo";
 }

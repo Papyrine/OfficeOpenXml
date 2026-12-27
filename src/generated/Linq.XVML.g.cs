@@ -8,627 +8,77 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xvml="urn:schemas-microsoft-com:office:excel" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xvml="urn:schemas-microsoft-com:office:excel" namespace.</summary>
 public static partial class XVML
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xvml prefix.
-    /// </summary>
     public static readonly XNamespace xvml = "urn:schemas-microsoft-com:office:excel";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.AcceleratorPrimary" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Accel = xvml + "Accel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.AcceleratorSecondary" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Accel2 = xvml + "Accel2";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.Anchor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Anchor = xvml + "Anchor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.AutoFill" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName AutoFill = xvml + "AutoFill";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.AutoLine" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName AutoLine = xvml + "AutoLine";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.AutoSizePicture" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName AutoPict = xvml + "AutoPict";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.AutoScaleFont" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName AutoScale = xvml + "AutoScale";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.CameraObject" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Camera = xvml + "Camera";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.CancelButton" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Cancel = xvml + "Cancel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ClipboardFormat" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName CF = xvml + "CF";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.Checked" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Checked = xvml + "Checked";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.group" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>child XML elements: <see cref="Accel" />, <see cref="Accel2" />, <see cref="Anchor" />, <see cref="AutoFill" />, <see cref="AutoLine" />, <see cref="AutoPict" />, <see cref="AutoScale" />, <see cref="CF" />, <see cref="Camera" />, <see cref="Cancel" />, <see cref="Checked" />, <see cref="ColHidden" />, <see cref="Colored" />, <see cref="Column" />, <see cref="DDE" />, <see cref="Default" />, <see cref="DefaultSize" />, <see cref="Disabled" />, <see cref="Dismiss" />, <see cref="DropLines" />, <see cref="DropStyle" />, <see cref="Dx" />, <see cref="FirstButton" />, <see cref="FmlaGroup" />, <see cref="FmlaLink" />, <see cref="FmlaMacro" />, <see cref="FmlaPict" />, <see cref="FmlaRange" />, <see cref="FmlaTxbx" />, <see cref="Help" />, <see cref="Horiz" />, <see cref="Inc" />, <see cref="JustLastX" />, <see cref="LCT" />, <see cref="ListItem" />, <see cref="LockText" />, <see cref="Locked" />, <see cref="MapOCX" />, <see cref="Max" />, <see cref="Min" />, <see cref="MoveWithCells" />, <see cref="MultiLine" />, <see cref="MultiSel" />, <see cref="NoThreeD" />, <see cref="NoThreeD2" />, <see cref="Page" />, <see cref="PrintObject" />, <see cref="RecalcAlways" />, <see cref="Row" />, <see cref="RowHidden" />, <see cref="ScriptExtended" />, <see cref="ScriptLanguage" />, <see cref="ScriptLocation" />, <see cref="ScriptText" />, <see cref="SecretEdit" />, <see cref="Sel" />, <see cref="SelType" />, <see cref="SizeWithCells" />, <see cref="TextHAlign" />, <see cref="TextVAlign" />, <see cref="UIObj" />, <see cref="VScroll" />, <see cref="VTEdit" />, <see cref="Val" />, <see cref="ValidIds" />, <see cref="Visible" />, <see cref="WidthMin" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.ObjectType_" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ClientData = xvml + "ClientData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ColumnHidden" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ColHidden = xvml + "ColHidden";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.Colored" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Colored = xvml + "Colored";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.CommentColumnTarget" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Column = xvml + "Column";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.DdeObject" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName DDE = xvml + "DDE";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.DefaultButton" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Default = xvml + "Default";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.DefaultSize" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName DefaultSize = xvml + "DefaultSize";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.Disabled" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Disabled = xvml + "Disabled";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.DismissButton" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Dismiss = xvml + "Dismiss";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.DropLines" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName DropLines = xvml + "DropLines";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.DropStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName DropStyle = xvml + "DropStyle";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ScrollBarWidth" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Dx = xvml + "Dx";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.FirstButton" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName FirstButton = xvml + "FirstButton";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.FormulaGroup" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName FmlaGroup = xvml + "FmlaGroup";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.FormulaLink" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName FmlaLink = xvml + "FmlaLink";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.FormulaMacro" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName FmlaMacro = xvml + "FmlaMacro";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.FormulaPicture" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName FmlaPict = xvml + "FmlaPict";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.FormulaRange" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName FmlaRange = xvml + "FmlaRange";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.FormulaTextBox" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName FmlaTxbx = xvml + "FmlaTxbx";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.HelpButton" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Help = xvml + "Help";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.HorizontalScrollBar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Horiz = xvml + "Horiz";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ScrollBarIncrement" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Inc = xvml + "Inc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.JustifyLastLine" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName JustLastX = xvml + "JustLastX";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ListBoxCallbackType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName LCT = xvml + "LCT";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ListItem" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ListItem = xvml + "ListItem";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.Locked" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Locked = xvml + "Locked";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.LockText" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName LockText = xvml + "LockText";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.MapOcxControl" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName MapOCX = xvml + "MapOCX";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ScrollBarMax" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Max = xvml + "Max";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ScrollBarMin" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Min = xvml + "Min";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.MoveWithCells" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName MoveWithCells = xvml + "MoveWithCells";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.MultiLine" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName MultiLine = xvml + "MultiLine";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.MultiSelections" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName MultiSel = xvml + "MultiSel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.Disable3D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName NoThreeD = xvml + "NoThreeD";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.Disable3DForListBoxAndDropDown" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName NoThreeD2 = xvml + "NoThreeD2";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ScrollBarPageIncrement" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Page = xvml + "Page";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.PrintObject" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName PrintObject = xvml + "PrintObject";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.RecalculateAlways" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName RecalcAlways = xvml + "RecalcAlways";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.CommentRowTarget" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Row = xvml + "Row";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.RowHidden" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName RowHidden = xvml + "RowHidden";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ScriptExtended" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ScriptExtended = xvml + "ScriptExtended";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ScriptLanguage" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ScriptLanguage = xvml + "ScriptLanguage";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ScriptLocation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ScriptLocation = xvml + "ScriptLocation";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ScriptText" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ScriptText = xvml + "ScriptText";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.SecretEdit" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName SecretEdit = xvml + "SecretEdit";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.SelectionEntry" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Sel = xvml + "Sel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.SelectionType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName SelType = xvml + "SelType";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ResizeWithCells" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName SizeWithCells = xvml + "SizeWithCells";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.HorizontalTextAlignment" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName TextHAlign = xvml + "TextHAlign";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.VerticalTextAlignment" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName TextVAlign = xvml + "TextVAlign";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.UIObject" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName UIObj = xvml + "UIObj";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ScrollBarPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Val = xvml + "Val";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.ValidIds" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ValidIds = xvml + "ValidIds";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.Visible" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName Visible = xvml + "Visible";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.VerticalScrollBar" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName VScroll = xvml + "VScroll";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.InputValidationType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName VTEdit = xvml + "VTEdit";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ClientData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Spreadsheet.MinDropDownWidth" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName WidthMin = xvml + "WidthMin";
 }

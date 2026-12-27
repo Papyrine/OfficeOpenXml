@@ -8,106 +8,18 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" namespace.</summary>
 public static partial class WPG
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the wpg prefix.
-    /// </summary>
     public static readonly XNamespace wpg = "http://schemas.microsoft.com/office/word/2010/wordprocessingGroup";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="WPC.graphicFrame" />, <see cref="graphicFrame" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.graphicFrameLocks" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingGroup.NonVisualGraphicFrameProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvFrPr = wpg + "cNvFrPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />, <see cref="wgp" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.grpSpLocks" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingGroup.NonVisualGroupDrawingShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvGrpSpPr = wpg + "cNvGrpSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="WPC.graphicFrame" />, <see cref="graphicFrame" />, <see cref="grpSp" />, <see cref="wgp" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkHover" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.descr" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingGroup.NonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPr = wpg + "cNvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="WPC.graphicFrame" />, <see cref="graphicFrame" />, <see cref="grpSp" />, <see cref="wgp" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingGroup.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = wpg + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />, <see cref="wgp" />.</item>
-    /// <item>child XML elements: <see cref="A.graphic" />, <see cref="cNvFrPr" />, <see cref="cNvPr" />, <see cref="extLst" />, <see cref="xfrm" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingGroup.GraphicFrame" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName graphicFrame = wpg + "graphicFrame";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />, <see cref="wgp" />.</item>
-    /// <item>child XML elements: <see cref="PIC.pic_" />, <see cref="W14.contentPart" />, <see cref="cNvGrpSpPr" />, <see cref="cNvPr" />, <see cref="extLst" />, <see cref="graphicFrame" />, <see cref="grpSp" />, <see cref="grpSpPr" />, <see cref="WPS.wsp" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingGroup.GroupShape" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName grpSp = wpg + "grpSp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="grpSp" />, <see cref="wgp" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingGroup.GroupShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName grpSpPr = wpg + "grpSpPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="WPC.wpc_" />.</item>
-    /// <item>child XML elements: <see cref="PIC.pic_" />, <see cref="W14.contentPart" />, <see cref="cNvGrpSpPr" />, <see cref="cNvPr" />, <see cref="extLst" />, <see cref="graphicFrame" />, <see cref="grpSp" />, <see cref="grpSpPr" />, <see cref="WPS.wsp" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingGroup.WordprocessingGroup" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName wgp = wpg + "wgp";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="WPC.graphicFrame" />, <see cref="graphicFrame" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />, <see cref="A.off" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.flipH" />, <see cref="NoNamespace.flipV" />, <see cref="NoNamespace.rot" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DrawingGroup.Transform2D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName xfrm = wpg + "xfrm";
 }

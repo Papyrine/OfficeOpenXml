@@ -8,32 +8,11 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:pvml="urn:schemas-microsoft-com:office:powerpoint" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:pvml="urn:schemas-microsoft-com:office:powerpoint" namespace.</summary>
 public static partial class PVML
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the pvml prefix.
-    /// </summary>
     public static readonly XNamespace pvml = "urn:schemas-microsoft-com:office:powerpoint";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.shape" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Presentation.InkAnnotationFlag" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName iscomment = pvml + "iscomment";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Presentation.TextData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName textdata = pvml + "textdata";
 }

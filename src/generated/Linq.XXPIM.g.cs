@@ -8,22 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xxpim="http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xxpim="http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020" namespace.</summary>
 public static partial class XXPIM
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xxpim prefix.
-    /// </summary>
     public static readonly XNamespace xxpim = "http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="X.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Excel.Pivot.Xsdboolean" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName implicitMeasureSupport = xxpim + "implicitMeasureSupport";
 }

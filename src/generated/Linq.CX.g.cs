@@ -8,1157 +8,123 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" namespace.</summary>
 public static partial class CX
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the cx prefix.
-    /// </summary>
     public static readonly XNamespace cx = "http://schemas.microsoft.com/office/drawing/2014/chartex";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoLocation" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.address1" />, <see cref="NoNamespace.adminDistrict1" />, <see cref="NoNamespace.adminDistrict2" />, <see cref="NoNamespace.countryRegion" />, <see cref="NoNamespace.isoCountryCode" />, <see cref="NoNamespace.locality" />, <see cref="NoNamespace.postalCode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Address" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName address = cx + "address";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Aggregation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName aggregation = cx + "aggregation";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="externalData" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExternalData.AutoUpdate" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName autoUpdate = cx + "autoUpdate";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="plotArea" />.</item>
-    /// <item>child XML elements: <see cref="catScaling" />, <see cref="extLst" />, <see cref="majorGridlines" />, <see cref="majorTickMarks" />, <see cref="minorGridlines" />, <see cref="minorTickMarks" />, <see cref="numFmt" />, <see cref="spPr" />, <see cref="tickLabels" />, <see cref="title" />, <see cref="txPr" />, <see cref="units" />, <see cref="valScaling" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Axis" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName axis = cx + "axis";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="series" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName axisId = cx + "axisId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoCache" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsdbase64Binary" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName binary = cx + "binary";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="binning" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.BinCountXsdunsignedInt" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName binCount = cx + "binCount";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutPr" />.</item>
-    /// <item>child XML elements: <see cref="binCount" />, <see cref="binSize" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.intervalClosed" />, <see cref="NoNamespace.overflow" />, <see cref="NoNamespace.underflow" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Binning" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName binning = cx + "binning";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="binning" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Xsddouble" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName binSize = cx + "binSize";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.gapWidth" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.CategoryAxisScaling" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName catScaling = cx + "catScaling";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartSpace" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="legend" />, <see cref="plotArea" />, <see cref="title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Chart" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chart = cx + "chart";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartSpace" />.</item>
-    /// <item>child XML elements: <see cref="data" />, <see cref="extLst" />, <see cref="externalData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chartData = cx + "chartData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="chart" />, <see cref="chartData" />, <see cref="clrMapOvr" />, <see cref="extLst" />, <see cref="fmtOvrs" />, <see cref="printSettings" />, <see cref="spPr" />, <see cref="txPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.fallbackImg" />, <see cref="NoNamespace.featureList" />, <see cref="NoNamespace.version" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartSpace" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chartSpace = cx + "chartSpace";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoCache" />.</item>
-    /// <item>child XML elements: <see cref="geoChildEntitiesQueryResults" />, <see cref="geoDataEntityQueryResults" />, <see cref="geoDataPointToEntityQueryResults" />, <see cref="geoLocationQueryResults" />, <see cref="geoParentEntitiesQueryResults" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Clear" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName clear = cx + "clear";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.extraClrScheme" />, <see cref="chartSpace" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.accent1" />, <see cref="NoNamespace.accent2" />, <see cref="NoNamespace.accent3" />, <see cref="NoNamespace.accent4" />, <see cref="NoNamespace.accent5" />, <see cref="NoNamespace.accent6" />, <see cref="NoNamespace.bg1" />, <see cref="NoNamespace.bg2" />, <see cref="NoNamespace.folHlink" />, <see cref="NoNamespace.hlink" />, <see cref="NoNamespace.tx1" />, <see cref="NoNamespace.tx2" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ColorMappingType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName clrMapOvr = cx + "clrMapOvr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="copyrights" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.CopyrightXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName copyright = cx + "copyright";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoData" />.</item>
-    /// <item>child XML elements: <see cref="copyright" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Copyrights" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName copyrights = cx + "copyrights";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartData" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="numDim" />, <see cref="strDim" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Data" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName data = cx + "data";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="series" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataId = cx + "dataId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataLabels" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="numFmt" />, <see cref="separator" />, <see cref="spPr" />, <see cref="txPr" />, <see cref="visibility" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.idx" />, <see cref="NoNamespace.pos" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabel" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataLabel = cx + "dataLabel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataLabels" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.idx" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelHidden" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataLabelHidden = cx + "dataLabelHidden";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="series" />.</item>
-    /// <item>child XML elements: <see cref="dataLabel" />, <see cref="dataLabelHidden" />, <see cref="extLst" />, <see cref="numFmt" />, <see cref="separator" />, <see cref="spPr" />, <see cref="txPr" />, <see cref="visibility" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.pos" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabels" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataLabels = cx + "dataLabels";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="series" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="spPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.idx" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataPoint" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataPt = cx + "dataPt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoChildTypes" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.EntityType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName entityType = cx + "entityType";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="headerFooter" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenFooterXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName evenFooter = cx + "evenFooter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="headerFooter" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.EvenHeaderXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName evenHeader = cx + "evenHeader";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.uri" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Extension2" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ext = cx + "ext";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartData" />.</item>
-    /// <item>XML attributes: <see cref="autoUpdate" />, <see cref="R.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExternalData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName externalData = cx + "externalData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />, <see cref="chart" />, <see cref="chartData" />, <see cref="chartSpace" />, <see cref="data" />, <see cref="dataLabel" />, <see cref="dataLabels" />, <see cref="dataPt" />, <see cref="fmtOvr" />, <see cref="layoutPr" />, <see cref="legend" />, <see cref="majorGridlines" />, <see cref="majorTickMarks" />, <see cref="minorGridlines" />, <see cref="minorTickMarks" />, <see cref="plotArea" />, <see cref="plotAreaRegion" />, <see cref="plotSurface" />, <see cref="series" />, <see cref="tickLabels" />, <see cref="title" />, <see cref="units" />, <see cref="unitsLabel" />.</item>
-    /// <item>child XML elements: <see cref="ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = cx + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="max" />, <see cref="min" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ExtremeValueColorPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extremeValue = cx + "extremeValue";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="numDim" />, <see cref="strDim" />, <see cref="txData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Formula" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName f = cx + "f";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="headerFooter" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstFooterXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName firstFooter = cx + "firstFooter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="headerFooter" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.FirstHeaderXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName firstHeader = cx + "firstHeader";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="fmtOvrs" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="spPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.idx" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverride" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fmtOvr = cx + "fmtOvr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartSpace" />.</item>
-    /// <item>child XML elements: <see cref="fmtOvr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.FormatOverrides" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fmtOvrs = cx + "fmtOvrs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geography" />.</item>
-    /// <item>child XML elements: <see cref="binary" />, <see cref="clear" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.provider" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoCache" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoCache = cx + "geoCache";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoChildEntitiesQueryResult" />.</item>
-    /// <item>child XML elements: <see cref="geoHierarchyEntity" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntities" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoChildEntities = cx + "geoChildEntities";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoChildEntitiesQueryResult" />.</item>
-    /// <item>child XML elements: <see cref="geoChildTypes" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.entityId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQuery" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoChildEntitiesQuery = cx + "geoChildEntitiesQuery";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoChildEntitiesQueryResults" />.</item>
-    /// <item>child XML elements: <see cref="geoChildEntities" />, <see cref="geoChildEntitiesQuery" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResult" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoChildEntitiesQueryResult = cx + "geoChildEntitiesQueryResult";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="clear" />.</item>
-    /// <item>child XML elements: <see cref="geoChildEntitiesQueryResult" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildEntitiesQueryResults" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoChildEntitiesQueryResults = cx + "geoChildEntitiesQueryResults";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoChildEntitiesQuery" />.</item>
-    /// <item>child XML elements: <see cref="entityType" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoChildTypes" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoChildTypes = cx + "geoChildTypes";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoDataEntityQueryResult" />.</item>
-    /// <item>child XML elements: <see cref="copyrights" />, <see cref="geoPolygons" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.east" />, <see cref="NoNamespace.entityId" />, <see cref="NoNamespace.entityName" />, <see cref="NoNamespace.north" />, <see cref="NoNamespace.south" />, <see cref="NoNamespace.west" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoData = cx + "geoData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoDataEntityQueryResult" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.entityId" />, <see cref="NoNamespace.entityType" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQuery" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoDataEntityQuery = cx + "geoDataEntityQuery";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoDataEntityQueryResults" />.</item>
-    /// <item>child XML elements: <see cref="geoData" />, <see cref="geoDataEntityQuery" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResult" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoDataEntityQueryResult = cx + "geoDataEntityQueryResult";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="clear" />.</item>
-    /// <item>child XML elements: <see cref="geoDataEntityQueryResult" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataEntityQueryResults" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoDataEntityQueryResults = cx + "geoDataEntityQueryResults";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoDataPointToEntityQueryResult" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.entityType" />, <see cref="NoNamespace.latitude" />, <see cref="NoNamespace.longitude" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointQuery" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoDataPointQuery = cx + "geoDataPointQuery";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoDataPointToEntityQueryResult" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.entityId" />, <see cref="NoNamespace.entityType" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQuery" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoDataPointToEntityQuery = cx + "geoDataPointToEntityQuery";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoDataPointToEntityQueryResults" />.</item>
-    /// <item>child XML elements: <see cref="geoDataPointQuery" />, <see cref="geoDataPointToEntityQuery" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResult" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoDataPointToEntityQueryResult = cx + "geoDataPointToEntityQueryResult";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="clear" />.</item>
-    /// <item>child XML elements: <see cref="geoDataPointToEntityQueryResult" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoDataPointToEntityQueryResults" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoDataPointToEntityQueryResults = cx + "geoDataPointToEntityQueryResults";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoParentEntitiesQueryResult" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.entityName" />, <see cref="NoNamespace.entityType" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoEntity" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoEntity = cx + "geoEntity";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutPr" />.</item>
-    /// <item>child XML elements: <see cref="geoCache" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.attribution" />, <see cref="NoNamespace.cultureLanguage" />, <see cref="NoNamespace.cultureRegion" />, <see cref="NoNamespace.projectionType" />, <see cref="NoNamespace.viewedRegionType" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Geography" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geography = cx + "geography";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoChildEntities" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.entityId" />, <see cref="NoNamespace.entityName" />, <see cref="NoNamespace.entityType" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoHierarchyEntity" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoHierarchyEntity = cx + "geoHierarchyEntity";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoLocations" />.</item>
-    /// <item>child XML elements: <see cref="address" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.entityName" />, <see cref="NoNamespace.entityType" />, <see cref="NoNamespace.latitude" />, <see cref="NoNamespace.longitude" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoLocation = cx + "geoLocation";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoLocationQueryResult" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.adminDistrict1" />, <see cref="NoNamespace.adminDistrict2" />, <see cref="NoNamespace.countryRegion" />, <see cref="NoNamespace.entityType" />, <see cref="NoNamespace.postalCode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQuery" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoLocationQuery = cx + "geoLocationQuery";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoLocationQueryResults" />.</item>
-    /// <item>child XML elements: <see cref="geoLocationQuery" />, <see cref="geoLocations" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResult" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoLocationQueryResult = cx + "geoLocationQueryResult";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="clear" />.</item>
-    /// <item>child XML elements: <see cref="geoLocationQueryResult" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocationQueryResults" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoLocationQueryResults = cx + "geoLocationQueryResults";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoLocationQueryResult" />.</item>
-    /// <item>child XML elements: <see cref="geoLocation" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoLocations" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoLocations = cx + "geoLocations";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoParentEntitiesQueryResult" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.entityId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQuery" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoParentEntitiesQuery = cx + "geoParentEntitiesQuery";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoParentEntitiesQueryResults" />.</item>
-    /// <item>child XML elements: <see cref="geoEntity" />, <see cref="geoParentEntitiesQuery" />, <see cref="geoParentEntity" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResult" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoParentEntitiesQueryResult = cx + "geoParentEntitiesQueryResult";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="clear" />.</item>
-    /// <item>child XML elements: <see cref="geoParentEntitiesQueryResult" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntitiesQueryResults" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoParentEntitiesQueryResults = cx + "geoParentEntitiesQueryResults";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoParentEntitiesQueryResult" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.entityId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoParentEntity" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoParentEntity = cx + "geoParentEntity";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoPolygons" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.numPoints" />, <see cref="NoNamespace.pcaRings" />, <see cref="NoNamespace.polygonId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygon" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoPolygon = cx + "geoPolygon";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="geoData" />.</item>
-    /// <item>child XML elements: <see cref="geoPolygon" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.GeoPolygons" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName geoPolygons = cx + "geoPolygons";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="printSettings" />.</item>
-    /// <item>child XML elements: <see cref="evenFooter" />, <see cref="evenHeader" />, <see cref="firstFooter" />, <see cref="firstHeader" />, <see cref="oddFooter" />, <see cref="oddHeader" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.alignWithMargins" />, <see cref="NoNamespace.differentFirst" />, <see cref="NoNamespace.differentOddEven" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.HeaderFooter" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName headerFooter = cx + "headerFooter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="subtotals" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.UnsignedIntegerType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName idx = cx + "idx";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="series" />.</item>
-    /// <item>child XML elements: <see cref="aggregation" />, <see cref="binning" />, <see cref="extLst" />, <see cref="geography" />, <see cref="parentLabelLayout" />, <see cref="regionLabelLayout" />, <see cref="statistics" />, <see cref="subtotals" />, <see cref="visibility" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesLayoutProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName layoutPr = cx + "layoutPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chart" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="offset" />, <see cref="spPr" />, <see cref="txPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.align" />, <see cref="NoNamespace.overlay" />, <see cref="NoNamespace.pos" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Legend" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName legend = cx + "legend";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="numDim" />, <see cref="strDim" />.</item>
-    /// <item>child XML elements: <see cref="pt" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.formatCode" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.ptCount" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericLevel" />, <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringLevel" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lvl = cx + "lvl";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MajorGridlinesGridlines" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName majorGridlines = cx + "majorGridlines";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MajorTickMarksTickMarks" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName majorTickMarks = cx + "majorTickMarks";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="valueColorPositions" />.</item>
-    /// <item>child XML elements: <see cref="extremeValue" />, <see cref="number" />, <see cref="percent" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxValueColorEndPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName max = cx + "max";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="valueColors" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MaxColorSolidColorFillProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName maxColor = cx + "maxColor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="valueColorPositions" />.</item>
-    /// <item>child XML elements: <see cref="number" />, <see cref="percent" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorMiddlePosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName mid = cx + "mid";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="valueColors" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MidColorSolidColorFillProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName midColor = cx + "midColor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="valueColorPositions" />.</item>
-    /// <item>child XML elements: <see cref="extremeValue" />, <see cref="number" />, <see cref="percent" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinValueColorEndPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName min = cx + "min";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="valueColors" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinColorSolidColorFillProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName minColor = cx + "minColor";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinorGridlinesGridlines" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName minorGridlines = cx + "minorGridlines";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.MinorTickMarksTickMarks" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName minorTickMarks = cx + "minorTickMarks";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="numDim" />, <see cref="strDim" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NfFormula" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nf = cx + "nf";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="max" />, <see cref="mid" />, <see cref="min" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberColorPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName number = cx + "number";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="data" />.</item>
-    /// <item>child XML elements: <see cref="f" />, <see cref="lvl" />, <see cref="nf" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericDimension" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName numDim = cx + "numDim";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />, <see cref="dataLabel" />, <see cref="dataLabels" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.formatCode" />, <see cref="NoNamespace.sourceLinked" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumberFormat" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName numFmt = cx + "numFmt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="headerFooter" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddFooterXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName oddFooter = cx + "oddFooter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="headerFooter" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.OddHeaderXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName oddHeader = cx + "oddHeader";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="legend" />, <see cref="title" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.left" />, <see cref="NoNamespace.top" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Offset" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName offset = cx + "offset";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="printSettings" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.b" />, <see cref="NoNamespace.footer" />, <see cref="NoNamespace.header" />, <see cref="NoNamespace.l" />, <see cref="NoNamespace.r" />, <see cref="NoNamespace.t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageMargins" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pageMargins = cx + "pageMargins";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="printSettings" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.blackAndWhite" />, <see cref="NoNamespace.copies" />, <see cref="NoNamespace.draft" />, <see cref="NoNamespace.firstPageNumber" />, <see cref="NoNamespace.horizontalDpi" />, <see cref="NoNamespace.orientation" />, <see cref="NoNamespace.paperSize" />, <see cref="NoNamespace.useFirstPageNumber" />, <see cref="NoNamespace.verticalDpi" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PageSetup" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pageSetup = cx + "pageSetup";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ParentLabelLayout" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName parentLabelLayout = cx + "parentLabelLayout";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="max" />, <see cref="mid" />, <see cref="min" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PercentageColorPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName percent = cx + "percent";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chart" />.</item>
-    /// <item>child XML elements: <see cref="axis" />, <see cref="extLst" />, <see cref="plotAreaRegion" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotArea" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName plotArea = cx + "plotArea";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="plotArea" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="plotSurface" />, <see cref="series" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotAreaRegion" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName plotAreaRegion = cx + "plotAreaRegion";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="plotAreaRegion" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="spPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PlotSurface" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName plotSurface = cx + "plotSurface";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="chartSpace" />.</item>
-    /// <item>child XML elements: <see cref="headerFooter" />, <see cref="pageMargins" />, <see cref="pageSetup" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.PrintSettings" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName printSettings = cx + "printSettings";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="lvl" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.idx" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartStringValue" />, <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.NumericValue" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pt = cx + "pt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.RegionLabelLayout" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName regionLabelLayout = cx + "regionLabelLayout";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="tx" />.</item>
-    /// <item>child XML elements: <see cref="A.bodyPr" />, <see cref="A.lstStyle" />, <see cref="A.p" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.RichTextBody" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rich = cx + "rich";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataLabel" />, <see cref="dataLabels" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeparatorXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName separator = cx + "separator";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="plotAreaRegion" />.</item>
-    /// <item>child XML elements: <see cref="axisId" />, <see cref="dataId" />, <see cref="dataLabels" />, <see cref="dataPt" />, <see cref="extLst" />, <see cref="layoutPr" />, <see cref="spPr" />, <see cref="tx" />, <see cref="valueColorPositions" />, <see cref="valueColors" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.formatIdx" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.layoutId" />, <see cref="NoNamespace.ownerIdx" />, <see cref="NoNamespace.uniqueId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Series" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName series = cx + "series";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />, <see cref="chartSpace" />, <see cref="dataLabel" />, <see cref="dataLabels" />, <see cref="dataPt" />, <see cref="fmtOvr" />, <see cref="legend" />, <see cref="majorGridlines" />, <see cref="minorGridlines" />, <see cref="plotArea" />, <see cref="plotSurface" />, <see cref="series" />, <see cref="title" />, <see cref="unitsLabel" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.custGeom" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.ln" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.prstGeom" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.sp3d" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spPr = cx + "spPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.quartileMethod" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Statistics" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName statistics = cx + "statistics";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="data" />.</item>
-    /// <item>child XML elements: <see cref="f" />, <see cref="lvl" />, <see cref="nf" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.StringDimension" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName strDim = cx + "strDim";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutPr" />.</item>
-    /// <item>child XML elements: <see cref="idx" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Subtotals" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName subtotals = cx + "subtotals";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TickLabels" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tickLabels = cx + "tickLabels";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />, <see cref="chart" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="offset" />, <see cref="spPr" />, <see cref="tx" />, <see cref="txPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.align" />, <see cref="NoNamespace.overlay" />, <see cref="NoNamespace.pos" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisTitle" />, <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartTitle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName title = cx + "title";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="series" />, <see cref="title" />, <see cref="unitsLabel" />.</item>
-    /// <item>child XML elements: <see cref="rich" />, <see cref="txData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.Text" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tx = cx + "tx";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="tx" />.</item>
-    /// <item>child XML elements: <see cref="f" />, <see cref="v" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TextData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txData = cx + "txData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />, <see cref="chartSpace" />, <see cref="dataLabel" />, <see cref="dataLabels" />, <see cref="legend" />, <see cref="title" />, <see cref="unitsLabel" />.</item>
-    /// <item>child XML elements: <see cref="A.bodyPr" />, <see cref="A.lstStyle" />, <see cref="A.p" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.TxPrTextBody" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txPr = cx + "txPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="unitsLabel" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.unit" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnits" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName units = cx + "units";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="units" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="spPr" />, <see cref="tx" />, <see cref="txPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.AxisUnitsLabel" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName unitsLabel = cx + "unitsLabel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="txData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.VXsdstring" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName v = cx + "v";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="axis" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.majorUnit" />, <see cref="NoNamespace.max" />, <see cref="NoNamespace.min" />, <see cref="NoNamespace.minorUnit" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueAxisScaling" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName valScaling = cx + "valScaling";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="series" />.</item>
-    /// <item>child XML elements: <see cref="max" />, <see cref="mid" />, <see cref="min" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColorPositions" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName valueColorPositions = cx + "valueColorPositions";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="series" />.</item>
-    /// <item>child XML elements: <see cref="maxColor" />, <see cref="midColor" />, <see cref="minColor" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.ValueColors" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName valueColors = cx + "valueColors";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataLabel" />, <see cref="dataLabels" />, <see cref="layoutPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.categoryName" />, <see cref="NoNamespace.connectorLines" />, <see cref="NoNamespace.meanLine" />, <see cref="NoNamespace.meanMarker" />, <see cref="NoNamespace.nonoutliers" />, <see cref="NoNamespace.outliers" />, <see cref="NoNamespace.seriesName" />, <see cref="NoNamespace.value" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.DataLabelVisibilities" />, <see cref="OfficeOpenXml.Office2016.Drawing.ChartDrawing.SeriesElementVisibilities" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName visibility = cx + "visibility";
 }

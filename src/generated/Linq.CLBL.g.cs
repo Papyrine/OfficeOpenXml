@@ -8,52 +8,13 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:clbl="http://schemas.microsoft.com/office/2020/mipLabelMetadata" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:clbl="http://schemas.microsoft.com/office/2020/mipLabelMetadata" namespace.</summary>
 public static partial class CLBL
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the clbl prefix.
-    /// </summary>
     public static readonly XNamespace clbl = "http://schemas.microsoft.com/office/2020/mipLabelMetadata";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.uri" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationExtension" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ext = clbl + "ext";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="labelList" />.</item>
-    /// <item>child XML elements: <see cref="ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = clbl + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="labelList" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.actionId" />, <see cref="NoNamespace.contentBits" />, <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.method" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.removed" />, <see cref="NoNamespace.setDate" />, <see cref="NoNamespace.siteId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationLabel" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName label = clbl + "label";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="label" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationLabelList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName labelList = clbl + "labelList";
 }

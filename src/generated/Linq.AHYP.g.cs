@@ -8,23 +8,10 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:ahyp="http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:ahyp="http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor" namespace.</summary>
 public static partial class AHYP
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the ahyp prefix.
-    /// </summary>
     public static readonly XNamespace ahyp = "http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Drawing.HyperLinkColor.HyperlinkColor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hlinkClr = ahyp + "hlinkClr";
 }

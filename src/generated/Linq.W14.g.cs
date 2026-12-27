@@ -8,1016 +8,114 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" namespace.</summary>
 public static partial class W14
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the w14 prefix.
-    /// </summary>
     public static readonly XNamespace w14 = "http://schemas.microsoft.com/office/word/2010/wordml";
 
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />, <see cref="shadow" />, <see cref="textOutline" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.Alignment" />, <see cref="OfficeOpenXml.Office2010.Word.Shadow.Alignment" />, <see cref="OfficeOpenXml.Office2010.Word.TextOutlineEffect.Alignment" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName algn = w14 + "algn";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Alpha" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName alpha = w14 + "alpha";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="W.@object" />, <see cref="W.pict" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Wordprocessing.EmbeddedObject.AnchorId" />, <see cref="OfficeOpenXml.Wordprocessing.Picture.AnchorId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName anchorId = w14 + "anchorId";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="lin" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.LinearShadeProperties.Angle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ang = w14 + "ang";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="fillToRect" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.FillToRectangle.Bottom" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName b = w14 + "b";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="textOutline" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.BevelEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bevel = w14 + "bevel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="props3d" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.BevelBottom" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bevelB = w14 + "bevelB";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="props3d" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.BevelTop" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bevelT = w14 + "bevelT";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />, <see cref="shadow" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.BlurRadius" />, <see cref="OfficeOpenXml.Office2010.Word.Shadow.BlurRadius" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName blurRad = w14 + "blurRad";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="contentPart" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.ContentPart.BlackWhiteMode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bwMode = w14 + "bwMode";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="scene3d" />.</item>
-    /// <item>XML attributes: <see cref="prst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Camera" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName camera = w14 + "camera";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="textOutline" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.TextOutlineEffect.CapType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cap = w14 + "cap";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.sdtPr" />.</item>
-    /// <item>child XML elements: <see cref="@checked" />, <see cref="checkedState" />, <see cref="uncheckedState" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.SdtContentCheckBox" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName checkbox = w14 + "checkbox";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="checkbox" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Checked" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName @checked = w14 + "checked";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="checkbox" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.CheckedState" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName checkedState = w14 + "checkedState";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="textOutline" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.TextOutlineEffect.Compound" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cmpd = w14 + "cmpd";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.ContextualAlternatives" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cntxtAlts = w14 + "cntxtAlts";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="A14.cpLocks" />, <see cref="A14.extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.isComment" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvContentPartPr = w14 + "cNvContentPartPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvContentPartPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkHover" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.descr" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPr = w14 + "cNvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="M.deg" />, <see cref="M.den" />, <see cref="M.e" />, <see cref="M.fName" />, <see cref="M.lim" />, <see cref="M.num" />, <see cref="M.oMath" />, <see cref="M.oMathPara" />, <see cref="M.sub" />, <see cref="M.sup" />, <see cref="W.bdo" />, <see cref="W.body" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.docPartBody" />, <see cref="W.endnote" />, <see cref="W.fldSimple" />, <see cref="W.footnote" />, <see cref="W.ftr" />, <see cref="W.hdr" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rPr" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W.tbl" />, <see cref="W.tc" />, <see cref="W.tr" />, <see cref="W.trPr" />, <see cref="W.txbxContent" />, <see cref="conflictDel" />, <see cref="conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="M.acc" />, <see cref="M.bar" />, <see cref="M.borderBox" />, <see cref="M.box" />, <see cref="M.d" />, <see cref="M.eqArr" />, <see cref="M.f" />, <see cref="M.func" />, <see cref="M.groupChr" />, <see cref="M.limLow" />, <see cref="M.limUpp" />, <see cref="M.m_" />, <see cref="M.nary" />, <see cref="M.oMath" />, <see cref="M.oMathPara" />, <see cref="M.phant" />, <see cref="M.r" />, <see cref="M.rad" />, <see cref="M.sPre" />, <see cref="M.sSub" />, <see cref="M.sSubSup" />, <see cref="M.sSup" />, <see cref="W.bdo" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.r" />, <see cref="W.sdt" />, <see cref="conflictDel" />, <see cref="conflictIns" />, <see cref="customXmlConflictDelRangeEnd" />, <see cref="customXmlConflictDelRangeStart" />, <see cref="customXmlConflictInsRangeEnd" />, <see cref="customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.ConflictDeletion" />, <see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName conflictDel = w14 + "conflictDel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="M.deg" />, <see cref="M.den" />, <see cref="M.e" />, <see cref="M.fName" />, <see cref="M.lim" />, <see cref="M.num" />, <see cref="M.oMath" />, <see cref="M.oMathPara" />, <see cref="M.sub" />, <see cref="M.sup" />, <see cref="W.bdo" />, <see cref="W.body" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.docPartBody" />, <see cref="W.endnote" />, <see cref="W.fldSimple" />, <see cref="W.footnote" />, <see cref="W.ftr" />, <see cref="W.hdr" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rPr" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdtContent" />, <see cref="W.tbl" />, <see cref="W.tc" />, <see cref="W.tr" />, <see cref="W.trPr" />, <see cref="W.txbxContent" />, <see cref="conflictDel" />, <see cref="conflictIns" />.</item>
-    /// <item>child XML elements: <see cref="M.acc" />, <see cref="M.bar" />, <see cref="M.borderBox" />, <see cref="M.box" />, <see cref="M.d" />, <see cref="M.eqArr" />, <see cref="M.f" />, <see cref="M.func" />, <see cref="M.groupChr" />, <see cref="M.limLow" />, <see cref="M.limUpp" />, <see cref="M.m_" />, <see cref="M.nary" />, <see cref="M.oMath" />, <see cref="M.oMathPara" />, <see cref="M.phant" />, <see cref="M.r" />, <see cref="M.rad" />, <see cref="M.sPre" />, <see cref="M.sSub" />, <see cref="M.sSubSup" />, <see cref="M.sSup" />, <see cref="W.bdo" />, <see cref="W.bookmarkEnd" />, <see cref="W.bookmarkStart" />, <see cref="W.commentRangeEnd" />, <see cref="W.commentRangeStart" />, <see cref="W.contentPart" />, <see cref="W.customXmlDelRangeEnd" />, <see cref="W.customXmlDelRangeStart" />, <see cref="W.customXmlInsRangeEnd" />, <see cref="W.customXmlInsRangeStart" />, <see cref="W.customXmlMoveFromRangeEnd" />, <see cref="W.customXmlMoveFromRangeStart" />, <see cref="W.customXmlMoveToRangeEnd" />, <see cref="W.customXmlMoveToRangeStart" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveFromRangeEnd" />, <see cref="W.moveFromRangeStart" />, <see cref="W.moveTo" />, <see cref="W.moveToRangeEnd" />, <see cref="W.moveToRangeStart" />, <see cref="W.permEnd" />, <see cref="W.permStart" />, <see cref="W.proofErr" />, <see cref="W.r" />, <see cref="W.sdt" />, <see cref="conflictDel" />, <see cref="conflictIns" />, <see cref="customXmlConflictDelRangeEnd" />, <see cref="customXmlConflictDelRangeStart" />, <see cref="customXmlConflictInsRangeEnd" />, <see cref="customXmlConflictInsRangeStart" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.ConflictInsertion" />, <see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName conflictIns = w14 + "conflictIns";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.settings" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.ConflictMode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName conflictMode = w14 + "conflictMode";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="WPC.wpc_" />, <see cref="WPG.grpSp" />, <see cref="WPG.wgp" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="nvContentPartPr" />, <see cref="xfrm" />.</item>
-    /// <item>XML attributes: <see cref="R.id" />, <see cref="bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.ContentPart" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName contentPart = w14 + "contentPart";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="props3d" />.</item>
-    /// <item>child XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.ContourColor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName contourClr = w14 + "contourClr";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="props3d" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Properties3D.ContourWidth" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName contourW = w14 + "contourW";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="M.deg" />, <see cref="M.den" />, <see cref="M.e" />, <see cref="M.fName" />, <see cref="M.lim" />, <see cref="M.num" />, <see cref="M.oMath" />, <see cref="M.oMathPara" />, <see cref="M.sub" />, <see cref="M.sup" />, <see cref="W.bdo" />, <see cref="W.body" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.docPartBody" />, <see cref="W.endnote" />, <see cref="W.fldSimple" />, <see cref="W.footnote" />, <see cref="W.ftr" />, <see cref="W.hdr" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdt" />, <see cref="W.sdtContent" />, <see cref="W.tbl" />, <see cref="W.tc" />, <see cref="W.tr" />, <see cref="W.txbxContent" />, <see cref="conflictDel" />, <see cref="conflictIns" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName customXmlConflictDelRangeEnd = w14 + "customXmlConflictDelRangeEnd";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="M.deg" />, <see cref="M.den" />, <see cref="M.e" />, <see cref="M.fName" />, <see cref="M.lim" />, <see cref="M.num" />, <see cref="M.oMath" />, <see cref="M.oMathPara" />, <see cref="M.sub" />, <see cref="M.sup" />, <see cref="W.bdo" />, <see cref="W.body" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.docPartBody" />, <see cref="W.endnote" />, <see cref="W.fldSimple" />, <see cref="W.footnote" />, <see cref="W.ftr" />, <see cref="W.hdr" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdt" />, <see cref="W.sdtContent" />, <see cref="W.tbl" />, <see cref="W.tc" />, <see cref="W.tr" />, <see cref="W.txbxContent" />, <see cref="conflictDel" />, <see cref="conflictIns" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName customXmlConflictDelRangeStart = w14 + "customXmlConflictDelRangeStart";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="M.deg" />, <see cref="M.den" />, <see cref="M.e" />, <see cref="M.fName" />, <see cref="M.lim" />, <see cref="M.num" />, <see cref="M.oMath" />, <see cref="M.oMathPara" />, <see cref="M.sub" />, <see cref="M.sup" />, <see cref="W.bdo" />, <see cref="W.body" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.docPartBody" />, <see cref="W.endnote" />, <see cref="W.fldSimple" />, <see cref="W.footnote" />, <see cref="W.ftr" />, <see cref="W.hdr" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdt" />, <see cref="W.sdtContent" />, <see cref="W.tbl" />, <see cref="W.tc" />, <see cref="W.tr" />, <see cref="W.txbxContent" />, <see cref="conflictDel" />, <see cref="conflictIns" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName customXmlConflictInsRangeEnd = w14 + "customXmlConflictInsRangeEnd";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="M.deg" />, <see cref="M.den" />, <see cref="M.e" />, <see cref="M.fName" />, <see cref="M.lim" />, <see cref="M.num" />, <see cref="M.oMath" />, <see cref="M.oMathPara" />, <see cref="M.sub" />, <see cref="M.sup" />, <see cref="W.bdo" />, <see cref="W.body" />, <see cref="W.customXml" />, <see cref="W.del" />, <see cref="W.dir" />, <see cref="W.docPartBody" />, <see cref="W.endnote" />, <see cref="W.fldSimple" />, <see cref="W.footnote" />, <see cref="W.ftr" />, <see cref="W.hdr" />, <see cref="W.hyperlink" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.p" />, <see cref="W.rt" />, <see cref="W.rubyBase" />, <see cref="W.sdt" />, <see cref="W.sdtContent" />, <see cref="W.tbl" />, <see cref="W.tc" />, <see cref="W.tr" />, <see cref="W.txbxContent" />, <see cref="conflictDel" />, <see cref="conflictIns" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName customXmlConflictInsRangeStart = w14 + "customXmlConflictInsRangeStart";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.settings" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DefaultImageDpi" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName defaultImageDpi = w14 + "defaultImageDpi";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="lightRig" />, <see cref="reflection" />, <see cref="shadow" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.LightRig.LightDirectionType" />, <see cref="OfficeOpenXml.Office2010.Word.Reflection.DirectionAngle" />, <see cref="OfficeOpenXml.Office2010.Word.Shadow.DirectionAngle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dir = w14 + "dir";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.settings" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DiscardImageEditingData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName discardImageEditingData = w14 + "discardImageEditingData";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />, <see cref="shadow" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.DistanceFromText" />, <see cref="OfficeOpenXml.Office2010.Word.Shadow.DistanceFromText" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dist = w14 + "dist";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.settings" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.DocumentId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName docId = w14 + "docId";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.EndingOpacity" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName endA = w14 + "endA";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.EndPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName endPos = w14 + "endPos";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="W.sdtPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.EntityPickerEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName entityPicker = w14 + "entityPicker";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contentPart" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.OfficeArtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = w14 + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="props3d" />.</item>
-    /// <item>child XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.ExtrusionColor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extrusionClr = w14 + "extrusionClr";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="props3d" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Properties3D.ExtrusionHeight" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extrusionH = w14 + "extrusionH";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.FadeDirection" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fadeDir = w14 + "fadeDir";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="path" />.</item>
-    /// <item>XML attributes: <see cref="b" />, <see cref="l" />, <see cref="r" />, <see cref="t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.FillToRectangle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fillToRect = w14 + "fillToRect";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>child XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>XML attributes: <see cref="rad" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Glow" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName glow = w14 + "glow";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="textFill" />, <see cref="textOutline" />.</item>
-    /// <item>child XML elements: <see cref="gsLst" />, <see cref="lin" />, <see cref="path" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.GradientFillProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName gradFill = w14 + "gradFill";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="gsLst" />.</item>
-    /// <item>child XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>XML attributes: <see cref="pos" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.GradientStop" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName gs = w14 + "gs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="gradFill" />.</item>
-    /// <item>child XML elements: <see cref="gs" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.GradientStopList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName gsLst = w14 + "gsLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.HueModulation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hueMod = w14 + "hueMod";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="styleSet" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.StyleSet.Id" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName id = w14 + "id";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />, <see cref="shadow" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.HorizontalSkewAngle" />, <see cref="OfficeOpenXml.Office2010.Word.Shadow.HorizontalSkewAngle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName kx = w14 + "kx";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />, <see cref="shadow" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.VerticalSkewAngle" />, <see cref="OfficeOpenXml.Office2010.Word.Shadow.VerticalSkewAngle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ky = w14 + "ky";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="fillToRect" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.FillToRectangle.Left" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName l = w14 + "l";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="rot" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.SphereCoordinates.Lattitude" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lat = w14 + "lat";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Ligatures" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ligatures = w14 + "ligatures";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="scene3d" />.</item>
-    /// <item>child XML elements: <see cref="rot" />.</item>
-    /// <item>XML attributes: <see cref="dir" />, <see cref="rig" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.LightRig" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lightRig = w14 + "lightRig";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="miter" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.LineJoinMiterProperties.Limit" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lim = w14 + "lim";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="gradFill" />.</item>
-    /// <item>XML attributes: <see cref="ang" />, <see cref="scaled" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.LinearShadeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lin = w14 + "lin";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="rot" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.SphereCoordinates.Longitude" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lon = w14 + "lon";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Luminance" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lum = w14 + "lum";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.LuminanceModulation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lumMod = w14 + "lumMod";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.LuminanceOffset" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName lumOff = w14 + "lumOff";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="textOutline" />.</item>
-    /// <item>XML attributes: <see cref="lim" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.LineJoinMiterProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName miter = w14 + "miter";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="textFill" />, <see cref="textOutline" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.NoFillEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName noFill = w14 + "noFill";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="W.p" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Wordprocessing.Paragraph.NoSpellError" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName noSpellErr = w14 + "noSpellErr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.NumberingFormat" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName numForm = w14 + "numForm";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.NumberSpacing" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName numSpacing = w14 + "numSpacing";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contentPart" />.</item>
-    /// <item>child XML elements: <see cref="cNvContentPartPr" />, <see cref="cNvPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvContentPartPr = w14 + "nvContentPartPr";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="W.p" />, <see cref="W.tr" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Wordprocessing.Paragraph.ParagraphId" />, <see cref="OfficeOpenXml.Wordprocessing.TableRow.ParagraphId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName paraId = w14 + "paraId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="gradFill" />.</item>
-    /// <item>child XML elements: <see cref="fillToRect" />.</item>
-    /// <item>XML attributes: <see cref="path" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.PathShadeProperties" />.</item>
-    /// </list>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="path" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.PathShadeProperties.Path" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName path = w14 + "path";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="gs" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.GradientStop.StopPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pos = w14 + "pos";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>child XML elements: <see cref="bevelB" />, <see cref="bevelT" />, <see cref="contourClr" />, <see cref="extrusionClr" />.</item>
-    /// <item>XML attributes: <see cref="contourW" />, <see cref="extrusionH" />, <see cref="prstMaterial" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Properties3D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName props3d = w14 + "props3d";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="camera" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Camera.PresetCameraType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName prst = w14 + "prst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="textOutline" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.PresetLineDashProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName prstDash = w14 + "prstDash";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="props3d" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Properties3D.PresetMaterialType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName prstMaterial = w14 + "prstMaterial";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="fillToRect" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.FillToRectangle.Right" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName r = w14 + "r";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="glow" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Glow.GlowRadius" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rad = w14 + "rad";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>XML attributes: <see cref="algn" />, <see cref="blurRad" />, <see cref="dir" />, <see cref="dist" />, <see cref="endA" />, <see cref="endPos" />, <see cref="fadeDir" />, <see cref="kx" />, <see cref="ky" />, <see cref="stA" />, <see cref="stPos" />, <see cref="sx" />, <see cref="sy" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Reflection" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName reflection = w14 + "reflection";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="rot" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.SphereCoordinates.Revolution" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rev = w14 + "rev";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="lightRig" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.LightRig.LightRigType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rig = w14 + "rig";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="lightRig" />.</item>
-    /// <item>XML attributes: <see cref="lat" />, <see cref="lon" />, <see cref="rev" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.SphereCoordinates" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rot = w14 + "rot";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="textOutline" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.RoundEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName round = w14 + "round";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Saturation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sat = w14 + "sat";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.SaturationModulation" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName satMod = w14 + "satMod";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.SaturationOffset" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName satOff = w14 + "satOff";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="lin" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.LinearShadeProperties.Scaled" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName scaled = w14 + "scaled";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>child XML elements: <see cref="camera" />, <see cref="lightRig" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Scene3D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName scene3d = w14 + "scene3d";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contourClr" />, <see cref="extrusionClr" />, <see cref="glow" />, <see cref="gs" />, <see cref="shadow" />, <see cref="solidFill" />.</item>
-    /// <item>child XML elements: <see cref="alpha" />, <see cref="hueMod" />, <see cref="lum" />, <see cref="lumMod" />, <see cref="lumOff" />, <see cref="sat" />, <see cref="satMod" />, <see cref="satOff" />, <see cref="shade" />, <see cref="tint" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.SchemeColor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName schemeClr = w14 + "schemeClr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Shade" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName shade = w14 + "shade";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>child XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>XML attributes: <see cref="algn" />, <see cref="blurRad" />, <see cref="dir" />, <see cref="dist" />, <see cref="kx" />, <see cref="ky" />, <see cref="sx" />, <see cref="sy" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Shadow" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName shadow = w14 + "shadow";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="textFill" />, <see cref="textOutline" />.</item>
-    /// <item>child XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.SolidColorFillProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName solidFill = w14 + "solidFill";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contourClr" />, <see cref="extrusionClr" />, <see cref="glow" />, <see cref="gs" />, <see cref="shadow" />, <see cref="solidFill" />.</item>
-    /// <item>child XML elements: <see cref="alpha" />, <see cref="hueMod" />, <see cref="lum" />, <see cref="lumMod" />, <see cref="lumOff" />, <see cref="sat" />, <see cref="satMod" />, <see cref="satOff" />, <see cref="shade" />, <see cref="tint" />.</item>
-    /// <item>XML attributes: <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName srgbClr = w14 + "srgbClr";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.StartingOpacity" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName stA = w14 + "stA";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.StartPosition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName stPos = w14 + "stPos";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="stylisticSets" />.</item>
-    /// <item>XML attributes: <see cref="id" />, <see cref="val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.StyleSet" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName styleSet = w14 + "styleSet";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>child XML elements: <see cref="styleSet" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.StylisticSets" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName stylisticSets = w14 + "stylisticSets";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />, <see cref="shadow" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.HorizontalScalingFactor" />, <see cref="OfficeOpenXml.Office2010.Word.Shadow.HorizontalScalingFactor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sx = w14 + "sx";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="reflection" />, <see cref="shadow" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.Reflection.VerticalScalingFactor" />, <see cref="OfficeOpenXml.Office2010.Word.Shadow.VerticalScalingFactor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sy = w14 + "sy";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="fillToRect" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.FillToRectangle.Top" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName t = w14 + "t";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>child XML elements: <see cref="gradFill" />, <see cref="noFill" />, <see cref="solidFill" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.FillTextEffect" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName textFill = w14 + "textFill";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="W.p" />, <see cref="W.tr" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Wordprocessing.Paragraph.TextId" />, <see cref="OfficeOpenXml.Wordprocessing.TableRow.TextId" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName textId = w14 + "textId";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="W.rPr" />.</item>
-    /// <item>child XML elements: <see cref="bevel" />, <see cref="gradFill" />, <see cref="miter" />, <see cref="noFill" />, <see cref="prstDash" />, <see cref="round" />, <see cref="solidFill" />.</item>
-    /// <item>XML attributes: <see cref="algn" />, <see cref="cap" />, <see cref="cmpd" />, <see cref="w" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.TextOutlineEffect" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName textOutline = w14 + "textOutline";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="schemeClr" />, <see cref="srgbClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Tint" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName tint = w14 + "tint";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="checkbox" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.UncheckedState" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName uncheckedState = w14 + "uncheckedState";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="defaultImageDpi" />, <see cref="docId" />, <see cref="hueMod" />, <see cref="ligatures" />, <see cref="numForm" />, <see cref="numSpacing" />, <see cref="prstDash" />, <see cref="schemeClr" />, <see cref="srgbClr" />, <see cref="styleSet" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.DefaultImageDpi.Val" />, <see cref="OfficeOpenXml.Office2010.Word.DocumentId.Val" />, <see cref="OfficeOpenXml.Office2010.Word.HueModulation.Val" />, <see cref="OfficeOpenXml.Office2010.Word.Ligatures.Val" />, <see cref="OfficeOpenXml.Office2010.Word.NumberSpacing.Val" />, <see cref="OfficeOpenXml.Office2010.Word.NumberingFormat.Val" />, <see cref="OfficeOpenXml.Office2010.Word.PresetLineDashProperties.Val" />, <see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex.Val" />, <see cref="OfficeOpenXml.Office2010.Word.SchemeColor.Val" />, <see cref="OfficeOpenXml.Office2010.Word.StyleSet.Val" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName val = w14 + "val";
-
-    /// <remarks>
-    /// <para>As an XML attribute, it:</para>
-    /// <list type="bullet">
-    /// <item>is contained in the following XML elements: <see cref="textOutline" />.</item>
-    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Office2010.Word.TextOutlineEffect.LineWidth" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName w = w14 + "w";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="contentPart" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />, <see cref="A.off" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.flipH" />, <see cref="NoNamespace.flipV" />, <see cref="NoNamespace.rot" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Word.Transform2D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName xfrm = w14 + "xfrm";
 }

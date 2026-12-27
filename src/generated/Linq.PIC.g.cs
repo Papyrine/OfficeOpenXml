@@ -8,77 +8,15 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" namespace.</summary>
 public static partial class PIC
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the pic prefix.
-    /// </summary>
     public static readonly XNamespace pic = "http://schemas.openxmlformats.org/drawingml/2006/picture";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pic_" />.</item>
-    /// <item>child XML elements: <see cref="A.blip" />, <see cref="A.srcRect" />, <see cref="A.stretch" />, <see cref="A.tile" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dpi" />, <see cref="NoNamespace.rotWithShape" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Pictures.BlipFill" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName blipFill = pic + "blipFill";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvPicPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.picLocks" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.preferRelativeResize" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Pictures.NonVisualPictureDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPicPr = pic + "cNvPicPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="nvPicPr" />.</item>
-    /// <item>child XML elements: <see cref="A.extLst" />, <see cref="A.hlinkClick" />, <see cref="A.hlinkHover" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.descr" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.title" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Pictures.NonVisualDrawingProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cNvPr = pic + "cNvPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pic_" />.</item>
-    /// <item>child XML elements: <see cref="cNvPicPr" />, <see cref="cNvPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Pictures.NonVisualPictureProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName nvPicPr = pic + "nvPicPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="WPC.wpc_" />, <see cref="WPG.grpSp" />, <see cref="WPG.wgp" />.</item>
-    /// <item>child XML elements: <see cref="blipFill" />, <see cref="nvPicPr" />, <see cref="spPr" />, <see cref="PIC14.extLst" />, <see cref="PIC14.style" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Pictures.Picture" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pic_ = pic + "pic";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pic_" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.custGeom" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.ln" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.prstGeom" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.sp3d" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Pictures.ShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spPr = pic + "spPr";
 }

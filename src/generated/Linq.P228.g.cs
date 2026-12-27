@@ -8,160 +8,24 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:p228="http://schemas.microsoft.com/office/powerpoint/2022/08/main" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:p228="http://schemas.microsoft.com/office/powerpoint/2022/08/main" namespace.</summary>
 public static partial class P228
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the p228 prefix.
-    /// </summary>
     public static readonly XNamespace p228 = "http://schemas.microsoft.com/office/powerpoint/2022/08/main";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AddEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName add = p228 + "add";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@event" />.</item>
-    /// <item>child XML elements: <see cref="comment" />, <see cref="extLst" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskAnchor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName anchr = p228 + "anchr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AsgnTaskAssignUnassignUser" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName asgn = p228 + "asgn";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.AtrbtnTaskAssignUnassignUser" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName atrbtn = p228 + "atrbtn";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.CommentAnchor" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName comment = p228 + "comment";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@event" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.endDt" />, <see cref="NoNamespace.stDt" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskScheduleEventInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName date = p228 + "date";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="history" />.</item>
-    /// <item>child XML elements: <see cref="add" />, <see cref="anchr" />, <see cref="asgn" />, <see cref="atrbtn" />, <see cref="date" />, <see cref="extLst" />, <see cref="pcntCmplt" />, <see cref="title" />, <see cref="unasgnAll" />, <see cref="undo" />, <see cref="unknown" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.time" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistoryEvent" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName @event = p228 + "event";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="anchr" />, <see cref="@event" />, <see cref="taskDetails" />.</item>
-    /// <item>child XML elements: <see cref="P.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = p228 + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="taskDetails" />.</item>
-    /// <item>child XML elements: <see cref="@event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskHistory" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName history = p228 + "history";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@event" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskProgressEventInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pcntCmplt = p228 + "pcntCmplt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="P.ext" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="history" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.deleted" />, <see cref="NoNamespace.inactive" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskDetails" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName taskDetails = p228 + "taskDetails";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@event" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskTitleEventInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName title = p228 + "title";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.UnasgnAllEmpty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName unasgnAll = p228 + "unasgnAll";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@event" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskUndo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName undo = p228 + "undo";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@event" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskUnknownRecord" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName unknown = p228 + "unknown";
 }

@@ -8,268 +8,34 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:xlrd2="http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:xlrd2="http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2" namespace.</summary>
 public static partial class XLRD2
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the xlrd2 prefix.
-    /// </summary>
     public static readonly XNamespace xlrd2 = "http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="arrayData" />, <see cref="spbArrays" />.</item>
-    /// <item>child XML elements: <see cref="v" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.c" />, <see cref="NoNamespace.count" />, <see cref="NoNamespace.r" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.Array" />, <see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArray" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName a = xlrd2 + "a";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="a" />, <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.ArrayData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName arrayData = xlrd2 + "arrayData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="richStyleSheet" />.</item>
-    /// <item>child XML elements: <see cref="X.dxf" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.Dxfs" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dxfs = xlrd2 + "dxfs";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="arrayData" />, <see cref="global" />, <see cref="richStyleSheet" />, <see cref="rvTypesInfo" />, <see cref="spbArrays" />, <see cref="spbData" />, <see cref="spbStructures" />, <see cref="type" />.</item>
-    /// <item>child XML elements: <see cref="X.ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.ExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = xlrd2 + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="key" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.value" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeReservedKeyFlag" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName flag = xlrd2 + "flag";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rvTypesInfo" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="keyFlags" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueGlobalType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName global = xlrd2 + "global";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="s" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.n" />, <see cref="NoNamespace.t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagKey" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName k = xlrd2 + "k";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="keyFlags" />.</item>
-    /// <item>child XML elements: <see cref="flag" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeReservedKey" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName key = xlrd2 + "key";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="global" />, <see cref="type" />.</item>
-    /// <item>child XML elements: <see cref="key" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypeKeyFlags" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName keyFlags = xlrd2 + "keyFlags";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="richStyleSheet" />.</item>
-    /// <item>child XML elements: <see cref="rPr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName richProperties = xlrd2 + "richProperties";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="richStyleSheet" />.</item>
-    /// <item>child XML elements: <see cref="rSty" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichStyles" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName richStyles = xlrd2 + "richStyles";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="dxfs" />, <see cref="extLst" />, <see cref="richProperties" />, <see cref="richStyles" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichStylesheet" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName richStyleSheet = xlrd2 + "richStyleSheet";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="richProperties" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.n" />, <see cref="NoNamespace.t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichFormatProperty" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rPr = xlrd2 + "rPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rSty" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.i" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichStylePropertyValue" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rpv = xlrd2 + "rpv";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="richStyles" />.</item>
-    /// <item>child XML elements: <see cref="rpv" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.dxfid" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichStyle" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rSty = xlrd2 + "rSty";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="global" />, <see cref="types" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypesInfo" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rvTypesInfo = xlrd2 + "rvTypesInfo";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="spbStructures" />.</item>
-    /// <item>child XML elements: <see cref="k" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructure" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName s = xlrd2 + "s";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="spbData" />.</item>
-    /// <item>child XML elements: <see cref="v" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.s" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBag" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spb = xlrd2 + "spb";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="supportingPropertyBags" />.</item>
-    /// <item>child XML elements: <see cref="a" />, <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spbArrays = xlrd2 + "spbArrays";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="supportingPropertyBags" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="spb" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spbData = xlrd2 + "spbData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="s" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.count" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructures" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spbStructures = xlrd2 + "spbStructures";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>child XML elements: <see cref="spbArrays" />, <see cref="spbData" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBags" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName supportingPropertyBags = xlrd2 + "supportingPropertyBags";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="types" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="keyFlags" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueType" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName type = xlrd2 + "type";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="rvTypesInfo" />.</item>
-    /// <item>child XML elements: <see cref="type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.RichValueTypes" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName types = xlrd2 + "types";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="a" />, <see cref="spb" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.t" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Excel.RichData2.ArrayValue" />, <see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagArrayValue" />, <see cref="OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagValue" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName v = xlrd2 + "v";
 }

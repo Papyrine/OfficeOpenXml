@@ -8,696 +8,75 @@ using System.Xml.Linq;
 
 namespace OfficeOpenXml.Linq;
 
-/// <summary>
-/// Declares XNamespace and XName fields for the xmlns:dgm="http://schemas.openxmlformats.org/drawingml/2006/diagram" namespace.
-/// </summary>
+/// <summary>Declares XNamespace and XName fields for the xmlns:dgm="http://schemas.openxmlformats.org/drawingml/2006/diagram" namespace.</summary>
 public static partial class DGM
 {
-    /// <summary>
-    /// Defines the XML namespace associated with the dgm prefix.
-    /// </summary>
     public static readonly XNamespace dgm = "http://schemas.openxmlformats.org/drawingml/2006/diagram";
 
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="adjLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.idx" />, <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Adjust" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName adj = dgm + "adj";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="shape" />.</item>
-    /// <item>child XML elements: <see cref="adj" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.AdjustList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName adjLst = dgm + "adjLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@else" />, <see cref="forEach" />, <see cref="@if" />, <see cref="layoutNode" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="param" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.rev" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Algorithm" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName alg = dgm + "alg";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="presLayoutVars" />, <see cref="varLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.AnimationLevel" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName animLvl = dgm + "animLvl";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="presLayoutVars" />, <see cref="varLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName animOne = dgm + "animOne";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataModel" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.solidFill" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Background" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bg = dgm + "bg";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="presLayoutVars" />, <see cref="varLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.BulletEnabled" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName bulletEnabled = dgm + "bulletEnabled";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="catLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.pri" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Category" />, <see cref="OfficeOpenXml.Drawing.Diagrams.ColorTransformCategory" />, <see cref="OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategory" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cat = dgm + "cat";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="colorsDef" />, <see cref="colorsDefHdr" />, <see cref="layoutDef" />, <see cref="layoutDefHdr" />, <see cref="styleDef" />, <see cref="styleDefHdr" />.</item>
-    /// <item>child XML elements: <see cref="cat" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.CategoryList" />, <see cref="OfficeOpenXml.Drawing.Diagrams.ColorTransformCategories" />, <see cref="OfficeOpenXml.Drawing.Diagrams.StyleDisplayCategories" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName catLst = dgm + "catLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="presLayoutVars" />, <see cref="varLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chMax = dgm + "chMax";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@else" />, <see cref="forEach" />, <see cref="@if" />, <see cref="layoutNode" />.</item>
-    /// <item>child XML elements: <see cref="@else" />, <see cref="@if" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Choose" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName choose = dgm + "choose";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="presLayoutVars" />, <see cref="varLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName chPref = dgm + "chPref";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutDef" />.</item>
-    /// <item>child XML elements: <see cref="dataModel" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ColorData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName clrData = dgm + "clrData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="catLst" />, <see cref="desc" />, <see cref="extLst" />, <see cref="styleLbl" />, <see cref="title" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.minVer" />, <see cref="NoNamespace.uniqueId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ColorsDefinition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName colorsDef = dgm + "colorsDef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="colorsDefHdrLst" />.</item>
-    /// <item>child XML elements: <see cref="catLst" />, <see cref="desc" />, <see cref="extLst" />, <see cref="title" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.minVer" />, <see cref="NoNamespace.resId" />, <see cref="NoNamespace.uniqueId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ColorsDefinitionHeader" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName colorsDefHdr = dgm + "colorsDefHdr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="colorsDefHdr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ColorsDefinitionHeaderList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName colorsDefHdrLst = dgm + "colorsDefHdrLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="constrLst" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.fact" />, <see cref="NoNamespace.@for" />, <see cref="NoNamespace.forName" />, <see cref="NoNamespace.op" />, <see cref="NoNamespace.ptType" />, <see cref="NoNamespace.refFor" />, <see cref="NoNamespace.refForName" />, <see cref="NoNamespace.refPtType" />, <see cref="NoNamespace.refType" />, <see cref="NoNamespace.type" />, <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Constraint" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName constr = dgm + "constr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@else" />, <see cref="forEach" />, <see cref="@if" />, <see cref="layoutNode" />.</item>
-    /// <item>child XML elements: <see cref="constr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Constraints" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName constrLst = dgm + "constrLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="cxnLst" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.destId" />, <see cref="NoNamespace.destOrd" />, <see cref="NoNamespace.modelId" />, <see cref="NoNamespace.parTransId" />, <see cref="NoNamespace.presId" />, <see cref="NoNamespace.sibTransId" />, <see cref="NoNamespace.srcId" />, <see cref="NoNamespace.srcOrd" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Connection" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cxn = dgm + "cxn";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataModel" />.</item>
-    /// <item>child XML elements: <see cref="cxn" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ConnectionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName cxnLst = dgm + "cxnLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="clrData" />, <see cref="sampData" />, <see cref="styleData" />.</item>
-    /// <item>child XML elements: <see cref="bg" />, <see cref="cxnLst" />, <see cref="extLst" />, <see cref="ptLst" />, <see cref="whole" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.DataModel" />, <see cref="OfficeOpenXml.Drawing.Diagrams.DataModelRoot" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dataModel = dgm + "dataModel";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="colorsDef" />, <see cref="colorsDefHdr" />, <see cref="layoutDef" />, <see cref="layoutDefHdr" />, <see cref="styleDef" />, <see cref="styleDefHdr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.lang" />, <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ColorTransformDescription" />, <see cref="OfficeOpenXml.Drawing.Diagrams.Description" />, <see cref="OfficeOpenXml.Drawing.Diagrams.StyleLabelDescription" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName desc = dgm + "desc";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="presLayoutVars" />, <see cref="varLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Direction" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName dir = dgm + "dir";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.EffectColorList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName effectClrLst = dgm + "effectClrLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="choose" />.</item>
-    /// <item>child XML elements: <see cref="alg" />, <see cref="choose" />, <see cref="constrLst" />, <see cref="extLst" />, <see cref="forEach" />, <see cref="layoutNode" />, <see cref="presOf" />, <see cref="ruleLst" />, <see cref="shape" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.DiagramChooseElse" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName @else = dgm + "else";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="extLst" />.</item>
-    /// <item>child XML elements: <see cref="DGM1611.autoBuNodeInfoLst" />, <see cref="DGM1612.lstStyle" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.uri" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtension" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ext = dgm + "ext";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="alg" />, <see cref="colorsDef" />, <see cref="colorsDefHdr" />, <see cref="constr" />, <see cref="cxn" />, <see cref="dataModel" />, <see cref="@else" />, <see cref="forEach" />, <see cref="@if" />, <see cref="layoutDef" />, <see cref="layoutDefHdr" />, <see cref="layoutNode" />, <see cref="presOf" />, <see cref="pt" />, <see cref="rule" />, <see cref="shape" />, <see cref="styleDef" />, <see cref="styleDefHdr" />, <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.ext" />, <see cref="ext" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList" />, <see cref="OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtensionList" />, <see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" />, <see cref="OfficeOpenXml.Drawing.Diagrams.PtExtensionList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName extLst = dgm + "extLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.FillColorList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName fillClrLst = dgm + "fillClrLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@else" />, <see cref="forEach" />, <see cref="@if" />, <see cref="layoutNode" />.</item>
-    /// <item>child XML elements: <see cref="alg" />, <see cref="choose" />, <see cref="constrLst" />, <see cref="extLst" />, <see cref="forEach" />, <see cref="layoutNode" />, <see cref="presOf" />, <see cref="ruleLst" />, <see cref="shape" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.axis" />, <see cref="NoNamespace.cnt" />, <see cref="NoNamespace.hideLastTrans" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.ptType" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.st" />, <see cref="NoNamespace.step" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ForEach" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName forEach = dgm + "forEach";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="presLayoutVars" />, <see cref="varLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.HierarchyBranch" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName hierBranch = dgm + "hierBranch";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="choose" />.</item>
-    /// <item>child XML elements: <see cref="alg" />, <see cref="choose" />, <see cref="constrLst" />, <see cref="extLst" />, <see cref="forEach" />, <see cref="layoutNode" />, <see cref="presOf" />, <see cref="ruleLst" />, <see cref="shape" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.arg" />, <see cref="NoNamespace.axis" />, <see cref="NoNamespace.cnt" />, <see cref="NoNamespace.func" />, <see cref="NoNamespace.hideLastTrans" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.op" />, <see cref="NoNamespace.ptType" />, <see cref="NoNamespace.st" />, <see cref="NoNamespace.step" />, <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.DiagramChooseIf" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName @if = dgm + "if";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="catLst" />, <see cref="clrData" />, <see cref="desc" />, <see cref="extLst" />, <see cref="layoutNode" />, <see cref="sampData" />, <see cref="styleData" />, <see cref="title" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.defStyle" />, <see cref="NoNamespace.minVer" />, <see cref="NoNamespace.uniqueId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.LayoutDefinition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName layoutDef = dgm + "layoutDef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="layoutDefHdrLst" />.</item>
-    /// <item>child XML elements: <see cref="catLst" />, <see cref="desc" />, <see cref="extLst" />, <see cref="title" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.defStyle" />, <see cref="NoNamespace.minVer" />, <see cref="NoNamespace.resId" />, <see cref="NoNamespace.uniqueId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.LayoutDefinitionHeader" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName layoutDefHdr = dgm + "layoutDefHdr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="layoutDefHdr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.LayoutDefinitionHeaderList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName layoutDefHdrLst = dgm + "layoutDefHdrLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@else" />, <see cref="forEach" />, <see cref="@if" />, <see cref="layoutDef" />, <see cref="layoutNode" />.</item>
-    /// <item>child XML elements: <see cref="alg" />, <see cref="choose" />, <see cref="constrLst" />, <see cref="extLst" />, <see cref="forEach" />, <see cref="layoutNode" />, <see cref="presOf" />, <see cref="ruleLst" />, <see cref="shape" />, <see cref="varLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.chOrder" />, <see cref="NoNamespace.moveWith" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.styleLbl" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.LayoutNode" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName layoutNode = dgm + "layoutNode";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.LineColorList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName linClrLst = dgm + "linClrLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="presLayoutVars" />, <see cref="varLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.OrganizationChart" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName orgChart = dgm + "orgChart";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="alg" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.type" />, <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Parameter" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName param = dgm + "param";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="prSet" />.</item>
-    /// <item>child XML elements: <see cref="animLvl" />, <see cref="animOne" />, <see cref="bulletEnabled" />, <see cref="chMax" />, <see cref="chPref" />, <see cref="dir" />, <see cref="hierBranch" />, <see cref="orgChart" />, <see cref="resizeHandles" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.PresentationLayoutVariables" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName presLayoutVars = dgm + "presLayoutVars";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@else" />, <see cref="forEach" />, <see cref="@if" />, <see cref="layoutNode" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.axis" />, <see cref="NoNamespace.cnt" />, <see cref="NoNamespace.hideLastTrans" />, <see cref="NoNamespace.ptType" />, <see cref="NoNamespace.st" />, <see cref="NoNamespace.step" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.PresentationOf" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName presOf = dgm + "presOf";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pt" />.</item>
-    /// <item>child XML elements: <see cref="presLayoutVars" />, <see cref="style" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.coherent3DOff" />, <see cref="NoNamespace.csCatId" />, <see cref="NoNamespace.csTypeId" />, <see cref="NoNamespace.custAng" />, <see cref="NoNamespace.custFlipHor" />, <see cref="NoNamespace.custFlipVert" />, <see cref="NoNamespace.custLinFactNeighborX" />, <see cref="NoNamespace.custLinFactNeighborY" />, <see cref="NoNamespace.custLinFactX" />, <see cref="NoNamespace.custLinFactY" />, <see cref="NoNamespace.custRadScaleInc" />, <see cref="NoNamespace.custRadScaleRad" />, <see cref="NoNamespace.custScaleX" />, <see cref="NoNamespace.custScaleY" />, <see cref="NoNamespace.custSzX" />, <see cref="NoNamespace.custSzY" />, <see cref="NoNamespace.custT" />, <see cref="NoNamespace.loCatId" />, <see cref="NoNamespace.loTypeId" />, <see cref="NoNamespace.phldr" />, <see cref="NoNamespace.phldrT" />, <see cref="NoNamespace.presAssocID" />, <see cref="NoNamespace.presName" />, <see cref="NoNamespace.presStyleCnt" />, <see cref="NoNamespace.presStyleIdx" />, <see cref="NoNamespace.presStyleLbl" />, <see cref="NoNamespace.qsCatId" />, <see cref="NoNamespace.qsTypeId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.PropertySet" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName prSet = dgm + "prSet";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ptLst" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />, <see cref="prSet" />, <see cref="spPr" />, <see cref="t" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.cxnId" />, <see cref="NoNamespace.modelId" />, <see cref="NoNamespace.type" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Point" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName pt = dgm + "pt";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataModel" />.</item>
-    /// <item>child XML elements: <see cref="pt" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.PointList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ptLst = dgm + "ptLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>XML attributes: <see cref="R.cs" />, <see cref="R.dm" />, <see cref="R.lo" />, <see cref="R.qs" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.RelationshipIds" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName relIds = dgm + "relIds";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="presLayoutVars" />, <see cref="varLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ResizeHandles" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName resizeHandles = dgm + "resizeHandles";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="ruleLst" />.</item>
-    /// <item>child XML elements: <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.fact" />, <see cref="NoNamespace.@for" />, <see cref="NoNamespace.forName" />, <see cref="NoNamespace.max" />, <see cref="NoNamespace.ptType" />, <see cref="NoNamespace.type" />, <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Rule" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName rule = dgm + "rule";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@else" />, <see cref="forEach" />, <see cref="@if" />, <see cref="layoutNode" />.</item>
-    /// <item>child XML elements: <see cref="rule" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.RuleList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName ruleLst = dgm + "ruleLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutDef" />.</item>
-    /// <item>child XML elements: <see cref="dataModel" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.SampleData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sampData = dgm + "sampData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="styleDef" />, <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.backdrop" />, <see cref="A.camera" />, <see cref="A.extLst" />, <see cref="A.lightRig" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Scene3D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName scene3d = dgm + "scene3d";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="@else" />, <see cref="forEach" />, <see cref="@if" />, <see cref="layoutNode" />.</item>
-    /// <item>child XML elements: <see cref="adjLst" />, <see cref="extLst" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.blipPhldr" />, <see cref="NoNamespace.hideGeom" />, <see cref="NoNamespace.lkTxEntry" />, <see cref="NoNamespace.rot" />, <see cref="NoNamespace.type" />, <see cref="NoNamespace.zOrderOff" />, <see cref="R.blip" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Shape" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName shape = dgm + "shape";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.bevelB" />, <see cref="A.bevelT" />, <see cref="A.contourClr" />, <see cref="A.extLst" />, <see cref="A.extrusionClr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.contourW" />, <see cref="NoNamespace.extrusionH" />, <see cref="NoNamespace.prstMaterial" />, <see cref="NoNamespace.z" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Shape3D" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName sp3d = dgm + "sp3d";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pt" />.</item>
-    /// <item>child XML elements: <see cref="A.blipFill" />, <see cref="A.custGeom" />, <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.extLst" />, <see cref="A.gradFill" />, <see cref="A.grpFill" />, <see cref="A.ln" />, <see cref="A.noFill" />, <see cref="A.pattFill" />, <see cref="A.prstGeom" />, <see cref="A.scene3d" />, <see cref="A.solidFill" />, <see cref="A.sp3d" />, <see cref="A.xfrm" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.bwMode" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ShapeProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName spPr = dgm + "spPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="prSet" />, <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.effectRef" />, <see cref="A.fillRef" />, <see cref="A.fontRef" />, <see cref="A.lnRef" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Style" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName style = dgm + "style";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutDef" />.</item>
-    /// <item>child XML elements: <see cref="dataModel" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.StyleData" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName styleData = dgm + "styleData";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="catLst" />, <see cref="desc" />, <see cref="extLst" />, <see cref="scene3d" />, <see cref="styleLbl" />, <see cref="title" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.minVer" />, <see cref="NoNamespace.uniqueId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.StyleDefinition" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName styleDef = dgm + "styleDef";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="styleDefHdrLst" />.</item>
-    /// <item>child XML elements: <see cref="catLst" />, <see cref="desc" />, <see cref="extLst" />, <see cref="title" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.minVer" />, <see cref="NoNamespace.resId" />, <see cref="NoNamespace.uniqueId" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.StyleDefinitionHeader" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName styleDefHdr = dgm + "styleDefHdr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
-    /// <item>child XML elements: <see cref="styleDefHdr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.StyleDefinitionHeaderList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName styleDefHdrLst = dgm + "styleDefHdrLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="colorsDef" />, <see cref="styleDef" />.</item>
-    /// <item>child XML elements: <see cref="effectClrLst" />, <see cref="extLst" />, <see cref="fillClrLst" />, <see cref="linClrLst" />, <see cref="scene3d" />, <see cref="sp3d" />, <see cref="style" />, <see cref="txEffectClrLst" />, <see cref="txFillClrLst" />, <see cref="txLinClrLst" />, <see cref="txPr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.name" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ColorTransformStyleLabel" />, <see cref="OfficeOpenXml.Drawing.Diagrams.StyleLabel" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName styleLbl = dgm + "styleLbl";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="pt" />.</item>
-    /// <item>child XML elements: <see cref="A.bodyPr" />, <see cref="A.lstStyle" />, <see cref="A.p" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.TextBody" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName t = dgm + "t";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="colorsDef" />, <see cref="colorsDefHdr" />, <see cref="layoutDef" />, <see cref="layoutDefHdr" />, <see cref="styleDef" />, <see cref="styleDefHdr" />.</item>
-    /// <item>XML attributes: <see cref="NoNamespace.lang" />, <see cref="NoNamespace.val" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.ColorDefinitionTitle" />, <see cref="OfficeOpenXml.Drawing.Diagrams.StyleDefinitionTitle" />, <see cref="OfficeOpenXml.Drawing.Diagrams.Title" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName title = dgm + "title";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.TextEffectColorList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txEffectClrLst = dgm + "txEffectClrLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.TextFillColorList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txFillClrLst = dgm + "txFillClrLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.hslClr" />, <see cref="A.prstClr" />, <see cref="A.schemeClr" />, <see cref="A.scrgbClr" />, <see cref="A.srgbClr" />, <see cref="A.sysClr" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.TextLineColorList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txLinClrLst = dgm + "txLinClrLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="styleLbl" />.</item>
-    /// <item>child XML elements: <see cref="A.flatTx" />, <see cref="A.sp3d" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.TextProperties" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName txPr = dgm + "txPr";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="layoutNode" />.</item>
-    /// <item>child XML elements: <see cref="animLvl" />, <see cref="animOne" />, <see cref="bulletEnabled" />, <see cref="chMax" />, <see cref="chPref" />, <see cref="dir" />, <see cref="hierBranch" />, <see cref="orgChart" />, <see cref="resizeHandles" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.VariableList" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName varLst = dgm + "varLst";
-
-    /// <remarks>
-    /// <para>As an XML element:</para>
-    /// <list type="bullet">
-    /// <item>parent XML elements: <see cref="dataModel" />.</item>
-    /// <item>child XML elements: <see cref="A.effectDag" />, <see cref="A.effectLst" />, <see cref="A.ln" />.</item>
-    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.Diagrams.Whole" />.</item>
-    /// </list>
-    /// </remarks>
     public static readonly XName whole = dgm + "whole";
 }
