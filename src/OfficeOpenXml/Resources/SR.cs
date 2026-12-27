@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Globalization;
-
 static class SR
 {
     public static string Format(string str, params object?[] args) => string.Format(CultureInfo.CurrentCulture, str, args);

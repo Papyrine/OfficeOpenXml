@@ -1,5 +1,4 @@
 using System.Buffers;
-using System.Globalization;
 using System.IO.Compression;
 using OfficeOpenXml.Spreadsheet;
 using Row = OfficeOpenXml.Spreadsheet.Row;

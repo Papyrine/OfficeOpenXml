@@ -87,17 +87,16 @@ class AnnotationsFeature
             }
             else
             {
-                for (var i = 0; i < annotations.Length; i++)
+                foreach (var annotation in annotations)
                 {
-                    var obj = annotations[i];
-                    if (obj is null)
+                    if (annotation is null)
                     {
                         break;
                     }
 
-                    if (type.GetTypeInfo().IsAssignableFrom(obj.GetType().GetTypeInfo()))
+                    if (type.GetTypeInfo().IsAssignableFrom(annotation.GetType().GetTypeInfo()))
                     {
-                        return obj;
+                        return annotation;
                     }
                 }
             }
@@ -149,17 +148,16 @@ class AnnotationsFeature
             }
             else
             {
-                for (var i = 0; i < annotations.Length; i++)
+                foreach (var annotation in annotations)
                 {
-                    var obj = annotations[i];
-                    if (obj is null)
+                    if (annotation is null)
                     {
                         break;
                     }
 
-                    if (type.GetTypeInfo().IsAssignableFrom(obj.GetType().GetTypeInfo()))
+                    if (type.GetTypeInfo().IsAssignableFrom(annotation.GetType().GetTypeInfo()))
                     {
-                        yield return obj;
+                        yield return annotation;
                     }
                 }
             }

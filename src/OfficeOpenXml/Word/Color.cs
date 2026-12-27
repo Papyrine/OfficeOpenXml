@@ -1,5 +1,3 @@
-using System.Globalization;
-
 #if NET
 using Characters = System.ReadOnlySpan<char>;
 #else

@@ -1,4 +1,3 @@
-using System.Globalization;
 using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 

@@ -1,8 +1,6 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Globalization;
-
 /// <summary>
 /// The styles that <see cref="System.Xml.XmlConvert"/> parses numbers with, together with
 /// <see cref="NumberFormatInfo.InvariantInfo"/>. With these, <c>TryParse</c> accepts exactly what the matching

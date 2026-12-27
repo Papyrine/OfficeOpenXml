@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Globalization;
-
 namespace OfficeOpenXml;
 
 /// <summary>
@@ -217,19 +215,18 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         ElementInsertingEvent(newChild);
 
         var prevNode = LastChild;
-        var nextNode = newChild;
 
         if (prevNode is null)
         {
-            nextNode.Next = nextNode;
+            newChild.Next = newChild;
         }
         else
         {
-            nextNode.Next = prevNode.Next;
-            prevNode.Next = nextNode;
+            newChild.Next = prevNode.Next;
+            prevNode.Next = newChild;
         }
 
-        lastChild = nextNode;
+        lastChild = newChild;
 
         ClearChildIndex();
         newChild.Parent = this;
@@ -267,20 +264,17 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
 
         ElementInsertingEvent(newChild);
 
-        var nextNode = newChild;
-        var prevNode = referenceChild;
-
-        if (prevNode == lastChild)
+        if (referenceChild == lastChild)
         {
-            nextNode.Next = prevNode.Next;
-            prevNode.Next = nextNode;
-            lastChild = nextNode;
+            newChild.Next = referenceChild.Next;
+            referenceChild.Next = newChild;
+            lastChild = newChild;
         }
         else
         {
-            var next = prevNode.Next;
-            nextNode.Next = next;
-            prevNode.Next = nextNode;
+            var next = referenceChild.Next;
+            newChild.Next = next;
+            referenceChild.Next = newChild;
         }
 
         ClearChildIndex();
@@ -319,30 +313,27 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
 
         ElementInsertingEvent(newChild);
 
-        var prevNode = newChild;
-        var nextNode = referenceChild;
-
-        if (nextNode == FirstChild)
+        if (referenceChild == FirstChild)
         {
             if (lastChild is null)
             {
                 throw new InvalidOperationException();
             }
 
-            prevNode.Next = nextNode;
-            lastChild.Next = prevNode;
+            newChild.Next = referenceChild;
+            lastChild.Next = newChild;
         }
         else
         {
-            var previousSibling = nextNode.PreviousSibling();
+            var previousSibling = referenceChild.PreviousSibling();
 
             if (previousSibling is null)
             {
                 throw new InvalidOperationException();
             }
 
-            prevNode.Next = nextNode;
-            previousSibling.Next = prevNode;
+            newChild.Next = referenceChild;
+            previousSibling.Next = newChild;
         }
 
         ClearChildIndex();
