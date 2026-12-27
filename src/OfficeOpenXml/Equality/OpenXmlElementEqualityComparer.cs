@@ -219,9 +219,9 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
             hc.Add(obj.MCAttributes);
         }
 
-        for (var i = 0; i < obj.ParsedState.Attributes.Length; i++)
+        foreach (var attribute in obj.ParsedState.Attributes)
         {
-            if (obj.ParsedState.Attributes[i].Value is { } value)
+            if (attribute.Value is { } value)
             {
                 hc.Add(AttributeValueHashCode(value));
             }

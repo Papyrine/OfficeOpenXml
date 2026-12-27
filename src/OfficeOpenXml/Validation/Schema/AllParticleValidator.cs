@@ -179,14 +179,14 @@ class AllParticleValidator : CompositeParticleValidator
                 {
                     // more than one occurs of a child.
                     errorInfo = validationContext.ComposeSchemaValidationError(element, child, "Sch_AllElement", child.XmlQualifiedName.ToString());
-                    validationContext.AddError(errorInfo);
                 }
                 else
                 {
                     expectedChildren = GetExpectedChildrenMessage(element, particleMatchInfo.ExpectedChildren);
                     errorInfo = validationContext.ComposeSchemaValidationError(element, child, "Sch_InvalidElementContentExpectingComplex", child.XmlQualifiedName.ToString(), expectedChildren);
-                    validationContext.AddError(errorInfo);
                 }
+
+                validationContext.AddError(errorInfo);
 
                 break;
         }

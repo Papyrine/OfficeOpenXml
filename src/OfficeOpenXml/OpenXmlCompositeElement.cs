@@ -226,14 +226,14 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         if (prevNode is null)
         {
             nextNode.Next = nextNode;
-            lastChild = nextNode;
         }
         else
         {
             nextNode.Next = prevNode.Next;
             prevNode.Next = nextNode;
-            lastChild = nextNode;
         }
+
+        lastChild = nextNode;
 
         ClearChildIndex();
         newChild.Parent = this;
@@ -440,14 +440,13 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             throw new InvalidOperationException(ExceptionMessages.ElementIsNotChild);
         }
 
-        var removedElement = oldChild;
         var last = lastChild;
 
-        ElementRemovingEvent(removedElement);
+        ElementRemovingEvent(oldChild);
 
-        if (removedElement == FirstChild)
+        if (oldChild == FirstChild)
         {
-            if (removedElement == lastChild)
+            if (oldChild == lastChild)
             {
                 lastChild = null;
             }
@@ -458,45 +457,45 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
                     throw new InvalidOperationException();
                 }
 
-                var nextNode = removedElement.Next;
+                var nextNode = oldChild.Next;
                 last.Next = nextNode;
             }
         }
-        else if (removedElement == lastChild)
+        else if (oldChild == lastChild)
         {
-            var prevNode = removedElement.PreviousSibling();
+            var prevNode = oldChild.PreviousSibling();
 
             if (prevNode is null)
             {
                 throw new InvalidOperationException();
             }
 
-            var next = removedElement.Next;
+            var next = oldChild.Next;
             prevNode.Next = next;
             lastChild = prevNode;
         }
         else
         {
-            var prevNode = removedElement.PreviousSibling();
+            var prevNode = oldChild.PreviousSibling();
 
             if (prevNode is null)
             {
                 throw new InvalidOperationException();
             }
 
-            var next = removedElement.Next;
+            var next = oldChild.Next;
 
             prevNode.Next = next;
         }
 
-        removedElement.Next = null;
-        removedElement.Parent = null;
+        oldChild.Next = null;
+        oldChild.Parent = null;
         ClearChildIndex();
         MarkChanged();
 
-        ElementRemovedEvent(removedElement);
+        ElementRemovedEvent(oldChild);
 
-        return removedElement;
+        return oldChild;
     }
 
     /// <summary>
@@ -894,13 +893,13 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         if (lastChild is null)
         {
             node.Next = node;
-            lastChild = node;
         }
         else
         {
             node.Next = lastChild.Next;
             lastChild.Next = node;
-            lastChild = node;
         }
+
+        lastChild = node;
     }
 }

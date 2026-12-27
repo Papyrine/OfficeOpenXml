@@ -1,5 +1,3 @@
-using System.Reflection;
-
 namespace OfficeOpenXml.Linq.Tests;
 
 public class NameFieldTests

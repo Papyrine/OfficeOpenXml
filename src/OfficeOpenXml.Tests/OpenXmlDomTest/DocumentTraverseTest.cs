@@ -78,13 +78,13 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
                 if (root.FirstChild == element)
                 {
                     await Assert.That(root.FirstChild.IsBefore(element)).IsFalse().Because("Expect: False <> Actual: True");
-                    await Assert.That(root.FirstChild.IsAfter(element)).IsFalse().Because("Expect: False <> Actual: True");
                 }
                 else
                 {
                     await Assert.That(root.FirstChild!.IsBefore(element)).IsTrue().Because("Expect: True <> Actual: False");
-                    await Assert.That(root.FirstChild.IsAfter(element)).IsFalse().Because("Expect: False <> Actual: True");
                 }
+
+                await Assert.That(root.FirstChild.IsAfter(element)).IsFalse().Because("Expect: False <> Actual: True");
             }
 
             foreach (var element in root.Elements())
@@ -92,13 +92,13 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
                 if (element == root.LastChild)
                 {
                     await Assert.That(root.LastChild.IsAfter(element)).IsFalse().Because("Expect: False <> Actual: True");
-                    await Assert.That(root.LastChild.IsBefore(element)).IsFalse().Because("Expect: False <> Actual: True");
                 }
                 else
                 {
                     await Assert.That(root.LastChild!.IsAfter(element)).IsTrue().Because("Expect: True <> Actual: False");
-                    await Assert.That(root.LastChild.IsBefore(element)).IsFalse().Because("Expect: False <> Actual: True");
                 }
+
+                await Assert.That(root.LastChild.IsBefore(element)).IsFalse().Because("Expect: False <> Actual: True");
             }
         }
     }
