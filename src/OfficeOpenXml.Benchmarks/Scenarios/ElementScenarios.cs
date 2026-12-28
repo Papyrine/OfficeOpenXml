@@ -1,9 +1,13 @@
 #if UPSTREAM
 using DocumentFormat.OpenXml.Wordprocessing;
 using Cell = DocumentFormat.OpenXml.Spreadsheet.Cell;
+using Row = DocumentFormat.OpenXml.Spreadsheet.Row;
+using SheetData = DocumentFormat.OpenXml.Spreadsheet.SheetData;
 #else
 using OfficeOpenXml.Wordprocessing;
 using Cell = OfficeOpenXml.Spreadsheet.Cell;
+using Row = OfficeOpenXml.Spreadsheet.Row;
+using SheetData = OfficeOpenXml.Spreadsheet.SheetData;
 #endif
 
 namespace OfficeOpenXml.Benchmarks;
@@ -16,6 +20,8 @@ public class ElementScenarios
 {
     RunProperties runProperties = null!;
     Body manyParagraphs = null!;
+    Body formattedParagraphs = null!;
+    SheetData sheetData = null!;
 
     [GlobalSetup]
     public void Setup()
@@ -26,6 +32,21 @@ public class ElementScenarios
         for (var index = 0; index < 1_000; index++)
         {
             manyParagraphs.AppendChild(new Paragraph());
+        }
+
+        formattedParagraphs = BuildParagraphs();
+        sheetData = new();
+
+        for (var rowIndex = 0; rowIndex < 1_000; rowIndex++)
+        {
+            var row = new Row();
+
+            for (var index = 0; index < 10; index++)
+            {
+                row.AppendChild(BuildCell());
+            }
+
+            sheetData.AppendChild(row);
         }
     }
 
@@ -122,6 +143,49 @@ public class ElementScenarios
     [Benchmark]
     public void WriteParagraphs()
     {
+        var body = BuildParagraphs();
+
+        using var writer = XmlWriter.Create(Stream.Null);
+        body.WriteTo(writer);
+    }
+
+    /// <summary>
+    /// Finds the 10,000 cells of a sheet, which has 21,000 elements.
+    /// </summary>
+    [Benchmark]
+    public int DescendantsOfSheet()
+    {
+        var count = 0;
+
+        foreach (var cell in sheetData.Descendants<Cell>())
+        {
+            count++;
+        }
+
+        return count;
+    }
+
+    /// <summary>
+    /// Finds the two runs of each of 100 paragraphs, which have seven elements each.
+    /// </summary>
+    [Benchmark]
+    public int DescendantsOfParagraphs()
+    {
+        var count = 0;
+
+        foreach (var paragraph in formattedParagraphs.ChildElements)
+        {
+            foreach (var run in paragraph.Descendants<Run>())
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    static Body BuildParagraphs()
+    {
         var body = new Body();
 
         for (var index = 0; index < 100; index++)
@@ -134,7 +198,6 @@ public class ElementScenarios
                     new Run(new Text("Plain"))));
         }
 
-        using var writer = XmlWriter.Create(Stream.Null);
-        body.WriteTo(writer);
+        return body;
     }
 }
