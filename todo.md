@@ -130,14 +130,12 @@ How to measure, for the next change:
 - [ ] **Performance on net472.** All comparisons with upstream used net10.0. `docs/Differences.md` names two reasons why net472 can be different. The benchmarks project only targets net11.0, so it needs net472 as well.
 - [ ] **An async reader ([#2075], [#1910]).** Neither can be ported. [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. Needs its own design, if anyone needs it.
 - [ ] **Why the whole generator gained less than its stages.** Low priority, because it only affects building this repository. `302ae0aa` made the stages about 34 ms faster together, but a full run only 16 ms (from 196 to 181 ms). It may be garbage collection. Those were measured on .NET 10 with an older compiler, so measure both versions again: `--filter "*Generator*"`.
-
 - [ ] **`ElementParticle.TryMatchOnce` looks the wrong way round.** Lowest priority, seen while profiling Morph. In `Validation/Schema/ElementParticle.cs` it reports a match when the types are different, where `TryMatch` below it reports one when they are the same. Nothing was found that calls it on an `ElementParticle`, so it may never run. Not checked: whether upstream has the same. Fix it, or make it throw.
 
 ## 6. Dependencies
 
 Dependabot is paused here, so these don't arrive on their own.
 
-- [ ] ProjectDefaults 1.0.196. It turns PGO off for test projects, and server GC on, which `OfficeOpenXml.Tests` already has. With PGO off, the tests took 13.4 and 13.0 s, where it was 19.5 and 15.4 s. The project doesn't need its own `ServerGarbageCollection` then.
 - [ ] The 11.0 versions of `Microsoft.Bcl.Memory`, `System.Collections.Immutable` and `System.Text.Json` ([#2158]). Not yet. The generator is built with the last two, so it then asks for version 11.0.0.0 of them, and a compiler only has that when it runs on .NET 11. Tried with 11.0.1 on 2026-12-25:
   - The library still built, because the SDK in `global.json` runs its compiler on .NET 11.
   - The generator tests failed on both frameworks, on net10.0 with `FileNotFoundException: System.Text.Json, Version=11.0.0.0`. They would have to run on net11.0, or reference the packages themselves. They run on net11.0 now, so that is worth trying again.
@@ -145,6 +143,7 @@ Dependabot is paused here, so these don't arrive on their own.
   - Rider 2026.3.2 comes with .NET 10.0.15. Not checked which runtime it runs generators on.
 - [ ] `Microsoft.CodeAnalysis.CSharp` 5.13.0 and later, once `global.json` asks for an SDK that has that compiler. With SDK 11.0.101, which has 5.12.0, the build fails with `CS9057`.
 - [ ] BenchmarkDotNet 0.16.0, once it is released. The benchmarks use preview 2, which they need for .NET 11. Then check whether `OfficeOpenXml.Benchmarks.csproj` still needs its references to `Microsoft.Bcl.AsyncInterfaces` and `Microsoft.CodeAnalysis.CSharp`.
+- [ ] ProjectDefaults 1.0.196. It turns PGO off for test projects, and server GC on, which `OfficeOpenXml.Tests` already has. With PGO off, the tests took 13.4 and 13.0 s, where it was 19.5 and 15.4 s. The project doesn't need its own `ServerGarbageCollection` then.
 - [ ] Turn Dependabot back on. It was only paused until the fork had settled.
   - Remove the two `open-pull-requests-limit: 0` lines from `.github/dependabot.yml`, and the parts for things that are no longer here: `github/gh-aw-actions`, `coverlet.*`, `Microsoft.NET.Test.Sdk` and `Microsoft.Testing.Extensions.*`.
   - Turn on Dependabot security updates in the settings of the repository.
