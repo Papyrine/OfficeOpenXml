@@ -3137,8 +3137,8 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
             var children = new List<OpenXmlElement>();
             var acb = WrapEachChildWithChoice_NoFallback(host, children);
-            var firstChoice = acb.FirstOrDefault(_ => _ is AlternateContentChoice) as AlternateContentChoice;
-            firstChoice!.Requires = string.Empty;
+            var firstChoice = acb.OfType<AlternateContentChoice>().First();
+            firstChoice.Requires = string.Empty;
             firstChoice.SetRequires(unknownElement11.Prefix);
             firstChoice.AddNamespaceDeclaration(unknownElement11.Prefix, unknownElement11.NamespaceUri);
             firstChoice.AppendChild(unknownElement11);
@@ -3182,8 +3182,8 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
             var children = new List<OpenXmlElement>();
             var acb = WrapEachChildWithChoice_NoFallback(host, children);
-            var firstChoice = acb.FirstOrDefault(_ => _ is AlternateContentChoice) as AlternateContentChoice;
-            firstChoice!.Requires = string.Empty;
+            var firstChoice = acb.OfType<AlternateContentChoice>().First();
+            firstChoice.Requires = string.Empty;
             firstChoice.SetRequires(unknownElement11.Prefix);
             firstChoice.AddNamespaceDeclaration(unknownElement11.Prefix, unknownElement11.NamespaceUri);
             firstChoice.AppendChild(unknownElement11);

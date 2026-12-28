@@ -136,13 +136,13 @@ public class OpenXmlCompositeElementTest
         await Assert.That(drawing.FirstChild.FirstChild!.FirstChild).IsTypeOf<Drawing.GraphicData>();
         await Assert.That(drawing.FirstChild.FirstChild.FirstChild!.FirstChild).IsTypeOf<Drawing.LockedCanvas.LockedCanvas>();
 
-        var lockedCanvas = drawing.FirstChild.FirstChild.FirstChild.FirstChild as Drawing.LockedCanvas.LockedCanvas;
+        var lockedCanvas = (Drawing.LockedCanvas.LockedCanvas) drawing.FirstChild.FirstChild.FirstChild.FirstChild!;
 
-        await Assert.That(lockedCanvas!.FirstChild!.FirstChild!.FirstChild!.FirstChild!.FirstChild).IsTypeOf<Drawing.Run>();
+        await Assert.That(lockedCanvas.FirstChild!.FirstChild!.FirstChild!.FirstChild!.FirstChild).IsTypeOf<Drawing.Run>();
 
-        var run = lockedCanvas.FirstChild.FirstChild.FirstChild.FirstChild.FirstChild as Drawing.Run;
+        var run = (Drawing.Run) lockedCanvas.FirstChild.FirstChild.FirstChild.FirstChild.FirstChild!;
 
-        await Assert.That(run!.Text!.Text).IsEqualTo("Text in drawing.");
+        await Assert.That(run.Text!.Text).IsEqualTo("Text in drawing.");
         await Assert.That(run.InnerText).IsEqualTo("Text in drawing.");
         await Assert.That(lockedCanvas.InnerText).IsEqualTo("Text in drawing.");
         await Assert.That(drawing.InnerText).IsEqualTo("Text in drawing.");

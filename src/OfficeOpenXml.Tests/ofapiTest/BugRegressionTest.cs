@@ -694,10 +694,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
 
         using var stream = GetStream(TestFiles.Animation, true);
         using var doc = PresentationDocument.Open(stream, true, s);
-        var sp = doc.PresentationPart!.GetPartById("rId4") as SlidePart;
-        var t = sp!.Slide!.ChildElements[2] as Transition;
+        var sp = (SlidePart) doc.PresentationPart!.GetPartById("rId4");
+        var t = (Transition) sp.Slide!.ChildElements[2];
 
-        await Assert.That(t!.ExtendedAttributes).IsEmpty();
+        await Assert.That(t.ExtendedAttributes).IsEmpty();
         await Assert.That(t.NamespaceDeclarations).HasSingleItem();
     }
 

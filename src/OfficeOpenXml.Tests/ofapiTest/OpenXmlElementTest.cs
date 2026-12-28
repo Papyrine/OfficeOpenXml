@@ -882,9 +882,9 @@ public class OpenXmlElementTest
     {
         var xml = """<document xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><body a:b="2" xmlns:a="http://a"/></document>""";
         var node = new Document(xml);
-        var nod1 = node.Clone() as Document;
+        var nod1 = (Document) node.Clone();
 
-        await Assert.That(nod1!.ExtendedAttributes.Count()).IsEqualTo(node.ExtendedAttributes.Count());
+        await Assert.That(nod1.ExtendedAttributes.Count()).IsEqualTo(node.ExtendedAttributes.Count());
         await Assert.That(nod1.OuterXml).IsEqualTo(node.OuterXml);
         await Assert.That(nod1.Body!.OuterXml).IsEqualTo(node.Body!.OuterXml);
     }
@@ -920,14 +920,14 @@ public class OpenXmlElementTest
         await Assert.That(t1.InnerXml).IsEqualTo("Run Text.");
         await Assert.That(t1.OuterXml).IsEqualTo("""<w:t xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">Run Text.</w:t>""");
 
-        var t2 = t1.NextSibling() as Text;
-        await Assert.That(((OpenXmlMiscNode) t2!.ShadowElement!.FirstChild!).XmlNodeType).IsEqualTo(XmlNodeType.Comment);
+        var t2 = (Text) t1.NextSibling()!;
+        await Assert.That(((OpenXmlMiscNode) t2.ShadowElement!.FirstChild!).XmlNodeType).IsEqualTo(XmlNodeType.Comment);
         await Assert.That(t2.Text).IsEqualTo("Text 2");
         await Assert.That(t2.InnerXml).IsEqualTo("<!-- comments is ok -->Text 2");
         await Assert.That(t2.OuterXml).IsEqualTo("""<w:t xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><!-- comments is ok -->Text 2</w:t>""");
 
-        var t3 = t2.NextSibling() as Text;
-        await Assert.That(((OpenXmlMiscNode) t3!.ShadowElement!.FirstChild!).XmlNodeType).IsEqualTo(XmlNodeType.Text);
+        var t3 = (Text) t2.NextSibling()!;
+        await Assert.That(((OpenXmlMiscNode) t3.ShadowElement!.FirstChild!).XmlNodeType).IsEqualTo(XmlNodeType.Text);
         await Assert.That(((OpenXmlUnknownElement) t3.ShadowElement.LastChild!).LocalName).IsEqualTo("invalidElement");
         await Assert.That(t3.Text).IsEqualTo("Text 3.");
         await Assert.That(t3.InnerXml).IsEqualTo("Text 3.<invalidElement />");
@@ -935,8 +935,8 @@ public class OpenXmlElementTest
 
         // bug #725597
         var run = new Run("""<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:t xml:space="preserve"><w:rFonts w:hint="eastAsia" /></w:t></w:r>""");
-        var text = run.FirstChild as Text;
-        await Assert.That(text!.InnerXml).IsEqualTo("""<w:rFonts w:hint="eastAsia" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""");
+        var text = (Text) run.FirstChild!;
+        await Assert.That(text.InnerXml).IsEqualTo("""<w:rFonts w:hint="eastAsia" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" />""");
         await Assert.That(text.OuterXml).IsEqualTo("""<w:t xml:space="preserve" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:hint="eastAsia" /></w:t>""");
     }
 

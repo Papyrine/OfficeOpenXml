@@ -64,9 +64,9 @@ public class SlicerTestEntities
         // Change CrossFilter attribute value of TableSlicerCache. Set value is ShowItemsWithNoData.
         tableSlicerCache3.CrossFilter = X14.SlicerCacheCrossFilterValues.ShowItemsWithNoData;
 
-        var newTableSlicerCache1 = tableSlicerCache1.Clone() as X15.TableSlicerCache;
-        var newTableSlicerCache2 = tableSlicerCache2.Clone() as X15.TableSlicerCache;
-        var newTableSlicerCache3 = tableSlicerCache3.Clone() as X15.TableSlicerCache;
+        var newTableSlicerCache1 = (X15.TableSlicerCache) tableSlicerCache1.Clone();
+        var newTableSlicerCache2 = (X15.TableSlicerCache) tableSlicerCache2.Clone();
+        var newTableSlicerCache3 = (X15.TableSlicerCache) tableSlicerCache3.Clone();
 
         // Remove the existing Extension, to set the new Extension.
         slicerCachePart1.RootElement.Descendants<SlicerCacheDefinitionExtension>().Single().Remove();

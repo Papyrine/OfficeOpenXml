@@ -3,6 +3,11 @@
 
 using static TestUtility;
 
+#if NET
+using Spreadsheet = OfficeOpenXml.Spreadsheet;
+using Wordprocessing = OfficeOpenXml.Wordprocessing;
+#endif
+
 public class ElementLookupTests
 {
     /// <summary>

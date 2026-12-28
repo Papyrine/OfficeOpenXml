@@ -21,18 +21,18 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
         await Assert.That(themeFromPart.Name!.HasValue).IsTrue();
         await Assert.That(themeFromPart.Name.Value).IsEqualTo("Office Theme");
 
-        var hClone = themeFromPart.CloneNode(false) as Dr.Theme;
+        var hClone = (Dr.Theme) themeFromPart.CloneNode(false);
 
         foreach (var ao in themeFromPart.GetAttributes())
         {
-            var ac = hClone!.GetAttribute(ao.LocalName, ao.NamespaceUri);
+            var ac = hClone.GetAttribute(ao.LocalName, ao.NamespaceUri);
 
             await Assert.That(ao.Value).IsEqualTo(ac.Value);
         }
 
-        var dClone = themeFromPart.CloneNode(true) as Dr.Theme;
+        var dClone = (Dr.Theme) themeFromPart.CloneNode(true);
 
-        await Assert.That(xThemeFromFile.Compare(dClone!.ToXElement())).IsTrue();
+        await Assert.That(xThemeFromFile.Compare(dClone.ToXElement())).IsTrue();
         await Assert.That(theme.LocalName).IsEqualTo("theme");
         await Assert.That(themePart.Theme!.ThemePart).IsSameReferenceAs(themePart);
     }

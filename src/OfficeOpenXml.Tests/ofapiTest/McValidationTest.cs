@@ -72,8 +72,8 @@ public class McValidationTest
         log.Validate(ac);
         ac.LastChild.RemoveAttribute(langAttribute.LocalName, langAttribute.NamespaceUri);
 
-        var choice1 = ac.FirstChild as AlternateContentChoice;
-        choice1!.Requires = "o17 o15";
+        var choice1 = (AlternateContentChoice) ac.FirstChild!;
+        choice1.Requires = "o17 o15";
         log.Validate(ac);
 
         choice1.Requires = null;

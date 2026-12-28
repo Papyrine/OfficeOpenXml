@@ -435,8 +435,8 @@ public class OpenXmlSimpleValueTest2
         var target5 = new TrueFalseValue(target3);
         await Assert.That(target5.Value).IsFalse();
 
-        var target6 = target5.Clone() as TrueFalseValue;
-        await Assert.That((bool)target6!).IsFalse();
+        var target6 = (TrueFalseValue) target5.Clone();
+        await Assert.That((bool) target6).IsFalse();
     }
 
     /// <summary>
@@ -607,7 +607,7 @@ public class OpenXmlSimpleValueTest2
         await Assert.That((bool)b.Val).IsFalse();
 
         var sd =
-            new OfficeOpenXml.Vml.Office.ShapeDefaults
+            new Vml.Office.ShapeDefaults
             {
                 BeFilled = true
             };
@@ -623,7 +623,7 @@ public class OpenXmlSimpleValueTest2
         h.Switch.InnerText = string.Empty;
         await Assert.That((bool)h.Switch).IsFalse();
 
-        var p = new OfficeOpenXml.Vml.Office.Proxy
+        var p = new Vml.Office.Proxy
         {
             Start = true
         };

@@ -4,17 +4,17 @@
 public static class OpenXmlElementExtensions
 {
     /// <summary> Set event handler on pass-in element's OpenXmlElementContext.</summary>
-    /// <param name="e">current element</param>
+    /// <param name="element">current element</param>
     /// <param name="handler">event handler to be hooked on</param>
     /// <returns>current element with event handlers hooked</returns>
-    public static OpenXmlElement? SetEventHandler(this OpenXmlElement? e, Func<OpenXmlElement, OpenXmlElement?> attachHandlerTo)
+    public static OpenXmlElement? SetEventHandler(this OpenXmlElement? element, Func<OpenXmlElement, OpenXmlElement?> attachHandlerTo)
     {
-        if (e is null)
+        if (element is null)
         {
             return null;
         }
 
-        return attachHandlerTo(e);
+        return attachHandlerTo(element);
     }
 
     /// <summary>

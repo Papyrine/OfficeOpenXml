@@ -86,8 +86,8 @@ public class CustomXmlElementTest
         await Assert.That(((SdtAlias) sdt.ChildElements[0].ChildElements[0]).Val!.Value).IsEqualTo("SDT1");
 
         // set
-        var contentRun = sdt.ChildElements[1] as SdtContentBlock;
-        contentRun!.Append(new Paragraph());
+        var contentRun = (SdtContentBlock) sdt.ChildElements[1];
+        contentRun.Append(new Paragraph());
 
         await Assert.That(contentRun.ChildElements.Last().GetType()).IsEqualTo(typeof(Paragraph));
     }

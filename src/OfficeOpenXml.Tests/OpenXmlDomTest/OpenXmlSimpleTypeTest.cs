@@ -298,7 +298,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
         await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
-        string? val = oxObj as OpenXmlSimpleType;
+        string? val = (OpenXmlSimpleType) oxObj;
         await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{nameof(OpenXmlSimpleType)} operator result {val} does NOT equal to expected {expectedValue}.");
     }
     #endregion StringValue
@@ -378,7 +378,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
         await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
-        string? val = oxObj as OpenXmlSimpleType;
+        string? val = (OpenXmlSimpleType) oxObj;
         await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{nameof(OpenXmlSimpleType)} operator result {val} does NOT equal to expected {expectedValue}.");
     }
     #endregion Base64BinaryValue
@@ -458,7 +458,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
         await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
-        string? val = oxObj as OpenXmlSimpleType;
+        string? val = (OpenXmlSimpleType) oxObj;
         await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{nameof(OpenXmlSimpleType)} operator result {val} does NOT equal to expected {expectedValue}.");
     }
     #endregion HexBinaryValue

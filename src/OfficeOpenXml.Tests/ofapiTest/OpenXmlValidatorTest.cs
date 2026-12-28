@@ -2972,8 +2972,8 @@ public class OpenXmlValidatorTest
         """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" mc:Ignorable="w14"><w:body><w:p w:rsidR="00A35C47" w14:paraId="017B6C57" w14:editId="32F17AD3" /></w:body></w:document>""";
 
         var element = new Document(xml);
-        var p = element.Body!.FirstChild as Wordprocessing.Paragraph;
-        await Assert.That(p!.ParagraphId).IsNull(); // the w14:paraId in the xml has different namespace than expected.
+        var p = (Wordprocessing.Paragraph) element.Body!.FirstChild!;
+        await Assert.That(p.ParagraphId).IsNull(); // the w14:paraId in the xml has different namespace than expected.
         await Assert.That(element.OuterXml).IsEqualTo(xml);
 
         // set a O14 paraId
@@ -2995,8 +2995,8 @@ public class OpenXmlValidatorTest
 
         var outerxml = element.OuterXml;
         var newElement = new Document(outerxml);
-        p = newElement.Body!.FirstChild as Wordprocessing.Paragraph;
-        await Assert.That(p!.TextId).IsNull();
+        p = (Wordprocessing.Paragraph) newElement.Body!.FirstChild!;
+        await Assert.That(p.TextId).IsNull();
         await Assert.That(p.ParagraphId).IsNotNull();
 
         actual = O12Validator.Validate(newElement);

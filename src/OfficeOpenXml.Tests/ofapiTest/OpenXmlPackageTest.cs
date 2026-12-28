@@ -697,8 +697,8 @@ public class OpenXmlPackageTest
             var slidePart1 = testDocument.PresentationPart!.SlideParts.First();
             await Assert.That(slidePart1.DataPartReferenceRelationships).HasSingleItem();
             await Assert.That(slidePart1.DataPartReferenceRelationships.First()).IsTypeOf<MediaReferenceRelationship>();
-            var mediaReference = slidePart1.DataPartReferenceRelationships.First() as MediaReferenceRelationship;
-            await Assert.That(mediaReference!.Container).IsSameReferenceAs(slidePart1);
+            var mediaReference = (MediaReferenceRelationship) slidePart1.DataPartReferenceRelationships.First();
+            await Assert.That(mediaReference.Container).IsSameReferenceAs(slidePart1);
 
             var slidePart2 = testDocument.PresentationPart.SlideParts.ElementAt(1);
             await Assert.That(slidePart2.DataPartReferenceRelationships.Count()).IsEqualTo(2);
@@ -741,8 +741,8 @@ public class OpenXmlPackageTest
             var slidePart1 = testDocument.PresentationPart!.SlideParts.First();
             await Assert.That(slidePart1.DataPartReferenceRelationships).HasSingleItem();
             await Assert.That(slidePart1.DataPartReferenceRelationships.First()).IsTypeOf<AudioReferenceRelationship>();
-            var audioReference = slidePart1.DataPartReferenceRelationships.First() as AudioReferenceRelationship;
-            await Assert.That(audioReference!.Container).IsSameReferenceAs(slidePart1);
+            var audioReference = (AudioReferenceRelationship) slidePart1.DataPartReferenceRelationships.First();
+            await Assert.That(audioReference.Container).IsSameReferenceAs(slidePart1);
 
             var slidePart2 = testDocument.PresentationPart.SlideParts.ElementAt(1);
             await Assert.That(slidePart2.DataPartReferenceRelationships).HasSingleItem();

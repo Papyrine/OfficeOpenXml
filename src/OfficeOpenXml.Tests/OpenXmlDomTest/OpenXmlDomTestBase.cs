@@ -2048,8 +2048,8 @@ public class OpenXmlDomTestBase
             Assert.Fail("Annotation retrieved is different from the one added.");
         }
 
-        var resultArray = hostElement.Annotation(typeof(OpenXmlElement[])) as OpenXmlElement[];
-        if (!resultArray!.SequenceEqual(hostElement.Elements()))
+        var resultArray = (OpenXmlElement[]) hostElement.Annotation(typeof(OpenXmlElement[]))!;
+        if (!resultArray.SequenceEqual(hostElement.Elements()))
         {
             Assert.Fail("Annotation of array retrieved is different from the one added.");
         }

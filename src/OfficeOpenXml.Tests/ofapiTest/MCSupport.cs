@@ -422,10 +422,10 @@ public class MCSupport
         {
             OpenXmlPart target = testDocument.MainDocumentPart!;
             var root = target.RootElement;
-            var sdt = root!.FirstChild!.FirstChild as SdtBlock;
+            var sdt = (SdtBlock) root!.FirstChild!.FirstChild!;
 
-            var alias = sdt!.SdtProperties!.FirstChild as SdtAlias;
-            await Assert.That(alias!.Val!.Value).IsEqualTo("SDT1");
+            var alias = (SdtAlias) sdt.SdtProperties!.FirstChild!;
+            await Assert.That(alias.Val!.Value).IsEqualTo("SDT1");
             alias.Val.Value = "newsdt";
         }
 
@@ -436,10 +436,10 @@ public class MCSupport
         {
             OpenXmlPart target = testDocument.MainDocumentPart!;
             var root = target.RootElement;
-            var sdt = root!.FirstChild!.FirstChild as SdtBlock;
+            var sdt = (SdtBlock) root!.FirstChild!.FirstChild!;
 
-            var alias = sdt!.SdtProperties!.FirstChild as SdtAlias;
-            await Assert.That(alias!.Val!.Value).IsEqualTo("newsdt");
+            var alias = (SdtAlias) sdt.SdtProperties!.FirstChild!;
+            await Assert.That(alias.Val!.Value).IsEqualTo("newsdt");
         }
     }
 
