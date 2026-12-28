@@ -5,6 +5,7 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 ## 0.4.0
 
 - Attributes with another name or value in ISO Strict are only translated when they are strict. In text, as in `new Indentation(xml)` or `InnerXml`, and with `OpenXmlReader`, `w:left` of an indentation used to end up in `Start` and was written as `w:start`. It is in `Left` now.
+- Adding a part with a relationship ID that is already in use now always throws an `ArgumentException`. When a link, an external relationship or media had the ID, the part was lost when the document was closed, and no error said so. `AddImagePart`, `AddPart`, `CreateRelationshipToPart` and `AddExtendedPart` didn't check for other parts either.
 - Using anything in `OfficeOpenXml.Linq.P188`, the names of the elements of modern PowerPoint comments, no longer throws a `TypeInitializationException`.
 - Copying a null `Base64BinaryValue` with `new Base64BinaryValue(source)` now throws, as the other simple types do. It gave an empty value before.
 - A parameter that isn't marked as nullable is no longer checked for null. The compiler already warns about passing null to it when nullable is enabled, so enable that. Without it, null usually causes a `NullReferenceException` where it was an `ArgumentNullException`, or an `InvalidOperationException` when a null simple type such as `BooleanValue` is converted to its value. It can also go unnoticed until later.

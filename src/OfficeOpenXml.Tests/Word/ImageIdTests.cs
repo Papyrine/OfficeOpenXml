@@ -97,11 +97,13 @@ public class ImageIdTests
 
         document.Body.Section.AddHeader()
             .AddParagraph(_ => _.AppendElement(new W.Run(ForeignDrawing(7))));
-        AddImagePart(document.MainPart.HeaderParts.Single(), "rImage1", png);
 
         document.Body.AddParagraph("Noted.")
             .AddFootnote(document, _ => _.AddParagraph().AppendElement(new W.Run(ForeignDrawing(4))));
-        AddImagePart(document.MainPart.FootnotesPart!, "rImage1", png);
+
+        // Both got the image of the main part with their drawing, under the id that it refers to
+        await Assert.That(document.MainPart.HeaderParts.Single().Parts.Single().RelationshipId).IsEqualTo("rImage1");
+        await Assert.That(document.MainPart.FootnotesPart!.Parts.Single().RelationshipId).IsEqualTo("rImage1");
 
         var paragraph = document.Body.AddParagraph();
         paragraph.AddImage(document, png);
@@ -113,7 +115,7 @@ public class ImageIdTests
 
     // A picture's drawing as another library would write it: built by this one in a document of
     // its own, so it is a real one, with its id set to whatever the test needs. It points at
-    // rImage1, which the test adds to the part the drawing lands in.
+    // rImage1, which the test adds to the main part.
     static W.Drawing ForeignDrawing(uint id)
     {
         using var source = WDocument.Create();
@@ -126,17 +128,10 @@ public class ImageIdTests
         return drawing;
     }
 
-    static void AddImagePart(OpenXmlPartContainer container, string id, byte[] png)
+    static void AddImagePart(MainDocumentPart main, string id, byte[] png)
     {
-        var part = container switch
-        {
-            MainDocumentPart main => main.AddImagePart(ImagePartType.Png, id),
-            HeaderPart header => header.AddImagePart(ImagePartType.Png, id),
-            FootnotesPart footnotes => footnotes.AddImagePart(ImagePartType.Png, id),
-            _ => throw new ArgumentOutOfRangeException(nameof(container))
-        };
         using var stream = new MemoryStream(png);
-        part.FeedData(stream);
+        main.AddImagePart(ImagePartType.Png, id).FeedData(stream);
     }
 
     static List<string> ImagePartIds(byte[] bytes)

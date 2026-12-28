@@ -32,11 +32,8 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open.
+[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open. One case of a fixed bug is left, found on 2026-12-25.
 
-- [ ] **A part with the ID of a link is lost.** `mainPart.AddNewPart<ImagePart>("image/png", "rId5")` works when a hyperlink already has the ID `rId5`, but the relationship isn't created. The image is there until the document is closed, and is gone when it is opened again. No error says so. Reproduced on net11.0 on 2026-12-28, with this library and with upstream's 3.5.1.
-  - `Add` in `Packaging/PartRelationshipsFeature.cs` only creates the relationship when no other has the ID. `AddNewPart` throws when another part has it, but doesn't look at links, external relationships and media.
-  - Suggested: throw for those too, where `OpenXmlPartContainer.cs` throws `RelationshipIdConflict` now.
 - [ ] **A clone with an older compatibility level gets made-up link targets.** Lowest priority. When a relationship has a target that can't be read as a URI, such as `mailto:one@`, the library replaces it with `rewritten://` and a GUID while the document is open, and puts it back before the document is written. `Clone` with `CompatibilityLevel.Version_2_20` in its `OpenSettings` writes the made-up address to the clone, where it stays. Only checked on net10.0, with commit `d5ca3f2c`.
   - A package with that level doesn't replace such targets: `UseDefaultBehaviorAndLockBuilder` in `Builder/OpenXmlPackageBuilderExtensions.cs` only calls `EnableUriHandling` from 3.0. It can't open a document that has one either, which throws an `OpenXmlPackageException`. So the clone can't be given the target while it is open.
   - Throwing when such a link is added to it may be the answer. `Created` in `Packaging/PackageUriHandlingExtensions.cs` is where a package that does replace them is told about a replaced target that it is given.
@@ -200,26 +197,6 @@ using P = OfficeOpenXml.Presentation;
 using S = OfficeOpenXml.Spreadsheet;
 
 const string assets = "C:/Code/OfficeOpenXml/src/OfficeOpenXml.Tests.Assets/assets";
-```
-
-### A part with the ID of a link is lost
-
-```cs
-var stream = new MemoryStream();
-using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-{
-    var main = document.AddMainDocumentPart();
-    main.Document = new(new Body());
-    main.AddHyperlinkRelationship(new("https://example.com"), true, "rId5");
-    var image = main.AddNewPart<ImagePart>("image/png", "rId5");
-    image.FeedData(new MemoryStream([1, 2, 3]));
-}
-
-stream.Position = 0;
-using var opened = WordprocessingDocument.Open(stream, false);
-Console.WriteLine(opened.MainDocumentPart!.ImageParts.Count());
-// Now: 0
-// Should be: 1, or an exception from AddNewPart
 ```
 
 ### A clone with an older compatibility level gets made-up link targets

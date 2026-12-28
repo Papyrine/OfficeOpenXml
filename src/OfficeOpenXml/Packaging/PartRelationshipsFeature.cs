@@ -25,15 +25,12 @@ sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
             loaded.Add(part.Uri, part);
         }
 
-        if (id is null || !owner.Relationships.Contains(id))
-        {
-            var relationship = owner.Relationships.Create(part.Uri, TargetMode.Internal, part.RelationshipType, id);
-            id = relationship.Id;
-        }
+        // Throws when something has the ID, but the part was created then. So callers check before that.
+        var relationship = owner.Relationships.Create(part.Uri, TargetMode.Internal, part.RelationshipType, id);
 
         Events?.OnChange(part, EventType.Creating);
 
-        RelationshipMap[id] = part;
+        RelationshipMap[relationship.Id] = part;
 
         Events?.OnChange(part, EventType.Created);
     }

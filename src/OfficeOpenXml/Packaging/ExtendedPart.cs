@@ -65,6 +65,7 @@ public class ExtendedPart : OpenXmlPart
     internal override void InitPart(OpenXmlPart newPart, string contentType, string? id)
     {
         ThrowIfObjectDisposed();
+        ThrowIfIdIsUsed(id, nameof(id));
 
         if (contentType.Length == 0)
         {

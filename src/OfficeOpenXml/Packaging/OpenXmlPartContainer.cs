@@ -418,7 +418,7 @@ public abstract class OpenXmlPartContainer
     /// <param name="newRelationshipId">The new relationship ID of the part.</param>
     /// <returns>The old relationship ID of the part.</returns>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part does not exist under this part.</exception>
-    /// <exception cref="ArgumentException">Thrown when the specified relationship id is already used by another part.</exception>
+    /// <exception cref="ArgumentException">Thrown when another relationship has the ID.</exception>
     public string ChangeIdOfPart(OpenXmlPart part, string newRelationshipId)
     {
         ThrowIfObjectDisposed();
@@ -428,15 +428,12 @@ public abstract class OpenXmlPartContainer
             throw new ArgumentException("Relationship must have a value", nameof(newRelationshipId));
         }
 
+        ThrowIfIdIsUsed(newRelationshipId, nameof(newRelationshipId));
+
         var oldId = default(string);
 
         foreach (var idPartPair in ChildrenRelationshipParts)
         {
-            if (idPartPair.Key == newRelationshipId)
-            {
-                throw new ArgumentException(ExceptionMessages.RelationshipIdConflict, nameof(newRelationshipId));
-            }
-
             if (idPartPair.Value == part)
             {
                 if (oldId is not null)
@@ -485,6 +482,7 @@ public abstract class OpenXmlPartContainer
     /// <returns>The part added to the document. This is different from the passed in part.</returns>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is not allowed to be added.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when one instance of same type part already exists and multiple instances of that type are not allowed.</exception>
+    /// <exception cref="ArgumentException">Thrown when another relationship has the ID.</exception>
     public virtual T AddPart<T>(T part, string id)
         where T : OpenXmlPart => (T)AddPartFrom(part, id);
 
@@ -518,6 +516,7 @@ public abstract class OpenXmlPartContainer
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is no allowed to be added.</exception>
     /// <exception cref="OpenXmlPackageException">Thrown when one instance of same type part already exists and multiple instance of that type is not allowed.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the <paramref name="targetPart"/> and this part are not in the same OpenXmlPackage.</exception>
+    /// <exception cref="ArgumentException">Thrown when another relationship has the ID.</exception>
     public string CreateRelationshipToPart(OpenXmlPart targetPart, string id)
     {
         if (!IsInSamePackage(targetPart))
@@ -549,6 +548,7 @@ public abstract class OpenXmlPartContainer
     /// <param name="id">The relationship id.</param>
     /// <returns>The added part.</returns>
     /// <exception cref="OpenXmlPackageException">When the part is not allowed to be referenced by this part.</exception>
+    /// <exception cref="ArgumentException">Thrown when another relationship has the ID.</exception>
     public T AddNewPart<T>(string id)
         where T : OpenXmlPart, IFixedContentTypePart => AddNewPartInternal<T>(null, id);
 
@@ -561,6 +561,7 @@ public abstract class OpenXmlPartContainer
     /// <returns>The added part.</returns>
     /// <exception cref="OpenXmlPackageException">When the part is not allowed to be referenced by this part.</exception>
     /// <exception cref="ArgumentOutOfRangeException">When the part is fixed content type and the passed in contentType does not match the defined content type.</exception>
+    /// <exception cref="ArgumentException">Thrown when another relationship has the ID.</exception>
     /// <remarks>Mainly used for adding not-fixed content type part - ImagePart, etc</remarks>
     public virtual T AddNewPart<T>(string contentType, string? id = null)
         where T : OpenXmlPart => AddNewPartInternal<T>(contentType, id);
@@ -582,9 +583,11 @@ public abstract class OpenXmlPartContainer
     /// <param name="targetExt">The desired part name extension in the package.</param>
     /// <param name="rId">The desired relationship ID.</param>
     /// <returns>The new ExtendedPart.</returns>
+    /// <exception cref="ArgumentException">Thrown when another relationship has the ID.</exception>
     public ExtendedPart AddExtendedPart(string relationshipType, string contentType, string targetExt, string? rId)
     {
         ThrowIfObjectDisposed();
+        ThrowIfIdIsUsed(rId, nameof(rId));
 
         var child = new ExtendedPart(relationshipType);
 
@@ -793,11 +796,6 @@ public abstract class OpenXmlPartContainer
             {
                 throw new ArgumentException(ExceptionMessages.InvalidXmlIDStringException, nameof(id));
             }
-
-            if (ChildrenRelationshipParts.Contains(id))
-            {
-                throw new ArgumentException(ExceptionMessages.RelationshipIdConflict, nameof(id));
-            }
         }
 
         // If ContentType is null, we handle it later. An empty string, however, is not allowed
@@ -856,6 +854,7 @@ public abstract class OpenXmlPartContainer
     internal virtual void InitPart(OpenXmlPart newPart, string contentType, string? id)
     {
         ThrowIfObjectDisposed();
+        ThrowIfIdIsUsed(id, nameof(id));
 
         if (contentType.Length == 0)
         {
@@ -976,6 +975,9 @@ public abstract class OpenXmlPartContainer
     /// <returns>The part added to the parent. Different with the passed in part.</returns>
     internal OpenXmlPart AddSubPart(OpenXmlPart part, string? rId)
     {
+        // The public methods call it id
+        ThrowIfIdIsUsed(rId, "id");
+
         // check if part is shared
         if (part.OpenXmlPackage == InternalOpenXmlPackage)
         {
@@ -1348,6 +1350,18 @@ public abstract class OpenXmlPartContainer
     protected abstract void ThrowIfObjectDisposed();
 
     internal abstract IRelationshipCollection Relationships { get; }
+
+    /// <summary>
+    /// Parts, links, other external relationships and media share their IDs. Call this before creating a part, because a
+    /// part that can't be added would stay in the package.
+    /// </summary>
+    internal void ThrowIfIdIsUsed(string? id, string parameterName)
+    {
+        if (id is not null && Relationships.Contains(id))
+        {
+            throw new ArgumentException(ExceptionMessages.RelationshipIdConflict, parameterName);
+        }
+    }
 
     // find all reachable parts from the package root, the dictionary also used for cycle reference defense
     internal abstract void FindAllReachableParts(IDictionary<OpenXmlPart, bool> reachableParts);
