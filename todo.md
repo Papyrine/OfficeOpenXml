@@ -1,11 +1,12 @@
 # Todo
 
-What is left to do in this repository. It comes from four places:
+What is left to do in this repository. It comes from five places:
 
 - Reviewing the open pull requests of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK/pulls) on 2026-12-24. All 49 were read and compared with this fork, which already has everything on upstream's `main` up to `431ab05c`.
 - The work on saving, allocations, streaming and [the guide for upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md). Items without a pull request number are mostly from that.
 - Comparing the speed with upstream's package, and the earlier work on the generator, tests, CI and releases. These items were added later on 2026-12-25 and checked with commit `9e17832d`.
 - Opening every test document and reading all of it, on 2026-12-25 with commit `d5444535`. That gave four of the items in section 5. It also led to the bugs with link targets that aren't URIs, which are fixed except for the case in section 2. `EveryDocumentTests` in `src/OfficeOpenXml.Tests` now does that reading as a test, and its snapshot lists what couldn't be read.
+- Profiling the test suite of [Morph](https://github.com/Papyrine/Morph), which uses this library, on 2026-12-28. That gave the items in section 4, and those that name it in sections 5, 6 and 8. The code that they name was checked with commit `5e70a44a`.
 
 The bugs in section 3 were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
 
@@ -60,9 +61,22 @@ None of the test documents has `a14:m`, `a16:rowId` or `a16:colId`, so each need
 
 ## 4. Performance
 
-Nothing is open. `docs/Differences.md` has the results of the `Scenarios` benchmarks at `d48065f8`, after everything that was here, and `docs/Streaming.md` those of the streaming benchmarks.
+`docs/Differences.md` has the results of the `Scenarios` benchmarks at `d48065f8`, and `docs/Streaming.md` those of the streaming benchmarks.
+
+These are from a profile of Morph's test suite in its test container, with version 0.3.0 of this library. The run took about 200 s on 16 cores, and the library kept them busy for about 40 s of that. The times are how much shorter that run could get at most, from the share of the samples in the code that a change removes. No gain is measured, and two runs of the suite differed by up to 7 s, so it can't show them. Measure each with a benchmark. Morph uses the package from NuGet, so it only gets them after a release.
+
+- [ ] **Loading an attribute goes through three structs.** Up to 0.8 s. `TrySetFixedAttribute` in `OpenXmlElement.cs` makes an `ElementMetadataState`, an `AttributeCollection` and an `AttributeEntry` for each attribute, only to set one item of an array. So do the end of `LoadAttributes`, `WriteAttributesTo` and `HasAttributes`. Finding the index and using the array does the same. It mostly helps before the JIT has optimized the code: in a prototype, loading 334 Word documents took 9% less time then, and 2% less afterwards. The prototype didn't run the tests.
+- [ ] **Every attribute value is looked up as a namespace.** Up to 0.7 s. `Value` in `XmlConvertingReader.cs` does that for strict documents, where a value can be a namespace, and it hashes the whole text. Check first whether the text can be one.
+- [ ] **Validation compares types through a `Nullable`.** Up to 0.7 s. `StartElement?.Metadata.Type != Type` in `TryMatch` of `Validation/Schema/ElementParticle.cs` copies an `OpenXmlSchemaType`, which has four references, for each comparison. Nearly all of the time was in code that the JIT hadn't optimized yet.
+- [ ] **Validation gets the text of an error before there is one.** Up to 0.35 s. `NumberValidator` and `StringValidator` in `Framework/Validation` get it from the resources for every value, which takes a lock. `EnumValidator` and `ListValidator` only do so for a value that isn't valid.
+- [ ] **Validation creates a delegate for every element.** Not estimated. `ValidatingTraverse` in `Validation/ValidationTraverser.cs` passes `element.LookupNamespace`, which is only used for an element with markup compatibility attributes.
+- [ ] **What to call when a document closes is copied for each part.** Up to 0.35 s. `IDisposableFeature.Register` in `Packaging/PackageFeatureCollection.cs` and `PartFeatureCollection.cs` combines delegates, which copies all the earlier ones each time. A list that is called from the end keeps the order.
+- [ ] **Each relationships part is read twice.** Up to 0.3 s. `WalkRelationships` in `Packaging/PackageUriHandlingExtensions.cs` loads it into an `XDocument`, to look for targets that can't be read as a URI, and then `System.IO.Packaging` reads it again. An `XmlReader` would do for the first, because few documents have such a target.
+- [ ] **Ship the package precompiled (ReadyToRun)?** Up to 3.5 s, but the assembly grows from 9.3 to 24.9 MB, with one for each platform. It only helps until the JIT has optimized the code. Suggested: no, because an app that needs it can publish with `PublishReadyToRun`, which also precompiles the app itself.
 
 How to measure, for the next change:
+
+- On a computer with fast and slow cores, a process can run on either. On an Intel Core Ultra X7 358H the same benchmark took 763 µs in one process and 227 µs in another. In the same run, another benchmark took twice as long with this library as with upstream's, and 41% less time when both ran on the fast cores. Limit the run to the fast ones, by setting the affinity of the PowerShell session that starts it. The processes it starts get the same: `[Diagnostics.Process]::GetCurrentProcess().ProcessorAffinity = 0xF` for the first four.
 
 - Ask the maintainer before starting a run. All of the scenarios take about 45 minutes, and the computer has to be idle. For one change, only run the scenarios that it affects, with `--filter`. Add `--launchCount 1` for a first look in one process.
 - Start when the CPU use has been below 10% for half a minute, and log it during the run, for example with `typeperf`. Other builds on the same computer change the results.
@@ -117,10 +131,13 @@ How to measure, for the next change:
 - [ ] **An async reader ([#2075], [#1910]).** Neither can be ported. [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. Needs its own design, if anyone needs it.
 - [ ] **Why the whole generator gained less than its stages.** Low priority, because it only affects building this repository. `302ae0aa` made the stages about 34 ms faster together, but a full run only 16 ms (from 196 to 181 ms). It may be garbage collection. Those were measured on .NET 10 with an older compiler, so measure both versions again: `--filter "*Generator*"`.
 
+- [ ] **`ElementParticle.TryMatchOnce` looks the wrong way round.** Lowest priority, seen while profiling Morph. In `Validation/Schema/ElementParticle.cs` it reports a match when the types are different, where `TryMatch` below it reports one when they are the same. Nothing was found that calls it on an `ElementParticle`, so it may never run. Not checked: whether upstream has the same. Fix it, or make it throw.
+
 ## 6. Dependencies
 
 Dependabot is paused here, so these don't arrive on their own.
 
+- [ ] ProjectDefaults 1.0.196. It turns PGO off for test projects, and server GC on, which `OfficeOpenXml.Tests` already has. With PGO off, the tests took 13.4 and 13.0 s, where it was 19.5 and 15.4 s. The project doesn't need its own `ServerGarbageCollection` then.
 - [ ] The 11.0 versions of `Microsoft.Bcl.Memory`, `System.Collections.Immutable` and `System.Text.Json` ([#2158]). Not yet. The generator is built with the last two, so it then asks for version 11.0.0.0 of them, and a compiler only has that when it runs on .NET 11. Tried with 11.0.1 on 2026-12-25:
   - The library still built, because the SDK in `global.json` runs its compiler on .NET 11.
   - The generator tests failed on both frameworks, on net10.0 with `FileNotFoundException: System.Text.Json, Version=11.0.0.0`. They would have to run on net11.0, or reference the packages themselves. They run on net11.0 now, so that is worth trying again.
@@ -156,6 +173,7 @@ The latest version on NuGet is 0.3.0. 0.1.0, the first, was published on 2026-12
 
 - [ ] **Run the benchmarks workflow once.** It last ran on 2026-12-23, before the move to .NET 11 and BenchmarkDotNet's preview. It runs every benchmark, which now includes the ones for the generator and the comparison with upstream, so check that it stays below GitHub's limit of 6 hours. If not, give the workflow a filter.
 - [ ] **Test the built package.** The tests use the project, so CI doesn't notice when something is wrong with the package itself. These were only checked by hand: using it from apps on net10.0 and net472, using it next to `DocumentFormat.OpenXml`, and `OfficeOpenXmlAliases`, which comes from an MSBuild file in the package.
+- [ ] **Build the benchmarks with upstream's package in CI.** Nothing in CI does, so nobody noticed when `fadd4491` broke it. It was only found by running a comparison while profiling Morph, and `28d70b5c` fixed it. One step in `build.yml` is enough: `dotnet build src/OfficeOpenXml.Benchmarks -c Release -p:Upstream=true --artifacts-path <another folder>`.
 - [ ] Optional: add `.github/FUNDING.yml`, as in the other Papyrine repositories.
 
 ## Reviewed, nothing to do
@@ -170,6 +188,8 @@ The latest version on NuGet is 0.3.0. 0.1.0, the first, was published on 2026-12
 - Closed upstream, but already here: [#2171] is in `d9b2f3e2`, and [#2058] became `OfficeOpenXml.Streaming`.
 - A write-only mode for `Create`, like the one in [#2058], would gain little over streaming. Writing 10,000 rows of 10 cells took 50 ms with streaming and 54 ms with the normal API, although streaming allocated 8.5 MB and not 21.6 MB. Measured before `d9b2f3e2`.
 - Faster XML writing: writing a worksheet's elements took about as long as copying the same XML with .NET's own `XmlReader` and `XmlWriter`.
+- `Descendants` with an array of structs in place of its `Stack<OpenXmlElement>`, which avoids a type check for each element that has children. It took 11% to 15% less time than the version in `3931ee4b`, but needs a type of its own for about 0.1% of Morph's test run.
+- `AggressiveOptimization` on the methods that load and save elements. Loading took 27% less time before the JIT had optimized the code, but 7.5% more afterwards.
 - Upstream's own build, CI and versions: [#2059], [#2105], [#2124], [#2135], [#2136], [#2137], [#2138], [#2161], [#2170].
 
 ## Reproductions
