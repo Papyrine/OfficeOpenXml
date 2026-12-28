@@ -10,6 +10,42 @@ public class SchemaCorrectionsTests
 {
     const string spreadsheet = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
     const string filters = "x:CT_Filters/x:filters";
+    const string drawing = "http://schemas.microsoft.com/office/drawing/2010/main";
+    const string math = "a14:CT_TextMath/a14:m";
+
+    const string officeMath = "http://schemas.openxmlformats.org/officeDocument/2006/math";
+    const string run = "m:CT_R/m:r";
+    const string control = "m:CT_CtrlPr/m:ctrlPr";
+
+    // As they are in the schema files, with fewer of the elements of Word
+    const string runParticle =
+        """
+        {
+          "Kind": "Sequence",
+          "Items": [
+            { "Name": "m:CT_RPR/m:rPr", "Occurs": [ { "Max": 1 } ] },
+            { "Kind": "Group", "Occurs": [ { "Max": 1 } ], "Items": [ { "Kind": "Sequence", "Items": [ { "Name": "w:CT_RPr/w:rPr" } ] } ] },
+            { "Kind": "Choice", "Occurs": [ {} ], "Items": [ { "Name": "m:CT_Text/m:t", "Occurs": [ { "Max": 1 } ] } ] }
+          ]
+        }
+        """;
+
+    const string controlParticle =
+        """
+        {
+          "Kind": "Sequence",
+          "Items": [
+            {
+              "Kind": "Group",
+              "Occurs": [ { "Max": 1 } ],
+              "Items": [ { "Kind": "Choice", "Items": [ { "Name": "w:CT_RPr/w:rPr" }, { "Name": "w:CT_MathCtrlIns/w:ins" } ] } ]
+            }
+          ]
+        }
+        """;
+
+    // As it is in the schema files
+    const string leaf = $$"""{ "Name": "{{math}}", "Summary": "", "BaseClass": "OpenXmlLeafElement", "IsLeafElement": true }""";
 
     // As it is in the schema files
     const string choice =
@@ -116,6 +152,91 @@ public class SchemaCorrectionsTests
         var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(spreadsheet, $$"""{ "Name": "{{filters}}", "Summary": "", "BaseClass": "" }"""));
 
         await Assert.That(exception.Message).Contains(filters);
+    }
+
+    [Test]
+    public async Task MathHasOneOfThreeChildren()
+    {
+        var type = Read(drawing, leaf).Types.Single();
+
+        await Assert.That(Describe(type.Particle!)).IsEqualTo(
+            "Choice 1..1 (m:oMathPara 1..1 Office2007, m:oMath 1..1 Office2007, m:mathPr 1..1 Office2007)");
+
+        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo(
+            [
+                "MathParagraph m:CT_OMathPara/m:oMathPara",
+                "OfficeMath m:CT_OMath/m:oMath",
+                "MathProperties m:CT_MathPr/m:mathPr",
+            ],
+            CollectionOrdering.Matching);
+
+        await Assert.That(type.IsLeafElement).IsFalse();
+        await Assert.That(type.BaseClass).IsEqualTo("OpenXmlCompositeElement");
+        await Assert.That(type.CompositeType).IsEqualTo(ParticleOrderType.OneChoice);
+    }
+
+    /// <summary>
+    /// As upstream's pull request 1941 would make it, which leaves out two of the three.
+    /// </summary>
+    [Test]
+    public async Task FailsWhenMathWasCorrected()
+    {
+        const string corrected =
+            $$"""
+              {
+                "Name": "{{math}}",
+                "Summary": "",
+                "CompositeType": "OneSequence",
+                "BaseClass": "OpenXmlCompositeElement",
+                "Children": [ { "Name": "m:CT_OMath/m:oMath", "PropertyName": "OfficeMath" } ],
+                "Particle": { "Kind": "Sequence", "Items": [ { "Name": "m:CT_OMath/m:oMath" } ] }
+              }
+              """;
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(drawing, corrected));
+
+        await Assert.That(exception.Message).Contains(math);
+        await Assert.That(exception.Message).Contains(nameof(SchemaCorrections));
+    }
+
+    [Test]
+    public async Task MathIsFormattedAsInWordOrInDrawings()
+    {
+        var types = Read(officeMath, Type(run, runParticle), Type(control, controlParticle)).Types;
+
+        await Assert.That(Describe(types[0].Particle!)).IsEqualTo(
+            "Sequence 1..1 (m:rPr 0..1 Office2007, Choice 0..1 (w:rPr 1..1 Office2007, a:rPr 1..1 Office2010), Choice 0..0 (m:t 0..1 Office2007))");
+        await Assert.That(types[0].Children.Select(_ => $"{_.PropertyName} {_.Name}"))
+            .IsEquivalentTo(["DrawingRunProperties a:CT_TextCharacterProperties/a:rPr"], CollectionOrdering.Matching);
+
+        await Assert.That(Describe(types[1].Particle!)).IsEqualTo(
+            "Sequence 1..1 (Group 0..1 (Choice 1..1 (w:rPr 1..1 Office2007, w:ins 1..1 Office2007, a:rPr 1..1 Office2010)))");
+        await Assert.That(types[1].Children.Select(_ => $"{_.PropertyName} {_.Name}"))
+            .IsEquivalentTo([" a:CT_TextCharacterProperties/a:rPr"], CollectionOrdering.Matching);
+    }
+
+    [Test]
+    [Arguments(run)]
+    [Arguments(control)]
+    public async Task FailsWhenTheFormatOfMathWasCorrected(string name)
+    {
+        const string word = "w:CT_RPr/w:rPr";
+        const string both = $$"""{{word}}" }, { "Name": "a:CT_TextCharacterProperties/a:rPr""";
+
+        var corrected = Read(
+            "http://sample.org/main",
+            Type(run, runParticle.Replace(word, both)),
+            Type(control, controlParticle.Replace(word, both)));
+
+        await Assert.That(corrected.Types.Count).IsEqualTo(2);
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(
+                officeMath,
+                Type(run, name == run ? runParticle.Replace(word, both) : runParticle),
+                Type(control, name == control ? controlParticle.Replace(word, both) : controlParticle)));
+
+        await Assert.That(exception.Message).Contains(name);
     }
 
     static string Type(string name, string particle) =>

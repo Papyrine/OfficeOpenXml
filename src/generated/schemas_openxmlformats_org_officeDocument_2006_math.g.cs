@@ -9,6 +9,7 @@
 #pragma warning restore CS1574
 
 using OfficeOpenXml;
+using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 using System;
@@ -62,6 +63,7 @@ public partial class Style : OpenXmlLeafElement
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
+///   <item><see cref="Drawing.RunProperties" /> <c>&lt;a:rPr></c></item>
 ///   <item><see cref="Math.RunProperties" /> <c>&lt;m:rPr></c></item>
 ///   <item><see cref="Text" /> <c>&lt;m:t></c></item>
 ///   <item><see cref="Wordprocessing.Break" /> <c>&lt;w:br></c></item>
@@ -115,6 +117,7 @@ public partial class Run : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Drawing.RunProperties.ElementType, static () => new OfficeOpenXml.Drawing.RunProperties());
         builder.AddChild(OfficeOpenXml.Math.RunProperties.ElementType, static () => new OfficeOpenXml.Math.RunProperties());
         builder.AddChild(Text.ElementType, static () => new Text());
         builder.AddChild(OfficeOpenXml.Wordprocessing.Break.ElementType, static () => new OfficeOpenXml.Wordprocessing.Break());
@@ -152,9 +155,9 @@ public partial class Run : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Wordprocessing.DeletedFieldCode.ElementType, static () => new OfficeOpenXml.Wordprocessing.DeletedFieldCode());
         builder.Particle = Particle.Sequence([
             Particle.Element(OfficeOpenXml.Math.RunProperties.ElementType, 0, 1),
-            Particle.Group(0, 1, [
-                Particle.Sequence([
-                    Particle.Element(OfficeOpenXml.Wordprocessing.RunProperties.ElementType, 0, 1)])]),
+            Particle.Choice(0, 1, [
+                Particle.Element(OfficeOpenXml.Wordprocessing.RunProperties.ElementType),
+                Particle.Element(OfficeOpenXml.Drawing.RunProperties.ElementType, version: FileFormatVersions.Office2010)]),
             Particle.Choice(0, 0, [
                 Particle.Group([
                     Particle.Choice([
@@ -198,6 +201,9 @@ public partial class Run : OpenXmlCompositeElement
 
     /// <summary>Represents w:rPr</summary>
     public OfficeOpenXml.Wordprocessing.RunProperties? RunProperties { get => GetElement(OfficeOpenXml.Wordprocessing.RunProperties.ElementType) as OfficeOpenXml.Wordprocessing.RunProperties; set => SetElement(value, OfficeOpenXml.Wordprocessing.RunProperties.ElementType); }
+
+    /// <summary>Represents a:rPr</summary>
+    public OfficeOpenXml.Drawing.RunProperties? DrawingRunProperties { get => GetElement(OfficeOpenXml.Drawing.RunProperties.ElementType) as OfficeOpenXml.Drawing.RunProperties; set => SetElement(value, OfficeOpenXml.Drawing.RunProperties.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Run>(deep);
 }
@@ -2278,6 +2284,7 @@ public abstract partial class CharType : OpenXmlLeafElement
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
+///   <item><see cref="Drawing.RunProperties" /> <c>&lt;a:rPr></c></item>
 ///   <item><see cref="Wordprocessing.DeletedMathControl" /> <c>&lt;w:del></c></item>
 ///   <item><see cref="Wordprocessing.InsertedMathControl" /> <c>&lt;w:ins></c></item>
 ///   <item><see cref="Wordprocessing.MoveFromMathControl" /> <c>&lt;w:moveFrom></c></item>
@@ -2301,6 +2308,7 @@ public partial class ControlProperties : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Drawing.RunProperties.ElementType, static () => new OfficeOpenXml.Drawing.RunProperties());
         builder.AddChild(OfficeOpenXml.Wordprocessing.DeletedMathControl.ElementType, static () => new OfficeOpenXml.Wordprocessing.DeletedMathControl());
         builder.AddChild(OfficeOpenXml.Wordprocessing.InsertedMathControl.ElementType, static () => new OfficeOpenXml.Wordprocessing.InsertedMathControl());
         builder.AddChild(OfficeOpenXml.Wordprocessing.MoveFromMathControl.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveFromMathControl());
@@ -2319,7 +2327,8 @@ public partial class ControlProperties : OpenXmlCompositeElement
                         Particle.Choice([
                             Particle.Element(OfficeOpenXml.Wordprocessing.DeletedMathControl.ElementType)])]),
                     Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromMathControl.ElementType),
-                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToMathControl.ElementType)])])]);
+                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToMathControl.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RunProperties.ElementType, version: FileFormatVersions.Office2010)])])]);
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ControlProperties>(deep);

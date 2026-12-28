@@ -15,9 +15,9 @@ public class SchemaType
 
     public string? Part { get; init; }
 
-    public ParticleOrderType CompositeType { get; init; }
+    public ParticleOrderType CompositeType { get; set; }
 
-    public required string BaseClass { get; init; }
+    public required string BaseClass { get; set; }
 
     public bool IsAbstract { get; init; }
 
@@ -25,13 +25,13 @@ public class SchemaType
 
     public bool IsLeafText { get; init; }
 
-    public bool IsLeafElement { get; init; }
+    public bool IsLeafElement { get; set; }
 
     public OfficeVersion Version { get; init; }
 
     public IReadOnlyList<SchemaAttribute> Attributes { get; init; } = [];
 
-    public IReadOnlyList<SchemaElement> Children { get; init; } = [];
+    public IReadOnlyList<SchemaElement> Children { get; set; } = [];
 
     public IReadOnlyList<TypedQName> AdditionalElements { get; init; } = [];
 

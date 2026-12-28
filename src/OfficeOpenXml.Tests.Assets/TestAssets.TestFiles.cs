@@ -44,6 +44,12 @@ public partial class TestAssets
 
         public const string DocPropertiesPath = "TestFiles.DocProperties.xml";
 
+        /// <summary>
+        /// Saved by PowerPoint 16.0 build 20625. It has an equation in a line of text, one on its own line,
+        /// and settings for equations in the properties of the presentation.
+        /// </summary>
+        public const string Equations = "TestFiles.Equations.pptx";
+
         public const string Excel14 = "TestFiles.excel14.xlsx";
 
         public const string Extlst = "TestFiles.extlst.xlsx";

@@ -27,7 +27,7 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 - [ ] **Invalid XML characters ([#2064]).** Saving text that contains one, such as `\u0002`, throws an `ArgumentException`. Should saving remove them by default, only when asked, or not at all? Suggested: by default, using the existing `XmlChars` and not the pull request's own sanitizer. The downside is that characters disappear without an error. Decide before 1.0.0, because it changes what saving does.
 - [ ] **Default namespaces ([#2180]).** Saving `<workbook xmlns="...">` turns it into `<x:workbook xmlns:x="...">`. Should `OpenSettings.PreserveDefaultNamespace` be added, and should it be on by default? Matters less than it did, because parts that weren't changed now keep their exact content. Suggested: decide before 1.0.0, if it would be on by default. The work in section 4 that changed the same code is done, so nothing holds this up. The bug it exposed, a root element that ignored its own prefix, is fixed and didn't need this decision.
-- [ ] **Breaking schema changes.** Take [#1906], [#1941] and [#1860] before 1.0.0, or not at all? Suggested: take all three, in that order. [#1906] is well defined, [#1941] loses equations but needs the first item of section 5, and nothing is lost without [#1860].
+- [ ] **Breaking schema changes.** Take [#1906] and [#1860] before 1.0.0, or not at all? Suggested: take both, in that order. [#1906] is well defined, and nothing is lost without [#1860].
 - [ ] **Offer fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Should they be reported, or sent as pull requests? Suggested: start with the lost text of comments (`780e4400`) and the lost edits to list values, because both lose data without an error. `docs/Differences.md` links the commit of each. A search on 2026-12-25 found no issue or pull request for those two, or for the crash in `HexBinaryValue.Create`. The other fixes weren't searched for.
 
 ## 2. Bug fixes
@@ -48,16 +48,13 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 - After changing the generator, build and commit `src/generated/` and the `*.verified.json` files.
 - Check with the Office application what it reads and writes, where there is one to check with. For the filters, Microsoft's notes on the standard say that Excel wants values or dates, but Excel 16.0 reads and writes both in one list.
 
-- [ ] **PowerPoint equations ([#1941]).** `a14:m` is generated without children. Cloning it drops the equation (only checked on net10.0), and validating reports `Sch_InvalidChildinLeafElement`.
-  - The pull request only allows `m:oMath`, but the document in [the bug report](https://github.com/dotnet/Open-XML-SDK/issues/1033) has `m:oMathPara`. Allow both, once section 5 confirms it.
-  - Changes the base class of `TextMath`, so it is breaking after 1.0.0.
 - [ ] **Remove obsolete chart properties ([#1906]).** `pictureOptions` and `bubble3D` were removed from five chart series types in Office 2013. Also remove their entries from `DataModelWriterExtensions`. Breaking after 1.0.0.
 - [ ] **IDs of PowerPoint table rows and columns ([#1860]).** `a16:rowId` and `a16:colId` load as `OpenXmlUnknownElement`. Lowest priority, because nothing is lost. It also changes `data/typed`, so that needs correcting too.
 - [ ] **A rule for bottom cell margins never runs.** Lowest priority. Seven rules are generated with the `@` still in the name, such as `new AttributeCannotOmitConstraint(builder.CreateQName("@w:type"))`, so they don't find the attribute and report nothing. They come from the five tests in `data/schematrons.json` that are only an attribute name.
   - Only `BottomMargin` is affected: a missing `w:type` or `w:w` isn't reported (only checked on net10.0). `BottomBorder` gets the same two rules, but doesn't have those attributes. The three for hyperlinks have the wrong name as well, `@a:id` and not `@r:id`, but a missing `r:id` is already reported by another rule.
   - The other margins don't have such a rule, so it may be better to leave them out in `SchematronCorrections` than to fix them. A fix makes some documents fail that pass today.
 
-None of the test documents has `a14:m`, `a16:rowId` or `a16:colId`, so each needs a new one.
+None of the test documents has `a16:rowId` or `a16:colId`, so they need a new one.
 
 ## 4. Performance
 
@@ -90,8 +87,7 @@ How to measure, for the next change:
 
 ## 5. Investigations
 
-- [ ] **What `a14:m` can contain.** The definition of `CT_TextMath` wasn't found on the web pages of [MS-ODRAWXML](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/). Look in the PDF that they link to, and check a file saved by PowerPoint with an inline equation and one on its own line.
-- [ ] **Other elements that are missing children.** Upstream [suspected](https://github.com/dotnet/Open-XML-SDK/issues/1033) that `a14:m` isn't the only one. The test documents can't answer that: 884 of the 888 open, and none of them reports `Sch_InvalidChildinLeafElement` when validated for Microsoft 365 (2026-12-25). Compare the elements without children in `data/schemas` with the schemas that Microsoft publishes instead.
+- [ ] **Other elements that are missing children.** Upstream [suspected](https://github.com/dotnet/Open-XML-SDK/issues/1033) that `a14:m`, which is fixed here, isn't the only one. The test documents can't answer that: 884 of the 888 open, and none of them reports `Sch_InvalidChildinLeafElement` when validated for Microsoft 365 (2026-12-25). Compare the elements without children in `data/schemas` with the schemas that Microsoft publishes instead. Read the text next to each schema too: the schema of `a14:m` only has one of the three children that the text allows and PowerPoint writes.
 - [ ] **Values of strict documents that can't be read.** Reading every attribute of every test document on 2026-12-25 found 14 that have text but where `HasValue` is false. The snapshot of `EveryDocumentTests` lists them. All are in two strict documents, which Word 2013 and PowerPoint 2010 saved. Each needs a decision like the one for `50%`:
   - Lengths with a unit, where the type is a whole number. `Strict01.docx` has them in 11 attributes: `w:defaultTabStop/@w:val` (`36pt`), all seven of `w:pgMar` (`72pt`), `w:pgSz/@w:w` and `@w:h` (`612pt`), `w:tab/@w:pos` (`467.50pt`) and `w:tblInd/@w:w` (`0pt`). They could be read as twips, as `50%` is read as 1000ths of a percent. The types are `Int32Value`, `UInt32Value` and `Int16Value`.
   - `w:lvlJc/@w:val` with `start` and `end`, 36 times in `Strict01.docx`. `LevelJustificationValues` only has `left`, `center` and `right`. `JustificationValues` has all five.
@@ -149,7 +145,7 @@ Do these in order.
 
 The latest version on NuGet is 0.4.0. 0.1.0, the first, was published on 2026-12-25. Releasing a version is described in the CI section of [claude.md](claude.md).
 
-- [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906], [#1941] and [#1860]. This doesn't have to come before the items below.
+- [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906] and [#1860]. This doesn't have to come before the items below.
   - Set the version in `Directory.Build.props` and add it to `changelog.md`. Pushing the tag `1.0.0` publishes it.
   - Push `main` first and wait for the Build and AOT workflows. The run of the tag builds and tests again before it publishes, but a tag on a commit that fails has to be moved.
   - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and change the version in the upgrade guide. Leave it unset until then: with 0.1.0 as the baseline, the breaking changes that 1.0.0 is for would fail the build.
@@ -256,30 +252,6 @@ using (var reader = new StreamReader(zip.GetEntry("[Content_Types].xml")!.Open()
 // Should be: False, twice, if the investigation finds that they do harm.
 ```
 
-### PowerPoint equations
-
-```cs
-var paragraph = new A.Paragraph(
-    """
-    <a:p xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
-      <a14:m xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main">
-        <m:oMathPara xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
-          <m:oMath><m:r><m:t>x</m:t></m:r></m:oMath>
-        </m:oMathPara>
-      </a14:m>
-    </a:p>
-    """);
-foreach (var error in new OpenXmlValidator(FileFormatVersions.Microsoft365).Validate(paragraph))
-{
-    Console.WriteLine(error.Id);
-}
-
-Console.WriteLine(paragraph.CloneNode(true).OuterXml.Contains("oMathPara"));
-// Now: Sch_InvalidChildinLeafElement
-// Now: False
-// Should be: True, with no error
-```
-
 ### IDs of PowerPoint table rows
 
 ```cs
@@ -347,7 +319,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#1860] | `0585a6ba` |
 | [#1906] | `e0eb6a4f` |
 | [#1910] | `e2d7badc` |
-| [#1941] | `d317f61f` |
 | [#2039] | `b460faee` |
 | [#2064] | `318fadb0` |
 | [#2075] | `7aa9cc01` |
@@ -359,7 +330,6 @@ The last commit of each pull request with something left to do. If one has newer
 [#1860]: https://github.com/dotnet/Open-XML-SDK/pull/1860
 [#1906]: https://github.com/dotnet/Open-XML-SDK/pull/1906
 [#1910]: https://github.com/dotnet/Open-XML-SDK/pull/1910
-[#1941]: https://github.com/dotnet/Open-XML-SDK/pull/1941
 [#1959]: https://github.com/dotnet/Open-XML-SDK/pull/1959
 [#2039]: https://github.com/dotnet/Open-XML-SDK/pull/2039
 [#2042]: https://github.com/dotnet/Open-XML-SDK/pull/2042

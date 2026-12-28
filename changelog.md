@@ -2,6 +2,12 @@
 
 The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Html` packages. Versions before 1.0.0 can have breaking changes.
 
+## 0.5.0
+
+- Equations in PowerPoint can now be read. `TextMath`, the `a14:m` element, had no children, so `CloneNode` lost the equation, also when a whole slide was cloned. Validating a document with equations reported `Sch_InvalidChildinLeafElement`. Opening and saving a document kept them.
+- `TextMath` now derives from `OpenXmlCompositeElement`, where it was `OpenXmlLeafElement`. The equation is in `OfficeMath` or `MathParagraph`, and the math settings of a presentation are in `MathProperties`. `InnerText` of a paragraph or slide now includes the text of its equations.
+- The format of the text in these equations, `a:rPr`, is a `RunProperties` from `OfficeOpenXml.Drawing`. The `Run` of an equation has it in the new property `DrawingRunProperties`. `RunProperties` still has the format that Word writes.
+
 ## 0.4.0
 
 - Attributes with another name or value in ISO Strict are only translated when they are strict. In text, as in `new Indentation(xml)` or `InnerXml`, and with `OpenXmlReader`, `w:left` of an indentation used to end up in `Start` and was written as `w:start`. It is in `Left` now.

@@ -56,6 +56,7 @@ These are all still in upstream:
 - Using anything in `Linq.P188`, the names of the elements of modern PowerPoint comments, threw a `TypeInitializationException`. Its obsolete field `ext` was made from another field that wasn't set yet. Commit: [`7ab0979c`](https://github.com/Papyrine/OfficeOpenXml/commit/7ab0979c91c7ec906aa7db8287e1409256a81703).
 - ISO Strict has other names and values for some attributes, which are translated when they are read. In text, as in `new Indentation(xml)`, `OuterXml` and `InnerXml`, and with `OpenXmlReader`, attributes were translated even if they weren't strict. So `<w:ind w:left="10"/>` set `Start` and not `Left`, and was written as `w:start="10"`. A `w:jc` with the value `start` became `left`. They are now only translated when their namespace is a strict one. An attribute without a namespace can't tell, so it is still translated. The fix is in `XmlConvertingReader`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - A part that was added with a relationship ID that was already in use was lost without an error. A link, an external relationship or media can have the ID as well as a part. `AddNewPart` only looked at other parts, and `AddImagePart`, `AddPart`, `CreateRelationshipToPart` and `AddExtendedPart` at nothing. The part was there until the document was closed, and was gone when it was opened again. When another part had the ID, that one couldn't be found by it until then. Changing the ID of a part with `ChangeIdOfPart` to that of a link lost the part too. All of them now throw an `ArgumentException`, and add nothing to the document. The fix is in `OpenXmlPartContainer`. Commit: [`4a5351ce`](https://github.com/Papyrine/OfficeOpenXml/commit/4a5351ce9563faa6f92f6c86d78bc34823cb3e44).
+- Equations in PowerPoint couldn't be read. The schema files have no children for their element, `a14:m`, so `ChildElements` was empty and `InnerText` left the equation out. `CloneNode` lost it, also when a whole slide was cloned. Validating for Office 2010 reported `Sch_InvalidChildinLeafElement` for each one. Opening and saving a document kept them. `TextMath` now has one child: `m:oMath` or `m:oMathPara` in a paragraph, or `m:mathPr` in the properties of a presentation. PowerPoint writes all three, and [Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/853b19c7-68a9-4f9a-a2ae-5e6cb0d02e62) allows them. For the format of the text, in `m:r` and `m:ctrlPr`, the schema files only have the `w:rPr` that Word writes. The `a:rPr` that PowerPoint writes is now allowed there as well. Upstream's pull request [#1941](https://github.com/dotnet/Open-XML-SDK/pull/1941), which isn't merged there, only adds `m:oMath`. The types are corrected in the generator, in `SchemaCorrections`.
 
 Because of these, a document can get validation errors here that upstream doesn't report, and the other way around.
 
@@ -181,6 +182,8 @@ The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` tha
 
 `OpenXmlAttribute`, `IdPartPair` and `FeatureEventArgs` are records. They compare the same as before, and `ToString` now shows what is in them, such as `w:val="1"` for an attribute. Upstream's gives the name of the type.
 
+`TextMath`, the element of an equation in PowerPoint, has the properties `OfficeMath`, `MathParagraph` and `MathProperties`. It is an `OpenXmlCompositeElement`, where upstream's is an `OpenXmlLeafElement`. The `Run` of an equation has `DrawingRunProperties`. [Bug fixes](#bug-fixes) has the reason.
+
 The package also has an MSBuild file, `OfficeOpenXml.props`. It does nothing unless a project sets `OfficeOpenXmlAliases`, which adds [aliases for the types in `OfficeOpenXml.Word`](Word.md#name-collisions).
 
 ## Removed APIs
@@ -216,20 +219,20 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **6,945** | **6,999** |
+| **This fork: OfficeOpenXml** | **6,946** | **7,000** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 7,719 KB on net472 and 7,774 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,721 KB on net472 and 7,776 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,692 KB on net472 and 7,613 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,694 KB on net472 and 7,614 KB on net10.0.
 
 The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,510 of them.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 1,404 KB on net472 and 1,242 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 1,403 KB on net472 and 1,241 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ### Documentation files
 
@@ -237,7 +240,7 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **5,722** | **5,767** |
+| **This fork: OfficeOpenXml.xml** | **5,723** | **5,769** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |
@@ -253,7 +256,7 @@ These don't affect the package, but matter when merging from upstream:
 - Upstream's four library projects are combined in `src/OfficeOpenXml`. The test projects from `test`, the generator projects from `gen` and the solution are in `src` too.
 - Nearly every library file differs, because of the namespaces and the [ProjectDefaults](https://github.com/SimonCropp/ProjectDefaults) code style, so expect merge conflicts. The style leaves out `private` and `internal` where they are the default, and any `using` that isn't needed. It uses collection expressions, such as `[1, 2]`.
 - Internal types aren't in a namespace. Two were renamed because their names were then used twice: the `ElementState` struct is `ElementMetadataState`, and the validation `OpenXmlElementExtensionMethods` is `OpenXmlElementMCExtensionMethods`.
-- `data/` is the same as upstream's, so it still has their namespaces. The generator changes them as it reads the files, and corrects the wrong rules.
+- `data/` is the same as upstream's, so it still has their namespaces. The generator changes them as it reads the files, and corrects wrong rules and types.
 - The generated code is written in a shorter way. Each file has the namespaces of its elements in a class named `Ns`, and particles are created with methods, such as `Particle.Sequence([...])`, not with `CompositeParticle.Builder`. Upstream adds attributes with `builder.AddElement<Table>().AddAttribute("w:id", _ => _.Id)`. Here that is `builder.AddAttribute<StringValue>("w:id", nameof(Id))`, also in hand-written classes.
 - Upstream's own versions of newer .NET APIs, in `src/common`, are replaced by Polyfill.
 - `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` are in the `Word` and `Streaming` folders of `src/OfficeOpenXml`. Upstream has nothing there, so they don't conflict.

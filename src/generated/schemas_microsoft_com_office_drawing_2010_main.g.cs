@@ -10,6 +10,7 @@
 
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
+using OfficeOpenXml.Math;
 using OfficeOpenXml.Packaging;
 using System;
 using System.Collections.Generic;
@@ -579,16 +580,48 @@ public partial class UseLocalDpi : OpenXmlLeafElement
 /// <para>This class is available in Office 2010 and above.</para>
 /// <para>The a14:m element.</para>
 /// </summary>
-public partial class TextMath : OpenXmlLeafElement
+/// <remarks>
+/// <para>Child types:</para>
+/// <list type="bullet">
+///   <item><see cref="Math.MathProperties" /> <c>&lt;m:mathPr></c></item>
+///   <item><see cref="Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
+/// </list>
+/// </remarks>
+public partial class TextMath : OpenXmlCompositeElement
 {
     internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "m"), new(Ns.a14, "CT_TextMath"));
+
+    public TextMath() { }
+
+    public TextMath(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
+
+    public TextMath(params OpenXmlElement[] childElements) : base(childElements) { }
+
+    public TextMath(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Math.MathProperties.ElementType, static () => new OfficeOpenXml.Math.MathProperties());
+        builder.AddChild(OfficeOpenXml.Math.OfficeMath.ElementType, static () => new OfficeOpenXml.Math.OfficeMath());
+        builder.AddChild(OfficeOpenXml.Math.Paragraph.ElementType, static () => new OfficeOpenXml.Math.Paragraph());
+        builder.Particle = Particle.Choice([
+            Particle.Element(OfficeOpenXml.Math.Paragraph.ElementType),
+            Particle.Element(OfficeOpenXml.Math.OfficeMath.ElementType),
+            Particle.Element(OfficeOpenXml.Math.MathProperties.ElementType)]);
     }
+
+    /// <summary>Represents m:oMathPara</summary>
+    public OfficeOpenXml.Math.Paragraph? MathParagraph { get => GetElement(OfficeOpenXml.Math.Paragraph.ElementType) as OfficeOpenXml.Math.Paragraph; set => SetElement(value, OfficeOpenXml.Math.Paragraph.ElementType); }
+
+    /// <summary>Represents m:oMath</summary>
+    public OfficeOpenXml.Math.OfficeMath? OfficeMath { get => GetElement(OfficeOpenXml.Math.OfficeMath.ElementType) as OfficeOpenXml.Math.OfficeMath; set => SetElement(value, OfficeOpenXml.Math.OfficeMath.ElementType); }
+
+    /// <summary>Represents m:mathPr</summary>
+    public OfficeOpenXml.Math.MathProperties? MathProperties { get => GetElement(OfficeOpenXml.Math.MathProperties.ElementType) as OfficeOpenXml.Math.MathProperties; set => SetElement(value, OfficeOpenXml.Math.MathProperties.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextMath>(deep);
 }

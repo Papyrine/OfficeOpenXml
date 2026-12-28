@@ -17869,6 +17869,10 @@
     "Element": "OfficeOpenXml.Math.ControlProperties",
     "Children": [
       {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*rPr",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_TextCharacterProperties"
+      },
+      {
         "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*del",
         "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_MathCtrlDel"
       },
@@ -20142,6 +20146,10 @@
   {
     "Element": "OfficeOpenXml.Math.Run",
     "Children": [
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*rPr",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_TextCharacterProperties"
+      },
       {
         "Name": "http://schemas.openxmlformats.org/officeDocument/2006/math*rPr",
         "Type": "http://schemas.openxmlformats.org/officeDocument/2006/math*CT_RPR"
@@ -25530,7 +25538,20 @@
   },
   {
     "Element": "OfficeOpenXml.Office2010.Drawing.TextMath",
-    "Children": []
+    "Children": [
+      {
+        "Name": "http://schemas.openxmlformats.org/officeDocument/2006/math*mathPr",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/math*CT_MathPr"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/officeDocument/2006/math*oMath",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/math*CT_OMath"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/officeDocument/2006/math*oMathPara",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/math*CT_OMathPara"
+      }
+    ]
   },
   {
     "Element": "OfficeOpenXml.Office2010.Drawing.Transform2D",

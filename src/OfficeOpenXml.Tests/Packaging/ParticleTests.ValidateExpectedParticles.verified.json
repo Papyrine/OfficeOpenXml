@@ -32906,7 +32906,93 @@
   "Key": "OfficeOpenXml.Math.ControlProperties",
   "Value": [
    {
-    "Key": "Office2007, Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Key": "Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "ChildrenParticles": [
+            {
+             "ChildrenParticles": [
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_RPr"
+               }
+              }
+             ],
+             "ParticleType": "Sequence"
+            }
+           ],
+           "ParticleType": "Group"
+          },
+          {
+           "ChildrenParticles": [
+            {
+             "ChildrenParticles": [
+              {
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:ins",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_MathCtrlIns"
+               }
+              }
+             ],
+             "ParticleType": "Choice"
+            }
+           ],
+           "ParticleType": "Group"
+          },
+          {
+           "ChildrenParticles": [
+            {
+             "ChildrenParticles": [
+              {
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:del",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_MathCtrlDel"
+               }
+              }
+             ],
+             "ParticleType": "Choice"
+            }
+           ],
+           "ParticleType": "Group"
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFrom",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_MathCtrlMove"
+           }
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveTo",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_MathCtrlMove"
+           }
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:rPr",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextCharacterProperties"
+           }
+          }
+         ],
+         "ParticleType": "Choice"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   },
+   {
+    "Key": "Office2007",
     "Value": {
      "ChildrenParticles": [
       {
@@ -42399,7 +42485,7 @@
   "Key": "OfficeOpenXml.Math.Run",
   "Value": [
    {
-    "Key": "Office2007, Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Key": "Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
     "Value": {
      "ChildrenParticles": [
       {
@@ -42412,20 +42498,281 @@
       {
        "ChildrenParticles": [
         {
-         "ChildrenParticles": [
-          {
-           "MinOccurs": 0,
-           "Type": {
-            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr",
-            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_RPr"
-           }
-          }
-         ],
-         "ParticleType": "Sequence"
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr",
+          "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_RPr"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:rPr",
+          "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_TextCharacterProperties"
+         }
         }
        ],
        "MinOccurs": 0,
-       "ParticleType": "Group"
+       "ParticleType": "Choice"
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "ChildrenParticles": [
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:br",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Br"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:t",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Text"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:delText",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Text"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:instrText",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Text"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:delInstrText",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Text"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:noBreakHyphen",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:softHyphen",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:dayShort",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:monthShort",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:yearShort",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:dayLong",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:monthLong",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:yearLong",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:annotationRef",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:footnoteRef",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:endnoteRef",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:separator",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:continuationSeparator",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:sym",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Sym"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pgNum",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:cr",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:tab",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:object",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Object"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pict",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Picture"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:fldChar",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_FldChar"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:ruby",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Ruby"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:footnoteReference",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_FtnEdnRef"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:endnoteReference",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_FtnEdnRef"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentReference",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Markup"
+             }
+            },
+            {
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:drawing",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Drawing"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:ptab",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_PTab"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:lastRenderedPageBreak",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Empty"
+             }
+            }
+           ],
+           "ParticleType": "Choice"
+          }
+         ],
+         "ParticleType": "Group"
+        },
+        {
+         "MinOccurs": 0,
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/officeDocument/2006/math:t",
+          "Type": "http://schemas.openxmlformats.org/officeDocument/2006/math:CT_Text"
+         }
+        }
+       ],
+       "MaxOccurs": 0,
+       "MinOccurs": 0,
+       "ParticleType": "Choice"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   },
+   {
+    "Key": "Office2007",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/officeDocument/2006/math:rPr",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/math:CT_RPR"
+       }
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr",
+          "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_RPr"
+         }
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Choice"
       },
       {
        "ChildrenParticles": [
@@ -53791,6 +54138,37 @@
       }
      ],
      "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2010.Drawing.TextMath",
+  "Value": [
+   {
+    "Key": "Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/officeDocument/2006/math:oMathPara",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/math:CT_OMathPara"
+       }
+      },
+      {
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/officeDocument/2006/math:oMath",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/math:CT_OMath"
+       }
+      },
+      {
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/officeDocument/2006/math:mathPr",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/math:CT_MathPr"
+       }
+      }
+     ],
+     "ParticleType": "Choice"
     }
    }
   ]
