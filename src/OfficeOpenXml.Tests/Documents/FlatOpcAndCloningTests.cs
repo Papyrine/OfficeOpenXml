@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Experimental;
 
-namespace OfficeOpenXml.Tests.Documents;
-
 public class FlatOpcAndCloningTests
 {
     [Test]

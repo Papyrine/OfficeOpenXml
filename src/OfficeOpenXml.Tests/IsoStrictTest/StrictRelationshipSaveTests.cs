@@ -1,14 +1,12 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// Saving a strict package writes every relationship with its transitional type, and doesn't bring back a relationship
 /// that was removed after the package was opened.
 /// </summary>
+using Spreadsheet = OfficeOpenXml.Spreadsheet;
+
 public class StrictRelationshipSaveTests
 {
     const string strictRelationships = "http://purl.oclc.org/ooxml/officeDocument/relationships";

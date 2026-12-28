@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// Checks that text is still the same after it is loaded and written again, in the places where elements don't usually have any.
 /// </summary>

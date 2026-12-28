@@ -2,12 +2,10 @@ using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Packaging.Tests;
-
 /// <summary>
 /// The types of document, and the ways to create and open them.
 /// </summary>
-public class DocumentTests
+public class DocumentTypeTests
 {
     public static IEnumerable<WordprocessingDocumentType> WordTypes => GetValues<WordprocessingDocumentType>();
 

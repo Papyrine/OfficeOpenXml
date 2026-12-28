@@ -1,5 +1,3 @@
-using OfficeOpenXml.Tests;
-
 namespace OfficeOpenXml.Benchmarks;
 
 static class ScenarioFiles

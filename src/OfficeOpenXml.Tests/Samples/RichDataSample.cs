@@ -6,7 +6,6 @@ using OfficeOpenXml.Office2019.Excel.RichData2;
 using OfficeOpenXml.Office2021.Excel.RichDataWebImage;
 using OfficeOpenXml.Spreadsheet;
 using NumberingFormat = OfficeOpenXml.Spreadsheet.NumberingFormat;
-using StringValue = OfficeOpenXml.StringValue;
 using Value = OfficeOpenXml.Office2019.Excel.RichData.Value;
 
 namespace Samples;

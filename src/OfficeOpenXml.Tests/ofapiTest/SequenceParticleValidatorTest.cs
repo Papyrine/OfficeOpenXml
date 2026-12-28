@@ -4,8 +4,6 @@
 using OfficeOpenXml.Drawing.Diagrams;
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// This is a test class for SequenceParticleValidatorTest and is intended
 /// to contain all SequenceParticleValidatorTest Unit Tests

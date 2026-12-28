@@ -1,13 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
 using A = OfficeOpenXml.Drawing;
 using DW = OfficeOpenXml.Drawing.Wordprocessing;
 using PIC = OfficeOpenXml.Drawing.Pictures;
 using W = OfficeOpenXml.Wordprocessing;
-
-namespace OfficeOpenXml.Tests;
 
 public class DocxTests01
 {

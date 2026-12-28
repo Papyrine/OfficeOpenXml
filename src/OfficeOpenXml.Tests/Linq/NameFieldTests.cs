@@ -1,4 +1,4 @@
-namespace OfficeOpenXml.Linq.Tests;
+using OfficeOpenXml.Linq;
 
 public class NameFieldTests
 {

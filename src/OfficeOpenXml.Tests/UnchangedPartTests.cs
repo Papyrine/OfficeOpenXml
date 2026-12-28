@@ -1,14 +1,11 @@
 ﻿using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;
-using static OfficeOpenXml.Tests.TestAssets;
 using Bold = OfficeOpenXml.Wordprocessing.Bold;
 using FontSize = OfficeOpenXml.Wordprocessing.FontSize;
 using Italic = OfficeOpenXml.Wordprocessing.Italic;
 using Paragraph = OfficeOpenXml.Wordprocessing.Paragraph;
 using Run = OfficeOpenXml.Wordprocessing.Run;
 using Text = OfficeOpenXml.Wordprocessing.Text;
-
-namespace OfficeOpenXml.Tests;
 
 /// <summary>
 /// Saving only rewrites the parts that were changed. A change that isn't noticed would be lost, so these cover every way

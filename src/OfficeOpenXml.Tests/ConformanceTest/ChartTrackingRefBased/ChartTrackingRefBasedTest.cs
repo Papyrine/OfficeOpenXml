@@ -1,10 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Tests.ChartTrackingRefBased;
-
 public class ChartTrackingRefBasedTest
 {
     [Test]
@@ -12,10 +8,10 @@ public class ChartTrackingRefBasedTest
     {
         using var stream = GetStream(Generated.ChartTrackingRefBased, true);
 
-        _ = new TestEntities(stream);
+        _ = new ChartTrackingRefBasedTestEntities(stream);
 
-        TestEntities.EditElements(stream);
-        await TestEntities.VerifyElements(stream);
+        ChartTrackingRefBasedTestEntities.EditElements(stream);
+        await ChartTrackingRefBasedTestEntities.VerifyElements(stream);
     }
 
     [Test]
@@ -23,7 +19,7 @@ public class ChartTrackingRefBasedTest
     {
         using var stream = GetStream(Generated.ChartTrackingRefBased, true);
 
-        var testEntities = new TestEntities(stream);
+        var testEntities = new ChartTrackingRefBasedTestEntities(stream);
         testEntities.DeleteElements(stream);
         await testEntities.VerifyDeleteElements(stream);
 

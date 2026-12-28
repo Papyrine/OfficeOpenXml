@@ -2,9 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using NSubstitute;
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Features.Tests;
 
 public class StreamPackageFeatureTests
 {

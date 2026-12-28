@@ -1,7 +1,3 @@
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// Opens every test document and reads all of it: the root element of each part, every element below it, and every
 /// property that holds the value of an attribute. The snapshot lists what couldn't be read, so it shows when a change

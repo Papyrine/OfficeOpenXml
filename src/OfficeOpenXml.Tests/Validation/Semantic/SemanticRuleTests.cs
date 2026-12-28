@@ -6,8 +6,6 @@ using V = OfficeOpenXml.Vml;
 using W = OfficeOpenXml.Wordprocessing;
 using X14 = OfficeOpenXml.Office2010.Excel;
 
-namespace OfficeOpenXml.Tests.Validation.Semantic;
-
 /// <summary>
 /// Checks each kind of semantic rule through elements that use it.
 /// </summary>

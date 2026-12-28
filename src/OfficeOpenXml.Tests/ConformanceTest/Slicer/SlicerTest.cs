@@ -1,10 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Tests.Slicer;
-
 public class SlicerTest
 {
     [Test]
@@ -12,7 +8,7 @@ public class SlicerTest
     {
         using var stream = GetStream(Generated.Slicer, true);
 
-        TestEntities.EditElements(stream);
-        await TestEntities.VerifyElements(stream);
+        SlicerTestEntities.EditElements(stream);
+        await SlicerTestEntities.VerifyElements(stream);
     }
 }

@@ -1,12 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
 using A = OfficeOpenXml.Drawing;
 using We = OfficeOpenXml.Office2013.WebExtension;
 using Wetp = OfficeOpenXml.Office2013.WebExtentionPane;
-
-namespace OfficeOpenXml.Tests.WebExtension;
 
 public class WebExtensionTest
 {

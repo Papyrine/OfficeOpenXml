@@ -1,11 +1,11 @@
-﻿#if NET
+﻿using Spreadsheet = OfficeOpenXml.Spreadsheet;
+
+#if NET
 using OfficeOpenXml.Wordprocessing;
 using Cell = OfficeOpenXml.Spreadsheet.Cell;
 using CellValue = OfficeOpenXml.Spreadsheet.CellValue;
 using CellValues = OfficeOpenXml.Spreadsheet.CellValues;
 using Row = OfficeOpenXml.Spreadsheet.Row;
-
-namespace OfficeOpenXml.Framework.Tests;
 
 /// <summary>
 /// Things that are done for every element, so they shouldn't allocate.

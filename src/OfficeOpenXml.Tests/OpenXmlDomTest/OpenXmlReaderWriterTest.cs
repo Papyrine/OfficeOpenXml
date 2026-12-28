@@ -5,8 +5,6 @@ using OfficeOpenXml.Wordprocessing;
 
 #pragma warning disable 162
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// Summary description for OpenXmlReaderWriterTest
 /// </summary>

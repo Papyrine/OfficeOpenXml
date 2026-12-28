@@ -1,5 +1,3 @@
-namespace OfficeOpenXml.Tests;
-
 public partial class TestAssets
 {
     /// <summary>

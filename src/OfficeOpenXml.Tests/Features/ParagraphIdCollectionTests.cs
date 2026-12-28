@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Features;
-
 /// <summary>
 /// Checks that the collection of paragraph IDs follows changes to the document.
 /// </summary>

@@ -4,8 +4,6 @@
 using OfficeOpenXml.Wordprocessing;
 using W15 = OfficeOpenXml.Office2013.Word;
 
-namespace OfficeOpenXml.Tests.CommentEx;
-
 /// <summary>
 /// Comment and CommentEx, Get support class.
 /// </summary>

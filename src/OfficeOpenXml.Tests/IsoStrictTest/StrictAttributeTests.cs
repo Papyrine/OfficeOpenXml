@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// ISO Strict has other names and values for some attributes, which are translated when they are read. Text and readers
 /// are read without knowing which of the two their document is, so the namespace has to tell. Transitional ones used to

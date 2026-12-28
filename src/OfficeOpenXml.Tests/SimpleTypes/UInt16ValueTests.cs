@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.SimpleTypes;
-
 [InheritsTests]
 public class UInt16ValueTests() : OpenXmlComparableSimpleValueTests<ushort>(
     new UInt16Value((ushort)10),

@@ -3,9 +3,7 @@
 
 using W15 = OfficeOpenXml.Office2013.Word;
 
-namespace OfficeOpenXml.Tests.CommentExPeople;
-
-public class TestEntities
+public class CommentExPeopleTestEntities
 {
     readonly string verifyAuthor = "Masaki Tamura (Pasona Tech)";
     readonly string verifyProviderId = "AD";

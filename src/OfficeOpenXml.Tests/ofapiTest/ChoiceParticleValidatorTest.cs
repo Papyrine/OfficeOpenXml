@@ -4,8 +4,7 @@
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;
-
-namespace OfficeOpenXml.Tests;
+using Drawing = OfficeOpenXml.Drawing;
 
 /// <summary>
 /// This is a test class for ChoiceParticleValidatorTest and is intended

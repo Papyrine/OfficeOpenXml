@@ -1,7 +1,7 @@
 using OfficeOpenXml.Linq;
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests.Snippets;
+namespace Snippets;
 
 /// <summary>
 /// The code in docs/Features.md. MarkdownSnippets copies each region into it when this project builds.

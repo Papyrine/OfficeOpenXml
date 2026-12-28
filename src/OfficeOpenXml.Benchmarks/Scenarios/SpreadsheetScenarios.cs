@@ -1,4 +1,3 @@
-using OfficeOpenXml.Tests;
 #if UPSTREAM
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;

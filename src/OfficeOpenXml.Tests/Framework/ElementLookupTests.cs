@@ -2,8 +2,8 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using static TestUtility;
-
-namespace OfficeOpenXml.Framework.Tests;
+using Spreadsheet = OfficeOpenXml.Spreadsheet;
+using Wordprocessing = OfficeOpenXml.Wordprocessing;
 
 public class ElementLookupTests
 {

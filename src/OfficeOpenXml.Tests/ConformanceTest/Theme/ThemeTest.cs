@@ -1,10 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Tests.Theme;
-
 public class ThemeTest
 {
     [Test]
@@ -18,8 +14,8 @@ public class ThemeTest
             doc.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = new("TEST");
         }
 
-        TestEntities.EditAttribute(stream);
-        await TestEntities.VerifyAttribute(stream);
+        ThemeTestEntities.EditAttribute(stream);
+        await ThemeTestEntities.VerifyAttribute(stream);
     }
 
     [Test]
@@ -27,10 +23,10 @@ public class ThemeTest
     {
         using var stream = GetStream(Generated.Theme, true);
 
-        TestEntities.DeletAttribute(stream);
-        await TestEntities.VerifyDeletedAttribute(stream);
+        ThemeTestEntities.DeletAttribute(stream);
+        await ThemeTestEntities.VerifyDeletedAttribute(stream);
 
-        TestEntities.AddAttribute(stream);
-        await TestEntities.VerifyAddedAttribute(stream);
+        ThemeTestEntities.AddAttribute(stream);
+        await ThemeTestEntities.VerifyAddedAttribute(stream);
     }
 }

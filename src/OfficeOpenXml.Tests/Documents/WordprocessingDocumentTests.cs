@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 [InheritsTests]
 public class WordprocessingDocumentTests : DocumentTests<WordprocessingDocument>
 {

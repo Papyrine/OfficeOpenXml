@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Spreadsheet;
 
-namespace OfficeOpenXml.Tests;
-
 public class CellValueTests
 {
     [Test]

@@ -3,8 +3,6 @@
 
 using NSubstitute;
 
-namespace OfficeOpenXml.Framework.Tests.Features;
-
 public class SaveablePackageTests
 {
     [Arguments((int)PackageCapabilities.Save, FileAccess.Read, false)]

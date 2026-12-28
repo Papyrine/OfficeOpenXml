@@ -1,9 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.Theme;
-
-public class TestEntities
+public class ThemeTestEntities
 {
     // Theme ID values
     const string themeId1 = "{BBB17459-96FE-44C7-A45E-966A49711E99}";

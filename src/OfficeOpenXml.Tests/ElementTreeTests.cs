@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// Moves elements around in a tree, including the moves that aren't allowed.
 /// </summary>

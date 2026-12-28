@@ -1,7 +1,5 @@
 using System.Text.RegularExpressions;
 
-namespace OfficeOpenXml.Tests.Validation;
-
 /// <summary>
 /// Compares <see cref="SchemaPattern"/> with the regular expressions that it stands for.
 /// </summary>

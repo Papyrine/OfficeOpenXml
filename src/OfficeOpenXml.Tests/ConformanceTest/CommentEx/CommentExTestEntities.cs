@@ -4,9 +4,7 @@
 using OfficeOpenXml.Wordprocessing;
 using W15 = OfficeOpenXml.Office2013.Word;
 
-namespace OfficeOpenXml.Tests.CommentEx;
-
-public static class TestEntities
+public static class CommentExTestEntities
 {
     /// <summary>
     /// Edit Comment and CommentEx

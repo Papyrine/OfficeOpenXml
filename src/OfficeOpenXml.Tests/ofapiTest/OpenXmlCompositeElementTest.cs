@@ -2,9 +2,12 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml.Wordprocessing;
+using CustomProperties = OfficeOpenXml.CustomProperties;
+using Drawing = OfficeOpenXml.Drawing;
+using ExtendedProperties = OfficeOpenXml.ExtendedProperties;
+using Spreadsheet = OfficeOpenXml.Spreadsheet;
+using VariantTypes = OfficeOpenXml.VariantTypes;
 using W = OfficeOpenXml.Wordprocessing;
-
-namespace OfficeOpenXml.Tests;
 
 /// <summary>
 /// This is a test class for OpenXmlCompositeElementTest and is intended

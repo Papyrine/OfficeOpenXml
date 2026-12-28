@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// Moves the reader of a part and the reader of loaded elements through the same document, which should give the same steps.
 /// </summary>

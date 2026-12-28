@@ -1,7 +1,5 @@
 using OfficeOpenXml.Presentation;
 
-namespace OfficeOpenXml.Packaging.Tests;
-
 /// <summary>
 /// The parts, links, other external relationships and media of a part share their IDs. A part that was added with one
 /// that is in use got no relationship, and no error said so. It was gone when the document was opened again, and so was

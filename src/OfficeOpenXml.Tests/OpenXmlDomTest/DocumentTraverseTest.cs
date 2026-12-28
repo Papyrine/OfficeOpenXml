@@ -4,8 +4,7 @@
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;
-
-namespace OfficeOpenXml.Tests;
+using Wordprocessing = OfficeOpenXml.Wordprocessing;
 
 public class DocumentTraverseTest : OpenXmlDomTestBase
 {

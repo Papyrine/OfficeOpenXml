@@ -4,9 +4,7 @@
 using OfficeOpenXml.Presentation;
 using P15 = OfficeOpenXml.Office2013.PowerPoint;
 
-namespace OfficeOpenXml.Tests.ChartTrackingRefBased;
-
-public class TestEntities
+public class ChartTrackingRefBasedTestEntities
 {
     /// <summary>
     /// Gets the URI attribute value of PresentationPropertiesExtension
@@ -17,7 +15,7 @@ public class TestEntities
     /// Constructor
     /// Get URI attribute value of PresentationPropertiesExtension
     /// </summary>
-    public TestEntities(Stream stream)
+    public ChartTrackingRefBasedTestEntities(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
         // Get Extension Uri value

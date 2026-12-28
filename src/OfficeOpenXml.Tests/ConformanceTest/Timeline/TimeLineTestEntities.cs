@@ -4,9 +4,7 @@
 using OfficeOpenXml.Office2013.Excel;
 using OfficeOpenXml.Spreadsheet;
 
-namespace OfficeOpenXml.Tests.TimeLine;
-
-public class TestEntities
+public class TimeLineTestEntities
 {
     // TimeLine names
     const string tileLine01 = "DeliveryDate 10";
@@ -39,7 +37,7 @@ public class TestEntities
     /// </summary>
     readonly string? stylesheetExtensionUri;
 
-    public TestEntities(Stream stream)
+    public TimeLineTestEntities(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, false);
         // Get Extension Uri value

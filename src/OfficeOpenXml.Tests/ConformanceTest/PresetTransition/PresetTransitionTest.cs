@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
 using P15 = OfficeOpenXml.Office2013.PowerPoint;
-
-namespace OfficeOpenXml.Tests.PresetTransition;
 
 public class PresetTransitionTest :
     ConformanceTestBase<PresentationDocument, P15.PresetTransition>

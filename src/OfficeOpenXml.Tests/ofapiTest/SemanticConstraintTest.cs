@@ -4,8 +4,6 @@
 using Excel = OfficeOpenXml.Spreadsheet;
 using W = OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 public class SemanticConstraintTest
 {
     [Test]

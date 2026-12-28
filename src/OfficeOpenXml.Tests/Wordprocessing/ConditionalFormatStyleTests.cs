@@ -2,7 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 // ReSharper disable MethodHasAsyncOverload
-namespace OfficeOpenXml.Wordprocessing;
+using OfficeOpenXml.Wordprocessing;
 
 public class ConditionalFormatStyleTests
 {

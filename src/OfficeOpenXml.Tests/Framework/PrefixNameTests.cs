@@ -1,5 +1,3 @@
-namespace OfficeOpenXml.Framework.Tests;
-
 public class PrefixNameTests
 {
     [Test]

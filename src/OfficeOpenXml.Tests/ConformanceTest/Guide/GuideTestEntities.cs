@@ -5,9 +5,7 @@ using OfficeOpenXml.Presentation;
 using A = OfficeOpenXml.Drawing;
 using P15 = OfficeOpenXml.Office2013.PowerPoint;
 
-namespace OfficeOpenXml.Tests.GuideTest;
-
-public class TestEntities
+public class GuideTestEntities
 {
     #region Setting values
 
@@ -49,7 +47,7 @@ public class TestEntities
     /// Get URI attribute value of PresentationExtension
     /// </summary>
     /// <param name="stream">Generated stream</param>
-    public TestEntities(Stream stream)
+    public GuideTestEntities(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
         // Get Extension Uri value. (This element is P15.SlideGuideList parent element.)

@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Packaging.Tests;
-
 public class ParticleTests
 {
     readonly OpenXmlSchemaType type = new(new("Test", "http://test.com"), new("Test", "http://test.com"));

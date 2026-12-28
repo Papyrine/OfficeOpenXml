@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 public class MarkupCompatibilityAttributeTests
 {
     const string mcNamespace = "http://schemas.openxmlformats.org/markup-compatibility/2006";
